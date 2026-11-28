@@ -1,6 +1,17 @@
 local M = {}
 
 local HOME = os.getenv("HOME") or ""
+local FLOAT_BG = "#0b1926"
+local FLOAT_NVIM_AUTOCMD = "lua vim.api.nvim_create_autocmd({'ColorScheme','VimEnter','UIEnter'}, { callback = function() for _, g in ipairs({'Normal','NormalNC','LineNr','SignColumn','EndOfBuffer','FoldColumn'}) do local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = g, link = false }); if ok then hl.bg = 0x0b1926; pcall(vim.api.nvim_set_hl, 0, g, hl) end end end })"
+
+local function build_floating_command(sh_cmd)
+    local osc_bg = string.format("printf '\\033]11;%s\\007'; export REX_FLOATING=1; ", FLOAT_BG)
+    if sh_cmd and sh_cmd ~= "" then
+        local nvim_fn = string.format("nvim() { command nvim --cmd %q \"$@\"; }; ", FLOAT_NVIM_AUTOCMD)
+        return { "zsh", "-lc", osc_bg .. nvim_fn .. sh_cmd }
+    end
+    return { "zsh", "-lc", osc_bg .. "exec zsh -i" }
+end
 
 -- All 25 tmux-tpad instances + Tome playbook, normalized into one table.
 M.ENTRIES = {
@@ -143,12 +154,11 @@ function M.open_floating(ctx, label, sh_cmd, opts)
     local bounds = opts.bounds or { 0.05, 0.05, 0.9, 0.9 }
     local block_opts = {
         cwd = dir,
+        theme = { background = FLOAT_BG },
+        command = build_floating_command(sh_cmd),
+        interactive = (sh_cmd ~= nil and sh_cmd ~= ""),
         exit = { on_completion = opts.close_on_exit ~= false },
     }
-    if sh_cmd and sh_cmd ~= "" then
-        block_opts.command = { "zsh", "-lc", sh_cmd }
-        block_opts.interactive = true
-    end
     local res, err = rex.call("session.new_layer", {
         session_id = sid,
         window_id = ctx and ctx.window_id or nil,
