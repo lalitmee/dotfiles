@@ -1,8 +1,11 @@
 {
   "agentMode": "accept-edits",
   "allowNonWorkspaceAccess": true,
-  "colorScheme": "terminal",
-  "model": "Gemini 3.8 Flash (Medium)",
+  "model": "Orchestrator (Neon)",
+  "orchestrator": {
+    "planner": "Gemini 4 Neon (High)",
+    "executor": "Gemini 4 Hydrogen (Medium)"
+  },
   "permissions": {
     "allow": [
       "command(git log)",
@@ -34,10 +37,13 @@
       "command(diff)"
     ]
   },
+  "toolPermission": "always-proceed",
   "trustedWorkspaces": [
     "/home/lalitmee/dotfiles",
     "/home/lalitmee/Projects/Personal/Github/second-brain",
     "/home/lalitmee/Projects/Personal/Github/browse.nvim",
-    "/home/lalitmee/Projects/Personal/Github/hn-revamped"
+    "/home/lalitmee/Projects/Personal/Github/hn-revamped",
+    "/home/lalitmee/Projects/Personal/Github/vault",
+    "/home/lalitmee/Downloads"
   ]
 }

@@ -132,9 +132,29 @@ return {
             { "<leader>wl", ":NavigatorRight<CR>", desc = "Window Right", silent = true },
             { "<leader>wp", ":NavigatorPrevious<CR>", desc = "Window Previous", silent = true },
         },
-        opts = {
-            auto_save = "all",
-        },
+        opts = function()
+            if (not vim.env.TMUX or vim.env.TMUX == "") and vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
+                local rex_mux = require("Navigator.mux.vi"):new()
+                local directions = { h = "left", j = "down", k = "up", l = "right", p = "prev" }
+                function rex_mux:zoomed()
+                    return false
+                end
+                function rex_mux:navigate(direction)
+                    local target = directions[direction]
+                    if target and vim.env.REX_BLOCK and vim.env.REX_BLOCK ~= "" then
+                        vim.system({ "rex", "focus", "-s", vim.env.REX_BLOCK, target })
+                    end
+                    return self
+                end
+                return {
+                    auto_save = "all",
+                    mux = rex_mux,
+                }
+            end
+            return {
+                auto_save = "all",
+            }
+        end,
     },
 
     { --[[ harpoon ]]

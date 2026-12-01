@@ -92,20 +92,20 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
     assert all(server.get("disabled", False) is False for server in opencode["mcp"]["servers"].values())
     antigravity = json.loads((home / ".gemini/antigravity-cli/settings.json").read_text())
     antigravity_mcp = json.loads((home / ".gemini/config/mcp_config.json").read_text())["mcpServers"]
+    json.loads((home / ".gemini/config/config.json").read_text())
     json.loads((home / ".gemini/config/hooks.json").read_text())
     json.loads((home / ".gemini/antigravity-cli/keybindings.json").read_text())
     assert antigravity["agentMode"] == "accept-edits"
     assert antigravity["allowNonWorkspaceAccess"] is True
     assert antigravity["trustedWorkspaces"]
     assert set(antigravity_mcp) == {
-        "chrome-devtools", "context7", "crash", "fetch", "google-drive",
+        "browse", "chrome-devtools", "context7", "crash", "excalidraw", "fetch",
         "linear", "next-devtools", "playwright",
     }
-    assert antigravity_mcp["google-drive"]["disabled"] is True
-    assert antigravity_mcp["playwright"]["disabled"] is True
     assert antigravity_mcp["linear"]["serverUrl"] == "https://mcp.linear.app/mcp"
     assert {name for name, server in antigravity_mcp.items() if not server.get("disabled", False)} == {
-        "chrome-devtools", "context7", "crash", "fetch", "linear", "next-devtools",
+        "browse", "chrome-devtools", "context7", "crash", "excalidraw", "fetch",
+        "linear", "next-devtools", "playwright",
     }
     assert all(link.is_symlink() and link.readlink() == system_skill for link in protected_links)
 

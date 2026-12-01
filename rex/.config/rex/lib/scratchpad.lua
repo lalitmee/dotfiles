@@ -4,13 +4,38 @@ local HOME = os.getenv("HOME") or ""
 local FLOAT_BG = "#0b1926"
 local FLOAT_NVIM_AUTOCMD = "lua vim.api.nvim_create_autocmd({'ColorScheme','VimEnter','UIEnter'}, { callback = function() for _, g in ipairs({'Normal','NormalNC','LineNr','SignColumn','EndOfBuffer','FoldColumn'}) do local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = g, link = false }); if ok then hl.bg = 0x0b1926; pcall(vim.api.nvim_set_hl, 0, g, hl) end end end })"
 
-local function build_floating_command(sh_cmd)
-    local osc_bg = string.format("printf '\\033]11;%s\\007'; export REX_FLOATING=1; ", FLOAT_BG)
-    if sh_cmd and sh_cmd ~= "" then
-        local nvim_fn = string.format("nvim() { command nvim --cmd %q \"$@\"; }; ", FLOAT_NVIM_AUTOCMD)
-        return { "zsh", "-lc", osc_bg .. nvim_fn .. sh_cmd }
+local function sh_quote(s)
+    return "'" .. tostring(s):gsub("'", "'\\''") .. "'"
+end
+
+local function build_env_prefix(ctx, sid, dir, is_float)
+    local parts = {}
+    if is_float then
+        parts[#parts + 1] = string.format("printf '\\033]11;%s\\007'; export REX_FLOATING=1;", FLOAT_BG)
     end
-    return { "zsh", "-lc", osc_bg .. "exec zsh -i" }
+    local target_block = ctx and ctx.block_id
+    if target_block and target_block ~= "" then
+        parts[#parts + 1] = "export REX_TARGET_BLOCK=" .. sh_quote(target_block) .. ";"
+    end
+    if sid and sid ~= "" then
+        parts[#parts + 1] = "export REX_TARGET_SESSION=" .. sh_quote(sid) .. ";"
+    end
+    if dir and dir ~= "" then
+        parts[#parts + 1] = "export REX_TARGET_DIR=" .. sh_quote(dir) .. ";"
+    end
+    if #parts == 0 then
+        return ""
+    end
+    return table.concat(parts, " ") .. " "
+end
+
+local function build_floating_command(sh_cmd, ctx, sid, dir)
+    if sh_cmd and sh_cmd ~= "" then
+        local env_prefix = build_env_prefix(ctx, sid, dir, true)
+        local nvim_fn = string.format("nvim() { command nvim --cmd %q \"$@\"; }; ", FLOAT_NVIM_AUTOCMD)
+        return { "zsh", "-lc", env_prefix .. nvim_fn .. sh_cmd }
+    end
+    return nil
 end
 
 -- All 25 tmux-tpad instances + Tome playbook, normalized into one table.
@@ -67,7 +92,7 @@ function M.cwd(ctx)
     return HOME
 end
 
-function M.is_vim(ctx)
+local function matches_foreground(ctx, patterns)
     if not ctx or not ctx.session_id or not ctx.block_id then
         return false
     end
@@ -81,11 +106,21 @@ function M.is_vim(ctx)
     end
     local argv0_base = (fg.argv0 or ""):match("[^/]*$") or ""
     for _, candidate in ipairs({ fg.name or "", argv0_base }) do
-        if candidate:match("^n?vim$") or candidate:match("^n?vimdiff$") then
-            return true
+        for _, pat in ipairs(patterns) do
+            if candidate:match(pat) then
+                return true
+            end
         end
     end
     return false
+end
+
+function M.is_vim(ctx)
+    return matches_foreground(ctx, { "^n?vim$", "^n?vimdiff$" })
+end
+
+function M.should_passthrough_ctrl_nav(ctx)
+    return matches_foreground(ctx, { "^n?vim$", "^n?vimdiff$", "^fzf$" })
 end
 
 local function git_root(dir)
@@ -117,7 +152,25 @@ function M.ensure_attached(session_id)
     return session_id, nil, err
 end
 
+local function call_session(method, args)
+    local res, err = rex.call(method, args)
+    if not res and args and args.session_id and tostring(err):find("conflict", 1, true) then
+        local sid = M.ensure_attached(args.session_id)
+        if sid then
+            args.session_id = sid
+            res, err = rex.call(method, args)
+        end
+    end
+    return res, err
+end
+
 function M.get_view(session_id)
+    if session_id then
+        local v = rex.call("session.view", { session_id = session_id })
+        if v and v.windows then
+            return v, session_id
+        end
+    end
     local sid, view = M.ensure_attached(session_id)
     if view then
         return view, sid
@@ -146,7 +199,7 @@ end
 
 function M.open_floating(ctx, label, sh_cmd, opts)
     opts = opts or {}
-    local sid = M.ensure_attached(ctx and ctx.session_id)
+    local sid = (ctx and ctx.session_id) or M.ensure_attached(nil)
     if not sid then
         return nil, "no session_id"
     end
@@ -155,11 +208,14 @@ function M.open_floating(ctx, label, sh_cmd, opts)
     local block_opts = {
         cwd = dir,
         theme = { background = FLOAT_BG },
-        command = build_floating_command(sh_cmd),
-        interactive = (sh_cmd ~= nil and sh_cmd ~= ""),
         exit = { on_completion = opts.close_on_exit ~= false },
     }
-    local res, err = rex.call("session.new_layer", {
+    local cmd = build_floating_command(sh_cmd, ctx, sid, dir)
+    if cmd then
+        block_opts.shell = "none"
+        block_opts.command = cmd
+    end
+    local res, err = call_session("session.new_layer", {
         session_id = sid,
         window_id = ctx and ctx.window_id or nil,
         bounds = bounds,
@@ -180,7 +236,7 @@ end
 
 function M.open_tab(ctx, label, sh_cmd, opts)
     opts = opts or {}
-    local sid = M.ensure_attached(ctx and ctx.session_id)
+    local sid = (ctx and ctx.session_id) or M.ensure_attached(nil)
     if not sid then
         return nil, "no session_id"
     end
@@ -190,10 +246,11 @@ function M.open_tab(ctx, label, sh_cmd, opts)
         exit = { on_completion = opts.close_on_exit ~= false },
     }
     if sh_cmd and sh_cmd ~= "" then
-        block_opts.command = { "zsh", "-lc", sh_cmd }
-        block_opts.interactive = true
+        local env_prefix = build_env_prefix(ctx, sid, dir, false)
+        block_opts.shell = "none"
+        block_opts.command = { "zsh", "-lc", env_prefix .. sh_cmd }
     end
-    local res, err = rex.call("session.new_window", {
+    local res, err = call_session("session.new_window", {
         session_id = sid,
         label = label,
         focus = true,

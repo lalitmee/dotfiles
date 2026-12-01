@@ -96,11 +96,11 @@ local function capture_scrollback(ctx, as_tab)
 end
 
 local function split_with_ratio(ctx, direction, side, ratio)
-    local sid = scratchpad.ensure_attached(ctx and ctx.session_id)
+    local sid = (ctx and ctx.session_id) or scratchpad.ensure_attached(nil)
     if not sid then
         return
     end
-    rex.call("session.new_split", {
+    local args = {
         session_id = sid,
         anchor_id = ctx and ctx.block_id or nil,
         window_id = (not (ctx and ctx.block_id)) and (ctx and ctx.window_id) or nil,
@@ -114,7 +114,15 @@ local function split_with_ratio(ctx, direction, side, ratio)
                 options = { cwd = scratchpad.cwd(ctx) },
             },
         },
-    })
+    }
+    local res, err = rex.call("session.new_split", args)
+    if not res and tostring(err):find("conflict", 1, true) then
+        sid = scratchpad.ensure_attached(sid)
+        if sid then
+            args.session_id = sid
+            rex.call("session.new_split", args)
+        end
+    end
 end
 
 local helpers = {
@@ -125,7 +133,12 @@ local helpers = {
     split_30_down = function(ctx) split_with_ratio(ctx, "vertical", "after", 0.7) end,
     split_30_up = function(ctx) split_with_ratio(ctx, "vertical", "before", 0.3) end,
     new_named_tab = function(ctx)
-        local name = rex.ui.input({ prompt = "Window/Tab name:" })
+        local ok, name = pcall(rex.ui.input, { prompt = "Window/Tab name:" })
+        if not ok then
+            rex.client.queue("client.tab.new")
+            rex.client.queue("client.tab.rename")
+            return
+        end
         if name and name ~= "" and ctx and ctx.session_id then
             scratchpad.open_tab(ctx, name, nil)
         end
@@ -180,7 +193,12 @@ rex.action({
             rex.client.queue("session.new")
             return
         end
-        local picked = rex.ui.pick({ prompt = "Open project session:", items = dirs })
+        local ok, picked = pcall(rex.ui.pick, { prompt = "Open project session:", items = dirs })
+        if not ok then
+            local fzf_cmd = [[picked=$(fd --max-depth 3 --type d --glob '.git' ~/Projects 2>/dev/null | xargs -r -n1 dirname | fzf --bind='change:first' --reverse --prompt='Project Session > '); [ -n "$picked" ] || exit 0; name="${picked##*/}"; sid=$(rex new "$name" -c "$picked" --json | jq -r '.session_id // empty'); [ -n "$sid" ] && rex do session.select session_id="$sid" 2>/dev/null || true]]
+            scratchpad.open_floating(ctx, "Project Sessionizer", fzf_cmd, { bounds = { 0.15, 0.15, 0.7, 0.7 } })
+            return
+        end
         if picked and picked ~= "" then
             local name = picked:match("([^/]+)$") or picked
             rex.call("session.create", {
@@ -260,12 +278,15 @@ end
 
 for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
     rex.bind("ctrl+" .. key, function(ctx)
-        if scratchpad.is_vim(ctx) then
+        if scratchpad.should_passthrough_ctrl_nav(ctx) then
             return false
         end
-        local sid = scratchpad.ensure_attached(ctx and ctx.session_id)
-        if sid then
-            rex.call("session.focus_direction", { session_id = sid, direction = dir })
+        local res, _err = rex.session.focus_direction({ direction = dir })
+        if not res then
+            local sid = scratchpad.ensure_attached(ctx and ctx.session_id)
+            if sid then
+                rex.call("session.focus_direction", { session_id = sid, direction = dir })
+            end
         end
         return true
     end)

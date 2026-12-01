@@ -1,0 +1,197 @@
+{
+  "plugins": {
+    "auth0": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/auth0",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "2.8.0-agy.76e18c6c"
+      }
+    },
+    "canva": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/canva",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "1.0.0-agy.b0e08437"
+      }
+    },
+    "chrome-devtools-plugin": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.10.1"
+      }
+    },
+    "data-agent-kit-plugin": {
+      "enabled": false,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/data-agent-kit-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.3.0"
+      }
+    },
+    "figma": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/figma",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "2.2.239-agy.82ddeba0"
+      }
+    },
+    "firebase": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/firebase",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.3-agy.d2375b50"
+      }
+    },
+    "flutter": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/flutter",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.7"
+      }
+    },
+    "gcalendar": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gcalendar",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.8"
+      }
+    },
+    "gdocs": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdocs",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.9"
+      }
+    },
+    "gdrive": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gdrive",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.11"
+      }
+    },
+    "gmail": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gmail",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.7"
+      }
+    },
+    "google-antigravity-sdk": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/google-antigravity-sdk",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.9"
+      }
+    },
+    "google-cloud-developer": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/google-cloud-developer",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.1.20"
+      }
+    },
+    "google-developer-knowledge": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/google-developer-knowledge",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.4"
+      }
+    },
+    "gsheets": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gsheets",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.8"
+      }
+    },
+    "gslides": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gslides",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.8"
+      }
+    },
+    "levels-fyi": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/levels-fyi",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "1.0.0"
+      }
+    },
+    "linear": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/linear",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "1.0.0-agy.4dbbe23f"
+      }
+    },
+    "modern-web-guidance-plugin": {
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.3"
+      }
+    },
+    "notion": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/notion",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "0.1.0-agy.287cc5f2"
+      }
+    },
+    "superpowers": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/superpowers",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "7.0.2-agy.a9b6a98c"
+      }
+    },
+    "swarm": {
+      "enabled": true
+    },
+    "vercel-plugin": {
+      "installedFrom": {
+        "id": "antigravity-plugins-partners/plugin/vercel-plugin",
+        "marketplace": "antigravity-plugins-partners",
+        "version": "0.57.0-agy.1246ba50"
+      }
+    }
+  },
+  "sidecars": {
+    "swarm/swarm_board": {
+      "projectId": "50b134b8-d76f-4bdb-b9b6-7de6992afd3c",
+      "resolvedPermissions": {},
+      "schemaVersion": 1
+    }
+  },
+  "userSettings": {
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+    "conversationWidth": "CONVERSATION_WIDTH_WIDE",
+    "customThemeSeedsDark": {
+      "background": "#193549",
+      "codeForegroundOverride": "#80fcff",
+      "foregroundOverride": "#ffffff",
+      "primary": "#ffc600",
+      "primaryForegroundOverride": "#193549"
+    },
+    "enableSoundsForSpecialEvents": true,
+    "enableTerminalSandbox": false,
+    "globalPermissionGrants": {
+      "allow": [
+        "mcp(fetch/fetch)",
+        "mcp(chrome-devtools/list_pages)"
+      ]
+    },
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
+    "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+    "queuedMessageDeliveryStrategy": "MESSAGE_DELIVERY_STRATEGY_NEXT_INVOCATION",
+    "remoteControlEnabled": true,
+    "remoteControlHostname": "lalitmee-rising-venus",
+    "sandboxEnabledAtV2Migration": true,
+    "themeMode": "THEME_MODE_INHERIT",
+    "verboseConversationSteps": true
+  }
+}

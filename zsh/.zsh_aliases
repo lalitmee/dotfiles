@@ -1,85 +1,88 @@
 #!/usr/bin/env zsh
 
-# Set personal aliases. For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
+# Personal Zsh aliases. Run `alias` for the full active list.
 
-alias please="gum-input input --password | sudo -nS"
+#-------------------------------------------------------------------------------
+# # NOTE: shell & zsh {{{
+#-------------------------------------------------------------------------------
 
-# rust tools aliases
-command -v xcp &>/dev/null && alias cp="xcp"
-
-# alias for fonts
-alias fonts="fc-list | cut -d ":" -f2 | sort -u | fzf --prompt=\"Select a font: \" --height=40% --border --ansi"
-alias kitty-fonts="kitty +list-fonts --psnames | grep \"^\w\" | fzf"
-
-# alias for dooit
-alias dt="dooit"
-
-# output in a url
-alias tb="nc termbin.com 9999"
-
-# cht.sh
-alias ch="cht.sh"
-
-alias ciu="caniuse"
-alias iu="is-up"
-alias aw="awesome-hub"
-alias st="speed"
-
-# alias for fzf get the output
-alias f="| fzf"
-alias fk="fkill"
-# alias procs="procs | fzf -d 40%"
-
-# gitmoji aliases
-alias gm="gitmoji -s"
-alias gml="gitmoji -l | fzf -d 40%"
-
-# alias for system
-# alias s="sudo reboot"
-
-#alias for imgur-uploader
-alias img="imgur-uploader"
-
-#alias for speedtest
-alias speed="speedtest-cli"
-
-# for ls replacement with exa
-# alias ls="exa"
-command -v lsd &>/dev/null && alias ls="lsd" # possible values are: lsd, colorls, exa, ls
-# ls listing shortcuts (ported from oh-my-zsh lib/directories; expand via the ls alias above)
-alias ll='ls -lh'
-alias la='ls -lAh'
-alias l='ls -lah'
-alias lsa='ls -lah'
-command -v bat &>/dev/null && alias cat="bat"
+alias a="fzf-aliases-functions"
 alias c="clear"
+alias fkz="source ~/.fzf/shell/key-bindings.zsh"
+alias h="history | fzf -d 40%"
+alias hs="history | grep"
+alias please="gum-input input --password | sudo -nS"
+alias stats='history | awk '\''{CMD[$2]++;count++;}END { for (a in CMD)print CMD[a] " " CMD[a]/count*100 "% " a;}'\'' | grep -v "./" | column -c3 -s " " -t | sort -nr | nl | head -n10'
+alias ze="nvim ~/.zshrc"
+alias zs="exec zsh"
 
-# hacker-new client
-alias hn="haxor-news"
+#-------------------------------------------------------------------------------
+# }}}
+#-------------------------------------------------------------------------------
 
-# # alias for cheatsheet command
-# alias cheat="cheatsheet"
+#-------------------------------------------------------------------------------
+# # NOTE: files, listing & disk {{{
+#-------------------------------------------------------------------------------
 
-# for finding swap files
+command -v xcp &>/dev/null && alias cp="xcp"
+command -v bat &>/dev/null && alias cat="bat"
+command -v lsd &>/dev/null && alias ls="lsd" # possible values: lsd, colorls, exa, ls
+
+# ls listing shortcuts (ported from oh-my-zsh lib/directories; expand via the ls alias above)
+alias l='ls -lah'
+alias la='ls -lAh'
+alias ll='ls -lh'
+alias lsa='ls -lah'
+alias lc='colorls -lA --sd'
+
+# Disk usage (from tjdevries) & swap files
+alias diskspace="du -S | sort -n -r |more"
+alias folders="find . -maxdepth 1 -type d -print | xargs du -sk | sort -rn"
 alias swps="find . -name .\*.sw[op]"
 
-# wikit alias
-alias wi="wikit"
+#-------------------------------------------------------------------------------
+# }}}
+#-------------------------------------------------------------------------------
 
-# dict alias
-alias d="dict"
+#-------------------------------------------------------------------------------
+# # NOTE: editors & ai agents {{{
+#-------------------------------------------------------------------------------
 
-# lazygit
-# alias lg="lazygit"
+alias vi="nvim"
+alias vim="nvim"
+alias glm="glrnvim"
+alias gv="~/goneovim/goneovim &"
+alias nv="neovide &"
+alias co="code ."
+alias ci="code-insiders ."
+alias sb="subl ."
+alias es="emacs --with-profile spacemacs"
+alias ed="emacs --with-profile doom-emacs"
+alias ca="cursor-agent"
 
-# git aliases
+#-------------------------------------------------------------------------------
+# }}}
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# # NOTE: git & worktrees {{{
+#-------------------------------------------------------------------------------
+
+# Core git shortcuts (ported from oh-my-zsh git plugin)
+alias gst='git status'
+alias gd='git diff'
+alias gco='git checkout'
+alias gl='git pull'
+alias gp='git push'
+alias gfa='git fetch --all --tags --prune'
 alias gcn="git commit --no-verify"
 alias gpn="git push --no-verify"
 
-# git worktree aliases
+# Gitmoji
+alias gm="gitmoji -s"
+alias gml="gitmoji -l | fzf -d 40%"
+
+# Git worktrees
 alias gwl="git worktree list"
 alias gwa="git worktree add"
 alias gwo="git worktree lock"
@@ -88,10 +91,41 @@ alias gwp="git worktree prune"
 alias gwr="git worktree remove"
 alias gwu="git worktree unlock"
 
-# integrating nala
-alias apt="sudo nala"
+# Workmux
+alias wm='workmux'
 
-# aliases for updating and installing packages
+#-------------------------------------------------------------------------------
+# }}}
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# # NOTE: node, js & development {{{
+#-------------------------------------------------------------------------------
+
+alias .d="./.dev"
+alias n="fnm use"
+alias npd='npm run dev'
+alias rmnode="rm -rf node_modules"
+alias rmpack="rm -rf package-lock.json"
+alias rmyarn="rm -rf yarn.lock"
+
+# Make targets for building Neovim from source
+alias mc="sudo make clean && sudo make distclean"
+alias mr="make CMAKE_BUILD_TYPE=Release"
+alias mi="sudo make install"
+
+# Python: intentionally not aliasing python/pip -> python3/pip3
+# (interferes with pyenv and pyenv-virtualenv)
+
+#-------------------------------------------------------------------------------
+# }}}
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# # NOTE: packages & system updates {{{
+#-------------------------------------------------------------------------------
+
+alias apt="sudo nala"
 alias aptl="apt list | fzf"
 alias brewl="brew list | fzf"
 alias fix="apt install -f -y"
@@ -99,178 +133,91 @@ alias install="apt install -y"
 alias purge="apt purge -y"
 alias remove="apt autoremove -y"
 alias upd="apt update"
-alias update="
-sudo nala upgrade -y &&
-sudo flatpak update
-"
-alias updg="apt dist-upgrade -y"
 alias upg="apt upgrade -y"
+alias updg="apt dist-upgrade -y"
+alias update="sudo nala upgrade -y && sudo flatpak update"
 
-# aliases for editing and sourcing zshrc
-alias ze="nvim ~/.zshrc"
-alias zs="exec zsh"
-
-# alias for emacs
-alias es="emacs --with-profile spacemacs"
-alias ed="emacs --with-profile doom-emacs"
-
-alias m="man -k . | fzf --prompt='Man> ' | awk '{print $1}' | xargs -r man"
-
-# aliases for some terminal programmes
-alias hw="how2"
-alias hi="howdoi"
-alias wb="wikit -b"
-alias wk="wikit"
-alias yt="youtube-dl"
-
-# alias for sublime command
-alias ca="cursor-agent"
-alias ci="code-insiders ."
-alias co="code ."
-alias glm="glrnvim"
-alias gv="~/goneovim/goneovim &"
-alias nv="neovide &"
-alias sb="subl ."
-alias vi="nvim"
-alias vim="nvim"
-
-# common aliases
-alias a="fzf-aliases-functions"
-alias h="history | fzf -d 40%"
-alias hs="history | grep"
-alias myip="curl http://ipecho.net/plain; echo"
-alias rmnode="rm -rf node_modules"
-alias rmpack="rm -rf package-lock.json"
-alias rmyarn="rm -rf yarn.lock"
-
-# make aliases for building neovim from source
-alias mc="sudo make clean && sudo make distclean"
-alias mr="make CMAKE_BUILD_TYPE=Release"
-alias mi="sudo make install"
-
-# alias for duckduckgo from terminal
-alias sd="ddgr"
-
-# alias for taskwarrior
-alias to="task"
-alias tt="taskwarrior-tui"
-
-# vim remote send stuff
-# alias g="vim --remote-silent"
-
-# alias for colorls
-alias lc='colorls -lA --sd'
-
-# aliases for npm
-alias npd='npm run dev'
-
-# >> change wallpaper aliases
-alias random_wallpaper="feh -FD3600 --randomize --bg-fill $HOME/Projects/Personal/Github/wallpapers/*"
-
-# -------------------------------------------------------------------
-# NOTE: from tjdevries {{{
-# -------------------------------------------------------------------
-# This is GOLD for finding out what is taking so much space on your drives!
-alias diskspace="du -S | sort -n -r |more"
-
-# Show me the size (sorted) of only the folders in this directory
-alias folders="find . -maxdepth 1 -type d -print | xargs du -sk | sort -rn"
+#-------------------------------------------------------------------------------
 # }}}
-# -------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 
-# -------------------------------------------------------------------
-# NOTE: pomodoro from @bashbunni {{{
-# -------------------------------------------------------------------
-alias wo="pomodoro 'work'"
-alias br="pomodoro 'break'"
-# }}}
-# -------------------------------------------------------------------
+#-------------------------------------------------------------------------------
+# # NOTE: containers & devops {{{
+#-------------------------------------------------------------------------------
 
-# -------------------------------------------------------------------
-# NOTE: work aliases {{{
-# -------------------------------------------------------------------
-# }}}
-# -------------------------------------------------------------------
+# Docker / Colima (macOS)
+alias dstart="colima start"
+alias dstop="colima stop"
 
-# -------------------------------------------------------------------
-# NOTE: ansible {{{
-# -------------------------------------------------------------------
+# Ansible Vault
 alias avc="ansible-vault create"
 alias avv="ansible-vault view"
 alias ave="ansible-vault edit"
 alias avs="ansible-vault encrypt"
 alias avd="ansible-vault decrypt"
-# }}}
-# -------------------------------------------------------------------
-
-# -------------------------------------------------------------------
-# NOTE: statistics {{{
-# -------------------------------------------------------------------
-alias stats='history | awk '\''{CMD[$2]++;count++;}END { for (a in CMD)print CMD[a] " " CMD[a]/count*100 "% " a;}'\'' | grep -v "./" | column -c3 -s " " -t | sort -nr | nl | head -n10'
-# }}}
-# -------------------------------------------------------------------
-
-# -------------------------------------------------------------------
-# NOTE: fzf aliases {{{
-# -------------------------------------------------------------------
-alias fkz="source ~/.fzf/shell/key-bindings.zsh"
-# }}}
-# -------------------------------------------------------------------
-
-# -------------------------------------------------------------------
-# NOTE: python alias {{{
-# -------------------------------------------------------------------
-# this was interfering with pyenv and pyenv-virtualenv
-# alias python="python3"
-# alias pip="pip3"
-# }}}
-# -------------------------------------------------------------------
-
-# -------------------------------------------------------------------
-# NOTE: switching node versions using fnm {{{
-# -------------------------------------------------------------------
-alias n="fnm use"
-# }}}
-# -------------------------------------------------------------------
-
-# -------------------------------------------------------------------
-# git aliases ported from oh-my-zsh git plugin (only the ones used)
-# -------------------------------------------------------------------
-alias gst='git status'
-alias gl='git pull'
-alias gco='git checkout'
-alias gd='git diff'
-alias gp='git push'
-alias gfa='git fetch --all --tags --prune'
-
-#-------------------------------------------------------------------------------
-# # NOTE: development {{{
-#-------------------------------------------------------------------------------
-
-alias .d="./.dev"
 
 #-------------------------------------------------------------------------------
 # }}}
 #-------------------------------------------------------------------------------
 
 #-------------------------------------------------------------------------------
-# # NOTE: docker colima on macos {{{
+# # NOTE: search, docs & web tools {{{
 #-------------------------------------------------------------------------------
 
-alias dstart="colima start"
-alias dstop="colima stop"
+alias m="man -k . | fzf --prompt='Man> ' | awk '{print \$1}' | xargs -r man"
+alias ch="cht.sh"
+alias ciu="caniuse"
+alias d="dict"
+alias hi="howdoi"
+alias hw="how2"
+alias sd="ddgr"
+alias wi="wikit"
+alias wk="wikit"
+alias wb="wikit -b"
+alias aw="awesome-hub"
+alias hn="haxor-news"
+alias img="imgur-uploader"
+alias iu="is-up"
+alias myip="curl http://ipecho.net/plain; echo"
+alias speed="speedtest-cli"
+alias st="speed"
+alias tb="nc termbin.com 9999"
+alias yt="youtube-dl"
 
 #-------------------------------------------------------------------------------
 # }}}
 #-------------------------------------------------------------------------------
 
-
 #-------------------------------------------------------------------------------
-# # NOTE: workmux {{{
+# # NOTE: fzf, desktop & productivity {{{
 #-------------------------------------------------------------------------------
 
-alias wm='workmux'
+# FZF & process helpers
+alias f="| fzf"
+alias fk="fkill"
+
+# Fonts & wallpaper
+alias fonts="fc-list | cut -d ':' -f2 | sort -u | fzf --prompt=\"Select a font: \" --height=40% --border --ansi"
+alias kitty-fonts="kitty +list-fonts --psnames | grep \"^\w\" | fzf"
+alias random_wallpaper="feh -FD3600 --randomize --bg-fill $HOME/Projects/Personal/Github/wallpapers/*"
+
+# Taskwarrior, Dooit & Pomodoro (from @bashbunni)
+alias dt="dooit"
+alias to="task"
+alias tt="taskwarrior-tui"
+alias wo="pomodoro 'work'"
+alias br="pomodoro 'break'"
 
 #-------------------------------------------------------------------------------
 # }}}
 #-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# # NOTE: work {{{
+#-------------------------------------------------------------------------------
+
+#-------------------------------------------------------------------------------
+# }}}
+#-------------------------------------------------------------------------------
+
+# vim:fdm=marker

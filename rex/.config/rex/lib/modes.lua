@@ -10,21 +10,17 @@ local function act(mac, linux)
     return IS_MAC and mac or linux
 end
 
-local function spawn_bg(cmd)
-    return "nohup " .. cmd .. " >/dev/null 2>&1 &"
-end
-
 -- Declarative registry for all 11 tmux modal sub-tables + sticky resize mode.
 M.MODES = {
     ["file-picker-mode"] = {
         trigger = "ctrl+a>ctrl+f",
         items = {
-            { key = "f", title = "File picker (cwd)", float = "f=$(fd --type f --hidden --exclude .git | fzf); [ -n \"$f\" ] && printf '%s' \"$f\"" },
+            { key = "f", title = "File picker (cwd)", float = HOME .. "/.config/bin/tmux-file-picker" },
             { key = "d", title = "AI docs picker", float = TMUX_SCRIPTS .. "/ai-docs-picker.sh" },
-            { key = "g", title = "File picker (git root)", float = "root=$(git rev-parse --show-toplevel 2>/dev/null || pwd); f=$(fd --type f --hidden --exclude .git . \"$root\" | fzf); [ -n \"$f\" ] && printf '%s' \"$f\"" },
-            { key = "z", title = "Zoxide picker", float = "zoxide query -l | fzf" },
-            { key = "v", title = "Zoxide (dir only)", float = "zoxide query -l | fzf" },
-            { key = "x", title = "Zoxide (git root)", float = "zoxide query -l | while read -r d; do [ -d \"$d/.git\" ] && echo \"$d\"; done | fzf" },
+            { key = "g", title = "File picker (git root)", float = HOME .. "/.config/bin/tmux-file-picker -g" },
+            { key = "z", title = "Zoxide picker", float = HOME .. "/.config/bin/tmux-file-picker --zoxide" },
+            { key = "v", title = "Zoxide (dir only)", float = HOME .. "/.config/bin/tmux-file-picker --zoxide --dir-only" },
+            { key = "x", title = "Zoxide (git root)", float = HOME .. "/.config/bin/tmux-file-picker --zoxide --git-root" },
         },
     },
 
@@ -54,8 +50,8 @@ M.MODES = {
             { key = "h", title = "GitHub Copilot", float = "copilot", bounds = { 0.1, 0.2, 0.8, 0.55 } },
             { key = "g", title = "Cursor Agent", float = "cursor-agent", bounds = { 0.1, 0.2, 0.8, 0.55 } },
             { key = "n", title = "Rename tab", action = "client.tab.rename" },
-            { key = "u", title = "Update AI tools (auto)", exec = { "zsh", "-lc", "UPDATE_MODE=--non-interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh" } },
-            { key = "shift+u", title = "Update AI tools (interactive)", float = "UPDATE_MODE=--interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh" },
+            { key = "u", title = "Update AI tools (auto)", tab = "AI_UPDATE_IN_WINDOW=1 UPDATE_MODE=--non-interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh" },
+            { key = "shift+u", title = "Update AI tools (interactive)", tab = "AI_UPDATE_IN_WINDOW=1 UPDATE_MODE=--interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh" },
             { key = "i", title = "Manage AI/CLI tools", float = TMUX_SCRIPTS .. "/popup/ai/manage.sh" },
             { key = "m", title = "Install package", float = TMUX_SCRIPTS .. "/popup/package-install.sh" },
         },
@@ -142,11 +138,11 @@ M.MODES = {
     ["spotify-mode"] = {
         trigger = "ctrl+a>ctrl+e",
         items = {
-            { key = "p", title = "Spotify previous", exec = { "zsh", "-lc", spawn_bg(TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh previous") } },
-            { key = "n", title = "Spotify next", exec = { "zsh", "-lc", spawn_bg(TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh next") } },
-            { key = "s", title = "Spotify play/pause", exec = { "zsh", "-lc", spawn_bg(TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh play-pause") } },
-            { key = "u", title = "Spotify volume up", exec = { "zsh", "-lc", spawn_bg(TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh volume-up") } },
-            { key = "d", title = "Spotify volume down", exec = { "zsh", "-lc", spawn_bg(TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh volume-down") } },
+            { key = "p", title = "Spotify previous", exec = { TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh", "previous" } },
+            { key = "n", title = "Spotify next", exec = { TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh", "next" } },
+            { key = "s", title = "Spotify play/pause", exec = { TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh", "play-pause" } },
+            { key = "u", title = "Spotify volume up", exec = { TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh", "volume-up" } },
+            { key = "d", title = "Spotify volume down", exec = { TMUX_SCRIPTS .. "/popup/spotify/spotify-action.sh", "volume-down" } },
         },
     },
 
@@ -154,12 +150,12 @@ M.MODES = {
         trigger = "ctrl+a>ctrl+g",
         items = {
             { key = "w", title = "Worktree interactive", float = TMUX_SCRIPTS .. "/git/git-worktree.sh" },
-            { key = "m", title = "Worktree manager", tab = "zsh " .. TMUX_SCRIPTS .. "/worktree-manager.sh --launch" },
+            { key = "m", title = "Worktree manager", tab = "zsh " .. TMUX_SCRIPTS .. "/worktree-manager.sh" },
             { key = "c", title = "Create worktree", float = TMUX_SCRIPTS .. "/git/git-worktree.sh create" },
             { key = "s", title = "Switch worktree", float = TMUX_SCRIPTS .. "/git/git-worktree.sh switch" },
             { key = "d", title = "Delete worktree", float = TMUX_SCRIPTS .. "/git/git-worktree.sh delete" },
             { key = "v", title = "Git worktree list", float = "git worktree list | less -RX" },
-            { key = "a", title = "Git status & worktrees", float = "git status -sb && echo '---' && git worktree list | less -RX" },
+            { key = "a", title = "Git status & worktrees", float = "{ git status -sb; echo '---'; git worktree list; } | less -RX" },
             { key = "o", title = "Worktrees overview", float = "git worktree list -v | less -RX" },
             { key = "r", title = "Review diff", float = "git diff | less -RX" },
             { key = "p", title = "GitHub PR status", float = "gh pr status | less -RX" },
@@ -212,12 +208,15 @@ end
 function M.register(helpers)
     for mode_name, spec in pairs(M.MODES) do
         local sticky = spec.sticky == true
-        if spec.trigger then
-            rex.bind(spec.trigger, "client.mode.enter", { name = mode_name, once = not sticky })
+        if sticky then
+            rex.mode(mode_name, { exclusive = true })
+            if spec.trigger then
+                rex.bind(spec.trigger, "client.mode.enter", { name = mode_name, once = false })
+            end
         end
 
         for _, item in ipairs(spec.items) do
-            local key_path = mode_name .. "/" .. item.key
+            local key_path = sticky and (mode_name .. "/" .. item.key) or (spec.trigger .. ">" .. item.key)
 
             if item.action then
                 rex.bind(key_path, item.action, item.args)
@@ -262,7 +261,7 @@ function M.register(helpers)
                     name = act_name,
                     title = item.title,
                     run = function(_ctx)
-                        rex.exec(argv)
+                        rex.exec.start(argv, { detach = true, stdout = false, stderr = false })
                     end,
                 })
                 rex.bind(key_path, act_name)
@@ -280,14 +279,17 @@ function M.register(helpers)
             end
         end
 
-        -- Standard exit & help bindings in every mode
-        rex.bind(mode_name .. "/escape", "client.mode.exit")
-        if mode_name ~= "layout-mode" then
+        if sticky then
+            rex.bind(mode_name .. "/escape", "client.mode.exit")
             rex.bind(mode_name .. "/q", "client.mode.exit")
+            rex.bind(mode_name .. "/enter", "client.mode.exit")
+            rex.bind(mode_name .. "/shift+/", act("client.shortcuts.edit", "client.shortcuts"))
         else
-            rex.bind("layout-mode/q", "pane.close")
+            if mode_name == "layout-mode" then
+                rex.bind(spec.trigger .. ">q", "pane.close")
+            end
+            rex.bind(spec.trigger .. ">shift+/", act("client.shortcuts.edit", "client.shortcuts"))
         end
-        rex.bind(mode_name .. "/shift+/", act("client.shortcuts.edit", "client.shortcuts"))
     end
 end
 

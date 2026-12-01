@@ -1,5 +1,11 @@
 {
   "mcpServers": {
+    "browse": {
+      "args": [
+        "mcp"
+      ],
+      "command": "/home/lalitmee/.local/bin/browse"
+    },
     "chrome-devtools": {
       "args": [
         "-y",
@@ -24,6 +30,10 @@
         "crash-mcp"
       ],
       "command": "npx"
+    },
+    "excalidraw": {
+      "disabled": false,
+      "serverUrl": "https://mcp.excalidraw.com/mcp"
     },
     "fetch": {
       "args": [

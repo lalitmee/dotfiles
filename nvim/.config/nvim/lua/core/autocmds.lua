@@ -17,10 +17,10 @@ augroup("terminal_au", {
             if vim.bo.filetype == "" or vim.bo.filetype == "snacks_terminal" or vim.bo.filetype == "BufTerm" then
                 tnoremap("<esc>", [[<C-\><C-n>]], opts)
                 tnoremap("jk", [[<C-\><C-n>]], opts)
-                tnoremap("<C-h>", [[<C-\><C-n><C-W>h]], opts)
-                tnoremap("<C-j>", [[<C-\><C-n><C-W>j]], opts)
-                tnoremap("<C-k>", [[<C-\><C-n><C-W>k]], opts)
-                tnoremap("<C-l>", [[<C-\><C-n><C-W>l]], opts)
+                tnoremap("<C-h>", [[<C-\><C-n><cmd>NavigatorLeft<cr>]], opts)
+                tnoremap("<C-j>", [[<C-\><C-n><cmd>NavigatorDown<cr>]], opts)
+                tnoremap("<C-k>", [[<C-\><C-n><cmd>NavigatorUp<cr>]], opts)
+                tnoremap("<C-l>", [[<C-\><C-n><cmd>NavigatorRight<cr>]], opts)
                 tnoremap("<BS>", [[<BS>]], opts)
             end
             --  NOTE: this was putting cursor after overseer commands in insert
