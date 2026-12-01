@@ -47,6 +47,28 @@ log "Worktree Dir: $WORKTREE_DIR"
 # Ensure the worktrees directory exists
 mkdir -p "$WORKTREE_DIR"
 
+open_mux_window() {
+    local window_name="$1"
+    local cwd="$2"
+    local cmd_string="$3"
+
+    if [[ -n "${TMUX:-}" ]]; then
+        if [[ -n "$cwd" ]]; then
+            tmux new-window -c "$cwd" -n "$window_name" "$cmd_string"
+        else
+            tmux new-window -n "$window_name" "$cmd_string"
+        fi
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        if [[ -n "$cwd" ]]; then
+            rex window new "$window_name" -c "$cwd" -- zsh -lc "$cmd_string"
+        else
+            rex window new "$window_name" -- zsh -lc "$cmd_string"
+        fi
+    else
+        zsh -lc "$cmd_string"
+    fi
+}
+
 # ============================================================================
 # Main Menu
 # ============================================================================
@@ -126,7 +148,7 @@ create_worktree() {
         WINDOW_NAME=$(generate_window_name "$FOLDER_NAME")
 
         # CLEAN CALL - NO COMPLEX ESCAPING!
-        tmux new-window -c "$REPO_ROOT" -n "$WINDOW_NAME" \
+        open_mux_window "$WINDOW_NAME" "$REPO_ROOT" \
             "$SCRIPT_DIR/workers/worktree-create.sh '$REPO_ROOT' '$WORKTREE_DIR' '$BRANCH_NAME' '$BASE_BRANCH' '$FOLDER_NAME' '$COPY_EXTRA_FILES_FLAG'"
 
     elif [ "$CREATE_OPTION" = "Select existing branch" ]; then
@@ -162,7 +184,7 @@ create_worktree() {
         WINDOW_NAME=$(generate_window_name "$FOLDER_NAME")
 
         # CLEAN CALL - NO COMPLEX ESCAPING!
-        tmux new-window -c "$REPO_ROOT" -n "$WINDOW_NAME" \
+        open_mux_window "$WINDOW_NAME" "$REPO_ROOT" \
             "$SCRIPT_DIR/workers/worktree-create.sh '$REPO_ROOT' '$WORKTREE_DIR' '$BRANCH_NAME' '' '$FOLDER_NAME' '$COPY_EXTRA_FILES_FLAG'"
     fi
 }
@@ -199,7 +221,7 @@ switch_worktree()
         fi
 
         # CLEAN CALL - NO COMPLEX ESCAPING!
-        tmux new-window -c "$WORKTREE" -n "$WINDOW_NAME" \
+        open_mux_window "$WINDOW_NAME" "$WORKTREE" \
             "$SCRIPT_DIR/workers/worktree-switch.sh '$WORKTREE' '$BRANCH_NAME' '$REPO_ROOT' '$COPY_EXTRA_FILES_FLAG'"
     else
         log "Worktree switch cancelled"
@@ -231,7 +253,7 @@ delete_worktree()
         fi
 
         # CLEAN CALL - NO COMPLEX ESCAPING!
-        tmux new-window -n "$WINDOW_NAME" \
+        open_mux_window "$WINDOW_NAME" "" \
             "$SCRIPT_DIR/workers/worktree-delete.sh '$WORKTREE_TO_DELETE' '$FORCE_FLAG'"
     else
         log "Worktree deletion cancelled"

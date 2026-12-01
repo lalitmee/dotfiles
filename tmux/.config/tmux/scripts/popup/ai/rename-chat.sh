@@ -18,12 +18,21 @@ fi
 
 notify() {
     print -r -- "$1"
-    tmux display-message "$1" || true
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux display-message "$1" || true
+    fi
 }
 
-window_id=$(tmux display-message -p -t "$pane_id" '#{window_id}')
-directory=$(tmux display-message -p -t "$pane_id" '#{pane_current_path}')
-pane_command=$(tmux display-message -p -t "$pane_id" '#{pane_current_command}')
+if [[ -n "${TMUX:-}" ]]; then
+    window_id=$(tmux display-message -p -t "$pane_id" '#{window_id}')
+    directory=$(tmux display-message -p -t "$pane_id" '#{pane_current_path}')
+    pane_command=$(tmux display-message -p -t "$pane_id" '#{pane_current_command}')
+elif [[ -n "${REX_BLOCK:-}" ]]; then
+    target_block="${pane_id:-${REX_TARGET_BLOCK:-$REX_BLOCK}}"
+    window_id=$(rex block inspect "$target_block" --json 2>/dev/null | jq -r '.block.window_id // empty')
+    directory="${REX_TARGET_DIR:-$(rex block call -b "$target_block" process '{}' 2>/dev/null | jq -r '.foreground.cwd // .child.cwd // empty')}"
+    pane_command=$(rex block call -b "$target_block" process '{}' 2>/dev/null | jq -r '(.foreground.argv0 // .foreground.name // "") | split("/") | last')
+fi
 if [[ -z "$window_id" || -z "$directory" ]]; then
     notify 'Chat rename: could not identify the originating window'
     exit 1
@@ -92,12 +101,21 @@ for namer in opencode codex pi agy; do
     words=(${(s:-:)slug})
     if [[ ${#words} -ge 2 && ${#words} -le 3 && ${#slug} -le 48 ]]; then
         # The pane may have moved or closed while the naming backend was running.
-        current_window=$(tmux display-message -p -t "$pane_id" '#{window_id}' 2>/dev/null) || current_window=''
-        if [[ "$current_window" != "$window_id" ]]; then
-            notify 'Chat rename: original window is no longer available'
-            exit 1
+        if [[ -n "${TMUX:-}" ]]; then
+            current_window=$(tmux display-message -p -t "$pane_id" '#{window_id}' 2>/dev/null) || current_window=''
+            if [[ "$current_window" != "$window_id" ]]; then
+                notify 'Chat rename: original window is no longer available'
+                exit 1
+            fi
+            tmux rename-window -t "$window_id" "$slug"
+        elif [[ -n "${REX_BLOCK:-}" ]]; then
+            current_window=$(rex block inspect "$target_block" --json 2>/dev/null | jq -r '.block.window_id // empty') || current_window=''
+            if [[ "$current_window" != "$window_id" ]]; then
+                notify 'Chat rename: original window is no longer available'
+                exit 1
+            fi
+            rex window rename "$window_id" "$slug"
         fi
-        tmux rename-window -t "$window_id" "$slug"
         notify "Chat renamed to $slug via $namer"
         exit 0
     fi

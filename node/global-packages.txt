@@ -4,11 +4,8 @@
 
 @anthropic-ai/claude-code
 @earendil-works/pi-coding-agent
-@github/copilot
-@google/gemini-cli
 @openai/codex
 @typescript/native-preview
-@vibe-kit/grok-cli
 chrome-devtools-mcp
 crash-mcp
 firebase-tools

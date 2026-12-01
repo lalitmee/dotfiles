@@ -217,15 +217,23 @@ Path: $(manager_display_path "$selected")
 Status: $wm_action_status" force || return 1
             force=1
         fi
-        manager_window=$(tmux display-message -p '#{window_id}') || {
-            feedback='Could not identify manager window for deletion.'
-            return 1
-        }
-        tmux new-window -n "delete:${selected:t}" -c "$repo" \
-            "zsh ${(qq)WM_SELF} __remove ${(qq)repo} ${(qq)selected} ${(qq)force} ${(qq)manager_window}" || {
-                feedback='Could not open worktree deletion window.'
+        if [[ -n "${TMUX:-}" ]]; then
+            manager_window=$(tmux display-message -p '#{window_id}') || {
+                feedback='Could not identify manager window for deletion.'
                 return 1
             }
+            tmux new-window -n "delete:${selected:t}" -c "$repo" \
+                "zsh ${(qq)WM_SELF} __remove ${(qq)repo} ${(qq)selected} ${(qq)force} ${(qq)manager_window}" || {
+                    feedback='Could not open worktree deletion window.'
+                    return 1
+                }
+        elif [[ -n "${REX_BLOCK:-}" ]]; then
+            rex window new "delete:${selected:t}" -c "$repo" -- \
+                zsh "$WM_SELF" __remove "$repo" "$selected" "$force" "" || {
+                    feedback='Could not open worktree deletion window.'
+                    return 1
+                }
+        fi
     fi
 }
 
@@ -397,14 +405,28 @@ manager_main() {
                     feedback="Open failed: $action_output"
                 fi ;;
             ctrl-b)
-                if tmux display-popup -E -w 80% -h 70% -d "$HOME/Projects" \
-                    "zsh ${(q)WM_SELF} __action checkout ${(q)fields[i]} ${(q)fields[i+3]}"; then
-                    refresh=1; force=1
+                if [[ -n "${TMUX:-}" ]]; then
+                    if tmux display-popup -E -w 80% -h 70% -d "$HOME/Projects" \
+                        "zsh ${(q)WM_SELF} __action checkout ${(q)fields[i]} ${(q)fields[i+3]}"; then
+                        refresh=1; force=1
+                    fi
+                else
+                    clear
+                    if zsh "$WM_SELF" __action checkout "${fields[i]}" "${fields[i+3]}"; then
+                        refresh=1; force=1
+                    fi
                 fi ;;
             ctrl-r)
-                if tmux display-popup -E -w 70% -h 40% -d "$HOME/Projects" \
-                    "zsh ${(q)WM_SELF} __action rename ${(q)fields[i]} ${(q)fields[i+3]}"; then
-                    refresh=1; force=1
+                if [[ -n "${TMUX:-}" ]]; then
+                    if tmux display-popup -E -w 70% -h 40% -d "$HOME/Projects" \
+                        "zsh ${(q)WM_SELF} __action rename ${(q)fields[i]} ${(q)fields[i+3]}"; then
+                        refresh=1; force=1
+                    fi
+                else
+                    clear
+                    if zsh "$WM_SELF" __action rename "${fields[i]}" "${fields[i+3]}"; then
+                        refresh=1; force=1
+                    fi
                 fi ;;
             ctrl-d)
                 manager_mutation ctrl-d "${fields[i]}" "${fields[i+3]}" || true ;;

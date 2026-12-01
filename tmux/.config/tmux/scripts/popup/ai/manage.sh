@@ -48,23 +48,56 @@ get_npm_version_fast() { # {{{
     echo "$ver"
 } # }}}
 
+is_mise_lazy_shim() { # {{{
+    local cmd="$1"
+    local bin_path
+    bin_path=$(command -v "$cmd" 2>/dev/null) || return 1
+    [[ "$bin_path" == */mise/shims/* || "$bin_path" == */mise/command-wrappers/* ]]
+} # }}}
+
 get_crush_version() { # {{{
+    local npm_ver
+    npm_ver=$(get_npm_version_fast "@charmland/crush")
+    if [[ "$npm_ver" != "Not Installed" ]]; then
+        echo "$npm_ver"
+        return 0
+    fi
+    if is_mise_lazy_shim crush || ! command -v crush >/dev/null 2>&1; then
+        echo "Not Installed"
+        return 0
+    fi
     crush --version 2>/dev/null | awk '{print $NF}' || echo "Not Installed"
 } # }}}
 
 get_kiro_version() { # {{{
+    if is_mise_lazy_shim kiro-cli || ! command -v kiro-cli >/dev/null 2>&1; then
+        echo "Not Installed"
+        return 0
+    fi
     kiro-cli --version 2>/dev/null | awk '{print $NF}' || echo "Not Installed"
 } # }}}
 
 get_agy_version() { # {{{
+    if is_mise_lazy_shim agy || ! command -v agy >/dev/null 2>&1; then
+        echo "Not Installed"
+        return 0
+    fi
     agy --version 2>/dev/null || echo "Not Installed"
 } # }}}
 
 get_cursor_agent_version() { # {{{
+    if is_mise_lazy_shim cursor-agent || ! command -v cursor-agent >/dev/null 2>&1; then
+        echo "Not Installed"
+        return 0
+    fi
     cursor-agent --version 2>/dev/null || echo "Not Installed"
 } # }}}
 
 get_pi_version() { # {{{
+    if is_mise_lazy_shim pi || ! command -v pi >/dev/null 2>&1; then
+        echo "Not Installed"
+        return 0
+    fi
     pi --version 2>/dev/null || echo "Not Installed"
 } # }}}
 
@@ -114,8 +147,11 @@ build_tool_menu() { # {{{
     local ver_agy=$(get_agy_version)
     local ver_claude=$(get_npm_version_fast "@anthropic-ai/claude-code")
     local ver_copilot=$(get_npm_version_fast "@github/copilot")
-    local ver_opencode=$(opencode --version 2>/dev/null | awk '{print $NF}')
-    [[ -n "$ver_opencode" ]] || ver_opencode="Not Installed"
+    local ver_opencode="Not Installed"
+    if ! is_mise_lazy_shim opencode && command -v opencode >/dev/null 2>&1; then
+        ver_opencode=$(opencode --version 2>/dev/null | awk '{print $NF}')
+        [[ -n "$ver_opencode" ]] || ver_opencode="Not Installed"
+    fi
     local ver_grok=$(get_npm_version_fast "@vibe-kit/grok-cli")
     local ver_codex=$(get_npm_version_fast "@openai/codex")
     local ver_crush=$(get_crush_version)
@@ -206,11 +242,14 @@ main() { # {{{
     fi
 
     # Stage 0: Bootstrap the centered popup
-    if [[ "$1" == "--bootstrap" ]]; then
-        local current_path="${CURRENT_PANE_PATH:-$PWD}"
-        tmux display-popup -w 40% -h 30% -b rounded -T " AI Tools Manager " -d "$current_path" -E \
-            "$SCRIPT_PATH --popup '$current_path'"
-        exit 0
+    if [[ "$1" == "--bootstrap" || ( -z "$1" && -z "${TMUX:-}" && -n "${REX_BLOCK:-}" ) ]]; then
+        local current_path="${CURRENT_PANE_PATH:-${REX_TARGET_DIR:-$PWD}}"
+        if [[ -n "${TMUX:-}" ]]; then
+            tmux display-popup -w 40% -h 30% -b rounded -T " AI Tools Manager " -d "$current_path" -E \
+                "$SCRIPT_PATH --popup '$current_path'"
+            exit 0
+        fi
+        set -- --popup "$current_path"
     fi
 
 
@@ -279,8 +318,17 @@ main() { # {{{
             win_name="ai-manage:${count}-tools"
         fi
 
-        tmux new-window -c "$target_path" -n "$win_name" "zsh -lic '$SCRIPT_PATH --execute $plan_file'"
-        exit 0
+        if [[ -n "${TMUX:-}" ]]; then
+            tmux new-window -c "$target_path" -n "$win_name" "zsh -lic '$SCRIPT_PATH --execute $plan_file'"
+        elif [[ -n "${REX_BLOCK:-}" ]]; then
+            rex window new "$win_name" -c "$target_path" -- zsh -lc "${(q)SCRIPT_PATH} --execute ${(q)plan_file}"
+        else
+            set -- --execute "$plan_file"
+            # Fall through to Stage 2
+        fi
+        if [[ "$1" != "--execute" ]]; then
+            exit 0
+        fi
     fi
 
     # Stage 2: Execution in new window

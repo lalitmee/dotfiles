@@ -87,10 +87,13 @@ run_custom_install() { # {{{
 main() { # {{{
     # Stage 0: Bootstrap popup
     if [[ "$1" == "--bootstrap" || -z "$1" ]]; then
-        local current_path="${CURRENT_PANE_PATH:-$PWD}"
-        tmux display-popup -w 55% -h 40% -b rounded -T " Package Installer " -d "$current_path" -E \
-            "$SCRIPT_PATH --popup '$current_path'"
-        exit 0
+        local current_path="${CURRENT_PANE_PATH:-${REX_TARGET_DIR:-$PWD}}"
+        if [[ -n "${TMUX:-}" ]]; then
+            tmux display-popup -w 55% -h 40% -b rounded -T " Package Installer " -d "$current_path" -E \
+                "$SCRIPT_PATH --popup '$current_path'"
+            exit 0
+        fi
+        set -- --popup "$current_path"
     fi
 
     # Stage 1: Choose manager and package name inside popup
@@ -121,8 +124,16 @@ main() { # {{{
         [[ -z "$pkg_name" ]] && exit 0
 
         local win_name="install:${manager}-${pkg_name}"
-        tmux new-window -c "$target_path" -n "$win_name" \
-            "zsh -lic '$SCRIPT_PATH --execute $manager $pkg_name'"
+        if [[ -n "${TMUX:-}" ]]; then
+            tmux new-window -c "$target_path" -n "$win_name" \
+                "zsh -lic '$SCRIPT_PATH --execute $manager $pkg_name'"
+        elif [[ -n "${REX_BLOCK:-}" ]]; then
+            rex window new "$win_name" -c "$target_path" -- \
+                zsh -lc "${(q)SCRIPT_PATH} --execute ${(q)manager} ${(q)pkg_name}"
+        else
+            clear
+            run_custom_install "$manager" "$pkg_name"
+        fi
         exit 0
     fi
 

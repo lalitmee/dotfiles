@@ -39,19 +39,19 @@ M.MODES = {
     ["ai-tools"] = {
         trigger = "ctrl+a>ctrl+i",
         items = {
-            { key = "a", title = "Antigravity", float = "agy", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "o", title = "OpenCode", float = "opencode", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "c", title = "Claude Code", float = "claude", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "x", title = "Codex", float = "codex", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "s", title = "Crush", float = "crush", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "k", title = "Kiro", float = "kiro-cli", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "r", title = "Grok CLI", float = "grok", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "p", title = "Pi Agent", float = "pi", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "h", title = "GitHub Copilot", float = "copilot", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "g", title = "Cursor Agent", float = "cursor-agent", bounds = { 0.1, 0.2, 0.8, 0.55 } },
-            { key = "n", title = "Rename tab", action = "client.tab.rename" },
-            { key = "u", title = "Update AI tools (auto)", tab = "AI_UPDATE_IN_WINDOW=1 UPDATE_MODE=--non-interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh" },
-            { key = "shift+u", title = "Update AI tools (interactive)", tab = "AI_UPDATE_IN_WINDOW=1 UPDATE_MODE=--interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh" },
+            { key = "a", title = "Antigravity", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh agy", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "o", title = "OpenCode", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh opencode", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "c", title = "Claude Code", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh claude", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "x", title = "Codex", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh codex", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "s", title = "Crush", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh crush", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "k", title = "Kiro", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh kiro", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "r", title = "Grok CLI", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh grok", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "p", title = "Pi Agent", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh pi", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "h", title = "GitHub Copilot", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh copilot", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "g", title = "Cursor Agent", float = TMUX_SCRIPTS .. "/popup/ai/tool.sh cursor-agent", bounds = { 0.1, 0.2, 0.8, 0.55 } },
+            { key = "n", title = "Rename chat", tab = "zsh " .. TMUX_SCRIPTS .. "/popup/ai/rename-chat.sh \"${REX_TARGET_BLOCK:-$REX_BLOCK}\" --window", window_name = "chat-name" },
+            { key = "u", title = "Update AI tools (auto)", tab = "AI_UPDATE_IN_WINDOW=1 UPDATE_MODE=--non-interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh", window_name = "ai-update-auto" },
+            { key = "shift+u", title = "Update AI tools (interactive)", tab = "AI_UPDATE_IN_WINDOW=1 UPDATE_MODE=--interactive " .. TMUX_SCRIPTS .. "/popup/ai/update.sh", window_name = "ai-update-manual" },
             { key = "i", title = "Manage AI/CLI tools", float = TMUX_SCRIPTS .. "/popup/ai/manage.sh" },
             { key = "m", title = "Install package", float = TMUX_SCRIPTS .. "/popup/package-install.sh" },
         },
@@ -96,7 +96,7 @@ M.MODES = {
             { key = "j", title = "Split down 30%", fn_name = "split_30_down" },
             { key = "k", title = "Split up 30%", fn_name = "split_30_up" },
             { key = "n", title = "New named tab", fn_name = "new_named_tab" },
-            { key = "ctrl+o", title = "Search lines (tsnv)", tab = "tsnv" },
+            { key = "ctrl+o", title = "Search lines (tsnv)", tab = "tsnv", window_name = "tsnv" },
             { key = "x", title = "Kill process", float = "KILL_PROCESS_INLINE=1 " .. HOME .. "/.config/bin/kill-process" },
             { key = "g", title = "Git pull/merge", float = TMUX_SCRIPTS .. "/git-pull-merge.sh", bounds = { 0.2, 0.15, 0.6, 0.7 } },
             { key = "e", title = "Edit visible scrollback", fn_name = "capture_scrollback_tab" },
@@ -114,7 +114,7 @@ M.MODES = {
             { key = "p", title = "Package installer", float = TMUX_SCRIPTS .. "/popup/package-install.sh" },
             { key = "b", title = "Back in 5", float = HOME .. "/.config/tmux/plugins/back-in-5/scripts/main.sh", bounds = { 0.0, 0.0, 1.0, 1.0 } },
             { key = "s", title = "Scratchpad", scratchpad = "scratchpad" },
-            { key = "d", title = "Dev env manager", tab = "exec " .. HOME .. "/.local/bin/dact menu" },
+            { key = "d", title = "Dev env manager", tab = "exec " .. HOME .. "/.local/bin/dact menu", window_name = "dev-env-manager" },
         },
     },
 
@@ -150,7 +150,7 @@ M.MODES = {
         trigger = "ctrl+a>ctrl+g",
         items = {
             { key = "w", title = "Worktree interactive", float = TMUX_SCRIPTS .. "/git/git-worktree.sh" },
-            { key = "m", title = "Worktree manager", tab = "zsh " .. TMUX_SCRIPTS .. "/worktree-manager.sh" },
+            { key = "m", title = "Worktree manager", tab = "zsh " .. TMUX_SCRIPTS .. "/worktree-manager.sh", window_name = "worktree-manager" },
             { key = "c", title = "Create worktree", float = TMUX_SCRIPTS .. "/git/git-worktree.sh create" },
             { key = "s", title = "Switch worktree", float = TMUX_SCRIPTS .. "/git/git-worktree.sh switch" },
             { key = "d", title = "Delete worktree", float = TMUX_SCRIPTS .. "/git/git-worktree.sh delete" },
@@ -162,7 +162,7 @@ M.MODES = {
             { key = "i", title = "Git status", float = "git status | less -RX" },
             { key = "b", title = "Toggle sidebar", action = "client.sidebar.toggle" },
             { key = "l", title = "Worktree logs", scratchpad = "worktree-logs" },
-            { key = "x", title = "Workmux palette", tab = TMUX_SCRIPTS .. "/popup/workmux-palette.sh" },
+            { key = "x", title = "Workmux palette", tab = TMUX_SCRIPTS .. "/popup/workmux-palette.sh", window_name = "wm-palette" },
             { key = "shift+p", title = "PR checkout", float = TMUX_SCRIPTS .. "/git/pr-checkout.sh" },
             { key = ".", title = "History back", action = act("client.navigate.back", "client.history.back") },
             { key = "t", title = "History forward", action = act("client.navigate.forward", "client.history.forward") },
@@ -246,11 +246,12 @@ function M.register(helpers)
             elseif item.tab then
                 local act_name = "mode_" .. sanitize_name(mode_name .. "_" .. item.key)
                 local cmd = item.tab
+                local win_name = item.window_name or item.title
                 rex.action({
                     name = act_name,
                     title = item.title,
                     run = function(ctx)
-                        scratchpad.open_tab(ctx, item.title, cmd)
+                        scratchpad.open_tab(ctx, win_name, cmd)
                     end,
                 })
                 rex.bind(key_path, act_name)

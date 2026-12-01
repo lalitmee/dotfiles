@@ -203,9 +203,9 @@ rex.action({
             local name = picked:match("([^/]+)$") or picked
             rex.call("session.create", {
                 label = name,
-                windows = {
+                initial_windows = {
                     {
-                        label = "main",
+                        window_label = "main",
                         layout = {
                             block = {
                                 flavor = "com.superlogical.terminal.shell",

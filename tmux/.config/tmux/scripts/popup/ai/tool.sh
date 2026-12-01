@@ -8,6 +8,15 @@ if [[ "$1" == --run ]]; then
     run_in_window=true
     shift
 fi
+notify_msg() {
+    local msg="$1"
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux display-message "$msg" || true
+    else
+        print -u2 -r -- "$msg"
+    fi
+}
+
 TOOL=$1
 case "$TOOL" in
     agy) ICON='🚀'; DEFAULT_NAME='antigravity'; COMMAND=(agy --dangerously-skip-permissions) ;;
@@ -20,11 +29,11 @@ case "$TOOL" in
     grok) ICON='🧠'; DEFAULT_NAME='grok-cli'; COMMAND=(grok-cli) ;;
     cursor-agent) ICON='🖱️'; DEFAULT_NAME='cursor-agent'; COMMAND=(cursor-agent) ;;
     pi) ICON='🥧'; DEFAULT_NAME='pi'; COMMAND=(pi) ;;
-    *) tmux display-message "❌ Unknown AI tool: $TOOL"; exit 1 ;;
+    *) notify_msg "❌ Unknown AI tool: $TOOL"; exit 1 ;;
 esac
 
 if ! command -v gum >/dev/null 2>&1; then
-    tmux display-message '❌ gum is not installed'
+    notify_msg '❌ gum is not installed'
     exit 1
 fi
 source "${commands[gum-input]:A:h}/gum-theme.sh"
@@ -57,7 +66,7 @@ if [[ -n ${description//[[:space:]]/} ]]; then
             agy) COMMAND+=(--prompt-interactive "$description") ;;
             opencode) COMMAND+=(--prompt "$description") ;;
             codex|pi|claude) COMMAND+=("$description") ;;
-            *) tmux display-message "❌ $TOOL does not have a verified initial-prompt invocation"; exit 1 ;;
+            *) notify_msg "❌ $TOOL does not have a verified initial-prompt invocation"; exit 1 ;;
         esac
     fi
 
@@ -71,8 +80,13 @@ if [[ -n ${description//[[:space:]]/} ]]; then
         if ! $run_in_window; then
             # Continue outside the popup before any slow naming backend runs.
             continuation=(zsh "${0:A}" --run "$TOOL" "$description" "$action")
-            tmux new-window -n "$title" -c '#{pane_current_path}' "${(j: :)${(@q)continuation}}"
-            exit $?
+            if [[ -n "${TMUX:-}" ]]; then
+                tmux new-window -n "$title" -c '#{pane_current_path}' "${(j: :)${(@q)continuation}}"
+                exit $?
+            elif [[ -n "${REX_BLOCK:-}" ]]; then
+                rex window new "$title" -c "${REX_TARGET_DIR:-$PWD}" -- "${continuation[@]}"
+                exit $?
+            fi
         fi
         naming_prompt="Return ONLY a lowercase, hyphen-separated window name of 2 or 3 English words, using a-z and 0-9 only. No explanation. Task: $description"
         for namer in opencode codex pi agy; do
@@ -98,7 +112,7 @@ if [[ -n ${description//[[:space:]]/} ]]; then
                     124|137) naming_failure="timed out or was killed (exit $naming_exit)" ;;
                     *) naming_failure="failed (exit $naming_exit)" ;;
                 esac
-                tmux display-message "AI naming: $namer $naming_failure; trying next backend" || true
+                notify_msg "AI naming: $namer $naming_failure; trying next backend"
                 continue
             }
             slug=$(print -r -- "$response" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g')
@@ -108,7 +122,7 @@ if [[ -n ${description//[[:space:]]/} ]]; then
                 naming_status="named $slug via $namer"
                 break
             fi
-            tmux display-message "AI naming: $namer returned an invalid name; trying next backend" || true
+            notify_msg "AI naming: $namer returned an invalid name; trying next backend"
         done
         [[ "$naming_status" == 'default name' ]] && naming_status='naming failed; using agent name'
     fi
@@ -118,9 +132,18 @@ fi
 # Quote each argument for the interactive shell rather than evaluating input as code.
 command_line="${(j: :)${(@q)COMMAND}}"
 if $run_in_window; then
-    tmux rename-window -t "$TMUX_PANE" "$title"
-    tmux display-message "AI $TOOL: $naming_status"
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux rename-window -t "$TMUX_PANE" "$title"
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        rex_win=$(rex block inspect "$REX_BLOCK" --json 2>/dev/null | jq -r '.block.window_id // empty')
+        [[ -n "$rex_win" ]] && rex window rename "$rex_win" "$title" || true
+    fi
+    notify_msg "AI $TOOL: $naming_status"
     exec "$SHELL" -i -c "$command_line"
 fi
-tmux new-window -n "$title" -c '#{pane_current_path}' "$SHELL" -i -c "$command_line"
-tmux display-message "AI $TOOL: $naming_status"
+if [[ -n "${TMUX:-}" ]]; then
+    tmux new-window -n "$title" -c '#{pane_current_path}' "$SHELL" -i -c "$command_line"
+elif [[ -n "${REX_BLOCK:-}" ]]; then
+    rex window new "$title" -c "${REX_TARGET_DIR:-$PWD}" -- "$SHELL" -i -c "$command_line"
+fi
+notify_msg "AI $TOOL: $naming_status"

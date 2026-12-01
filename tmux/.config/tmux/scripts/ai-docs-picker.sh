@@ -8,16 +8,26 @@
 # -------------------------------------------------------------------
 CONFIG_FILE="$HOME/.config/tmux/ai-docs-picker.conf"
 
+notify_msg() {
+  local msg="$1"
+  if [[ -n "${TMUX:-}" ]]; then
+    tmux display-message "$msg"
+  else
+    printf '%s\n' "$msg" >&2
+    sleep 1.5
+  fi
+}
+
 # -------------------------------------------------------------------
 # Check dependencies
 # -------------------------------------------------------------------
 if ! command -v fd >/dev/null 2>&1; then
-  tmux display-message "Error: 'fd' not found. Please install it."
+  notify_msg "Error: 'fd' not found. Please install it."
   exit 1
 fi
 
 if ! command -v fzf >/dev/null 2>&1; then
-  tmux display-message "Error: 'fzf' not found. Please install it."
+  notify_msg "Error: 'fzf' not found. Please install it."
   exit 1
 fi
 
@@ -28,23 +38,27 @@ AI_DOCS_FOLDERS=()
 if [[ -f "$CONFIG_FILE" ]]; then
   source "$CONFIG_FILE"
 else
-  tmux display-message "Warning: $CONFIG_FILE not found. Create it with AI_DOCS_FOLDERS array."
+  notify_msg "Warning: $CONFIG_FILE not found. Create it with AI_DOCS_FOLDERS array."
   exit 0
 fi
 
 if [[ ${#AI_DOCS_FOLDERS[@]} -eq 0 ]]; then
-  tmux display-message "Warning: AI_DOCS_FOLDERS is empty in $CONFIG_FILE."
+  notify_msg "Warning: AI_DOCS_FOLDERS is empty in $CONFIG_FILE."
   exit 0
 fi
 
 # -------------------------------------------------------------------
 # Resolve git root
 # -------------------------------------------------------------------
-pane_dir=$(tmux display-message -p '#{pane_current_path}')
+if [[ -n "${TMUX:-}" ]]; then
+  pane_dir=$(tmux display-message -p '#{pane_current_path}')
+else
+  pane_dir="${REX_TARGET_DIR:-$PWD}"
+fi
 git_root=$(git -C "$pane_dir" rev-parse --show-toplevel 2>/dev/null || true)
 
 if [[ -z "$git_root" ]]; then
-  tmux display-message "Error: Not inside a git repository."
+  notify_msg "Error: Not inside a git repository."
   exit 0
 fi
 
@@ -74,7 +88,7 @@ done
 # -------------------------------------------------------------------
 sorted_file=$(sort -u "$results_file" 2>/dev/null || true)
 if [[ -z "$sorted_file" ]]; then
-  tmux display-message "No .md files found in configured folders."
+  notify_msg "No .md files found in configured folders."
   exit 0
 fi
 
@@ -125,11 +139,19 @@ fi
 # If the user requested a split, open in a new pane and return early
 case "$key" in
   ctrl-v)
-    tmux split-window -h nvim "$absolute_selected"
+    if [[ -n "${TMUX:-}" ]]; then
+      tmux split-window -h nvim "$absolute_selected"
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+      rex split ${REX_TARGET_BLOCK:+-b "$REX_TARGET_BLOCK"} --split=right -- nvim "$absolute_selected"
+    fi
     exit 0
     ;;
   ctrl-s)
-    tmux split-window -v nvim "$absolute_selected"
+    if [[ -n "${TMUX:-}" ]]; then
+      tmux split-window -v nvim "$absolute_selected"
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+      rex split ${REX_TARGET_BLOCK:+-b "$REX_TARGET_BLOCK"} --split=below -- nvim "$absolute_selected"
+    fi
     exit 0
     ;;
 esac
@@ -169,6 +191,10 @@ clean_filename=${filename#[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-}
 window_name="$window_prefix:$clean_filename"
 
 # -------------------------------------------------------------------
-# Open in new tmux window with nvim
+# Open in new window/tab with nvim
 # -------------------------------------------------------------------
-tmux new-window -n "$window_name" nvim "$absolute_selected"
+if [[ -n "${TMUX:-}" ]]; then
+  tmux new-window -n "$window_name" nvim "$absolute_selected"
+elif [[ -n "${REX_BLOCK:-}" ]]; then
+  rex window new "$window_name" -c "$git_root" -- nvim "$absolute_selected"
+fi

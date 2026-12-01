@@ -20,18 +20,33 @@ _select_zoxide_dir() {
     echo "$dir"
 }
 
-main() {
-    if [[ -z "${TMUX-}" ]]; then
-        echo "Error: This script must be run inside a tmux session." >&2
-        exit 1
+_send_to_pane() {
+    local text="$1"
+    local pane_id="$2"
+    if [[ -n "${TMUX-}" ]]; then
+        tmux send-keys -l -t "$pane_id" "$text"
+    elif [[ -n "${REX_TARGET_BLOCK:-}${REX_BLOCK:-}" ]]; then
+        if [[ -n "${REX_TARGET_SESSION:-}" ]]; then
+            printf '%s' "$text" | rex send -s "$REX_TARGET_SESSION" -b "$pane_id"
+        else
+            printf '%s' "$text" | rex send -b "$pane_id"
+        fi
     fi
+}
 
+main() {
     local pane_id
     local pane_dir
-    local pane_pid
-    pane_id=$(tmux display-message -p '#{pane_id}')
-    pane_dir=$(tmux display-message -p '#{pane_current_path}')
-    pane_pid=$(tmux display-message -p '#{pane_pid}')
+    if [[ -n "${TMUX-}" ]]; then
+        pane_id=$(tmux display-message -p '#{pane_id}')
+        pane_dir=$(tmux display-message -p '#{pane_current_path}')
+    elif [[ -n "${REX_TARGET_BLOCK:-}${REX_BLOCK:-}" ]]; then
+        pane_id="${REX_TARGET_BLOCK:-$REX_BLOCK}"
+        pane_dir="${REX_TARGET_DIR:-$PWD}"
+    else
+        echo "Error: This script must be run inside a tmux or rex session." >&2
+        exit 1
+    fi
 
     # --- Argument Parsing ---
     local use_git_root=false
@@ -128,7 +143,7 @@ main() {
         local output_path="$search_dir"
 
         # Format output to always use @ prefix
-        tmux send-keys -l -t "$pane_id" "@$output_path "
+        _send_to_pane "@$output_path " "$pane_id"
         exit 0
     fi
 
@@ -220,8 +235,8 @@ main() {
     # Prefix each file with '@' and join with spaces
     printf -v files_oneline "@%s " "${relative_paths[@]}"
 
-    # --- Send to Tmux ---
-    tmux send-keys -l -t "$pane_id" "$files_oneline"
+    # --- Send to Tmux / Rex ---
+    _send_to_pane "$files_oneline" "$pane_id"
 }
 
 main "$@"

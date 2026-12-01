@@ -61,6 +61,61 @@ ai_update_spinner() {
     return $rc
 }
 
+is_mise_managed_tool() {
+    local bin_name="$1"
+    local mise_tool="$2"
+
+    command -v mise >/dev/null 2>&1 || return 1
+
+    # Use `mise ls --current --installed` rather than `mise current`, which exits 0
+    # for lazy/uninstalled tools and registry tools without an active installation.
+    local installed_line
+    installed_line=$(mise ls --current --installed "$mise_tool" 2>/dev/null | awk 'NF >= 2 {print; exit}')
+    [[ -n "$installed_line" ]] || return 1
+
+    local bin_path
+    bin_path=$(whence -p "$bin_name" 2>/dev/null) || return 1
+
+    local mise_bin
+    mise_bin=$(mise which "$bin_name" 2>/dev/null) || true
+
+    local mise_data_dir="${MISE_DATA_DIR:-$HOME/.local/share/mise}"
+    if [[ -n "$mise_bin" && ( "$bin_path" == "$mise_bin" || "${bin_path:A}" == "${mise_bin:A}" ) ]]; then
+        return 0
+    fi
+    if [[ "$bin_path" == "$mise_data_dir/shims/"* || "$bin_path" == "$mise_data_dir/command-wrappers/"* || "$bin_path" == */mise/shims/* || "$bin_path" == */mise/command-wrappers/* ]]; then
+        return 0
+    fi
+
+    return 1
+}
+
+get_mise_tool_version() {
+    local mise_tool="$1"
+    local version
+    version=$(mise ls --current --installed "$mise_tool" 2>/dev/null | awk 'NF >= 2 {print $2; exit}')
+    if [[ -n "$version" ]]; then
+        echo "$version"
+    else
+        echo "Unknown"
+    fi
+}
+
+run_with_captured_output() {
+    local title="$1"
+    local out_file="$2"
+    shift 2
+
+    local status_code=0
+    if command -v gum >/dev/null 2>&1; then
+        ai_update_spinner "$title" sh -c 'out="$1"; shift; "$@" > "$out" 2>&1' _ "$out_file" "$@" || status_code=$?
+    else
+        gum_style "$title"
+        "$@" > "$out_file" 2>&1 || status_code=$?
+    fi
+    return $status_code
+}
+
 # --- Main update logic is wrapped in a function ---
 run_updates() {
     # Source shared utils if available
@@ -74,58 +129,9 @@ run_updates() {
     local -a update_summary
     update_summary=("Package,Status,Old Version,New Version")
 
-    # Function to securely download and run a script
-    secure_run_script() {
-        local url="$1"
-        local tool_name="$2"
-        local tmp_file
-        tmp_file=$(mktemp)
-
-        # Ensure cleanup
-        trap "rm -f \"$tmp_file\"" RETURN EXIT
-
-        local dl_status=0
-        if command -v gum >/dev/null 2>&1; then
-            ai_update_spinner "Downloading $tool_name installer..." curl -fsSL "$url" -o "$tmp_file" || dl_status=$?
-        else
-            gum_style "Downloading $tool_name installer..."
-            curl -fsSL "$url" -o "$tmp_file" || dl_status=$?
-        fi
-
-        if [[ $dl_status -ne 0 ]]; then
-            gum_style "❌ Error: Failed to download $tool_name installer from $url"
-            return 1
-        fi
-
-        # Display checksum for transparency
-        local checksum
-        checksum=$(sha256sum "$tmp_file" | awk '{print $1}')
-        gum_style "SHA256: $checksum"
-
-        if gum confirm --selected.background "39" --selected.foreground "0" "Do you want to execute the $tool_name installer?"; then
-            bash "$tmp_file"
-            return $?
-        else
-            gum_style "⚠️  Skipping execution of $tool_name installer."
-            return 1
-        fi
-    }
-
     # --- Helper to get version of non-npm tools ---
-    get_crush_version() {
-        crush --version 2>/dev/null | awk '{print $NF}' || echo "Unknown"
-    }
-
-    get_kiro_version() {
-        kiro-cli --version 2>/dev/null | awk '{print $NF}' || echo "Unknown"
-    }
-
     get_agy_version() {
         agy --version 2>/dev/null || echo "Unknown"
-    }
-
-    get_codex_version() {
-        codex --version 2>/dev/null | awk '{print $NF}' || echo "Unknown"
     }
 
     get_opencode_version() {
@@ -134,42 +140,6 @@ run_updates() {
 
     get_pi_version() {
         pi --version 2>/dev/null || echo "Unknown"
-    }
-
-    # --- Helper to download and execute a remote script securely ---
-    # Avoids "curl | bash" by downloading to a temp file, verifying, and then running.
-    secure_run_remote_script() {
-        local script_url=$1
-        local tmp_script
-        tmp_script=$(mktemp /tmp/remote_script.XXXXXX)
-
-        local dl_status=0
-        if command -v gum >/dev/null 2>&1; then
-            ai_update_spinner "Downloading remote script..." curl -fsSL "$script_url" -o "$tmp_script" || dl_status=$?
-        else
-            curl -fsSL "$script_url" -o "$tmp_script" || dl_status=$?
-        fi
-
-        if [[ $dl_status -eq 0 ]]; then
-            # Verification:
-            # 1. File is not empty
-            # 2. Starts with a shebang
-            if [[ -s "$tmp_script" ]] && head -n 1 "$tmp_script" | grep -q "^#!"; then
-                # Execute the script. Use bash to match original behavior.
-                bash "$tmp_script"
-                local res=$?
-                rm -f "$tmp_script"
-                return $res
-            else
-                gum_style "❌ Error: Downloaded script from $script_url is empty or invalid."
-                rm -f "$tmp_script"
-                return 1
-            fi
-        else
-            gum_style "❌ Error: Failed to download script from $script_url"
-            rm -f "$tmp_script"
-            return 1
-        fi
     }
     # 1. Dependency Check
     for cmd in gum gum_style; do
@@ -275,121 +245,116 @@ run_updates() {
         fi
     }
 
+    # --- Helper function to update a mise-managed tool ---
+    update_mise_tool() {
+        local display_name="$1"
+        local mise_tool="$2"
+        local old_version
+        old_version=$(get_mise_tool_version "$mise_tool")
+
+        local tmp_out upgrade_status=0 upgrade_output
+        tmp_out=$(mktemp)
+        run_with_captured_output "Updating $display_name (mise)..." "$tmp_out" mise upgrade "$mise_tool" || upgrade_status=$?
+        upgrade_output=$(<"$tmp_out")
+        rm -f "$tmp_out"
+
+        if [[ $upgrade_status -eq 0 ]]; then
+            local new_version
+            new_version=$(get_mise_tool_version "$mise_tool")
+            local status_icon="➡️"
+            [[ "$old_version" != "$new_version" ]] && status_icon="⬆️"
+            gum_style "✅ Success: $display_name processed."
+            update_summary+=("$display_name,$status_icon,$old_version,$new_version")
+        else
+            gum_style "❌ Error: Failed to update $display_name via mise."
+            [[ -n "$upgrade_output" ]] && echo "$upgrade_output"
+            update_summary+=("$display_name,❌,$old_version,Update Failed")
+        fi
+    }
+
+    # --- Helper function to update a CLI tool via its built-in updater ---
+    update_cli_tool() {
+        local display_name="$1"
+        local spinner_title="$2"
+        local version_fn="$3"
+        shift 3
+
+        local old_version
+        old_version=$("$version_fn")
+
+        local tmp_out cmd_status=0 cmd_output
+        tmp_out=$(mktemp)
+        run_with_captured_output "$spinner_title" "$tmp_out" "$@" || cmd_status=$?
+        cmd_output=$(<"$tmp_out")
+        rm -f "$tmp_out"
+
+        if [[ $cmd_status -eq 0 ]]; then
+            local new_version
+            new_version=$("$version_fn")
+            local status_icon="➡️"
+            [[ "$old_version" != "$new_version" ]] && status_icon="⬆️"
+            gum_style "✅ Success: $display_name updated."
+            update_summary+=("$display_name,$status_icon,$old_version,$new_version")
+        else
+            gum_style "❌ Error: Failed to update $display_name."
+            [[ -n "$cmd_output" ]] && echo "$cmd_output"
+            update_summary+=("$display_name,❌,$old_version,Update Failed")
+        fi
+    }
+
     # Check update mode (prefer environment variable over command line args)
     UPDATE_MODE="${UPDATE_MODE:-${1:-all}}"  # Env var takes precedence, then arg, then 'all'
 
-    # 2. Update NPM Packages (Non-interactive)
+    # 2. Update NPM / mise-managed Packages (Non-interactive)
     if [[ "$UPDATE_MODE" == "all" || "$UPDATE_MODE" == "--non-interactive" ]]; then
-        update_npm_package "@anthropic-ai/claude-code@latest"
-        update_npm_package "@github/copilot@latest"
-        update_npm_package "@vibe-kit/grok-cli@latest"
-        update_npm_package "@openai/codex@latest"
-        update_npm_package "@charmland/crush@latest"
+        if is_mise_managed_tool claude claude; then
+            update_mise_tool "claude" "claude"
+        else
+            update_npm_package "@anthropic-ai/claude-code@latest"
+        fi
+
+        if is_mise_managed_tool codex codex; then
+            update_mise_tool "codex" "codex"
+        else
+            update_npm_package "@openai/codex@latest"
+        fi
     fi
 
     # 2.5 Update Non-NPM Tools
     if [[ "$UPDATE_MODE" == "all" || "$UPDATE_MODE" == "--non-interactive" ]]; then
         gum_style "🔄 Updating non-interactive tools..."
 
-        # OpenCode V2 is installed via its own installer; npm's opencode-ai@latest is V1.
-        if command_exists opencode; then
-            old_version=$(get_opencode_version)
-            local opencode_status=0
-            if command -v gum >/dev/null 2>&1; then
-                ai_update_spinner "Updating OpenCode CLI..." opencode upgrade || opencode_status=$?
-            else
-                opencode upgrade || opencode_status=$?
-            fi
-            if [[ $opencode_status -eq 0 ]]; then
-                new_version=$(get_opencode_version)
-                status_icon="➡️"
-                [[ "$old_version" != "$new_version" ]] && status_icon="⬆️"
-                update_summary+=("opencode,$status_icon,$old_version,$new_version")
-            else
-                update_summary+=("opencode,❌,$old_version,Update Failed")
-            fi
+        # OpenCode V2 is installed via its own installer (or mise); npm's opencode-ai@latest is V1.
+        if is_mise_managed_tool opencode opencode; then
+            update_mise_tool "opencode" "opencode"
+        elif command_exists opencode; then
+            update_cli_tool "opencode" "Updating OpenCode CLI..." get_opencode_version opencode upgrade
         else
             gum_style "OpenCode not installed, skipping update."
         fi
 
-        # Antigravity CLI: Update via built-in updater
-        if command_exists agy; then
-            old_version=$(get_agy_version)
-            local agy_status=0
-            if command -v gum >/dev/null 2>&1; then
-                ai_update_spinner "Updating Antigravity CLI (agy)..." agy update || agy_status=$?
-            else
-                gum_style "Updating Antigravity CLI (agy)..."
-                agy update || agy_status=$?
-            fi
-            if [[ $agy_status -eq 0 ]]; then
-                new_version=$(get_agy_version)
-                status_icon="➡️" # Default: No Change
-
-                if [[ "$old_version" != "$new_version" ]]; then
-                    status_icon="⬆️" # Updated
-                fi
-
-                gum_style "✅ Success: Antigravity CLI updated."
-                update_summary+=("agy,$status_icon,$old_version,$new_version")
-            else
-                gum_style "❌ Error: Failed to update Antigravity CLI."
-                update_summary+=("agy,❌,$old_version,Update Failed")
-            fi
+        # Antigravity CLI: Update via mise or built-in updater
+        if is_mise_managed_tool agy antigravity-cli; then
+            update_mise_tool "agy" "antigravity-cli"
+        elif command_exists agy; then
+            update_cli_tool "agy" "Updating Antigravity CLI (agy)..." get_agy_version agy update
         else
             gum_style "Antigravity CLI (agy) not installed, skipping update."
         fi
 
-        # Pi: Update via built-in updater
-        if command_exists pi; then
-            old_version=$(get_pi_version)
-            local pi_status=0
-            if command -v gum >/dev/null 2>&1; then
-                ai_update_spinner "Updating Pi Agent..." pi update pi || pi_status=$?
-            else
-                gum_style "Updating Pi Agent..."
-                pi update pi || pi_status=$?
-            fi
-            if [[ $pi_status -eq 0 ]]; then
-                new_version=$(get_pi_version)
-                status_icon="➡️" # Default: No Change
-                [[ "$old_version" != "$new_version" ]] && status_icon="⬆️"
-                gum_style "✅ Success: Pi Agent updated."
-                update_summary+=("pi,$status_icon,$old_version,$new_version")
-            else
-                gum_style "❌ Error: Failed to update Pi Agent."
-                update_summary+=("pi,❌,$old_version,Update Failed")
-            fi
+        # Pi: Update via mise or built-in updater
+        if is_mise_managed_tool pi pi; then
+            update_mise_tool "pi" "pi"
+        elif command_exists pi; then
+            update_cli_tool "pi" "Updating Pi Agent..." get_pi_version pi update pi
         else
             gum_style "Pi Agent not installed, skipping update."
         fi
 
     fi
 
-    if [[ "$UPDATE_MODE" == "all" || "$UPDATE_MODE" == "--interactive" ]]; then
-        gum_style "🔄 Updating interactive tools (may require user input)..."
-
-        # Kiro: Re-run install script (may prompt for confirmation)
-        if command_exists kiro-cli; then
-            old_version=$(get_kiro_version)
-            gum_style "Updating Kiro CLI (may prompt for confirmation)..."
-            if secure_run_script "https://cli.kiro.dev/install" "Kiro CLI"; then
-                new_version=$(get_kiro_version)
-                status_icon="➡️" # Default: No Change
-                if [[ "$old_version" == "Unknown" && "$new_version" != "Unknown" ]]; then
-                    status_icon="✨" # Newly Installed
-                elif [[ "$old_version" != "$new_version" ]]; then
-                    status_icon="⬆️" # Updated
-                fi
-                gum_style "✅ Success: Kiro CLI updated."
-                update_summary+=("kiro-cli,$status_icon,$old_version,$new_version")
-            else
-                gum_style "❌ Error: Failed to update Kiro CLI."
-                update_summary+=("kiro-cli,❌,$old_version,Update Failed")
-            fi
-        else
-            gum_style "Kiro CLI not installed, skipping update."
-        fi
+    if [[ "$UPDATE_MODE" == "--interactive" ]]; then
+        gum_style "ℹ️  No interactive AI tools are configured for auto-update."
     fi
 
     # 3. Display Final Summary Table

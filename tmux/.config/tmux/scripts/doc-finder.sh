@@ -62,17 +62,29 @@ fi
 
 case "$source" in
     "[MAN]")
-        # FIX: Pipe the output to `less -R` to keep the window open.
-        tmux new-window -n "$page_clean" "$man_viewer_cmd '$page_clean' | less -R"
+        if [[ -n "${TMUX:-}" ]]; then
+            # FIX: Pipe the output to `less -R` to keep the window open.
+            tmux new-window -n "$page_clean" "$man_viewer_cmd '$page_clean' | less -R"
 
-        # If a search term was provided, send the keys to search for it in `less`.
-        if [[ -n "$search_term" ]]; then
-            tmux send-keys -t "{end}" "/$search_term" C-m
+            # If a search term was provided, send the keys to search for it in `less`.
+            if [[ -n "$search_term" ]]; then
+                tmux send-keys -t "{end}" "/$search_term" C-m
+            fi
+        elif [[ -n "${REX_BLOCK:-}" ]]; then
+            if [[ -n "$search_term" ]]; then
+                rex window new "$page_clean" -- zsh -lc "$man_viewer_cmd ${(q)page_clean} | less -R +/${(q)search_term}"
+            else
+                rex window new "$page_clean" -- zsh -lc "$man_viewer_cmd ${(q)page_clean} | less -R"
+            fi
         fi
         ;;
     "[TLDR]")
-        # For tldr, pipe to `less` to keep the window open and preserve colors.
-        tmux new-window -n "$page_clean" "tldr '$page_clean' | less -R"
+        if [[ -n "${TMUX:-}" ]]; then
+            # For tldr, pipe to `less` to keep the window open and preserve colors.
+            tmux new-window -n "$page_clean" "tldr '$page_clean' | less -R"
+        elif [[ -n "${REX_BLOCK:-}" ]]; then
+            rex window new "$page_clean" -- zsh -lc "tldr ${(q)page_clean} | less -R"
+        fi
         ;;
 esac
 # }}}

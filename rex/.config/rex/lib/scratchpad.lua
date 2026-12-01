@@ -252,7 +252,7 @@ function M.open_tab(ctx, label, sh_cmd, opts)
     end
     local res, err = call_session("session.new_window", {
         session_id = sid,
-        label = label,
+        window_label = label,
         focus = true,
         layout = {
             block = {

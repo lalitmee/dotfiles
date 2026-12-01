@@ -99,7 +99,9 @@ build_bindings() {
 }
 
 IS_TMUX=false
+IS_REX=false
 [[ -n "$TMUX" ]] && IS_TMUX=true
+[[ -z "$TMUX" && -n "$REX_BLOCK" ]] && IS_REX=true
 
 if [[ "$MODE" == "text" ]]; then
     # Build rg command searching all brains
@@ -163,6 +165,8 @@ if [[ "$MODE" == "text" ]]; then
     LINE=$(echo "$SELECTION" | awk -F$'\x1f' '{print $3}')
     if $IS_TMUX; then
         tmux new-window "nvim +$LINE '$FILE'"
+    elif $IS_REX; then
+        rex window new "$(basename "$FILE")" -- nvim "+$LINE" "$FILE"
     else
         $NEOVIDE_CMD "+$LINE" "$FILE"
     fi
@@ -170,6 +174,8 @@ else
     FILE="$SELECTION"
     if $IS_TMUX; then
         tmux new-window "nvim '$FILE'"
+    elif $IS_REX; then
+        rex window new "$(basename "$FILE")" -- nvim "$FILE"
     else
         $NEOVIDE_CMD "$FILE"
     fi

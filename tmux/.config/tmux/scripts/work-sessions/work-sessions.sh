@@ -199,7 +199,60 @@ count_repos() {
     echo $total
 }
 
-# Create a tmux session for a directory
+# Mux helpers (tmux or rex)
+mux_session_exists() {
+    local name="$1"
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux has-session -t "$name" 2>/dev/null
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        rex ls --json 2>/dev/null | jq -e --arg n "$name" '.sessions[] | select(.label == $n)' >/dev/null 2>&1
+    else
+        return 1
+    fi
+}
+
+mux_create_session() {
+    local name="$1" dir="$2"
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux new-session -ds "$name" -c "$dir" 2>/dev/null
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        rex new "$name" -c "$dir" --json >/dev/null 2>&1
+    else
+        return 1
+    fi
+}
+
+mux_switch_session() {
+    local name="$1"
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux switch-client -t "$name"
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        local sid
+        sid=$(rex ls --json 2>/dev/null | jq -r --arg n "$name" '.sessions[] | select(.label == $n) | .session_id' | head -n1)
+        [[ -n "$sid" ]] && rex do session.select session_id="$sid" 2>/dev/null || true
+    fi
+}
+
+mux_list_sessions() {
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux list-sessions -F '#{session_name}' 2>/dev/null
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        rex ls --json 2>/dev/null | jq -r '.sessions[].label'
+    fi
+}
+
+mux_kill_session() {
+    local name="$1"
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux kill-session -t "$name" 2>/dev/null
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        local sid
+        sid=$(rex ls --json 2>/dev/null | jq -r --arg n "$name" '.sessions[] | select(.label == $n) | .session_id' | head -n1)
+        [[ -n "$sid" ]] && rex kill "$sid" >/dev/null 2>&1
+    fi
+}
+
+# Create a tmux/rex session for a directory
 create_session() {
     local dir="$1"
     local session_name="$(basename "$dir")"
@@ -208,11 +261,11 @@ create_session() {
         return 1
     fi
 
-    if tmux has-session -t "$session_name" 2>/dev/null; then
+    if mux_session_exists "$session_name"; then
         return 0
     fi
 
-    tmux new-session -ds "$session_name" -c "$dir" 2>/dev/null
+    mux_create_session "$session_name" "$dir"
     return 0
 }
 
@@ -228,10 +281,10 @@ create_sessions_from_full_paths() {
 
         if [[ -d "$full_path" ]]; then
             local session_name="$(basename "$full_path")"
-            if tmux has-session -t "$session_name" 2>/dev/null; then
+            if mux_session_exists "$session_name"; then
                 style_status_message "Skipping (exists):" "$session_name" 214 220
             else
-                if tmux new-session -ds "$session_name" -c "$full_path" 2>/dev/null; then
+                if mux_create_session "$session_name" "$full_path"; then
                     style_status_message "Created:" "$session_name" 42 118
                     created_count=$((created_count + 1))
                 fi
@@ -244,7 +297,7 @@ create_sessions_from_full_paths() {
 
     if [[ -n "$first_session" ]]; then
         style_status_message "Switching to:" "$first_session" 39 221
-        tmux switch-client -t "$first_session"
+        mux_switch_session "$first_session"
     fi
 
     style_status_message "Done. Created" "$created_count session(s)" 50 118
@@ -445,7 +498,7 @@ pick_preset() {
 
 # Kill work sessions (multi-select)
 kill_work_session() {
-    local sessions=$(tmux list-sessions -F '#{session_name}' 2>/dev/null)
+    local sessions=$(mux_list_sessions)
     if [[ -z "$sessions" ]]; then
         echo "No sessions to kill"
         return 1
@@ -464,7 +517,7 @@ kill_work_session() {
     local killed_count=0
     while IFS= read -r session; do
         [[ -z "$session" ]] && continue
-        tmux kill-session -t "$session" 2>/dev/null
+        mux_kill_session "$session"
         echo "Killed: $session"
         killed_count=$((killed_count + 1))
     done <<< "$selected"

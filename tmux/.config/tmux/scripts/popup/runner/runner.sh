@@ -82,8 +82,10 @@ log_command_paths() {
 ensure_required_commands() {
     local missing=()
     local cmd
+    local -a required=(jq fzf)
+    [[ -n "${TMUX:-}" ]] && required+=(tmux)
 
-    for cmd in tmux jq fzf; do
+    for cmd in "${required[@]}"; do
         if ! command -v "$cmd" >/dev/null 2>&1; then
             missing+=("$cmd")
         fi
@@ -107,7 +109,7 @@ create_command_script() {
     command_to_run_literal="$(printf "%q" "$command_to_run")"
 
     cat > "$temp_script" <<EOF
-tmux setw allow-rename off 2>/dev/null
+[[ -n "\${TMUX:-}" ]] && tmux setw allow-rename off 2>/dev/null
 trap 'echo ""; echo "Process interrupted. Press Enter to close the window."; read; exit' INT
 
 current_pane_path=$current_pane_path_literal
@@ -179,7 +181,13 @@ run_command_in_new_window() {
 
     temp_script_literal="$(printf "%q" "$temp_script")"
     log_message "spawning command window: $clean_name"
-    tmux new-window -n "$clean_name" -c "$current_pane_path" /bin/zsh -lic "exec /bin/zsh $temp_script_literal"
+    if [[ -n "${TMUX:-}" ]]; then
+        tmux new-window -n "$clean_name" -c "$current_pane_path" /bin/zsh -lic "exec /bin/zsh $temp_script_literal"
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        rex window new "$clean_name" -c "$current_pane_path" -- /bin/zsh "$temp_script"
+    else
+        exec /bin/zsh "$temp_script"
+    fi
 }
 
 resolve_current_pane_path() {
@@ -189,10 +197,12 @@ resolve_current_pane_path() {
 
     if [[ -n "$explicit_path" ]]; then
         resolved_path="$explicit_path"
-    elif [[ -n "$source_pane_id" ]]; then
+    elif [[ -n "${TMUX:-}" && -n "$source_pane_id" ]]; then
         resolved_path="$(tmux display-message -p -t "$source_pane_id" '#{pane_current_path}' 2>/dev/null || true)"
-    else
+    elif [[ -n "${TMUX:-}" ]]; then
         resolved_path="$(tmux display-message -p '#{pane_current_path}' 2>/dev/null || pwd)"
+    else
+        resolved_path="${REX_TARGET_DIR:-$PWD}"
     fi
 
     print -r -- "$resolved_path"
@@ -206,14 +216,18 @@ setup_environment
 
 # If running in the background (no TTY), auto-spawn in a new interactive window
 if [[ ! -t 0 ]]; then
-    exec tmux new-window -n runner -c "${2:-$PWD}" -e RUNNER_REUSE_WINDOW=1 "${0:A}" "$1" "${2:-$PWD}"
+    if [[ -n "${TMUX:-}" ]]; then
+        exec tmux new-window -n runner -c "${2:-$PWD}" -e RUNNER_REUSE_WINDOW=1 "${0:A}" "$1" "${2:-$PWD}"
+    elif [[ -n "${REX_BLOCK:-}" ]]; then
+        exec rex window new runner -c "${2:-${REX_TARGET_DIR:-$PWD}}" -- /bin/zsh -c "RUNNER_REUSE_WINDOW=1 exec ${(q)0:A} ${(q)1} ${(q)2:-${REX_TARGET_DIR:-$PWD}}"
+    fi
 fi
 
 log_message "launch mode reuse=${RUNNER_REUSE_WINDOW:-0}"
 log_command_paths
 
-if [[ -z "$TMUX" ]]; then
-    style_message "❌ Error: This script must be run inside a tmux session."
+if [[ -z "${TMUX:-}" && -z "${REX_BLOCK:-}" ]]; then
+    style_message "❌ Error: This script must be run inside a tmux or rex session."
     exit 1
 fi
 

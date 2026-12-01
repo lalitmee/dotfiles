@@ -56,6 +56,7 @@ Run focused tests from the repository root. These are standalone scripts; there 
 | AI chat window renamer | Session picker, AGY manual fallback, naming validation, cancellation, timeout, success auto-close, failure retention, prompt safety, stable tmux target, and isolated binding load | `zsh scripts/test/tmux/ai/rename-chat.zsh` |
 | AI update launcher | Restores stderr after prompt setup in automatic, interactive, and default update modes | `python3 scripts/test/tmux/ai/update-launch.py` |
 | AI update spinner | Full-width temporary progress box and command exit status | `TMUX= zsh scripts/test/tmux/ai/update-spinner.zsh` |
+| AI update dispatch | Routes mise-managed, non-mise, node-only mise, and shadowed PATH tools, and surfaces failure output | `zsh scripts/test/tmux/ai/update-dispatch.zsh` |
 
 Run an individual manager suite with one of these exact commands:
 
