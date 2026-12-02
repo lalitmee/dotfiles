@@ -188,6 +188,11 @@ rex.action({
     title = "Sesh Session Picker (gum)",
     run = function(ctx) scratchpad.open_floating(ctx, "sesh-gum", home .. "/.config/rex/scripts/sesh/gum.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
 })
+rex.action({
+    name = "sesh_tabs",
+    title = "Tab Picker Across Sessions (fzf)",
+    run = function(ctx) scratchpad.open_floating(ctx, "rex-tabs", home .. "/.config/rex/scripts/sesh/tabs.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
+})
 
 local cobalt2_theme = {
     background = "#193549",
@@ -361,7 +366,7 @@ rex.bind("ctrl+a>shift+2", "toggle_float")
 rex.bind("ctrl+a>shift+w", "toggle_float")
 rex.bind("ctrl+a>s", "session.switch")
 rex.bind("ctrl+a>w", "session.switch")
-rex.bind("ctrl+a>tab", "session.switch")
+rex.bind("ctrl+a>tab", "sesh_tabs")
 rex.bind("ctrl+a>shift+tab", "session.switch")
 rex.bind("ctrl+a>f", "session.switch")
 rex.bind("ctrl+a>o", "sesh_fzf")
