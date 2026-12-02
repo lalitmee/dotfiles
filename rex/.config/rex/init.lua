@@ -188,6 +188,25 @@ rex.action({
     title = "Sesh Session Picker (gum)",
     run = function(ctx) scratchpad.open_floating(ctx, "sesh-gum", home .. "/.config/rex/scripts/sesh/gum.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
 })
+
+local cobalt2_theme = {
+    background = "#193549",
+    foreground = "#ffffff",
+    cursor = "#f0cc09",
+    palette = {
+        "#000000", "#ff0000", "#3AD900", "#FFC600",
+        "#00AAFF", "#FF00FF", "#80FCFF", "#bbbbbb",
+        "#555555", "#FF628C", "#88FF88", "#F2ED7F",
+        "#0088FF", "#EE80E1", "#6ae3fa", "#ffffff",
+    },
+}
+
+rex.action({
+    name = "apply_cobalt2_theme",
+    title = "Apply Cobalt2 Theme",
+    run = function() rex.client.queue("com.superlogical.terminal.set_theme", cobalt2_theme) end,
+})
+pcall(rex.client.queue, "com.superlogical.terminal.set_theme", cobalt2_theme)
 rex.action({
     name = "project_session_picker",
     title = "Project Sessionizer",
