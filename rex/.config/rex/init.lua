@@ -179,6 +179,16 @@ rex.action({
     run = function(ctx) scratchpad.open_floating(ctx, "dashboard", home .. "/.local/bin/multiplexer-sidebar", { bounds = { 0.1, 0.1, 0.8, 0.8 } }) end,
 })
 rex.action({
+    name = "sesh_fzf",
+    title = "Sesh Session Picker (fzf)",
+    run = function(ctx) scratchpad.open_floating(ctx, "sesh-fzf", home .. "/.config/rex/scripts/sesh/fzf.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
+})
+rex.action({
+    name = "sesh_gum",
+    title = "Sesh Session Picker (gum)",
+    run = function(ctx) scratchpad.open_floating(ctx, "sesh-gum", home .. "/.config/rex/scripts/sesh/gum.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
+})
+rex.action({
     name = "project_session_picker",
     title = "Project Sessionizer",
     run = function(ctx)
@@ -335,8 +345,8 @@ rex.bind("ctrl+a>w", "session.switch")
 rex.bind("ctrl+a>tab", "session.switch")
 rex.bind("ctrl+a>shift+tab", "session.switch")
 rex.bind("ctrl+a>f", "session.switch")
-rex.bind("ctrl+a>o", "session.switch")
-rex.bind("ctrl+a>ctrl+o", "session.switch")
+rex.bind("ctrl+a>o", "sesh_fzf")
+rex.bind("ctrl+a>ctrl+o", "sesh_gum")
 rex.bind("ctrl+a>up", "pane.focus.up")
 rex.bind("ctrl+a>down", "pane.focus.down")
 rex.bind("ctrl+a>left", "pane.focus.left")
