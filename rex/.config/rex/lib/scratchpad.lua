@@ -262,7 +262,9 @@ function M.open_tab(ctx, label, sh_cmd, opts)
             },
         },
     })
-    if not res and err and rex.log then
+    if res and res.window_id then
+        pcall(rex.client.queue, "session.select", { session_id = sid, window_id = res.window_id })
+    elseif not res and err and rex.log then
         rex.log("open_tab failed: " .. tostring(err))
     end
     return res, err

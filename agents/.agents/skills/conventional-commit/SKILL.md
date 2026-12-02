@@ -1,13 +1,12 @@
 ---
 name: conventional-commit
 description: >
-  Use when the user asks to commit, write a commit message, generate a
-  conventional commit, or invokes /conventional-commit. Also use when
-  staged changes need a commitlint-compliant message, when the user asks
-  to commit and push (or passes --push), when unstaged or untracked files
-  exist and staging scope must be confirmed, or when agent-attribution
-  trailers must be avoided on commits. Handles git commit and git push
-  flags when the user passes them.
+  Use for single-repository commits when the user invokes /conventional-commit,
+  asks to write or suggest a commit message, wants interactive staging
+  confirmation before git add, or wants an opt-in push with strict hook
+  handling. Handles git commit and git push flags and prevents agent-attribution
+  trailers. For staging, committing, and pushing across all dirty repositories
+  in a workspace with --no-verify hook fallback, use workspace-push instead.
 ---
 
 # Conventional Commit

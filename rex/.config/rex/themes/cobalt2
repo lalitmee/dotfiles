@@ -1,0 +1,24 @@
+# Cobalt2 theme for Rex (Ghostty theme format)
+background = #193549
+foreground = #ffffff
+cursor-color = #f0cc09
+cursor-text = #fefff2
+selection-background = #18354f
+selection-foreground = #b5b5b5
+
+palette = 0=#000000
+palette = 1=#ff0000
+palette = 2=#3AD900
+palette = 3=#FFC600
+palette = 4=#00AAFF
+palette = 5=#FF00FF
+palette = 6=#80FCFF
+palette = 7=#bbbbbb
+palette = 8=#555555
+palette = 9=#FF628C
+palette = 10=#88FF88
+palette = 11=#F2ED7F
+palette = 12=#0088FF
+palette = 13=#EE80E1
+palette = 14=#6ae3fa
+palette = 15=#ffffff
