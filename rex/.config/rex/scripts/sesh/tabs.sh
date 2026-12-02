@@ -6,31 +6,74 @@ if [[ -f "$style_lib" ]]; then
     source "$style_lib"
 fi
 
+window_command() {
+    local block_id="$1"
+    local process=""
+    local command=""
+
+    [[ -z "$block_id" ]] && return 0
+    process="$(rex block call -b "$block_id" process 2>/dev/null)"
+    command="$(print -r -- "$process" | jq -r '
+        if (.foreground // null) == null then
+            "idle"
+        elif (.foreground.script // "") != "" then
+            (.foreground.script | split("/") | last)
+        elif (.foreground.name // "") != "" then
+            .foreground.name
+        elif (.foreground.argv0 // "") != "" then
+            (.foreground.argv0 | split("/") | last)
+        else
+            "unknown"
+        end
+    ' 2>/dev/null)"
+
+    [[ -n "$command" && "$command" != "null" ]] && print -r -- "$command" || print -r -- "unknown"
+}
+
+window_rows() {
+    local session_id session_label window_id window_label focused_block_id command
+
+    rex list --json 2>/dev/null | jq -r '.sessions[]? | [.session_id, (.label // .session_id)] | @tsv' |
+        while IFS=$'\t' read -r session_id session_label; do
+            rex session inspect "$session_id" --json 2>/dev/null |
+                jq -r --arg session_label "$session_label" '
+                    (.windows // []) | to_entries[] |
+                    [
+                        $session_label,
+                        (.key + 1),
+                        .value.window_id,
+                        (.value.label // "unnamed window"),
+                        (.value.focused_block_id // "")
+                    ] | @tsv
+                ' 2>/dev/null
+        done |
+        while IFS=$'\t' read -r session_label window_number window_id window_label focused_block_id; do
+            command="$(window_command "$focused_block_id")"
+            printf '%s\t%s\t%s\t%s\t%s\n' "$session_label" "$window_number" "$window_id" "$window_label" "$command"
+        done |
+        awk -F '\t' '
+            {
+                n++
+                sess[n] = $1
+                num[n] = $2
+                win[n] = $3
+                label[n] = $4
+                command[n] = $5
+                if (length($1) > max_len) max_len = length($1)
+                if (length($4) > max_label) max_label = length($4)
+            }
+            END {
+                printf "%-*s  %2s  %-*s  %s\n", max_len, "SESSION", "#", max_label, "WINDOW", "COMMAND"
+                for (i = 1; i <= n; i++) {
+                    printf "\033[36m%-*s\033[0m  %2s  %-*s  ·  %s\t%s\t%s\n", max_len, sess[i], num[i], max_label, label[i], command[i], sess[i], win[i]
+                }
+            }'
+}
+
 selected="$(
-    rex window ls -A --short=false 2>/dev/null | awk 'NR > 1 && NF >= 4 {
-        n++
-        sess[n] = $1
-        if (length($1) > max_len) max_len = length($1)
-        num[n] = $2
-        if ($NF == "*") {
-            ids[n] = $(NF-2)
-            label_end = NF - 3
-        } else {
-            ids[n] = $(NF-1)
-            label_end = NF - 2
-        }
-        label = ""
-        for (i = 3; i <= label_end; i++) {
-            label = (label == "" ? $i : label " " $i)
-        }
-        lbl[n] = label
-    }
-    END {
-        for (i = 1; i <= n; i++) {
-            printf "\033[36m%-*s\033[0m  #%-2s  %s\t%s\t%s\n", max_len, sess[i], num[i], lbl[i], sess[i], ids[i]
-        }
-    }' | fzf --bind="change:first" \
+    window_rows | fzf --bind="change:first" \
         --height 100% \
+        --header-lines=1 \
         --no-sort \
         --ansi \
         --delimiter=$'\t' \

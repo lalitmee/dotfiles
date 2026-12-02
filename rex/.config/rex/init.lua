@@ -191,7 +191,7 @@ rex.action({
 rex.action({
     name = "sesh_tabs",
     title = "Tab Picker Across Sessions (fzf)",
-    run = function(ctx) scratchpad.open_floating(ctx, "rex-tabs", home .. "/.config/rex/scripts/sesh/tabs.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
+    run = function(ctx) scratchpad.open_floating(ctx, "rex-tabs", home .. "/.config/rex/scripts/sesh/tabs.sh", { bounds = { 0.05, 0.05, 0.9, 0.9 } }) end,
 })
 
 local cobalt2_theme = {

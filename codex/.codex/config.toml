@@ -158,6 +158,10 @@ name = "triage"
 enabled = false
 
 [[skills.config]]
+name = "workspace-push"
+enabled = false
+
+[[skills.config]]
 name = "whatsnew"
 enabled = false
 
