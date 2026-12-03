@@ -90,3 +90,6 @@ foot/.config/foot/config.local
 !/pi/.pi/agent/extensions/
 !/pi/.pi/agent/themes/
 /pi/.pi/agent/extensions/**/node_modules/
+
+# Personal global tracker skill; keep it out of dotfiles even if copied here
+agents/.agents/skills/tracker-manager/
