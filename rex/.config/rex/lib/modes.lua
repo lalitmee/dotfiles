@@ -21,6 +21,9 @@ M.MODES = {
             { key = "z", title = "Zoxide picker", float = HOME .. "/.config/bin/tmux-file-picker --zoxide" },
             { key = "v", title = "Zoxide (dir only)", float = HOME .. "/.config/bin/tmux-file-picker --zoxide --dir-only" },
             { key = "x", title = "Zoxide (git root)", float = HOME .. "/.config/bin/tmux-file-picker --zoxide --git-root" },
+            { key = "c", title = "Go to directory (Rex)", action = "pane.go_to_directory" },
+            { key = "i", title = "Insert path (Rex)", action = "pane.insert_path" },
+            { key = "shift+d", title = "Download file (Rex)", action = act(nil, "pane.download") },
         },
     },
 
@@ -88,6 +91,7 @@ M.MODES = {
         trigger = "ctrl+b",
         items = {
             { key = "ctrl+b", title = "Toggle toolbar", action = act("client.tab_style.toggle", "client.toolbar.toggle") },
+            { key = "b", title = "Reveal pane headers", action = act("client.pane_header.reveal", "client.pane_headers.toggle") },
             { key = "f", title = "Toggle floating pane", fn_name = "toggle_float" },
             { key = "v", title = "Split down", action = "pane.split.down" },
             { key = "shift+h", title = "Split right", action = "pane.split.right" },
@@ -102,6 +106,15 @@ M.MODES = {
             { key = "e", title = "Edit visible scrollback", fn_name = "capture_scrollback_tab" },
             { key = "shift+e", title = "Edit full scrollback", fn_name = "capture_scrollback_tab" },
             { key = "m", title = "Doc finder", float = TMUX_SCRIPTS .. "/doc-finder.sh" },
+            { key = "a", title = "Split best fit", action = "pane.split.auto" },
+            { key = "shift+f", title = "New floating pane", action = "pane.new_floating" },
+            { key = "-", title = "Minimize floating layer", action = act("pane.minimize_floating", "pane.minimize_layer") },
+            { key = "=", title = "Restore floating layer", action = act(nil, "pane.restore_layer") },
+            { key = "r", title = "Raise floating layer", action = act(nil, "pane.raise_layer") },
+            { key = "w", title = "Close floating layer", action = act(nil, "pane.close_layer") },
+            { key = "t", title = "Move pane to tab", action = "pane.move_to_tab" },
+            { key = "o", title = "Close other panes", action = "pane.close_others" },
+            { key = "shift+o", title = "Close other tabs", action = "client.tab.close_others" },
         },
     },
 
@@ -122,6 +135,10 @@ M.MODES = {
         trigger = "ctrl+a>ctrl+m",
         items = {
             { key = "b", title = "Process viewer (btm)", scratchpad = "process-viewer" },
+            { key = "a", title = "Activity (priority)", action = act("client.sidebar.activity.toggle", "client.activity"), args = (not IS_MAC) and { view = "priority" } or nil },
+            { key = "s", title = "Activity (session)", action = act("client.sidebar.activity.by_session", "client.activity"), args = (not IS_MAC) and { view = "session" } or nil },
+            { key = "p", title = "Listening ports", action = act(nil, "client.ports") },
+            { key = "r", title = "Program resume", action = act(nil, "client.program_resume") },
         },
     },
 

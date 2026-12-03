@@ -8,6 +8,12 @@ local function act(mac, linux)
     return is_mac and mac or linux
 end
 
+local function bind_if(key, action, args)
+    if action then
+        rex.bind(key, action, args)
+    end
+end
+
 local scratchpad = require("lib.scratchpad")
 local modes = require("lib.modes")
 
@@ -342,6 +348,12 @@ end
 
 rex.bind("alt+e", "capture_scrollback_float")
 rex.bind("ctrl+shift+f", act("client.find.open", "client.search"))
+rex.bind("alt+shift+n", act("client.find.next", "client.search.next"))
+rex.bind("f3", act("client.find.next", "client.search.next"))
+rex.bind("alt+shift+p", act("client.find.previous", "client.search.previous"))
+rex.bind("shift+f3", act("client.find.previous", "client.search.previous"))
+rex.bind("ctrl+a>u", act("session.undo_close", "client.undo_close"))
+rex.bind("ctrl+shift+t", act("session.undo_close", "client.undo_close"))
 rex.bind("ctrl+a>shift+;", "client.palette.toggle")
 rex.bind("ctrl+shift+p", "client.palette.toggle")
 
@@ -375,9 +387,15 @@ rex.bind("ctrl+a>up", "pane.focus.up")
 rex.bind("ctrl+a>down", "pane.focus.down")
 rex.bind("ctrl+a>left", "pane.focus.left")
 rex.bind("ctrl+a>right", "pane.focus.right")
-rex.bind("ctrl+a>;", act("client.navigate.back", "client.history.back"))
-rex.bind("ctrl+a>a", act("client.navigate.back", "client.history.back"))
-rex.bind("ctrl+a>shift+s", act("client.navigate.back", "client.history.back"))
+if is_mac then
+    rex.bind("ctrl+a>;", "client.navigate.back")
+    rex.bind("ctrl+a>a", "client.navigate.back")
+    rex.bind("ctrl+a>shift+s", "client.navigate.back")
+else
+    rex.bind("ctrl+a>;", "client.focus_history.reverse", { scope = "pane" })
+    rex.bind("ctrl+a>a", "client.focus_history.reverse", { scope = "tab" })
+    rex.bind("ctrl+a>shift+s", "client.focus_history.reverse", { scope = "session" })
+end
 rex.bind("alt+,", act("client.navigate.back", "client.history.back"))
 rex.bind("alt+.", act("client.navigate.forward", "client.history.forward"))
 rex.bind("ctrl+a>alt+s", "client.sidebar.toggle")
@@ -389,6 +407,44 @@ rex.bind("ctrl+a>shift+r", "client.config.reload")
 rex.bind("ctrl+a>shift+/", act("client.shortcuts.edit", "client.shortcuts"))
 rex.bind("ctrl+a>/", act("client.shortcuts.edit", "client.shortcuts"))
 rex.bind("ctrl+a>ctrl+c", "session.new")
+
+-- Copy mode, pane/tab cleanup, best-fit split, terminal clear/reset
+rex.bind("ctrl+a>enter", act("pane.copy_mode.enter", "pane.copy_mode"))
+rex.bind("ctrl+a>[", act("pane.copy_mode.enter", "pane.copy_mode"))
+rex.bind("ctrl+a>m", "pane.move_to_tab")
+rex.bind("ctrl+a>shift+o", "pane.close_others")
+rex.bind("ctrl+a>alt+enter", "pane.split.auto")
+rex.bind("ctrl+a>alt+k", act("com.superlogical.terminal.clear", "pane.clear"))
+rex.bind("ctrl+a>alt+shift+k", act("com.superlogical.terminal.reset", "pane.reset"))
+
+-- Rex-native floating, inspection, path, and tab-mute bindings
+rex.bind("ctrl+a>shift+f", "pane.new_floating")
+if is_mac then
+    rex.bind("ctrl+a>alt+a", "client.sidebar.activity.toggle")
+else
+    rex.bind("ctrl+a>alt+a", "client.activity", { view = "priority" })
+end
+bind_if("ctrl+a>alt+p", act(nil, "client.ports"))
+rex.bind("ctrl+a>d", "pane.go_to_directory")
+rex.bind("ctrl+a>i", "pane.insert_path")
+rex.bind("ctrl+a>shift+m", "client.tab.mute")
+
+-- View, chrome, font size, interface zoom, and page scroll
+rex.bind("ctrl+a>alt+f", act("client.window.fullscreen.toggle", "client.full_screen.toggle"))
+rex.bind("f11", act("client.window.fullscreen.toggle", "client.full_screen.toggle"))
+rex.bind("ctrl+a>alt+h", act("client.pane_header.reveal", "client.pane_headers.toggle"))
+rex.bind("ctrl+shift+=", "client.font.increase")
+rex.bind("ctrl+=", "client.font.increase")
+rex.bind("ctrl+-", "client.font.decrease")
+rex.bind("ctrl+0", "client.font.reset")
+bind_if("ctrl+a>alt+=", act(nil, "client.zoom.in"))
+bind_if("ctrl+alt+=", act(nil, "client.zoom.in"))
+bind_if("ctrl+a>alt+-", act(nil, "client.zoom.out"))
+bind_if("ctrl+alt+-", act(nil, "client.zoom.out"))
+bind_if("ctrl+a>alt+0", act(nil, "client.zoom.reset"))
+bind_if("ctrl+alt+0", act(nil, "client.zoom.reset"))
+rex.bind("shift+pageup", "client.scroll.page_up")
+rex.bind("shift+pagedown", "client.scroll.page_down")
 
 -- Core scratchpad launchers
 rex.bind("ctrl+a>g", "toggle_tpad_lazygit")
