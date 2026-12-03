@@ -4,7 +4,7 @@ import { captureScrollback, cyclePane, openFloatShell, openScratchpad, sendRawCt
 
 const MAX_HISTORY = 32;
 
-// Mounted as a 1px block in lalitmee-main.json so shortcuts work across every tab and space.
+// Mounted as a 1px block in the active layout JSON so shortcuts work across every tab and space.
 export default class TmuxBridge extends View {
   init(_props, cx) {
     this.history = [];

@@ -1,5 +1,34 @@
 import * as fs from "fs/promises";
-import { exec, focused, hc, panes, run, spaces, terminals } from "herdr";
+import { exec, focused, hc, panes, run, setShared, shared, spaces, terminals } from "herdr";
+
+const PEEK_TRACK_KEY = "tmux_bridge_peek_addr";
+
+function terminalInPane(addr) {
+  return panes().some((p) => p.terminal === addr);
+}
+
+function findScratchpadTerminal(liveTerms, key, name) {
+  return liveTerms.find(
+    (t) =>
+      t.labels?.tpad === key ||
+      t.name === name ||
+      (typeof t.name === "string" && t.name.startsWith(`${name}-`)),
+  );
+}
+
+function toggleBackgroundPeek(addr) {
+  const tracked = shared(PEEK_TRACK_KEY) === addr;
+  const focusedAddr = focused()?.terminal;
+  const peekUp = tracked || (focusedAddr === addr && !terminalInPane(addr));
+
+  if (peekUp) {
+    run("overlay.close");
+    setShared(PEEK_TRACK_KEY, null);
+    return;
+  }
+  run("terminal.peek", { terminal: addr });
+  setShared(PEEK_TRACK_KEY, addr);
+}
 import { SCRATCHPADS } from "./scratchpads.js";
 
 function activeContext() {
@@ -97,14 +126,15 @@ export async function openScratchpad(name) {
   }
   const key = `tpad:${name}${spec.perDir && dir ? `:${dir}` : ""}`;
   const liveTerms = terminals();
-  const existing = liveTerms.find((t) => t.labels?.tpad === key || t.name === key);
+  const existing = findScratchpadTerminal(liveTerms, key, name);
 
   if (existing) {
-    if (ctx.terminal === existing.address) {
-      run("overlay.close");
+    const addr = existing.address;
+    if (terminalInPane(addr)) {
+      run("pane.focus", { terminal: addr });
       return;
     }
-    run("terminal.peek", { terminal: existing.address });
+    toggleBackgroundPeek(addr);
     return;
   }
 
@@ -123,7 +153,7 @@ export async function openScratchpad(name) {
   if (res.code !== 0) return;
   const parsed = JSON.parse(res.stdout);
   const addr = parsed.address ?? parsed.terminal;
-  if (addr) run("terminal.peek", { terminal: addr });
+  if (addr) toggleBackgroundPeek(addr);
 }
 
 export async function openFloatShell(shCmd, label = "float") {

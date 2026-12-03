@@ -25,19 +25,22 @@ Back up conflicting existing files outside the repository before linking.
 Do not use `stow --adopt`: it could import private local content.
 Herdr live-reloads settings, keybindings and layouts.
 
-## Worktree shortcuts
+## Tmux-style keybindings on any layout
 
-In the personal `lalitmee-main` layout:
+`keys.json` routes many bindings to the `tmux-bridge` and `worktree-keys` mods.
+Herdr only runs a mod when that layout mounts it (typically a 1px root row block).
+
+The tracked `main` and `lalitmee-main` layouts both include `tmux-bridge` and
+`worktree-keys` mounts, so tmux-like chords work with the current shipped
+sheet UI. If you duplicate or edit a layout, copy those two blocks into the
+root `children` array or the bindings in `keys.json` will not fire.
+
+Worktree shortcuts (same mod mount):
 
 - `Ctrl+Alt+N`: New worktree dialog.
 - `Ctrl+Alt+O`: Open worktree dialog.
 
-Both use the selected space and focused terminal folder, like the sidebar actions.
-No selected space means no action. The custom `worktree-keys` mod occupies a
-non-interactive one-pixel block outside the sidebar, so hiding the sidebar does
-not disable it. Shipped mods and the status bar remain unchanged.
-Other layouts do not mount this mod and do not receive these custom actions.
-Validate the mod with `herdr-app check "$HOME/.config/herdr-app/mods/worktree-keys"`.
+Validate mods with `herdr-app check "$HOME/.config/herdr-app/mods/tmux-bridge"`.
 
 ## Privacy boundary
 
@@ -52,9 +55,9 @@ Layouts and keybindings can contain paths or shell commands: review future edits
 before staging. Settings can gain new fields; the file allowlist does not prevent
 sensitive values being added inside an allowed file. Review diffs before publishing.
 
-The personal `lalitmee-main` layout is tracked. Shipped layouts, including
-`main`, remain app-managed. Never link a customized layout as `main.json`:
-Herdr restores shipped files at startup and moves edits to `main-edited.json`,
-which leaves custom shortcut mods unloaded when the active layout is `main`.
-Switch to `lalitmee-main` after linking; other layouts can retain their own
-appearance.
+Both `layouts/main.json` and `layouts/lalitmee-main.json` are tracked copies of
+the current default UI plus the shortcut mod mounts. After a Herdr upgrade,
+diff the app's shipped `main` layout against `layouts/main.json` and merge any
+UI changes while keeping the `worktree-keys` and `tmux-bridge` blocks. If Herdr
+rewrites `~/.config/herdr-app/layouts/main.json` on update, relink from Stow or
+use `layout.switch --name lalitmee-main` as a stable alias with the same tree.
