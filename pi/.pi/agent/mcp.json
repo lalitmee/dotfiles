@@ -1,5 +1,8 @@
 {
   "mcpServers": {
+    "indmoney": {
+      "url": "https://mcp.indmoney.com/mcp"
+    },
     "vercel": {
       "enabled": true,
       "url": "https://mcp.vercel.com",
