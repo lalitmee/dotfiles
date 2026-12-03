@@ -93,3 +93,6 @@ foot/.config/foot/config.local
 
 # Personal global tracker skill; keep it out of dotfiles even if copied here
 agents/.agents/skills/tracker-manager/
+
+# Personal global Jenkins catalog skill; keep it out of dotfiles
+agents/.agents/skills/jenkins-catalog/
