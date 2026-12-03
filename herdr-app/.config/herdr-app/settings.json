@@ -5,6 +5,12 @@
       "space_marks": "letter",
       "helpers": "show",
       "pane_gaps": "off"
+    },
+    "main-edited": {
+      "sidebar_button": "rail",
+      "space_marks": "letter",
+      "helpers": "show",
+      "pane_gaps": "off"
     }
   },
   "zoom": 1,
