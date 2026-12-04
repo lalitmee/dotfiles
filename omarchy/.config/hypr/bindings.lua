@@ -27,6 +27,9 @@
 
 -- Personal keybinding overrides.
 o.bind("SUPER + D", "omacast launcher", hl.dsp.global("omacast:toggle"))
+o.bind("SUPER + B", "Browse bookmarks", hl.dsp.global("browse:toggle"))
+o.bind("SUPER + ALT + B", "New bookmark", hl.dsp.global("browse:new-bookmark"))
+o.bind("SUPER + ALT + T", "Browse tabs", hl.dsp.global("browse:tabs"))
 o.rebind("SUPER + SHIFT + S", "Screenshot", "omarchy-capture-screenshot")
 -- Each app owns a special workspace; existing windows are adopted on summon.
 local scratchpads = {
