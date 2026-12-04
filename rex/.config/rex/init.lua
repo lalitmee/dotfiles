@@ -16,6 +16,7 @@ end
 
 local scratchpad = require("lib.scratchpad")
 local modes = require("lib.modes")
+local session_picker = require("lib.session-picker")
 
 -- ---------------------------------------------------------------------------
 -- 1. Helper Actions (Vim nav, floating toggles, scrollback capture, pickers)
@@ -193,6 +194,11 @@ rex.action({
     name = "sesh_gum",
     title = "Sesh Session Picker (gum)",
     run = function(ctx) scratchpad.open_floating(ctx, "sesh-gum", home .. "/.config/rex/scripts/sesh/gum.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
+})
+rex.action({
+    name = "sesh_native",
+    title = "Session/Zoxide Picker (native)",
+    run = session_picker.run,
 })
 rex.action({
     name = "sesh_tabs",
@@ -382,7 +388,8 @@ rex.bind("ctrl+a>tab", "sesh_tabs")
 rex.bind("ctrl+a>shift+tab", "session.switch")
 rex.bind("ctrl+a>f", "session.switch")
 rex.bind("ctrl+a>o", "sesh_fzf")
-rex.bind("ctrl+a>ctrl+o", "sesh_gum")
+rex.bind("ctrl+a>ctrl+o", "sesh_native")
+rex.bind("ctrl+a>alt+o", "sesh_gum")
 rex.bind("ctrl+a>up", "pane.focus.up")
 rex.bind("ctrl+a>down", "pane.focus.down")
 rex.bind("ctrl+a>left", "pane.focus.left")

@@ -16,6 +16,18 @@ Run focused tests from the repository root. These are standalone scripts; there 
 |---|---|---|
 | Ghostty updater | Progress, up-to-date check, interactive exit, verified installation, rollback preservation, and checksum failure | `zsh scripts/test/ghostty/install.zsh` |
 
+### Rex
+
+- Session picker connection: immediate switching, bounded typing-refusal retries,
+  fixed client/target, ANSI and gum selections, single directory-session creation,
+  and visible failures without contacting a real Rex server:
+  `python3 scripts/test/rex/session-connect.py`.
+- Native picker (`C-a C-o`; fzf on `C-a o`, gum on `C-a Alt-o`): shared
+  session/zoxide row parsing,
+  deduplication and item cap, local selection queue, cancellation, directory
+  creation, and failure handling with a mocked Rex API:
+  `lua scripts/test/rex/native-picker.lua`.
+
 ### Zsh
 
 | Target | Behavior covered | Command |
