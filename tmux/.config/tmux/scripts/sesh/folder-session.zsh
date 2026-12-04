@@ -22,12 +22,13 @@ session_name="${session_name//./_}"
 session_name="${session_name//:/_}"
 
 if ! tmux has-session -t "=$session_name" 2>/dev/null; then
-    tmux new-session -d -s "$session_name" -n nvim -c "$folder_path" nvim
-    tmux new-window -d -t "$session_name" -n code -c "$folder_path" opencode
-    tmux set-window-option -t "$session_name:nvim" automatic-rename off
-    tmux set-window-option -t "$session_name:nvim" allow-rename off
-    tmux set-window-option -t "${session_name}:code" automatic-rename off
-    tmux set-window-option -t "${session_name}:code" allow-rename off
+    tmux new-session -d -s "$session_name" -n editor -c "$folder_path" nvim
+    tmux new-window -d -t "$session_name" -n server -c "$folder_path" workmux-server-palette
+    tmux new-window -t "$session_name" -n agent -c "$folder_path" workmux-agent-palette
+    for win in editor server agent; do
+        tmux set-window-option -t "${session_name}:${win}" automatic-rename off
+        tmux set-window-option -t "${session_name}:${win}" allow-rename off
+    done
 fi
 
 if [[ -n "${TMUX:-}" ]]; then

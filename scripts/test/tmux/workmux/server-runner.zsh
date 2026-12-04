@@ -99,4 +99,72 @@ narrow="$(render_server_menu 'Node.js project' npm | sed -E 's/\x1b\[[0-9;]*m//g
     exit 1
 }
 
+# Bun lockfile detection
+mkdir -p "$tmp_dir/bun" "$tmp_dir/mock-bin" "$tmp_dir/make"
+touch "$tmp_dir/bun/bun.lock" "$tmp_dir/mock-bin/bun"
+chmod +x "$tmp_dir/mock-bin/bun"
+[[ "$(PATH="$tmp_dir/mock-bin:$PATH" server_package_manager "$tmp_dir/bun")" == "bun" ]] || {
+    print -u2 'FAIL: bun.lock did not select bun package manager'
+    exit 1
+}
+
+# Makefile target discovery and make command rendering
+cat > "$tmp_dir/make/Makefile" <<'EOF'
+.PHONY: dev build
+PORT := 3000
+
+dev:
+	vite
+
+run:
+	python -m http.server
+
+build:
+	echo build
+EOF
+make_scripts=("${(@f)$(discover_makefile_scripts "$tmp_dir/make/Makefile")}")
+[[ "${(j:,:)make_scripts}" == "dev,run" ]] || {
+    print -u2 "FAIL: unexpected Makefile server targets: ${(j:,:)make_scripts}"
+    exit 1
+}
+server_terminal_geometry() { print -r -- '100 35'; }
+server_scripts=("${make_scripts[@]}")
+cd -- "$tmp_dir/make"
+make_rendered="$(render_server_menu 'Make-based project' make | sed -E 's/\x1b\[[0-9;]*m//g')"
+[[ "$make_rendered" == *'make dev'* && "$make_rendered" != *'make run dev'* ]] || {
+    print -u2 'FAIL: make command label should render as "make dev"'
+    exit 1
+}
+
+# Last-run summary line
+SERVER_LAST_SCRIPT="dev"
+SERVER_LAST_EXIT="130"
+SERVER_LAST_DURATION="12s"
+SERVER_LAST_ENDED="14:05"
+last_rendered="$(render_server_menu 'Make-based project' make)"
+[[ "$last_rendered" != *'\\e['* ]] || {
+    print -u2 'FAIL: raw escape leaked in last-run summary'
+    exit 1
+}
+last_plain="$(print -r -- "$last_rendered" | sed -E 's/\x1b\[[0-9;]*m//g')"
+[[ "$last_plain" == *'Last: dev'* && "$last_plain" == *'exit 130'* && "$last_plain" == *'12s'* ]] || {
+    print -u2 'FAIL: last-run summary missing from rendered card'
+    exit 1
+}
+
+grep -Fx $'S\tWorkmux server palette (new window)' \
+    "$repo_root/tmux/.config/tmux/scripts/popup/help/tables/dev-mode.txt" >/dev/null \
+    || { print -u2 'FAIL: dev-mode help table missing server palette shortcut'; exit 1; }
+
+if command -v tmux >/dev/null 2>&1; then
+    awk '/^bind-key -T dev-mode S /' "$repo_root/tmux/.config/tmux/tmux.conf.local" > "$tmp_dir/dev-mode.conf"
+    socket="server-palette-$$"
+    TMUX_TMPDIR="$tmp_dir" tmux -L "$socket" -f /dev/null new-session -d -s test
+    TMUX_TMPDIR="$tmp_dir" tmux -L "$socket" source-file "$tmp_dir/dev-mode.conf"
+    binding_s=$(TMUX_TMPDIR="$tmp_dir" tmux -L "$socket" list-keys -T dev-mode S)
+    TMUX_TMPDIR="$tmp_dir" tmux -L "$socket" kill-server >/dev/null 2>&1 || true
+    [[ "$binding_s" == *new-window* && "$binding_s" == *workmux-server-palette* ]] \
+        || { print -u2 "FAIL: dev-mode S binding mismatch: $binding_s"; exit 1; }
+fi
+
 print "server runner tests passed"

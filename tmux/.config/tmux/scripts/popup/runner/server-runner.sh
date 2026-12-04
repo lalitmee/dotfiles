@@ -4,6 +4,13 @@
 export CLICOLOR_FORCE=1
 export FORCE_COLOR=1
 
+zmodload -F zsh/datetime b:strftime 2>/dev/null || true
+
+SERVER_LAST_SCRIPT="${SERVER_LAST_SCRIPT:-}"
+SERVER_LAST_EXIT="${SERVER_LAST_EXIT:-}"
+SERVER_LAST_DURATION="${SERVER_LAST_DURATION:-}"
+SERVER_LAST_ENDED="${SERVER_LAST_ENDED:-}"
+
 # {{{ discover_server_scripts
 # Print package scripts that look like long-running app servers.
 discover_server_scripts() {
@@ -17,11 +24,32 @@ discover_server_scripts() {
 }
 # }}}
 
+# {{{ discover_makefile_scripts
+# Print Makefile targets that look like long-running app servers.
+discover_makefile_scripts() {
+    local makefile="$1"
+    [[ -f "$makefile" ]] || return 0
+
+    awk '
+        /^[A-Za-z0-9_.-]+[[:space:]]*[:+?]?=/ { next }
+        /^[A-Za-z0-9_.-]+(:[A-Za-z0-9_.-]+)?[[:space:]]*:/ && $0 !~ /^\./ {
+            target = $0
+            sub(/[[:space:]]*:([[:space:]].*|$)/, "", target)
+            if (target ~ /^(dev|start|serve|server|watch|preview|run)(:[A-Za-z0-9_.-]+)?$/) {
+                print target
+            }
+        }
+    ' "$makefile" 2>/dev/null | sort -u
+}
+# }}}
+
 # {{{ server_package_manager
 server_package_manager() {
     local project_dir="$1"
 
-    if [[ -f "$project_dir/pnpm-lock.yaml" ]] && command -v pnpm >/dev/null 2>&1; then
+    if [[ -f "$project_dir/bun.lock" || -f "$project_dir/bun.lockb" ]] && command -v bun >/dev/null 2>&1; then
+        print -r -- bun
+    elif [[ -f "$project_dir/pnpm-lock.yaml" ]] && command -v pnpm >/dev/null 2>&1; then
         print -r -- pnpm
     elif [[ -f "$project_dir/yarn.lock" ]] && command -v yarn >/dev/null 2>&1; then
         print -r -- yarn
@@ -29,6 +57,8 @@ server_package_manager() {
         print -r -- npm
     elif command -v yarn >/dev/null 2>&1; then
         print -r -- yarn
+    elif command -v bun >/dev/null 2>&1; then
+        print -r -- bun
     fi
 }
 # }}}
@@ -64,6 +94,7 @@ install_server_dependencies() {
 
     print -- "Installing dependencies with $package_manager..."
     case "$package_manager" in
+        bun) bun install ;;
         pnpm) pnpm install ;;
         yarn) yarn install ;;
         npm) npm install ;;
@@ -92,6 +123,7 @@ server_mnemonic_for_index() {
         server) mnemonic=r ;;
         watch) mnemonic=w ;;
         preview) mnemonic=p ;;
+        run) mnemonic=u ;;
         *) return 1 ;;
     esac
 
@@ -157,6 +189,34 @@ center_server_line() {
     printf '%*s%b' "$padding" '' "$content"
 }
 
+format_server_duration() {
+    local secs="$1"
+    (( secs < 0 )) && secs=0
+    if (( secs >= 3600 )); then
+        printf '%dh %02dm' $(( secs / 3600 )) $(( (secs % 3600) / 60 ))
+    elif (( secs >= 60 )); then
+        printf '%dm %02ds' $(( secs / 60 )) $(( secs % 60 ))
+    else
+        printf '%ds' "$secs"
+    fi
+}
+
+format_server_end_time() {
+    local epoch="$1"
+    local formatted=""
+    if [[ -n "$epoch" && "$epoch" != "0" ]]; then
+        if (( $+builtins[strftime] )); then
+            strftime -s formatted "%H:%M" "$epoch" 2>/dev/null || formatted=""
+        fi
+        if [[ -z "$formatted" ]]; then
+            formatted="$(date -d "@$epoch" "+%H:%M" 2>/dev/null || date -r "$epoch" "+%H:%M" 2>/dev/null || print -r -- "--:--")"
+        fi
+        print -r -- "$formatted"
+    else
+        print -r -- "--:--"
+    fi
+}
+
 render_server_menu() {
     local project_type="$1"
     local package_manager="$2"
@@ -220,7 +280,11 @@ render_server_menu() {
         if (( ${#script_label} > script_width )); then
             script_label="${script_label[1,$(( script_width - 1 ))]}…"
         fi
-        command_label="$package_manager run $script"
+        if [[ "$package_manager" == "make" ]]; then
+            command_label="make $script"
+        else
+            command_label="$package_manager run $script"
+        fi
         if (( ${#command_label} > command_width )); then
             command_label="${command_label[1,$(( command_width - 1 ))]}…"
         fi
@@ -235,6 +299,20 @@ render_server_menu() {
         fi
         card_lines+=("$colored")
     done
+
+    if [[ -n "${SERVER_LAST_SCRIPT:-}" ]]; then
+        local last_result last_result_color last_plain last_colored
+        if [[ "${SERVER_LAST_EXIT:-0}" == "0" ]]; then
+            last_result="ok"
+            last_result_color="$c_branch"
+        else
+            last_result="exit ${SERVER_LAST_EXIT}"
+            last_result_color="$c_header"
+        fi
+        last_plain="Last: ${SERVER_LAST_SCRIPT} • ${last_result} • ${SERVER_LAST_DURATION:-0s} • ${SERVER_LAST_ENDED:---:--}"
+        last_colored="${c_muted}Last: \e[1m${c_worktree}${SERVER_LAST_SCRIPT}\e[0m ${c_border}•\e[0m ${last_result_color}${last_result}\e[0m ${c_border}•\e[0m ${c_muted}${SERVER_LAST_DURATION:-0s}\e[0m ${c_border}•\e[0m ${c_muted}${SERVER_LAST_ENDED:---:--}\e[0m"
+        card_lines+=("" "$(center_server_line "$last_colored" "${#last_plain}" "$inner_width")")
+    fi
 
     card_lines+=("" "$separator")
     plain='[Enter] Default  •  [q] Shell'
@@ -257,13 +335,26 @@ render_server_menu() {
 
 # {{{ read_server_key
 read_server_key() {
-    local key=""
-    read -r -k 1 key || return 1
+    local key="" saved_stty=""
+    if [[ -t 0 ]]; then
+        saved_stty=$(stty -g 2>/dev/null || true)
+        stty -echo 2>/dev/null || true
+    fi
+    if ! read -r -k 1 key; then
+        if [[ -n "$saved_stty" ]]; then
+            stty "$saved_stty" 2>/dev/null || stty echo 2>/dev/null || true
+        fi
+        return 2
+    fi
     if [[ "$key" == $'\e' ]]; then
         local rest=""
         while read -r -k 1 -t 0.02 rest 2>/dev/null; do key+="$rest"; done
     fi
+    if [[ -n "$saved_stty" ]]; then
+        stty "$saved_stty" 2>/dev/null || stty echo 2>/dev/null || true
+    fi
     print -r -- "$key"
+    return 0
 }
 # }}}
 
@@ -271,7 +362,9 @@ read_server_key() {
 run_server() {
     local project_dir="${1:-$PWD}"
     local package_json="$project_dir/package.json"
+    local makefile="$project_dir/Makefile"
     local project_type package_manager selected_key selected_index selected_script
+    local read_status post_key post_status start_epoch now_epoch exit_code duration_str ended_str exit_label
     local -a server_scripts
 
     if [[ ! -d "$project_dir" ]]; then
@@ -281,45 +374,111 @@ run_server() {
     cd -- "$project_dir" || return 1
 
     project_type="$(detect_project_type "$project_dir")"
-    if [[ ! -f "$package_json" ]]; then
-        print -- "Server runner: detected $project_type; automatic server command discovery supports Node.js package scripts only."
-        exec zsh -i
-    fi
+    if [[ -f "$package_json" ]]; then
+        package_manager="$(server_package_manager "$project_dir")"
+        if [[ -z "$package_manager" ]]; then
+            print -- "Server runner: bun, pnpm, yarn, or npm is unavailable."
+            exec zsh -i
+        fi
 
-    package_manager="$(server_package_manager "$project_dir")"
-    if [[ -z "$package_manager" ]]; then
-        print -- "Server runner: npm, pnpm, or Yarn is unavailable."
-        exec zsh -i
-    fi
+        if ! install_server_dependencies "$project_dir" "$package_manager"; then
+            print -u2 -- "Server runner: dependency installation failed."
+            exec zsh -i
+        fi
 
-    if ! install_server_dependencies "$project_dir" "$package_manager"; then
-        print -u2 -- "Server runner: dependency installation failed."
-        exec zsh -i
-    fi
-
-    server_scripts=("${(@f)$(discover_server_scripts "$package_json")}")
-    if (( ${#server_scripts[@]} == 0 )); then
-        print -- "Server runner: no likely server scripts found in $package_json."
-        exec zsh -i
-    fi
-
-    render_server_menu "$project_type" "$package_manager" || exec zsh -i
-    selected_key="$(read_server_key)" || selected_key=''
-    case "$selected_key" in
-        ''|$'\n'|$'\r') selected_index=1 ;;
-        q|Q|$'\e') exec zsh -i ;;
-        *) selected_index="$(resolve_server_key "$selected_key")" || selected_index='' ;;
-    esac
-    [[ -n "$selected_index" ]] || exec zsh -i
-    selected_script="${server_scripts[$selected_index]}"
-
-    clear
-    print -- "Starting server: $package_manager run $selected_script"
-    if [[ "$package_manager" == "npm" ]]; then
-        npm run "$selected_script"
+        server_scripts=("${(@f)$(discover_server_scripts "$package_json")}")
+        if (( ${#server_scripts[@]} == 0 )); then
+            print -- "Server runner: no likely server scripts found in $package_json."
+            exec zsh -i
+        fi
+    elif [[ -f "$makefile" ]] && command -v make >/dev/null 2>&1; then
+        server_scripts=("${(@f)$(discover_makefile_scripts "$makefile")}")
+        if (( ${#server_scripts[@]} == 0 )); then
+            print -- "Server runner: detected $project_type; no likely server targets found in $makefile."
+            exec zsh -i
+        fi
+        package_manager="make"
     else
-        "$package_manager" run "$selected_script"
+        print -- "Server runner: detected $project_type; automatic server command discovery supports Node.js package scripts and Makefile server targets."
+        exec zsh -i
     fi
+
+    while true; do
+        render_server_menu "$project_type" "$package_manager" || exec zsh -i
+        printf '\e[?25l' >/dev/tty 2>/dev/null || true
+        selected_key="$(read_server_key)"
+        read_status=$?
+        printf '\e[?25h' >/dev/tty 2>/dev/null || true
+
+        if (( read_status == 2 )); then
+            clear
+            exit 0
+        elif (( read_status != 0 )); then
+            exec zsh -i
+        fi
+
+        case "$selected_key" in
+            q|Q|$'\e')
+                clear
+                exec zsh -i
+                ;;
+            ''|$'\n'|$'\r')
+                selected_index=1
+                ;;
+            *)
+                selected_index="$(resolve_server_key "$selected_key")" || selected_index=''
+                ;;
+        esac
+        [[ -n "$selected_index" ]] || continue
+        selected_script="${server_scripts[$selected_index]}"
+
+        while true; do
+            clear
+            if [[ "$package_manager" == "make" ]]; then
+                print -- "Starting server: make $selected_script"
+            else
+                print -- "Starting server: $package_manager run $selected_script"
+            fi
+            start_epoch="${EPOCHSECONDS:-$(date +%s)}"
+            trap ':' INT
+            if [[ "$package_manager" == "make" ]]; then
+                make "$selected_script"
+            elif [[ "$package_manager" == "npm" ]]; then
+                npm run "$selected_script"
+            else
+                "$package_manager" run "$selected_script"
+            fi
+            exit_code=$?
+            trap - INT
+            now_epoch="${EPOCHSECONDS:-$(date +%s)}"
+            duration_str="$(format_server_duration $(( now_epoch - start_epoch )))"
+            ended_str="$(format_server_end_time "$now_epoch")"
+
+            SERVER_LAST_SCRIPT="$selected_script"
+            SERVER_LAST_EXIT="$exit_code"
+            SERVER_LAST_DURATION="$duration_str"
+            SERVER_LAST_ENDED="$ended_str"
+
+            if (( exit_code == 0 )); then
+                exit_label="ok"
+            else
+                exit_label="exit $exit_code"
+            fi
+            print -- ""
+            print -- "Server '$selected_script' exited ($exit_label, $duration_str).  [r] Restart  •  [q] Shell  •  [any key] Palette"
+
+            post_key="$(read_server_key)"
+            post_status=$?
+            if (( post_status == 2 )); then
+                exit 0
+            fi
+            case "$post_key" in
+                r|R) continue ;;
+                q|Q) exec zsh -i ;;
+                *) break ;;
+            esac
+        done
+    done
 }
 # }}}
 

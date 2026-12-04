@@ -53,8 +53,10 @@ sidebar:
       color: "#00AAFF"
     copilot:
       color: "#967EFB"
-    grok:
-      color: "#8FBFDC"
+    agy:
+      color: "#FFC600"
+    cursor:
+      color: "#FF9A00"
     vibe:
       color: "#FF9D00"
     pi:

@@ -1,4 +1,5 @@
 Key	Description
+C-i / l	Workmux agent launcher palette (new window)
 a	🚀 Antigravity (agy) AI assistant
 c	🟠 Claude AI assistant
 x	🧬 ChatGPT Codex AI assistant

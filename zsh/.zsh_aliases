@@ -93,6 +93,8 @@ alias gwu="git worktree unlock"
 
 # Workmux
 alias wm='workmux'
+alias wma='workmux-agent-palette'
+alias wms='workmux-server-palette'
 
 #-------------------------------------------------------------------------------
 # }}}

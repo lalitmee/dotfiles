@@ -745,6 +745,10 @@ bind-key C-i switch-client -T ai-tools
 #           Direct access to various AI assistant tools.
 #-------------------------------------------------------------------------------
 
+# Workmux Agent Launcher palette in a new window (double-tap C-i or press l)
+bind-key -T ai-tools C-i new-window -n agent -c '#{pane_current_path}' 'workmux-agent-palette'
+bind-key -T ai-tools l new-window -n agent -c '#{pane_current_path}' 'workmux-agent-palette'
+
 # Antigravity
 bind-key -T ai-tools a display-popup -w 80% -h 50% -T ' 🚀 antigravity ' -E "~/.config/tmux/scripts/popup/ai/tool.sh agy"
 
@@ -1074,6 +1078,9 @@ bind-key -T dev-mode e run-shell "#{@tpad-path} toggle espanso-edit"
 
 # Launch the project runner script in a dedicated window.
 bind-key -T dev-mode r run-shell "zsh $HOME/.config/tmux/scripts/popup/runner/runner.sh '#{pane_id}' '#{pane_current_path}'"
+
+# Launch the Workmux server palette in a dedicated window.
+bind-key -T dev-mode S new-window -n server -c '#{pane_current_path}' 'workmux-server-palette'
 
 # Launch the apt repository manager in a popup.
 bind-key -T dev-mode a display-popup -w 90% -h 90% -E "~/.config/tmux/scripts/apt-repo-manager.sh"

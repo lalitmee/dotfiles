@@ -18,11 +18,12 @@ source "$palette_script"
 
 # 1. Verify environment setup works cleanly
 setup_environment
+tmux_bin="$(command -v tmux 2>/dev/null || true)"
 
 # 2. Test agent scan with simulated commands in PATH
 mock_bin="$tmp_dir/bin"
 mkdir -p "$mock_bin"
-touch "$mock_bin/opencode" "$mock_bin/pi" "$mock_bin/cursor" "$mock_bin/agy"
+touch "$mock_bin/opencode" "$mock_bin/pi" "$mock_bin/cursor" "$mock_bin/agy" "$mock_bin/copilot"
 chmod +x "$mock_bin"/*
 
 PATH="$mock_bin:/bin:/usr/bin"
@@ -124,6 +125,35 @@ launch_key=$(format_history_launch_key 8 key)
 if [[ "$launch_key" != "8/k" ]]; then
     print -u2 "FAIL: expected copilot launch key 8/k, got $launch_key"
     exit 1
+fi
+
+if [[ "${ITEM_IDS[8]}" != "copilot" || "${ITEM_CMDS[8]}" != "copilot --banner" ]]; then
+    print -u2 "FAIL: copilot metadata or command mismatch"
+    exit 1
+fi
+
+end_time=$(format_history_end_time 1700000000)
+if [[ ! "$end_time" =~ ^[0-9]{2}:[0-9]{2}$ ]]; then
+    print -u2 "FAIL: expected HH:MM timestamp from format_history_end_time, got '$end_time'"
+    exit 1
+fi
+
+grep -Fx $'C-i / l\tWorkmux agent launcher palette (new window)' \
+    "$repo_root/tmux/.config/tmux/scripts/popup/help/tables/ai-tools.txt" >/dev/null \
+    || { print -u2 "FAIL: ai-tools help table missing palette shortcut"; exit 1; }
+
+if [[ -n "$tmux_bin" ]]; then
+    awk '/^bind-key -T ai-tools (C-i|l) /' "$repo_root/tmux/.config/tmux/tmux.conf.local" > "$tmp_dir/ai-tools.conf"
+    socket="agent-palette-$$"
+    TMUX_TMPDIR="$tmp_dir" "$tmux_bin" -L "$socket" -f /dev/null new-session -d -s test
+    TMUX_TMPDIR="$tmp_dir" "$tmux_bin" -L "$socket" source-file "$tmp_dir/ai-tools.conf"
+    binding_ci=$(TMUX_TMPDIR="$tmp_dir" "$tmux_bin" -L "$socket" list-keys -T ai-tools C-i)
+    binding_l=$(TMUX_TMPDIR="$tmp_dir" "$tmux_bin" -L "$socket" list-keys -T ai-tools l)
+    TMUX_TMPDIR="$tmp_dir" "$tmux_bin" -L "$socket" kill-server >/dev/null 2>&1 || true
+    [[ "$binding_ci" == *new-window* && "$binding_ci" == *workmux-agent-palette* ]] \
+        || { print -u2 "FAIL: ai-tools C-i binding mismatch: $binding_ci"; exit 1; }
+    [[ "$binding_l" == *new-window* && "$binding_l" == *workmux-agent-palette* ]] \
+        || { print -u2 "FAIL: ai-tools l binding mismatch: $binding_l"; exit 1; }
 fi
 
 print "workmux agent palette tests passed successfully"

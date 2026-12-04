@@ -1,6 +1,7 @@
 Key	Description
 e	Edit espanso snippets
 r	Run project runner
+S	Workmux server palette (new window)
 a	Manage apt repositories
 p	Install packages on the fly (npm, cargo, go, brew, pip)
 b	Back in 5

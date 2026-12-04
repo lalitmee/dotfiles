@@ -16,6 +16,8 @@
 export CLICOLOR_FORCE=1
 export FORCE_COLOR=1
 
+zmodload -F zsh/datetime b:strftime 2>/dev/null || true
+
 # -------------------------------------------------------------------
 # Configuration {{{
 # -------------------------------------------------------------------
@@ -136,6 +138,13 @@ resolve_agent_cmd() { # {{{
         agy)
             if command -v agy > /dev/null 2>&1; then
                 print -r -- "agy --dangerously-skip-permissions"
+                return 0
+            fi
+            return 1
+            ;;
+        copilot)
+            if command -v copilot > /dev/null 2>&1; then
+                print -r -- "copilot --banner"
                 return 0
             fi
             return 1
@@ -279,9 +288,16 @@ format_exit_result() { # {{{
 
 format_history_end_time() { # {{{
     local epoch="$1"
+    local formatted=""
 
     if [[ -n "$epoch" && "$epoch" != "0" ]]; then
-        date -r "$epoch" "+%H:%M" 2>/dev/null || print -r -- "--:--"
+        if (( $+builtins[strftime] )); then
+            strftime -s formatted "%H:%M" "$epoch" 2>/dev/null || formatted=""
+        fi
+        if [[ -z "$formatted" ]]; then
+            formatted=$(date -d "@$epoch" "+%H:%M" 2>/dev/null || date -r "$epoch" "+%H:%M" 2>/dev/null || print -r -- "--:--")
+        fi
+        print -r -- "$formatted"
     else
         print -r -- "--:--"
     fi
@@ -492,8 +508,8 @@ render_palette() { # {{{
     rows_text=$(printf "%b\n" "${formatted_rows[@]}")
 
     # Footer section: centered with visible text length calculation
-    local footer_visible="[1-9,0] Launch  •  [/] Filter  •  [Enter] Default  •  [q] Shell"
-    local footer_content=$(printf "  %b[%b1-9,0%b]%b %bLaunch%b  %b•%b  %b[%b/%b]%b %bFilter%b  %b•%b  %b[%bEnter%b]%b %bDefault%b  %b•%b  %b[%bq%b]%b %bShell%b" \
+    local footer_visible="[key] Launch  •  [/] Filter  •  [Enter] Default  •  [q] Shell"
+    local footer_content=$(printf "  %b[%bkey%b]%b %bLaunch%b  %b•%b  %b[%b/%b]%b %bFilter%b  %b•%b  %b[%bEnter%b]%b %bDefault%b  %b•%b  %b[%bq%b]%b %bShell%b" \
         "$c_bracket" "$ANSI_BOLD$c_key" "$ANSI_RESET$c_bracket" "$ANSI_RESET" "$c_muted" "$ANSI_RESET" \
         "$c_border" "$ANSI_RESET" \
         "$c_bracket" "$ANSI_BOLD$c_accent" "$ANSI_RESET$c_bracket" "$ANSI_RESET" "$c_muted" "$ANSI_RESET" \
@@ -642,41 +658,6 @@ notify_not_installed() { # {{{
     fi
 } # }}}
 
-animate_agent_handoff() { # {{{
-    local label="$1"
-    local color="${2:-$HEX_ACCENT}"
-
-    if command -v gum > /dev/null 2>&1; then
-        local term_geo
-        term_geo=$(get_terminal_geometry)
-        local term_cols="${term_geo%% *}"
-        local term_lines="${term_geo##* }"
-
-        local pad_top=$(( (term_lines - 3) / 2 ))
-        (( pad_top < 1 )) && pad_top=1
-
-        local margin_h=$(( (term_cols - 46) / 2 ))
-        (( margin_h < 1 )) && margin_h=2
-
-        clear
-        for (( i = 1; i <= pad_top; i++ )); do
-            print -r -- ""
-        done
-
-        gum spin \
-            --spinner=pulse \
-            --spinner.foreground="$color" \
-            --title=" Launching ${label}..." \
-            --title.foreground="$color" \
-            --align left \
-            --margin "0 ${margin_h}" \
-            -- sleep 0.45
-    else
-        print -r -- "▶ Launching: ${label}..."
-        sleep 0.2
-    fi
-} # }}}
-
 launch_agent_by_index() { # {{{
     local idx="$1"
     local launch_via="$2"
@@ -694,14 +675,15 @@ launch_agent_by_index() { # {{{
         return 1
     fi
 
-    # Animated progression state
-    animate_agent_handoff "$label" "$color"
-
     clear
     local start_epoch="${EPOCHSECONDS:-$(date +%s)}"
     local -a cmd_parts
     cmd_parts=("${(@z)cmd}")
-    "${cmd_parts[@]}" "$@"
+    if [[ "${ITEM_IDS[$idx]}" == "opencode" ]]; then
+        NODE_TLS_REJECT_UNAUTHORIZED=0 "${cmd_parts[@]}" "$@"
+    else
+        "${cmd_parts[@]}" "$@"
+    fi
     local exit_code=$?
     local now_epoch="${EPOCHSECONDS:-$(date +%s)}"
     local duration_secs=$(( now_epoch - start_epoch ))
