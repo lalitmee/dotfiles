@@ -22,11 +22,26 @@ Run focused tests from the repository root. These are standalone scripts; there 
   fixed client/target, ANSI and gum selections, single directory-session creation,
   and visible failures without contacting a real Rex server:
   `python3 scripts/test/rex/session-connect.py`.
-- Native picker (`C-a C-o`; fzf on `C-a o`, gum on `C-a Alt-o`): shared
-  session/zoxide row parsing,
-  deduplication and item cap, local selection queue, cancellation, directory
-  creation, and failure handling with a mocked Rex API:
+- Native selectors: shared session/zoxide parsing, deduplication and item cap,
+  local selection queues, project discovery (including worktrees), typed directory
+  input, cross-session tab IDs, native tab naming, cancellation, failure handling,
+  and shortcut assignments with a mocked Rex API:
   `lua scripts/test/rex/native-picker.lua`.
+
+Native Rex shortcuts (server-side paths and tools on both macOS and Linux):
+
+- `C-a o` / `C-a C-o`: sessions and zoxide directories.
+- `C-a Tab`: tabs across sessions, searchable by tab and session names.
+- `C-a N` / `C-a U`: projects under `~/Projects` (Git markers at most three levels
+  deep), or type an absolute directory / `~/path` to create and select a session.
+- `C-b n`: new named tab in the current session.
+- Terminal fallbacks: `C-a Alt-Shift-o` (fzf sessions), `C-a Alt-o` (gum sessions),
+  `C-a Alt-Tab` (fzf tabs, with foreground-command/process metadata).
+
+Project discovery requires `fd`; the tab picker uses the server's Rex CLI.
+A work-Mac smoke test is still needed for switching, creating, cancelling, and
+focus restoration. Unsupported native prompts log a warning rather than silently
+creating an unnamed session/tab; use the explicit terminal fallbacks instead.
 
 ### Zsh
 

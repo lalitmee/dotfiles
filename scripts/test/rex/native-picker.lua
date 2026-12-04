@@ -94,9 +94,132 @@ for _, kind in ipairs({ "list", "create", "missing", "unknown" }) do
 end
 print("PASS: list, directory, creation and unknown-selection errors fail closed")
 
+-- Additional native actions use their own fixture API, never a live server.
+local home = os.getenv("HOME") or ""
+local project_output, typed_name, exec_calls, views, skip_view, directory_missing
+local function reset_actions()
+    reset()
+    exec_calls = {}
+    project_output = home .. "/Projects/app/.git/\n" .. home .. "/Projects/tree/.git\n"
+    typed_name = "My tab"
+    directory_missing = false
+    skip_view = false
+    views = {
+        first = { windows = { { window_id = "window:a", label = "Editor" } } },
+        second = { windows = { { window_id = "window:b", label = "Editor" } } },
+    }
+    rex.exec = function(argv)
+        exec_calls[#exec_calls + 1] = argv
+        if argv[1] == "test" then
+            return { ok = not directory_missing }
+        elseif argv[1] == "fd" then
+            if failure == "projects" then return nil, "fd unavailable" end
+            return { ok = true, stdout = project_output }
+        end
+        assert(argv[1] == "rex" and argv[2] == "session" and argv[3] == "inspect")
+        if skip_view and argv[4] == "session:second" then
+            return { ok = false, stderr = "Session closed" }
+        end
+        return { ok = true, stdout = argv[4] == "session:first" and "first" or "second" }
+    end
+    rex.json = { decode = function(text) return views[text] end }
+    local create = rex.call
+    rex.call = function(method, args)
+        if method == "session.list" then
+            return { sessions = {
+                { session_id = "session:first", label = "Same label" },
+                { session_id = "session:second", label = "Same label" },
+            } }
+        end
+        return create(method, args)
+    end
+    rex.ui.input = function(options)
+        assert(options.title and not options.prompt)
+        if cancel then return nil, "cancelled" end
+        return typed_name
+    end
+end
+
+reset_actions()
+selected = "directory|" .. home .. "/Projects/tree"
+picker.projects()
+assert(prompt.allow_other and #prompt.items == 2)
+assert(#calls == 1 and calls[1].args.label == "tree")
+assert(#queued == 1 and queued[1].args.session_id == "session:created")
+assert(exec_calls[2][1] == "fd")
+assert(table.concat(exec_calls[2], " "):find("--hidden --no-ignore", 1, true))
+print("PASS: project markers include hidden repositories and git worktrees")
+
+reset_actions()
+project_output = ""
+selected = { text = "~/custom folder" }
+picker.projects()
+assert(prompt.allow_other and #prompt.items == 0)
+assert(calls[1].args.initial_windows[1].layout.block.options.cwd == home .. "/custom folder")
+print("PASS: empty project list accepts a typed home-relative directory")
+
+for _, problem in ipairs({ "cancel", "relative", "missing", "projects" }) do
+    reset_actions()
+    cancel = problem == "cancel"
+    selected = problem == "relative" and { text = "relative/path" } or { text = "/gone" }
+    directory_missing = problem == "missing"
+    failure = problem
+    local ok = pcall(picker.projects)
+    assert(ok == cancel, "unexpected project outcome: " .. problem)
+    assert(#calls == 0 and #queued == 0)
+end
+print("PASS: project cancellation and discovery/path errors create nothing")
+
+reset_actions()
+selected = "window:b"
+picker.tabs()
+assert(#prompt.items == 2 and prompt.items[1].subtitle == "Same label")
+assert(#queued == 1 and queued[1].args.session_id == "session:second")
+assert(queued[1].args.window_id == "window:b")
+assert(#calls == 0, "tab picker must not create or attach sessions")
+print("PASS: native tabs select stable session/window IDs despite duplicate labels")
+
+reset_actions()
+skip_view = true
+selected = "window:a"
+picker.tabs()
+assert(#prompt.items == 1 and queued[1].args.window_id == "window:a")
+reset_actions()
+cancel = true
+picker.tabs()
+assert(#queued == 0 and #calls == 0)
+reset_actions()
+selected = "window:unknown"
+assert(not pcall(picker.tabs) and #queued == 0)
+print("PASS: tab inspection races, cancellation and unknown IDs fail safely")
+
+reset_actions()
+local opened = {}
+local function open_tab(ctx, name, command)
+    opened[#opened + 1] = { ctx = ctx, name = name, command = command }
+    return { window_id = "window:new" }
+end
+local ctx = { session_id = "session:current", block_id = "block:current" }
+picker.named_tab(ctx, open_tab)
+assert(#opened == 1 and opened[1].ctx == ctx and opened[1].name == "My tab")
+cancel = true
+picker.named_tab(ctx, open_tab)
+cancel = false
+typed_name = "   "
+picker.named_tab(ctx, open_tab)
+assert(#opened == 1)
+typed_name = "No session"
+assert(not pcall(picker.named_tab, nil, open_tab))
+assert(not pcall(picker.named_tab, ctx, function() return nil, "creation refused" end))
+print("PASS: native tab naming preserves context, cancellation and creation failures")
+
 local init = assert(io.open("rex/.config/rex/init.lua")):read("*a")
 assert(init:find('rex.bind("ctrl+a>ctrl+o", "sesh_native")', 1, true))
-assert(init:find('rex.bind("ctrl+a>o", "sesh_fzf")', 1, true))
+assert(init:find('rex.bind("ctrl+a>o", "sesh_native")', 1, true))
+assert(init:find('rex.bind("ctrl+a>alt+shift+o", "sesh_fzf")', 1, true))
 assert(init:find('rex.bind("ctrl+a>alt+o", "sesh_gum")', 1, true))
+assert(init:find('rex.bind("ctrl+a>tab", "sesh_tabs_native")', 1, true))
+assert(init:find('rex.bind("ctrl+a>alt+tab", "sesh_tabs")', 1, true))
+assert(not init:find("pcall(rex.ui", 1, true))
 assert(not init:find("sesh_native_test", 1, true))
-print("PASS: native, fzf and gum use the intended shortcuts without test bindings")
+print("PASS: native primary shortcuts retain terminal fallbacks and direct prompt calls")

@@ -140,15 +140,7 @@ local helpers = {
     split_30_down = function(ctx) split_with_ratio(ctx, "vertical", "after", 0.7) end,
     split_30_up = function(ctx) split_with_ratio(ctx, "vertical", "before", 0.3) end,
     new_named_tab = function(ctx)
-        local ok, name = pcall(rex.ui.input, { prompt = "Window/Tab name:" })
-        if not ok then
-            rex.client.queue("client.tab.new")
-            rex.client.queue("client.tab.rename")
-            return
-        end
-        if name and name ~= "" and ctx and ctx.session_id then
-            scratchpad.open_tab(ctx, name, nil)
-        end
+        session_picker.named_tab(ctx, scratchpad.open_tab)
     end,
 }
 
@@ -201,6 +193,11 @@ rex.action({
     run = session_picker.run,
 })
 rex.action({
+    name = "sesh_tabs_native",
+    title = "Tab Picker Across Sessions (native)",
+    run = session_picker.tabs,
+})
+rex.action({
     name = "sesh_tabs",
     title = "Tab Picker Across Sessions (fzf)",
     run = function(ctx) scratchpad.open_floating(ctx, "rex-tabs", home .. "/.config/rex/scripts/sesh/tabs.sh", { bounds = { 0.05, 0.05, 0.9, 0.9 } }) end,
@@ -226,43 +223,8 @@ rex.action({
 pcall(rex.client.queue, "com.superlogical.terminal.set_theme", cobalt2_theme)
 rex.action({
     name = "project_session_picker",
-    title = "Project Sessionizer",
-    run = function(ctx)
-        local out = rex.exec({ "zsh", "-lc", "fd --max-depth 3 --type d --glob '.git' ~/Projects 2>/dev/null | xargs -r -n1 dirname" })
-        local dirs = {}
-        if out and out.stdout then
-            for line in out.stdout:gmatch("[^\r\n]+") do
-                dirs[#dirs + 1] = line
-            end
-        end
-        if #dirs == 0 then
-            rex.client.queue("session.new")
-            return
-        end
-        local ok, picked = pcall(rex.ui.pick, { prompt = "Open project session:", items = dirs })
-        if not ok then
-            local fzf_cmd = [[picked=$(fd --max-depth 3 --type d --glob '.git' ~/Projects 2>/dev/null | xargs -r -n1 dirname | fzf --bind='change:first' --reverse --prompt='Project Session > '); [ -n "$picked" ] || exit 0; name="${picked##*/}"; sid=$(rex new "$name" -c "$picked" --json | jq -r '.session_id // empty'); [ -n "$sid" ] && rex do session.select session_id="$sid" 2>/dev/null || true]]
-            scratchpad.open_floating(ctx, "Project Sessionizer", fzf_cmd, { bounds = { 0.15, 0.15, 0.7, 0.7 } })
-            return
-        end
-        if picked and picked ~= "" then
-            local name = picked:match("([^/]+)$") or picked
-            rex.call("session.create", {
-                label = name,
-                initial_windows = {
-                    {
-                        window_label = "main",
-                        layout = {
-                            block = {
-                                flavor = "com.superlogical.terminal.shell",
-                                options = { cwd = picked },
-                            },
-                        },
-                    },
-                },
-            })
-        end
-    end,
+    title = "Project Sessionizer (native)",
+    run = session_picker.projects,
 })
 
 -- ---------------------------------------------------------------------------
@@ -384,12 +346,15 @@ rex.bind("ctrl+a>shift+2", "toggle_float")
 rex.bind("ctrl+a>shift+w", "toggle_float")
 rex.bind("ctrl+a>s", "session.switch")
 rex.bind("ctrl+a>w", "session.switch")
-rex.bind("ctrl+a>tab", "sesh_tabs")
+rex.bind("ctrl+a>tab", "sesh_tabs_native")
+rex.bind("ctrl+a>alt+tab", "sesh_tabs")
 rex.bind("ctrl+a>shift+tab", "session.switch")
 rex.bind("ctrl+a>f", "session.switch")
-rex.bind("ctrl+a>o", "sesh_fzf")
+-- Native selectors are primary; retain terminal pickers as explicit fallbacks.
 rex.bind("ctrl+a>ctrl+o", "sesh_native")
+rex.bind("ctrl+a>o", "sesh_native")
 rex.bind("ctrl+a>alt+o", "sesh_gum")
+rex.bind("ctrl+a>alt+shift+o", "sesh_fzf")
 rex.bind("ctrl+a>up", "pane.focus.up")
 rex.bind("ctrl+a>down", "pane.focus.down")
 rex.bind("ctrl+a>left", "pane.focus.left")

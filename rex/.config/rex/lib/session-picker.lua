@@ -33,61 +33,181 @@ function M.items(output)
     return items, targets
 end
 
+local function no_answer(why, detail)
+    if why ~= "cancelled" then
+        rex.log("warn", "Native picker: " .. tostring(why) .. " " .. (detail or ""))
+    end
+end
+
+local function create_session(dir)
+    local directory = rex.exec({ "test", "-d", dir }, { timeout = 2 })
+    if not directory or not directory.ok then
+        error("Directory no longer exists: " .. dir, 0)
+    end
+    local name = dir:gsub("/+$", ""):match("([^/]+)$") or "root"
+    local created, err = rex.call("session.create", {
+        label = name,
+        initial_windows = {
+            {
+                window_label = "Terminal",
+                layout = {
+                    block = {
+                        flavor = "com.superlogical.terminal.shell",
+                        options = { cwd = dir },
+                    },
+                },
+            },
+        },
+    })
+    if not created or not created.session_id then
+        error("Could not create the selected session: " .. tostring(err), 0)
+    end
+    return created.session_id
+end
+
+local function pick_session(title, items, targets, allow_other)
+    if #items == 0 and not allow_other then
+        rex.log("warn", "No items were found for " .. title)
+        return
+    end
+    -- Call directly inside the key-bound action (no pcall or nested rex do),
+    -- so queued navigation retains the original local invocation.
+    local picked, why, detail = rex.ui.pick({
+        title = title,
+        placeholder = allow_other and "Filter projects or enter an absolute directory…" or "Filter sessions or directories…",
+        items = items,
+        allow_other = allow_other or false,
+    })
+    if not picked then
+        no_answer(why, detail)
+        return
+    end
+    local entry
+    if allow_other and type(picked) == "table" then
+        local path = (picked.text or ""):match("^%s*(.-)%s*$")
+        if path == "~" then
+            path = HOME
+        elseif path:sub(1, 2) == "~/" then
+            path = HOME .. path:sub(2)
+        end
+        if path:sub(1, 1) ~= "/" then
+            error("Enter an absolute directory or a path starting with ~/", 0)
+        end
+        entry = { kind = "directory", target = path }
+    else
+        entry = targets[picked]
+    end
+    if not entry then
+        error("The native picker returned an unknown item", 0)
+    end
+    local sid = entry.kind == "directory" and create_session(entry.target) or entry.target
+    rex.client.queue("session.select", { session_id = sid })
+end
+
 function M.run()
     local listing, err = rex.exec({ HOME .. "/.config/rex/scripts/sesh/list.sh", "all" }, { timeout = 5 })
     if not listing or not listing.ok then
         error("Could not load the session/zoxide list: " .. tostring(err or (listing and listing.stderr)), 0)
     end
     local items, targets = M.items(listing.stdout or "")
+    pick_session("Rex sessions and zoxide", items, targets)
+end
+
+function M.projects()
+    local directory = rex.exec({ "test", "-d", HOME .. "/Projects" }, { timeout = 2 })
+    local rows = {}
+    if directory and directory.ok then
+        -- Include hidden .git markers, including files used by git worktrees.
+        local listing, err = rex.exec({
+            "fd", "--hidden", "--no-ignore", "--max-depth", "3",
+            "--type", "d", "--type", "f", "--glob", ".git", HOME .. "/Projects",
+        }, { timeout = 5 })
+        if not listing or not listing.ok then
+            error("Could not list projects: " .. tostring(err or (listing and listing.stderr)), 0)
+        end
+        for marker in (listing.stdout or ""):gmatch("[^\r\n]+") do
+            local dir = marker:gsub("/+$", ""):match("^(.*)/%.git$")
+            if dir then
+                rows[#rows + 1] = "📁 " .. dir .. "\t" .. dir
+            end
+        end
+    end
+    local items, targets = M.items(table.concat(rows, "\n"))
+    -- A missing/empty Projects folder still allows a directory to be entered.
+    pick_session("Open project session", items, targets, true)
+end
+
+function M.tabs()
+    local sessions, err = rex.call("session.list", {})
+    if not sessions then
+        error("Could not list sessions: " .. tostring(err), 0)
+    end
+    local items, targets = {}, {}
+    for _, session in ipairs(sessions.sessions or {}) do
+        if #items >= 2000 then
+            break
+        end
+        -- Inspect through a short-lived CLI connection: do not attach the
+        -- action's own connection to every session just to populate a list.
+        local snapshot = rex.exec({ "rex", "session", "inspect", session.session_id, "--json" }, { timeout = 3 })
+        local view, decode_error
+        if snapshot and snapshot.ok then
+            view, decode_error = rex.json.decode(snapshot.stdout)
+        end
+        if view then
+            for index, window in ipairs(view.windows or {}) do
+                if window.window_id and not targets[window.window_id] and #items < 2000 then
+                    local id = window.window_id
+                    targets[id] = { session_id = session.session_id, window_id = id }
+                    items[#items + 1] = {
+                        id = id,
+                        title = window.label or "Unnamed tab",
+                        subtitle = session.label or session.session_id,
+                        detail = "Tab " .. index,
+                        icon = "terminal",
+                    }
+                end
+            end
+        else
+            rex.log("warn", "Could not inspect session " .. session.session_id .. ": "
+                .. tostring(decode_error or (snapshot and snapshot.stderr)))
+        end
+    end
     if #items == 0 then
-        rex.log("warn", "No Rex sessions or zoxide directories were found")
+        rex.log("warn", "No Rex tabs were found")
         return
     end
-
-    -- Must run directly inside a key-bound action, not pcall or rex do:
-    -- the returned client action retains the original local invocation.
     local picked, why, detail = rex.ui.pick({
-        title = "Rex sessions and zoxide",
-        placeholder = "Filter sessions or directories…",
+        title = "Tabs across Rex sessions",
+        placeholder = "Filter tab or session names…",
         items = items,
     })
     if not picked then
-        if why ~= "cancelled" then
-            rex.log("warn", "Native session picker: " .. tostring(why) .. " " .. (detail or ""))
-        end
+        no_answer(why, detail)
         return
     end
-    local entry = targets[picked]
-    if not entry then
-        error("The native picker returned an unknown item", 0)
+    if not targets[picked] then
+        error("The native tab picker returned an unknown item", 0)
     end
-    local sid = entry.target
-    if entry.kind == "directory" then
-        local directory = rex.exec({ "test", "-d", entry.target }, { timeout = 2 })
-        if not directory or not directory.ok then
-            error("Directory no longer exists: " .. entry.target, 0)
-        end
-        local name = entry.target:gsub("/+$", ""):match("([^/]+)$") or "root"
-        local created, create_error = rex.call("session.create", {
-            label = name,
-            initial_windows = {
-                {
-                    window_label = "Terminal",
-                    layout = {
-                        block = {
-                            flavor = "com.superlogical.terminal.shell",
-                            options = { cwd = entry.target },
-                        },
-                    },
-                },
-            },
-        })
-        if not created or not created.session_id then
-            error("Could not create the selected session: " .. tostring(create_error), 0)
-        end
-        sid = created.session_id
+    rex.client.queue("session.select", targets[picked])
+end
+
+function M.named_tab(ctx, open_tab)
+    local name, why, detail = rex.ui.input({ title = "New tab name", placeholder = "Tab name…" })
+    if name == nil then
+        no_answer(why, detail)
+        return
     end
-    rex.client.queue("session.select", { session_id = sid })
+    if name:match("^%s*$") then
+        return
+    end
+    if not ctx or not ctx.session_id then
+        error("No Rex session is available for the new tab", 0)
+    end
+    local created, err = open_tab(ctx, name, nil)
+    if not created then
+        error("Could not create the named tab: " .. tostring(err), 0)
+    end
 end
 
 return M
