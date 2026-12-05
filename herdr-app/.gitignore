@@ -31,3 +31,8 @@
 !/.config/herdr-app/mods/tmux-leader/main.js
 !/.config/herdr-app/mods/tmux-leader/modes.js
 !/.config/herdr-app/mods/tmux-leader/mod.json
+!/.config/herdr-app/mods/tmux-copy-mode/
+/.config/herdr-app/mods/tmux-copy-mode/*
+!/.config/herdr-app/mods/tmux-copy-mode/main.js
+!/.config/herdr-app/mods/tmux-copy-mode/controller.js
+!/.config/herdr-app/mods/tmux-copy-mode/mod.json

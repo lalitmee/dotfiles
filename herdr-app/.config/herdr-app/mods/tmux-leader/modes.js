@@ -9,6 +9,9 @@ export const MODES = {
     title: "Prefix (C-a)",
     items: [
       { key: "ctrl-a", label: "Send literal C-a", kind: "send", text: "\u0001" },
+      { key: "[", label: "Copy mode", kind: "copy_mode" },
+      { key: "enter", label: "Copy mode", kind: "copy_mode" },
+      { key: "pageup", label: "Copy mode (page up)", kind: "copy_mode", pageUp: true },
       { key: "c", label: "New tab", kind: "run", cmd: "tab.new" },
       { key: ",", label: "Rename tab", kind: "run", cmd: "tab.rename" },
       { key: "$", label: "Rename space", kind: "run", cmd: "space.rename" },

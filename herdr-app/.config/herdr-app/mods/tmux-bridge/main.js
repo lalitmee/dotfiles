@@ -10,7 +10,8 @@ export default class TmuxBridge extends View {
     this.history = [];
     this.histIdx = -1;
     this.navigating = false;
-    this.lastJobNonce = null;
+    // Shared jobs are persisted: never replay an old action after a hot reload.
+    this.lastJobNonce = shared("tmux_bridge_job")?.nonce ?? null;
 
     if (checking()) return;
 
@@ -60,10 +61,22 @@ export default class TmuxBridge extends View {
       if (job.kind === "scratchpad") await openScratchpad(job.name);
       else if (job.kind === "float") await openFloatShell(job.sh, job.prefix ?? "float");
       else if (job.kind === "send_ctrl") await sendRawCtrl(job.letter);
+      else if (job.kind === "copy_mode") this.openCopyMode(job.terminal, job.pageUp);
+    });
+  }
+
+  openCopyMode(terminal = focused()?.terminal, pageUp = false) {
+    if (!terminal) return;
+    openOverlay({
+      mod: "tmux-copy-mode", kind: "window", frame: "none", key: "tmux-copy-mode",
+      width: 620, height: 44, at: { x: 16, y: 16 },
+      props: { terminal, pageUp },
     });
   }
 
   async dispatch(cmd) {
+    if (cmd === "copy_mode") return this.openCopyMode();
+    if (cmd === "copy_mode_page_up") return this.openCopyMode(undefined, true);
     if (cmd === "vim_left") return vimAwareGo("left");
     if (cmd === "vim_down") return vimAwareGo("down");
     if (cmd === "vim_up") return vimAwareGo("up");
@@ -75,11 +88,11 @@ export default class TmuxBridge extends View {
     if (cmd === "capture_scrollback") return captureScrollback();
     if (cmd === "toggle_peek") return togglePeek();
     if (cmd === "leader_prefix") {
-      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "prefix" } });
+      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "prefix", terminal: focused()?.terminal } });
       return;
     }
     if (cmd === "leader_layout") {
-      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "layout-mode" } });
+      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "layout-mode", terminal: focused()?.terminal } });
       return;
     }
     if (cmd.startsWith("scratchpad:")) {

@@ -7,6 +7,7 @@ Public-safe Herdr desktop preferences, managed with GNU Stow.
 - `settings.json`: appearance, font, sound and zoom preferences.
 - `keys.json`: UI, terminal and custom worktree keybindings.
 - `mods/worktree-keys/main.js`: keyboard entry points for the worktree dialogs.
+- `mods/tmux-copy-mode/`: persistent keyboard copy-mode controller and status strip.
 - `layouts/lalitmee-main.json`: personal main interface layout and selected theme.
 - `themes/cobalt2.json`: terminal palette and interface colors based on the
   repository's Omarchy Cobalt2 palette (lalitmee/cobalt2.nvim, MIT).
@@ -41,6 +42,53 @@ Worktree shortcuts (same mod mount):
 - `Ctrl+Alt+O`: Open worktree dialog.
 
 Validate mods with `herdr-app check "$HOME/.config/herdr-app/mods/tmux-bridge"`.
+
+### Keyboard copy mode
+
+Enter with `Ctrl+A [` or `Ctrl+A Enter`; `Ctrl+A PageUp` enters and moves up
+one page. The leader menu advertises all three entries. A small floating status
+strip owns the keyboard while the original terminal stays visible. No shell
+commands, temporary scrollback files, or tmux backend are involved.
+
+- Move: `h/j/k/l`, arrows, or Backspace (left).
+- Line start/end: `0` / `$`, Home / End.
+- History start/end: `g` / `G`.
+- Page up/down: PageUp / PageDown or `Ctrl+B` / `Ctrl+F`.
+- Half-page up/down: `Ctrl+U` / `Ctrl+D`.
+- Scroll the viewport without moving the cursor: `K` / `J`, `Ctrl+Y` / `Ctrl+E`.
+- Start/toggle character selection: `v` or Space. Line selection: `V`.
+- Exchange the selection's anchor and moving end: `o`.
+- Discard the visual selection, keeping a one-cell navigation cursor: `Ctrl+[`.
+- Copy to the system clipboard and exit: `y` or Enter.
+- Exit without copying: Escape, `q`, `i`, or `Ctrl+C`.
+- Prefix a motion with a count, such as `12k` (counts capped at 999; at most
+  1,000 movement steps per event).
+
+Navigation uses a one-cell native selection as its cursor; `v`/`V` extends it
+from a fixed anchor. Copying without a visual selection copies that cursor cell.
+Normal copy/exit returns to live output. Clicking elsewhere or opening another
+UI ends the mode without reclaiming keyboard focus. Selection is also cleared
+on external dismissal or layout change. On alternate screens (Vim, less, etc.),
+selection works on that screen only: there is no scrollback to page through.
+
+Requires the Herdr selection APIs present in 0.1.20. Word motions, rectangular
+selection, integrated vi-style search, and tmux's multiple paste buffers are not
+implemented. Terminal search remains available outside copy mode with
+`Ctrl+Shift+F`.
+
+Focused regression tests (no GUI or clipboard writes):
+
+```bash
+node scripts/test/herdr/copy-mode.mjs
+```
+
+Runtime checks:
+
+```bash
+herdr-app check "$HOME/.config/herdr-app/mods/tmux-copy-mode"
+herdr-app check "$HOME/.config/herdr-app/mods/tmux-leader"
+herdr-app check "$HOME/.config/herdr-app/mods/tmux-bridge"
+```
 
 ## Privacy boundary
 

@@ -24,6 +24,7 @@ function dispatchBridgeJob(job) {
 export default class TmuxLeader extends View {
   init(initialProps, cx) {
     this.mode = initialProps?.mode ?? props()?.mode ?? "prefix";
+    this.terminal = initialProps?.terminal ?? props()?.terminal;
     this.filter = "";
     this.filtering = false;
     this.handle = cx.focus_handle();
@@ -59,6 +60,10 @@ export default class TmuxLeader extends View {
 
     if (!sticky) this.closeSelf();
 
+    if (item.kind === "copy_mode") {
+      dispatchBridgeJob({ kind: "copy_mode", terminal: this.terminal, pageUp: Boolean(item.pageUp) });
+      return;
+    }
     if (item.kind === "run") {
       run(item.cmd, item.args);
       return;

@@ -16,6 +16,17 @@ Run focused tests from the repository root. These are standalone scripts; there 
 |---|---|---|
 | Ghostty updater | Progress, up-to-date check, interactive exit, verified installation, rollback preservation, and checksum failure | `zsh scripts/test/ghostty/install.zsh` |
 
+### Herdr
+
+- Keyboard copy mode: entry at the current viewport/cursor, character/line
+  selection, reversed endpoints, counted and bounded movement, paging,
+  alternate-screen behavior, scroll-only keys, captured-terminal targeting,
+  copy/cancel/focus-loss cleanup, check-mode safety, and unique leader entries:
+  `node scripts/test/herdr/copy-mode.mjs`.
+  Uses an isolated host adapter; does not launch a GUI or modify the clipboard.
+  Interactive keyboard dispatch and native selection rendering require a live
+  Herdr smoke test.
+
 ### Rex
 
 - Session picker connection: immediate switching, bounded typing-refusal retries,
