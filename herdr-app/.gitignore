@@ -25,11 +25,13 @@
 /.config/herdr-app/mods/tmux-bridge/*
 !/.config/herdr-app/mods/tmux-bridge/main.js
 !/.config/herdr-app/mods/tmux-bridge/actions.js
+!/.config/herdr-app/mods/tmux-bridge/shortcuts.js
 !/.config/herdr-app/mods/tmux-bridge/scratchpads.js
 !/.config/herdr-app/mods/tmux-leader/
 /.config/herdr-app/mods/tmux-leader/*
 !/.config/herdr-app/mods/tmux-leader/main.js
 !/.config/herdr-app/mods/tmux-leader/modes.js
+!/.config/herdr-app/mods/tmux-leader/dialogs.js
 !/.config/herdr-app/mods/tmux-leader/mod.json
 !/.config/herdr-app/mods/tmux-copy-mode/
 /.config/herdr-app/mods/tmux-copy-mode/*

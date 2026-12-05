@@ -1,6 +1,8 @@
 import { View, div } from "gpui-kit";
-import { checking, focused, nextCommand, openOverlay, run, shared } from "herdr";
+import { checking, focused, nextCommand, notify, openOverlay, panes, run, shared, spaces, terminals } from "herdr";
 import { captureScrollback, cyclePane, openFloatShell, openScratchpad, sendRawCtrl, togglePeek, vimAwareGo } from "./actions.js";
+
+import { ShortcutActions } from "./shortcuts.js";
 
 const MAX_HISTORY = 32;
 
@@ -10,15 +12,27 @@ export default class TmuxBridge extends View {
     this.history = [];
     this.histIdx = -1;
     this.navigating = false;
+    this.shortcuts = new ShortcutActions({ focused, spaces, panes, terminals, run, notify });
+    this.shortcutQueue = Promise.resolve();
     // Shared jobs are persisted: never replay an old action after a hot reload.
     this.lastJobNonce = shared("tmux_bridge_job")?.nonce ?? null;
 
     if (checking()) return;
 
-    cx.spawn(async () => {
+    // This 1px mount can be skipped by Herdr's renderer. Observe quietly without
+    // requesting redraws, so tab history and leader handoffs work even offscreen.
+    this.shortcuts.observe();
+    this.recordFocus();
+    cx.timer.every(100, (cx) => {
+      this.shortcuts.observe();
+      this.recordFocus();
+      this.consumeSharedJob(cx);
+    });
+
+    cx.spawn(async (cx) => {
       for (;;) {
         const cmd = await nextCommand();
-        await this.dispatch(cmd);
+        await this.dispatch(cmd, cx);
       }
     });
   }
@@ -57,11 +71,12 @@ export default class TmuxBridge extends View {
     const job = shared("tmux_bridge_job");
     if (!job || !job.nonce || job.nonce === this.lastJobNonce) return;
     this.lastJobNonce = job.nonce;
-    cx.spawn(async () => {
+    cx.spawn(async (cx) => {
       if (job.kind === "scratchpad") await openScratchpad(job.name);
       else if (job.kind === "float") await openFloatShell(job.sh, job.prefix ?? "float");
       else if (job.kind === "send_ctrl") await sendRawCtrl(job.letter);
       else if (job.kind === "copy_mode") this.openCopyMode(job.terminal, job.pageUp);
+      else if (job.kind === "shortcut") await this.executeShortcut(job.action, job.context, job.args, cx);
     });
   }
 
@@ -74,7 +89,30 @@ export default class TmuxBridge extends View {
     });
   }
 
-  async dispatch(cmd) {
+  async executeShortcut(action, context, args, cx) {
+    const previous = this.shortcutQueue;
+    let release;
+    this.shortcutQueue = new Promise((resolve) => { release = resolve; });
+    try {
+      await previous;
+      const settle = () => new Promise((done) => cx.timer.after(20, () => done()));
+      return await this.shortcuts.execute(action, context, args, settle, (text) => cx.write_to_clipboard(text));
+    } finally {
+      release();
+    }
+  }
+
+  async dispatch(cmd, cx) {
+    if (cmd === "move_tab_prompt" || cmd === "swap_pane_prompt") {
+      openOverlay({
+        mod: "tmux-leader", kind: "dialog", width: 680, height: 470,
+        props: { mode: cmd === "move_tab_prompt" ? "move-tab" : "swap-pane", context: focused() },
+      });
+      return;
+    }
+    if (["paste", "copy_line", "copy_cwd", "last_tab", "swap_prev", "swap_next"].includes(cmd)) {
+      return this.executeShortcut(cmd, focused(), {}, cx);
+    }
     if (cmd === "copy_mode") return this.openCopyMode();
     if (cmd === "copy_mode_page_up") return this.openCopyMode(undefined, true);
     if (cmd === "vim_left") return vimAwareGo("left");
@@ -88,11 +126,11 @@ export default class TmuxBridge extends View {
     if (cmd === "capture_scrollback") return captureScrollback();
     if (cmd === "toggle_peek") return togglePeek();
     if (cmd === "leader_prefix") {
-      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "prefix", terminal: focused()?.terminal } });
+      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "prefix", terminal: focused()?.terminal, context: focused() } });
       return;
     }
     if (cmd === "leader_layout") {
-      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "layout-mode", terminal: focused()?.terminal } });
+      openOverlay({ mod: "tmux-leader", kind: "dialog", width: 680, height: 470, props: { mode: "layout-mode", terminal: focused()?.terminal, context: focused() } });
       return;
     }
     if (cmd.startsWith("scratchpad:")) {
@@ -101,6 +139,7 @@ export default class TmuxBridge extends View {
   }
 
   render(cx) {
+    this.shortcuts.observe();
     this.recordFocus();
     if (!checking()) this.consumeSharedJob(cx);
     return div();

@@ -18,6 +18,14 @@ Run focused tests from the repository root. These are standalone scripts; there 
 
 ### Herdr
 
+- Clipboard/navigation/positioning shortcuts: captured-terminal paste and line/
+  directory copy, deferred native selection/focus, safe failure/cleanup, independent
+  per-space last-tab pairs and stale-ID pruning, explicit tab movement, wrapped
+  pane swaps, numeric prompt validation/cancellation, stable picker IDs, actual
+  leader dispatch/rendering, non-rendered bridge observation/handoffs, serialized
+  native actions, and key-conflict/preserved-binding checks:
+  `node scripts/test/herdr/shortcuts.mjs`.
+  Uses an isolated host adapter; does not launch a GUI or modify the clipboard.
 - Keyboard copy mode: entry at the current viewport/cursor, character/line
   selection, reversed endpoints, counted and bounded movement, paging,
   alternate-screen behavior, scroll-only keys, captured-terminal targeting,

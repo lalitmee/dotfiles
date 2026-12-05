@@ -1,7 +1,8 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { checking, closeOverlay, exec, props, run, setShared, theme } from "herdr";
+import { checking, closeOverlay, exec, panes, props, run, setShared, spaces, theme } from "herdr";
 import { MODES } from "./modes.js";
+import { ActionDialog } from "./dialogs.js";
 
 function candidatesForEvent(e) {
   const out = [];
@@ -25,6 +26,10 @@ export default class TmuxLeader extends View {
   init(initialProps, cx) {
     this.mode = initialProps?.mode ?? props()?.mode ?? "prefix";
     this.terminal = initialProps?.terminal ?? props()?.terminal;
+    this.context = initialProps?.context ?? props()?.context;
+    this.dialogApi = { spaces, panes };
+    this.dialog = ["move-tab", "swap-pane"].includes(this.mode)
+      ? new ActionDialog(this.mode, this.context, this.dialogApi) : null;
     this.filter = "";
     this.filtering = false;
     this.handle = cx.focus_handle();
@@ -40,6 +45,12 @@ export default class TmuxLeader extends View {
   async executeItem(item, cx) {
     const spec = MODES[this.mode];
     const sticky = Boolean(spec?.sticky);
+
+    if (item.kind === "dialog") {
+      this.dialog = new ActionDialog(item.mode, this.context, this.dialogApi);
+      cx.notify();
+      return;
+    }
 
     if (item.kind === "mode") {
       this.mode = item.mode;
@@ -60,6 +71,10 @@ export default class TmuxLeader extends View {
 
     if (!sticky) this.closeSelf();
 
+    if (item.kind === "shortcut") {
+      dispatchBridgeJob({ kind: "shortcut", action: item.action, context: this.context });
+      return;
+    }
     if (item.kind === "copy_mode") {
       dispatchBridgeJob({ kind: "copy_mode", terminal: this.terminal, pageUp: Boolean(item.pageUp) });
       return;
@@ -100,6 +115,16 @@ export default class TmuxLeader extends View {
     if (e.key === "escape") {
       cx.stop_propagation();
       return this.closeSelf();
+    }
+
+    if (this.dialog) {
+      cx.stop_propagation();
+      const key = candidatesForEvent(e).find((value) => /^[0-9]$/.test(value) || ["enter", "backspace", "q"].includes(value)) ?? "";
+      const result = this.dialog.key(key, this.dialogApi);
+      if (result === "cancel") return this.closeSelf();
+      if (result) this.submitDialog(result);
+      cx.notify();
+      return;
     }
 
     if (this.filtering) {
@@ -146,8 +171,37 @@ export default class TmuxLeader extends View {
     }
   }
 
+  submitDialog(job) {
+    dispatchBridgeJob(job);
+    this.closeSelf();
+  }
+
+  renderDialog(t) {
+    return v_flex()
+      .id("tmux-action-dialog")
+      .track_focus(this.handle)
+      .on_key_down((e, cx) => this.onKeyDown(e, cx))
+      .size_full().min_h(0).p(16).gap(10).bg(t.popover).text_size(12)
+      .child(div().text_size(14).font_semibold().text_color(t.foreground).child(this.dialog.title))
+      .child(div().text_color(t.dim).child("Type a number + Enter, or click a row · q/Esc cancel"))
+      .child(div().text_color(t.accent).child(`Number: ${this.dialog.input || "_"}`))
+      .child(div().text_color(t.foreground).child(this.dialog.error))
+      .child(v_flex().flex_1().min_h(0).overflow_y_scrollbar().gap(3).children(
+        this.dialog.items.map((item) => div()
+          .id(`choice-${item.number}`).px(8).py(5).rounded(6).cursor_pointer()
+          .text_color(t.foreground).hover((style) => style.bg(t.hover))
+          .on_click((_event, cx) => {
+            const job = this.dialog.choose(String(item.number), this.dialogApi);
+            if (job) this.submitDialog(job);
+            cx.notify();
+          })
+          .child(item.label)),
+      ));
+  }
+
   render() {
     const t = theme();
+    if (this.dialog) return this.renderDialog(t);
     const spec = MODES[this.mode] ?? MODES.prefix;
     const f = this.filter.toLowerCase();
     const items = spec.items.filter(

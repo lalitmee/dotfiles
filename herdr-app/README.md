@@ -43,6 +43,41 @@ Worktree shortcuts (same mod mount):
 
 Validate mods with `herdr-app check "$HOME/.config/herdr-app/mods/tmux-bridge"`.
 
+### Clipboard, last-tab navigation, and positioning
+
+- `Ctrl+A ]`: paste the **system clipboard** into the original terminal (not a
+  tmux paste buffer).
+- `Ctrl+A y`: copy the line at the terminal program's cursor, then clear the
+  temporary selection. This is not the last output line or a shell-command parser.
+- `Ctrl+A Y`: copy the working directory reported when the leader opened,
+  without shell quoting or a trailing newline.
+- `Ctrl+Shift+A`: select all terminal output, ready for `Ctrl+Shift+C`.
+- `Ctrl+A a`: toggle between the current and previous tab **within this space**.
+  Pane changes do not change the previous tab. Switch tabs once after startup or
+  a bridge reload to establish a pair; tab history is kept in memory only.
+- `Ctrl+A .`: move the original tab to a 1-based position. Type a listed number
+  and Enter, or click a row. Multi-digit positions are supported.
+- `Ctrl+A q`: choose a numbered pane to swap with the original pane. Numbers
+  and pane IDs stay fixed while the picker is open; moved/closed panes are refused.
+- `Ctrl+A {` / `Ctrl+A }`: swap with the previous/next pane in this tab's pane
+  order, wrapping at either end.
+
+Both numeric prompts support Backspace and Escape / `q` to cancel. They never
+send typed numbers to a terminal. `Ctrl+A a` replaces its old generic history-back
+behavior; `Ctrl+A ;` and Alt+, / Alt+. keep the existing pane-focus history.
+Alt+Shift+H/J/K/L directional pane swaps and the `j/J/r` prefix bindings are unchanged.
+
+Clipboard operations capture the source terminal before the leader opens. They
+refuse missing terminals or unsafe focus restoration instead of copying/pasting
+through an unrelated focused terminal. Line copying replaces the native text
+selection; directory copying does not change focus or the terminal's selection.
+
+Regression tests (isolated host adapter; no real clipboard writes):
+
+```bash
+node scripts/test/herdr/shortcuts.mjs
+```
+
 ### Keyboard copy mode
 
 Enter with `Ctrl+A [` or `Ctrl+A Enter`; `Ctrl+A PageUp` enters and moves up
