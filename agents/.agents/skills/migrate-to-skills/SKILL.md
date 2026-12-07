@@ -132,3 +132,13 @@ If you don't have the Task tool available:
 6. [ ] Delete the original file. DO NOT use the terminal to delete these files. Use the delete tool.
 7. [ ] Summarize the results to the user. IMPORTANT: Make sure to let them know if they want to undo the migration, to ask you to.
 8. [ ] If the user asks you to undo the migration, do the opposite of the above steps to restore the original files.
+
+## Prevent duplicate registrations
+
+Before migrating a command, inspect the shared and harness skill roots for an
+existing skill with the same command slug or purpose. If one exists, retain its
+canonical source and use a whole-directory alias where the harness needs one.
+Do not generate a second `source-command-*` wrapper around an existing skill.
+Reconcile any unique command instructions into the canonical skill first;
+preserve original user changes before retiring a redundant wrapper. Do not
+remove maintained repository commands merely to deduplicate runtime skills.
