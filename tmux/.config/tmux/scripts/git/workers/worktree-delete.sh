@@ -6,8 +6,9 @@
 # Handles normal and force deletion of git worktrees
 #
 # Arguments:
-#   $1 - WORKTREE_TO_DELETE: Path to the worktree to delete
-#   $2 - FORCE_FLAG: "--force" for force delete, empty for normal delete
+#   $1 - REPO_ROOT: Path to the owning repository
+#   $2 - WORKTREE_TO_DELETE: Path to the worktree to delete
+#   $3 - FORCE_FLAG: "--force" for force delete, empty for normal delete
 
 # Get script directory and source libraries
 SCRIPT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,12 +18,20 @@ source "$SCRIPT_DIR/lib/common.sh"
 setup_environment
 
 # Parse positional arguments
-WORKTREE_TO_DELETE="$1"
-FORCE_FLAG="$2"
+REPO_ROOT="$1"
+WORKTREE_TO_DELETE="$2"
+FORCE_FLAG="$3"
 
 # Validate arguments
-if [ -z "$WORKTREE_TO_DELETE" ]; then
-    echo "Error: No worktree path provided"
+if [ -z "$REPO_ROOT" ] || [ -z "$WORKTREE_TO_DELETE" ]; then
+    echo "Error: Repository root and worktree path are required"
+    echo "Press Enter to close..."
+    read
+    exit 1
+fi
+
+if ! git -C "$REPO_ROOT" rev-parse --show-toplevel >/dev/null 2>&1; then
+    echo "Error: Repository root is not a valid Git repository: $REPO_ROOT"
     echo "Press Enter to close..."
     read
     exit 1
@@ -39,19 +48,15 @@ if [ "$FORCE_FLAG" = "--force" ]; then
     # Extract worktree name for display
     worktree_display_name=$(basename "$WORKTREE_TO_DELETE")
 
-    # Extract relative path (worktree directory from repo parent)
-    repo_parent=$(dirname "$(git rev-parse --show-toplevel)")
-    relative_path="${WORKTREE_TO_DELETE#$repo_parent/}"
-
     # Display info
     echo "Force deleting worktree: ${worktree_display_name}"
     echo "===================================="
-    echo "Path: ${relative_path}"
+    echo "Path: ${WORKTREE_TO_DELETE}"
     echo ""
 
     # Run force delete with spinner
     if gum spin --spinner dot --title "Force removing files..." --show-output -- \
-        git worktree remove --force "$WORKTREE_TO_DELETE"; then
+        git -C "$REPO_ROOT" worktree remove --force "$WORKTREE_TO_DELETE"; then
         log "Worktree $WORKTREE_TO_DELETE force deleted successfully"
         echo ""
         echo "Worktree force deleted successfully."
@@ -66,19 +71,15 @@ else
     # Extract worktree name for display
     worktree_display_name=$(basename "$WORKTREE_TO_DELETE")
 
-    # Extract relative path (worktree directory from repo parent)
-    repo_parent=$(dirname "$(git rev-parse --show-toplevel)")
-    relative_path="${WORKTREE_TO_DELETE#$repo_parent/}"
-
     # Display info
     echo "Deleting worktree: ${worktree_display_name}"
     echo "===================================="
-    echo "Path: ${relative_path}"
+    echo "Path: ${WORKTREE_TO_DELETE}"
     echo ""
 
     # Run delete with spinner
     if gum spin --spinner dot --title "Removing files..." --show-output -- \
-        git worktree remove "$WORKTREE_TO_DELETE"; then
+        git -C "$REPO_ROOT" worktree remove "$WORKTREE_TO_DELETE"; then
         log "Worktree $WORKTREE_TO_DELETE deleted successfully"
         echo ""
         echo "Worktree deleted successfully."

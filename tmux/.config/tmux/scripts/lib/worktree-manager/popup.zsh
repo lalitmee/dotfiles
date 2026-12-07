@@ -163,16 +163,18 @@ worktree_notice() {
 worktree_confirm() {
     emulate -L zsh
     local message="$1" affirmative="${2:-Yes}" negative="Cancel" color="$WM_HIGHLIGHT" rc=0
-    local frame_width="${COLUMNS:-80}" frame_height=$((${LINES:-24} - 1))
-    (( frame_width > 0 )) || frame_width=80
-    (( frame_height > 4 )) || frame_height=5
+    local geometry frame_width
 
     if _worktree_popup_gum; then
-        # Use gum style for the centered message box, then gum confirm for input
+        # Keep the message compact; gum confirm adds its own interactive UI
+        # around this text, so sizing it to the terminal height makes it overflow.
+        geometry="$(worktree_manager_terminal_geometry)"
+        frame_width=$(( ${geometry%% *} - 4 ))
+        (( frame_width < 20 )) && frame_width=20
         local styled_message
         styled_message=$(gum style --border rounded --border-foreground "$color" \
             --foreground "$color" --padding '1 2' --width "$frame_width" \
-            --height "$frame_height" --align center "$message")
+            "$message")
         gum confirm \
             --prompt.foreground="$WM_HIGHLIGHT" \
             --selected.foreground="#FFFFFF" --selected.background="$WM_SELECT_BG" \

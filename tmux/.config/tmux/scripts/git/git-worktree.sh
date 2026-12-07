@@ -254,7 +254,7 @@ delete_worktree()
 
         # CLEAN CALL - NO COMPLEX ESCAPING!
         open_mux_window "$WINDOW_NAME" "" \
-            "$SCRIPT_DIR/workers/worktree-delete.sh '$WORKTREE_TO_DELETE' '$FORCE_FLAG'"
+            "$SCRIPT_DIR/workers/worktree-delete.sh '$REPO_ROOT' '$WORKTREE_TO_DELETE' '$FORCE_FLAG'"
     else
         log "Worktree deletion cancelled"
     fi
