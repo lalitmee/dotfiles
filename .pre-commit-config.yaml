@@ -32,3 +32,9 @@ repos:
         stages: [prepare-commit-msg]
         pass_filenames: false
         always_run: true
+    -   id: check-secret-bookmarks
+        name: Ensure open-bookmarks.json is ansible-vault encrypted
+        entry: scripts/hooks/check-secret-bookmarks.zsh
+        language: system
+        files: (^|/)open-bookmarks\.json$
+        stages: [pre-commit]

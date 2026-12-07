@@ -96,3 +96,7 @@ agents/.agents/skills/tracker-manager/
 
 # Personal global Jenkins catalog skill; keep it out of dotfiles
 agents/.agents/skills/jenkins-catalog/
+
+# Decrypted secret bookmarks temporary/runtime files - never commit
+*.bookmarks.dec.json
+open-bookmarks.dec.json
