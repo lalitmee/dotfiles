@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"exec" "python3" "$0" "$@"
 """Omarchy theme-set hook: generate OpenChamber theme JSONs from colors.toml."""
 
 import json

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"exec" "python3" "$0" "$@"
 """Omarchy theme-set hook: generate Vivaldi Custom CSS and native .zip theme from colors.toml."""
 
 import json

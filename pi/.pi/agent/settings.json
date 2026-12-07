@@ -1,4 +1,6 @@
 {
+  "collapseChangelog": true,
+  "quietStartup": true,
   "theme": "omarchy-system",
   "skills": [
     "~/.agents/skills"
@@ -14,7 +16,6 @@
   ],
   "enableSkillCommands": true,
   "tuiMode": "fullscreen",
-  "quietStartup": "header",
   "autocompleteMaxVisible": 8,
   "terminal": {
     "trueColor": true,

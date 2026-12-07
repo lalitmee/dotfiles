@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"exec" "python3" "$0" "$@"
 """Omarchy theme-set hook: generate OpenCode Desktop theme JSON from colors.toml."""
 
 import json

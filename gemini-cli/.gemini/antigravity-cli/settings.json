@@ -1,4 +1,5 @@
 {
+  "altScreenMode": "always",
   "agentMode": "accept-edits",
   "allowNonWorkspaceAccess": true,
   "model": "Orchestrator (Neon)",
