@@ -99,6 +99,224 @@
     {
       "title": "Superpowers Skills (Github)",
       "url": "https://github.com/obra/superpowers"
+    },
+    {
+      "title": "Work: GitHub Pulls",
+      "url": "https://github.com/pulls"
+    },
+    {
+      "title": "Work: MUI",
+      "url": "https://mui.com/"
+    },
+    {
+      "title": "Work: MUI Icons",
+      "url": "https://mui.com/components/material-icons/#material-icons"
+    },
+    {
+      "title": "Work: MUI v4",
+      "url": "https://v4.mui.com/"
+    },
+    {
+      "title": "Work: Bootstrap",
+      "url": "https://getbootstrap.com"
+    },
+    {
+      "title": "Dotfiles: ThePrimeagen",
+      "url": "https://github.com/ThePrimeagen/.dotfiles"
+    },
+    {
+      "title": "Dotfiles: akinsho",
+      "url": "https://github.com/akinsho/dotfiles"
+    },
+    {
+      "title": "Dotfiles: tjdevries",
+      "url": "https://github.com/tjdevries/config_manager"
+    },
+    {
+      "title": "Dotfiles: whatsthatsmell",
+      "url": "https://github.com/whatsthatsmell/dots"
+    },
+    {
+      "title": "Dotfiles: lalitmee",
+      "url": "https://github.com/lalitmee/dotfiles"
+    },
+    {
+      "title": "Search Go packages (pkg.go.dev)",
+      "url": "https://pkg.go.dev/search?q={input}",
+      "prompt": "Go package name or keywords"
+    },
+    {
+      "title": "Search GitHub issues",
+      "url": "https://github.com/search?q={input}&type=issues",
+      "prompt": "Issue keywords"
+    },
+    {
+      "title": "Search GitHub pull requests",
+      "url": "https://github.com/search?q={input}&type=pullrequests",
+      "prompt": "Pull request keywords"
+    },
+    {
+      "title": "GitHub: spec-kit",
+      "url": "https://github.com/github/spec-kit"
+    },
+    {
+      "title": "Neovim: awesome-neovim",
+      "url": "https://github.com/rockerBOO/awesome-neovim"
+    },
+    {
+      "title": "Neovim: browse.nvim",
+      "url": "https://github.com/lalitmee/browse.nvim"
+    },
+    {
+      "title": "Neovim: cobalt2.nvim",
+      "url": "https://github.com/lalitmee/cobalt2.nvim"
+    },
+    {
+      "title": "Neovim: fzf-lua",
+      "url": "https://github.com/ibhagwan/fzf-lua"
+    },
+    {
+      "title": "Neovim: lualine.nvim",
+      "url": "https://github.com/nvim-lualine/lualine.nvim"
+    },
+    {
+      "title": "Neovim: GitHub",
+      "url": "https://github.com/neovim/neovim"
+    },
+    {
+      "title": "Neovim: nvim-treesitter",
+      "url": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    {
+      "title": "Neovim: telescope.nvim",
+      "url": "https://github.com/nvim-telescope/telescope.nvim"
+    },
+    {
+      "title": "AI: gemini-cli",
+      "url": "https://github.com/google-gemini/gemini-cli"
+    },
+    {
+      "title": "AI: ChatGPT (chat.com)",
+      "url": "https://chat.com"
+    },
+    {
+      "title": "AI: ChatGPT (chat.openai.com)",
+      "url": "https://chat.openai.com/"
+    },
+    {
+      "title": "AI: Claude",
+      "url": "https://claude.ai/"
+    },
+    {
+      "title": "AI: Gemini",
+      "url": "https://gemini.google.com/"
+    },
+    {
+      "title": "AI: Perplexity",
+      "url": "https://www.perplexity.ai/"
+    },
+    {
+      "title": "AI: OpenCode",
+      "url": "https://opencode.com/"
+    },
+    {
+      "title": "AI: Antigravity Awesome Skills",
+      "url": "https://sickn33.github.io/antigravity-awesome-skills"
+    },
+    {
+      "title": "AI: MCP Servers",
+      "url": "https://mcpservers.org"
+    },
+    {
+      "title": "Docs: DevDocs",
+      "url": "https://devdocs.io/search?q={input}",
+      "prompt": "DevDocs search query"
+    },
+    {
+      "title": "Docs: Learn X in Y minutes",
+      "url": "https://learnxinyminutes.com/docs/{input}",
+      "prompt": "Language or topic slug"
+    },
+    {
+      "title": "Docs: MDN",
+      "url": "https://developer.mozilla.org/search?q={input}",
+      "prompt": "MDN search query"
+    },
+    {
+      "title": "Docs: i3wm",
+      "url": "https://i3wm.org/docs/"
+    },
+    {
+      "title": "Docs: Rust Cargo",
+      "url": "https://doc.rust-lang.org/cargo/index.html?search={input}",
+      "prompt": "Cargo search query"
+    },
+    {
+      "title": "Docs: Rust core",
+      "url": "https://doc.rust-lang.org/core/?search={input}",
+      "prompt": "Rust core search query"
+    },
+    {
+      "title": "Docs: Rust std",
+      "url": "https://doc.rust-lang.org/std/?search={input}",
+      "prompt": "Rust std search query"
+    },
+    {
+      "title": "Misc: i3wm discussions",
+      "url": "https://github.com/i3/i3/discussions"
+    },
+    {
+      "title": "Misc: dNotes",
+      "url": "https://github.com/lalitmee/dNotes"
+    },
+    {
+      "title": "Search Amazon India",
+      "url": "https://www.amazon.in/s?k={input}",
+      "prompt": "Product keywords"
+    },
+    {
+      "title": "Search Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Special:Search?search={input}",
+      "prompt": "Wikipedia search query"
+    },
+    {
+      "title": "Search Stack Overflow",
+      "url": "https://stackoverflow.com/search?q={input}",
+      "prompt": "Stack Overflow search query"
+    },
+    {
+      "title": "Reddit: Search",
+      "url": "https://www.reddit.com/search?q={input}",
+      "prompt": "Reddit search query"
+    },
+    {
+      "title": "Reddit: Subreddit Search",
+      "url": "https://www.reddit.com/search?q={input}&type=sr",
+      "prompt": "Subreddit name or keywords"
+    },
+    {
+      "title": "Reddit: r/neovim",
+      "url": "https://www.reddit.com/r/neovim"
+    },
+    {
+      "title": "Reddit: r/workspaces",
+      "url": "https://www.reddit.com/r/workspaces"
+    },
+    {
+      "title": "Reddit: r/vimporn",
+      "url": "https://www.reddit.com/r/vimporn"
+    },
+    {
+      "title": "Reddit: r/GeminiCLI",
+      "url": "https://www.reddit.com/r/GeminiCLI"
+    },
+    {
+      "title": "Reddit: r/ClaudeAI",
+      "url": "https://www.reddit.com/r/ClaudeAI/"
+    },
+    {
+      "title": "Reddit: r/GeminiAI",
+      "url": "https://www.reddit.com/r/GeminiAI"
     }
   ]
 }
