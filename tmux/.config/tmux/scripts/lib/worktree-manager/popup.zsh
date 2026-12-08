@@ -28,6 +28,13 @@ worktree_manager_terminal_geometry() {
         geom=$(tmux display-message -p '#{pane_width} #{pane_height}' 2>/dev/null)
         cols="${geom%% *}"
         lines="${geom##* }"
+    else
+        # Rex can launch shells with stale COLUMNS/LINES; ask the active PTY.
+        geom=$(stty size </dev/tty 2>/dev/null)
+        if [[ "$geom" == *' '* ]]; then
+            lines="${geom%% *}"
+            cols="${geom##* }"
+        fi
     fi
     (( cols > 0 )) || cols=$(tput cols 2>/dev/null) || cols=${COLUMNS:-80}
     (( lines > 0 )) || lines=$(tput lines 2>/dev/null) || lines=${LINES:-24}
@@ -131,25 +138,18 @@ worktree_manager_run_scan_spinner() {
 # tmux fall back to the same text-and-key interaction in the current pane.
 worktree_notice() {
     emulate -L zsh
-    local level="$1" message="$2" color="$WM_ACCENT"
-    local frame_width="${COLUMNS:-80}" frame_height=$((${LINES:-24} - 1)) text_height top_padding vertical_padding i
-    local -a message_lines
-    message_lines=("${(@f)message}")
-    text_height=${#message_lines}
-    (( frame_width > 0 )) || frame_width=80
-    (( frame_height > 4 )) || frame_height=5
-    top_padding=$(((frame_height - 4 - text_height) / 2))
-    (( top_padding > 0 )) || top_padding=0
-    for (( i=0; i<top_padding; i++ )); do vertical_padding+=$'\n'; done
+    local level="$1" message="$2" color="$WM_ACCENT" geometry frame_width
     case "$level" in
         error) color="$WM_ERROR" ;;
         warning) color="$WM_HIGHLIGHT" ;;
         success) color="$WM_SUCCESS" ;;
     esac
     if _worktree_popup_gum; then
+        geometry="$(worktree_manager_terminal_geometry)"
+        frame_width=$(( ${geometry%% *} - 4 ))
+        (( frame_width < 20 )) && frame_width=20
         gum style --border rounded --border-foreground "$color" \
-            --foreground "$color" --padding '1 2' --width "$frame_width" \
-            --height "$frame_height" --align center "${vertical_padding}${message}"
+            --foreground "$color" --padding '1 2' --width "$frame_width" "$message"
     else
         print -r -- "${level:u}: $message"
     fi
@@ -162,8 +162,8 @@ worktree_notice() {
 # Returns 0 on yes, 1 on no/cancel.
 worktree_confirm() {
     emulate -L zsh
-    local message="$1" affirmative="${2:-Yes}" negative="Cancel" color="$WM_HIGHLIGHT" rc=0
-    local geometry frame_width
+    local message="$1" affirmative="${2:-Yes}" negative="Cancel" rc=0
+    local geometry frame_width line label value colored_message
 
     if _worktree_popup_gum; then
         # Keep the message compact; gum confirm adds its own interactive UI
@@ -171,10 +171,21 @@ worktree_confirm() {
         geometry="$(worktree_manager_terminal_geometry)"
         frame_width=$(( ${geometry%% *} - 4 ))
         (( frame_width < 20 )) && frame_width=20
+        while IFS= read -r line; do
+            if [[ "$line" == *:* ]]; then
+                label="${line%%:*}:"
+                value="${line#*:}"
+                colored_message+="$(gum style --foreground "$WM_ACCENT" --bold "$label")"
+                colored_message+="$(gum style --foreground "$WM_HIGHLIGHT" "$value")"
+            else
+                colored_message+="$(gum style --foreground "$WM_HIGHLIGHT" "$line")"
+            fi
+            colored_message+=$'\n'
+        done <<< "$message"
+        colored_message="${colored_message%$'\n'}"
         local styled_message
-        styled_message=$(gum style --border rounded --border-foreground "$color" \
-            --foreground "$color" --padding '1 2' --width "$frame_width" \
-            "$message")
+        styled_message=$(gum style --border rounded --border-foreground "$WM_BORDER" \
+            --padding '1 2' --width "$frame_width" "$colored_message")
         gum confirm \
             --prompt.foreground="$WM_HIGHLIGHT" \
             --selected.foreground="#FFFFFF" --selected.background="$WM_SELECT_BG" \

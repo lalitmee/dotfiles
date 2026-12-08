@@ -41,6 +41,18 @@ log "Starting worktree deletion process"
 log "Worktree: $WORKTREE_TO_DELETE"
 log "Force flag: $FORCE_FLAG"
 
+worktree_changes=$(git -C "$WORKTREE_TO_DELETE" status --porcelain 2>/dev/null)
+if [ $? -eq 0 ]; then
+    if [ -n "$worktree_changes" ]; then
+        worktree_status="dirty"
+    else
+        worktree_status="clean"
+    fi
+else
+    worktree_status="unknown"
+fi
+unset worktree_changes
+
 # Handle force deletion
 if [ "$FORCE_FLAG" = "--force" ]; then
     log "Force deleting worktree $WORKTREE_TO_DELETE"
@@ -52,6 +64,7 @@ if [ "$FORCE_FLAG" = "--force" ]; then
     echo "Force deleting worktree: ${worktree_display_name}"
     echo "===================================="
     echo "Path: ${WORKTREE_TO_DELETE}"
+    echo "Status: ${worktree_status}"
     echo ""
 
     # Run force delete with spinner
@@ -75,6 +88,7 @@ else
     echo "Deleting worktree: ${worktree_display_name}"
     echo "===================================="
     echo "Path: ${WORKTREE_TO_DELETE}"
+    echo "Status: ${worktree_status}"
     echo ""
 
     # Run delete with spinner

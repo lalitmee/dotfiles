@@ -229,7 +229,7 @@ Status: $wm_action_status" force || return 1
                 }
         elif [[ -n "${REX_BLOCK:-}" ]]; then
             rex window new "delete:${selected:t}" -c "$repo" -- \
-                zsh "$WM_SELF" __remove "$repo" "$selected" "$force" "" || {
+                zsh "$WM_SELF" __remove "$repo" "$selected" "$force" "" >/dev/null || {
                     feedback='Could not open worktree deletion window.'
                     return 1
                 }
