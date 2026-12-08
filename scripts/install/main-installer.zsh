@@ -333,7 +333,7 @@ main() {
         gum_style "🎉 Installation completed!"
         gum_style "📝 Next steps:"
         echo "  1. Log out and log back in to apply changes"
-        echo "  2. Run your dotfiles stow script: ./install"
+        echo "  2. Run your dotfiles stow script: ./scripts/stow/link_packages.sh"
         echo "  3. Set up your git configuration from dotfiles"
         echo "  4. Enjoy your new development environment!"
     fi

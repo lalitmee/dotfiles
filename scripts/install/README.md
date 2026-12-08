@@ -119,7 +119,7 @@ After installation completes:
 1. **Log out and log back in** to apply all changes
 2. **Run your dotfiles stow script**:
    ```bash
-   ./install
+   ./scripts/stow/link_packages.sh
    ```
 3. **Configure your themes**:
    ```bash
@@ -166,7 +166,7 @@ nvim --headless -c 'Lazy sync' -c 'qa'
 # Remove i3 configuration
 rm -rf ~/.config/i3
 # Re-run stow
-./install
+./scripts/stow/link_packages.sh
 ```
 
 **Reinstall specific component:**

@@ -2,15 +2,19 @@
 
 ## Project Structure & Module Organization
 This repository is a personal dotfiles tree. Main areas:
-- `scripts/` for installer, backup, and validation helpers
+- `scripts/` for installer, backup, and validation helpers; `scripts/stow/` for package linking and unlinking
 - `bin/.config/bin/` for user-facing shell commands
 - `tmux/`, `zsh/`, `nvim/`, `git/`, `kitty/`, `alacritty/`, `sxhkd/`, `i3/` for app configs
 - `opencode/.config/opencode/command/` and `.agents/skills/` for assistant workflows
+- `docs/superpowers/plans/` for implementation plans; `docs/superpowers/specs/` for designs, specifications, and companion references
+- `docs/research/` for research notes; `docs/sessions/<tool>/` for exported sessions and their `artifacts/`
+- Keep topic-specific notes and generated artifacts out of the repository root and deployable Stow packages; use the documentation directories above instead of creating alternate `plans/` or `specs/` trees
 
 ## Build, Test, and Development Commands
 - `./install.sh` bootstraps the machine and runs the interactive installer; do not run it without explicit user confirmation
 - `./scripts/install/main-installer.zsh` runs the interactive installer
-- `./clean-env` removes stowed symlinks
+- `./scripts/stow/link_packages.sh` links the selected Stow packages (unlinking existing links first)
+- `./scripts/stow/unlink_packages.sh` removes stowed symlinks for the selected packages
 - Docker install check: run `./scripts/test/install/docker.sh setup`, then `./scripts/test/install/docker.sh full` (or `phase <0-8>`), then `./scripts/test/install/docker.sh validate`
 - `pre-commit run --all-files` runs repo hooks, including gitleaks
 

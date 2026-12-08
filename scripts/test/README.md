@@ -170,6 +170,16 @@ To enter the container for manual checks, run `./scripts/test/install/docker.sh 
 
 Troubleshooting: check the Docker service if the container will not start; use `cleanup` then `setup` to recreate it. If installation fails, enter the container, inspect `docker logs dotfiles-test`, or use `reset` before retrying.
 
+### Standalone installer image
+
+The separate Ubuntu 22.04 image is defined in `scripts/test/install/Dockerfile`; it runs installation phases and verification during the build. Keep the repository root as its build context:
+
+```bash
+docker build -f scripts/test/install/Dockerfile -t dotfiles-install-test .
+```
+
+This is separate from the Ubuntu 24.04 container harness above. Building it downloads packages and runs installer checks inside the image; it is not a lightweight syntax check.
+
 ## Support utility
 
 `scripts/test/support/home-env.sh` logs `$HOME` and tilde expansion to `~/dotfiles/scripts/logs/test.log`. It is a probe, not a focused test; running it writes into the current user's home directory.

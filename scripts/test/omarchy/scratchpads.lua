@@ -24,6 +24,9 @@ for _, name in ipairs({ "gemini", "chatgpt", "youtube", "spotify", "discord", "w
     local before = #launches
     local action = toggle_app_scratchpad(name)
     assert(#launches == before + 1, name .. " must launch on first summon")
+    if name == "files" then
+        assert(launches[#launches][1] == "folio", "Files must launch Folio, not removed Nautilus")
+    end
     hl.dispatch(action)
     assert(launches[#launches][2].workspace == "special:app-" .. name .. " silent")
     local count = #launches
@@ -44,7 +47,7 @@ for _, app in ipairs({
     { name = "discord", key = "I", class = "brave-discord.com__channels_@me-Default" },
     { name = "whatsapp", key = "A", class = "brave-web.whatsapp.com__-Default" },
     { name = "zapfast", key = "P", class = "zapfast" },
-    { name = "files", key = "F", class = "org.gnome.Nautilus" },
+    { name = "files", key = "F", class = "folio" },
     { name = "bitwarden", key = "B", class = "Bitwarden" },
 }) do
     local window = { class = app.class }

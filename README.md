@@ -12,6 +12,16 @@ cd ~/dotfiles
 
 All of my dotfiles are here. 👍
 
+## Repository layout
+
+- App directories such as `nvim/`, `tmux/`, and `zsh/` are deployable GNU Stow packages.
+- [Implementation plans](docs/superpowers/plans/) and [designs, specifications, and companion references](docs/superpowers/specs/) share one canonical location under `docs/superpowers/`.
+- [Research notes](docs/research/) and [exported sessions](docs/sessions/) belong under `docs/`, not in the root or deployable packages. Keep session artifacts alongside their transcript in an `artifacts/` directory.
+- [Installer](scripts/install/README.md), [backup](scripts/backup/), and [test helpers](scripts/test/README.md) live under `scripts/`.
+- Stow helpers are `./scripts/stow/link_packages.sh` (link selected packages, unlinking existing links first) and `./scripts/stow/unlink_packages.sh` (unlink selected packages). They use `DOTFILES` and comma-separated `STOW_FOLDERS`; the link helper defaults to `~/dotfiles` and its built-in package list, while the unlink helper requires both variables to be set. Both commands change home-directory symlinks; run them only when intended.
+
+Keep the root for repository-wide documentation, shared tool configuration, and the `install.sh` bootstrap entry point.
+
 ## Configurations
 
 This dotfiles repository includes configuration for:

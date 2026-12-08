@@ -2,7 +2,7 @@
 
 > **Scope:** Port the full keybinding grammar and workflow of [tmux.conf](file:///home/lalitmee/dotfiles/tmux/.config/tmux/tmux.conf) and [tmux.conf.local](file:///home/lalitmee/dotfiles/tmux/.config/tmux/tmux.conf.local) into both **`rex-rune` (`0.11.0` + Rex server)** and **`herdr-app` (`0.1.18`)**, track all portable configurations in GNU Stow packages, and reconcile all `next` / `prev` bindings across all three multiplexers.
 >
-> **Companion Reference:** [Unified Keybindings Matrix](file:///home/lalitmee/dotfiles/plans/2026-11-25-unified-keybindings-matrix.md)
+> **Companion Reference:** [Unified Keybindings Matrix](../specs/2026-11-25-unified-keybindings-matrix.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # Unified Keybindings Matrix: `tmux` ↔ `rex-rune` ↔ `herdr-app`
 
-> **Companion Plan:** [Unified Multiplexer Keybindings & Dotfiles Integration Plan](file:///home/lalitmee/dotfiles/plans/2026-11-25-unified-multiplexer-keybindings-plan.md)
+> **Companion Plan:** [Unified Multiplexer Keybindings & Dotfiles Integration Plan](../plans/2026-11-25-unified-multiplexer-keybindings-plan.md)
 >
 > **Legend (Parity Status):**
 > - `Native` — Supported directly via built-in action / `rex.bind` / `keys.json`
