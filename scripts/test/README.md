@@ -42,6 +42,7 @@ Run focused tests from the repository root. These are standalone scripts; there 
   and visible failures without contacting a real Rex server:
   `python3 scripts/test/rex/session-connect.py`.
 - Native selectors: shared session/zoxide parsing, deduplication and item cap,
+  folder-name titles, home-relative subtitles with unchanged absolute targets,
   local selection queues, project discovery (including worktrees), typed directory
   input, cross-session tab IDs, native tab naming, cancellation, failure handling,
   and shortcut assignments with a mocked Rex API:

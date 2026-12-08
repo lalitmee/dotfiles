@@ -48,8 +48,35 @@ end
 local items, targets = picker.items(listing .. listing .. "malformed\n")
 assert(#items == 2, "deduplicate by kind and target")
 assert(items[1].title == "project" and items[1].icon == "terminal")
-assert(items[2].title == "~/project with spaces" and items[2].icon == "folder")
+assert(items[2].title == "project with spaces" and items[2].icon == "folder")
 assert(targets[items[2].id].target == "/home/test/project with spaces")
+assert(items[1].subtitle == "Existing Rex session")
+
+local home = os.getenv("HOME") or ""
+local path_rows = {
+    { "/tmp/team/app/", "app", "/tmp/team/app/" },
+    { "/", "/", "/" },
+    { "/tmp/other/app", "app", "/tmp/other/app" },
+}
+if home ~= "" then
+    path_rows[#path_rows + 1] = { home .. "/Projects/my app", "my app", "~/Projects/my app" }
+    path_rows[#path_rows + 1] = { home, home:match("([^/]+)$") or "/", "~" }
+    path_rows[#path_rows + 1] = { home .. "-other/app", "app", home .. "-other/app" }
+end
+local rows = { "🪟 /named/session\tsession:path-label" }
+for _, row in ipairs(path_rows) do
+    rows[#rows + 1] = "🔎 " .. row[1] .. "\t" .. row[1]
+end
+local path_items, path_targets = picker.items(table.concat(rows, "\n"))
+assert(path_items[1].title == "/named/session", "preserve explicit session labels")
+for index, row in ipairs(path_rows) do
+    local item = path_items[index + 1]
+    assert(item.title == row[2] and item.subtitle == row[3], "compact path labels: " .. row[1])
+    assert(item.id == "directory|" .. row[1])
+    assert(path_targets[item.id].target == row[1], "preserve absolute selection targets")
+end
+assert(path_items[2].id ~= path_items[4].id, "same folder names retain unique targets")
+print("PASS: folder titles, home-relative subtitles, root, trailing slashes and unchanged targets")
 local many = {}
 for i = 1, 2001 do
     many[i] = "📁 folder\t/tmp/folder-" .. i
@@ -95,7 +122,6 @@ end
 print("PASS: list, directory, creation and unknown-selection errors fail closed")
 
 -- Additional native actions use their own fixture API, never a live server.
-local home = os.getenv("HOME") or ""
 local project_output, typed_name, exec_calls, views, skip_view, directory_missing
 local function reset_actions()
     reset()
@@ -144,6 +170,8 @@ reset_actions()
 selected = "directory|" .. home .. "/Projects/tree"
 picker.projects()
 assert(prompt.allow_other and #prompt.items == 2)
+assert(prompt.items[2].title == "tree")
+assert(prompt.items[2].subtitle == (home ~= "" and "~/Projects/tree" or "/Projects/tree"))
 assert(#calls == 1 and calls[1].args.label == "tree")
 assert(#queued == 1 and queued[1].args.session_id == "session:created")
 assert(exec_calls[2][1] == "fd")

@@ -19,10 +19,21 @@ function M.items(output)
                 if not seen[id] and #items < 2000 then
                     seen[id] = true
                     targets[id] = { kind = kind, target = target }
+                    local title = display:gsub("^%S+%s+", "")
+                    local subtitle = "Existing Rex session"
+                    if kind == "directory" then
+                        title = target:gsub("/+$", ""):match("([^/]+)$") or "/"
+                        subtitle = target
+                        if HOME ~= "" and target == HOME then
+                            subtitle = "~"
+                        elseif HOME ~= "" and target:sub(1, #HOME + 1) == HOME .. "/" then
+                            subtitle = "~" .. target:sub(#HOME + 1)
+                        end
+                    end
                     items[#items + 1] = {
                         id = id,
-                        title = display:gsub("^%S+%s+", ""),
-                        subtitle = kind == "session" and "Existing Rex session" or target,
+                        title = title,
+                        subtitle = subtitle,
                         icon = kind == "session" and "terminal" or "folder",
                         detail = kind == "session" and "Switch" or "Create session",
                     }
