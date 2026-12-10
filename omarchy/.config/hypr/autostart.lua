@@ -14,7 +14,6 @@ end
 -- Middle monitor: DP-2
 o.window("^co\\.hyprlab\\.Hylki$", { workspace = "21 silent" })
 o.window("^brave-browser$", { workspace = "22 silent" })
-o.window("^(t3code|com\\.t3tools\\.T3Code)$", { workspace = "24 silent" })
 
 -- Laptop monitor: eDP-1
 o.window("^slack$", { workspace = "1 silent" })
@@ -23,8 +22,6 @@ o.window("^vivaldi-stable$", { workspace = "2 silent" })
 -- Portrait monitor: DP-1
 o.window("^dev\\.shuv\\.rex-rune$", { workspace = "13 silent" })
 o.window("^herdr-app$", { workspace = "12 silent" })
-o.window("^[Aa]ntigravity$", { workspace = "14 silent" })
-o.window("^chatgpt$", { workspace = "15 silent" })
 
 -- Auto-start hyprsunset for automated night light scheduling
 o.launch_on_start("hyprsunset")
