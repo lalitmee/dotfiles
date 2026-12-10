@@ -6,7 +6,10 @@ import subprocess
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[4] / "tmux/.config/tmux/scripts/popup/ai/chat-sessions.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[4]
+    / "tmux/.config/tmux/scripts/popup/ai/chat-sessions.py"
+)
 
 
 class SessionsTest(unittest.TestCase):
@@ -20,20 +23,46 @@ class SessionsTest(unittest.TestCase):
 
     def run_adapter(self, *args):
         return subprocess.run(
-            ["python3", str(SCRIPT), *args], env=self.env,
-            text=True, capture_output=True,
+            ["python3", str(SCRIPT), *args],
+            env=self.env,
+            text=True,
+            capture_output=True,
         )
 
     def test_pi_selects_specific_session_and_first_user_prompt(self):
-        directory = self.home / ".pi/agent/sessions" / ("--" + str(self.project).lstrip("/").replace("/", "-") + "--")
+        directory = (
+            self.home
+            / ".pi/agent/sessions"
+            / ("--" + str(self.project).lstrip("/").replace("/", "-") + "--")
+        )
         directory.mkdir(parents=True)
         for session, prompt in [("one", "first request"), ("two", "other request")]:
             entries = [
-                {"type": "session", "version": 3, "id": session, "cwd": str(self.project)},
-                {"type": "message", "id": "1", "parentId": None, "message": {"role": "assistant", "content": "ignore"}},
-                {"type": "message", "id": "2", "parentId": "1", "message": {"role": "user", "content": [{"type": "text", "text": prompt}]}},
+                {
+                    "type": "session",
+                    "version": 3,
+                    "id": session,
+                    "cwd": str(self.project),
+                },
+                {
+                    "type": "message",
+                    "id": "1",
+                    "parentId": None,
+                    "message": {"role": "assistant", "content": "ignore"},
+                },
+                {
+                    "type": "message",
+                    "id": "2",
+                    "parentId": "1",
+                    "message": {
+                        "role": "user",
+                        "content": [{"type": "text", "text": prompt}],
+                    },
+                },
             ]
-            (directory / f"2026_{session}.jsonl").write_text("".join(json.dumps(e) + "\n" for e in entries))
+            (directory / f"2026_{session}.jsonl").write_text(
+                "".join(json.dumps(e) + "\n" for e in entries)
+            )
         listed = self.run_adapter("list", "pi", str(self.project))
         self.assertEqual(listed.returncode, 0, listed.stderr)
         self.assertEqual({x["id"] for x in json.loads(listed.stdout)}, {"one", "two"})
@@ -59,12 +88,18 @@ class SessionsTest(unittest.TestCase):
             "{'role':'assistant','parts':[{'type':'text','text':'ignore'}]}]}))\n"
         )
         cli.chmod(0o755)
-        self.env.update({"PATH": f"{fake_bin}:{os.environ['PATH']}", "CALL_LOG": str(log)})
+        self.env.update(
+            {"PATH": f"{fake_bin}:{os.environ['PATH']}", "CALL_LOG": str(log)}
+        )
         listed = self.run_adapter("list", "opencode", str(self.project))
         self.assertEqual(listed.returncode, 0, listed.stderr)
-        self.assertEqual(json.loads(listed.stdout), [
-            {"id": "s1", "title": "first"}, {"id": "s2", "title": "second"},
-        ])
+        self.assertEqual(
+            json.loads(listed.stdout),
+            [
+                {"id": "s1", "title": "first"},
+                {"id": "s2", "title": "second"},
+            ],
+        )
         result = self.run_adapter("prompt", "opencode", str(self.project), "s1")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout), "first prompt")
@@ -100,18 +135,29 @@ class SessionsTest(unittest.TestCase):
             " print(json.dumps({'jsonrpc':'2.0','id':i,'result':r}), flush=True)\n"
         )
         cli.chmod(0o755)
-        self.env.update({"PATH": f"{fake_bin}:{os.environ['PATH']}", "CODEX_LOG": str(log)})
+        self.env.update(
+            {"PATH": f"{fake_bin}:{os.environ['PATH']}", "CODEX_LOG": str(log)}
+        )
         listed = self.run_adapter("list", "codex", str(self.project))
         self.assertEqual(listed.returncode, 0, listed.stderr)
-        self.assertEqual(json.loads(listed.stdout), [{"id": "thread-1", "title": "first prompt"}])
+        self.assertEqual(
+            json.loads(listed.stdout), [{"id": "thread-1", "title": "first prompt"}]
+        )
         prompt = self.run_adapter("prompt", "codex", str(self.project), "thread-1")
         self.assertEqual(prompt.returncode, 0, prompt.stderr)
         self.assertEqual(json.loads(prompt.stdout), "first prompt")
         calls = [json.loads(line) for line in log.read_text().splitlines()]
-        self.assertEqual([c["method"] for c in calls if "method" in c], [
-            "initialize", "initialized", "thread/list",
-            "initialize", "initialized", "thread/read",
-        ])
+        self.assertEqual(
+            [c["method"] for c in calls if "method" in c],
+            [
+                "initialize",
+                "initialized",
+                "thread/list",
+                "initialize",
+                "initialized",
+                "thread/read",
+            ],
+        )
 
     def test_unknown_session_fails_without_disclosing_content(self):
         result = self.run_adapter("prompt", "pi", str(self.project), "unknown")
@@ -119,14 +165,30 @@ class SessionsTest(unittest.TestCase):
         self.assertEqual(result.stdout, "")
 
     def test_pi_malformed_and_missing_prompt_fail_without_content(self):
-        directory = self.home / ".pi/agent/sessions" / ("--" + str(self.project).lstrip("/").replace("/", "-") + "--")
+        directory = (
+            self.home
+            / ".pi/agent/sessions"
+            / ("--" + str(self.project).lstrip("/").replace("/", "-") + "--")
+        )
         directory.mkdir(parents=True)
         bad = directory / "bad.jsonl"
-        bad.write_text('{"type":"session","id":"bad","cwd":"' + str(self.project) + '"}\nnot json\n')
+        bad.write_text(
+            '{"type":"session","id":"bad","cwd":"'
+            + str(self.project)
+            + '"}\nnot json\n'
+        )
         missing = directory / "missing.jsonl"
         missing.write_text(
-            json.dumps({"type": "session", "id": "missing", "cwd": str(self.project)}) + "\n"
-            + json.dumps({"type": "message", "id": "1", "message": {"role": "user", "content": " "}}) + "\n"
+            json.dumps({"type": "session", "id": "missing", "cwd": str(self.project)})
+            + "\n"
+            + json.dumps(
+                {
+                    "type": "message",
+                    "id": "1",
+                    "message": {"role": "user", "content": " "},
+                }
+            )
+            + "\n"
         )
         result = self.run_adapter("prompt", "pi", str(self.project), "missing")
         self.assertNotEqual(result.returncode, 0)

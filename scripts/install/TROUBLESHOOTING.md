@@ -5,6 +5,7 @@ This guide covers common issues and their solutions for the dotfiles installatio
 ## 📋 Quick Diagnosis
 
 ### Check System Requirements
+
 ```bash
 # Check Ubuntu version
 lsb_release -a
@@ -20,6 +21,7 @@ sudo -v
 ```
 
 ### Validate Installation State
+
 ```bash
 # Check if key tools are installed
 which git cargo go nvim zsh tmux
@@ -36,11 +38,13 @@ which gum || echo "gum not found - install from Phase 3"
 ### Issue 1: "Command not found" Errors
 
 **Symptoms:**
+
 - `gum: command not found`
 - `cargo: command not found`
 - `go: command not found`
 
 **Solutions:**
+
 ```bash
 # Fix PATH issues
 export PATH="$HOME/.cargo/bin:$HOME/go/bin:$PATH"
@@ -55,11 +59,13 @@ export PATH="$HOME/.cargo/bin:$HOME/go/bin:$PATH"
 ### Issue 2: Permission Denied Errors
 
 **Symptoms:**
+
 - `sudo: command not found`
 - Permission denied during installation
 - Cannot create directories
 
 **Solutions:**
+
 ```bash
 # Check if you're running as root (don't!)
 whoami
@@ -74,11 +80,13 @@ sudo chown -R $USER:$USER $HOME
 ### Issue 3: Network/Download Failures
 
 **Symptoms:**
+
 - `curl: (6) Could not resolve host`
 - `git clone` fails
 - Package downloads fail
 
 **Solutions:**
+
 ```bash
 # Check network connectivity
 ping -c 3 8.8.8.8
@@ -94,11 +102,13 @@ sudo apt update
 ### Issue 4: Build Failures (Neovim, Polybar, i3ass)
 
 **Symptoms:**
+
 - `make: *** [target] Error 1`
 - Compilation errors
 - Missing dependencies
 
 **Solutions:**
+
 ```bash
 # Install build dependencies
 sudo apt install -y build-essential cmake ninja-build
@@ -118,11 +128,13 @@ free -h
 ### Issue 5: Stow Conflicts
 
 **Symptoms:**
+
 - `stow: ERROR: existing target`
 - Symlinks not created
 - Configuration files not applied
 
 **Solutions:**
+
 ```bash
 # Backup existing configs
 mkdir -p ~/.dotfiles-backup-$(date +%Y%m%d)
@@ -141,11 +153,13 @@ cd ~/dotfiles && stow zsh && stow i3
 ### Issue 6: i3 Won't Start
 
 **Symptoms:**
+
 - Login screen loops
 - Black screen after login
 - i3 not appearing in session menu
 
 **Solutions:**
+
 ```bash
 # Check i3 installation
 which i3
@@ -164,11 +178,13 @@ xinit /usr/bin/i3
 ### Issue 7: Font Issues
 
 **Symptoms:**
+
 - Icons not displaying
 - Text rendering problems
 - Polybar shows boxes instead of icons
 
 **Solutions:**
+
 ```bash
 # Update font cache
 fc-cache -fv
@@ -187,11 +203,13 @@ fc-match "FiraCode Nerd Font"
 ### Issue 8: Ruby/Node.js Tool Issues
 
 **Symptoms:**
+
 - `rbenv: command not found`
 - `fnm: command not found`
 - Version managers not working
 
 **Solutions:**
+
 ```bash
 # Source version manager scripts
 echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.zshrc
@@ -210,10 +228,12 @@ exec zsh
 ### Issue 9: Ghostty Installation Fails
 
 **Symptoms:**
+
 - `404 Not Found` for ghostty download
 - Architecture detection fails
 
 **Solutions:**
+
 ```bash
 # Check system architecture
 uname -m
@@ -230,10 +250,12 @@ sudo apt install -f
 ### Issue 10: Polybar Won't Start
 
 **Symptoms:**
+
 - Polybar not appearing
 - Errors in polybar logs
 
 **Solutions:**
+
 ```bash
 # Check dependencies
 ldd /usr/local/bin/polybar
@@ -251,6 +273,7 @@ polybar main &
 ## 🛠️ Recovery Procedures
 
 ### Complete System Reset
+
 ```bash
 # Remove all installed packages (CAUTION!)
 sudo apt remove --purge i3* polybar picom rofi neovim zsh tmux
@@ -264,6 +287,7 @@ rm -rf ~/.config/i3 ~/.config/polybar ~/.zshrc ~/.config/tmux
 ```
 
 ### Partial Recovery
+
 ```bash
 # Reset specific component
 rm -rf ~/.config/i3
@@ -278,6 +302,7 @@ cd ~/dotfiles && stow zsh
 ```
 
 ### Backup and Restore
+
 ```bash
 # Create backup before changes
 tar -czf ~/dotfiles-backup-$(date +%Y%m%d).tar.gz ~/.config ~/.local ~/.zshrc
@@ -289,6 +314,7 @@ tar -xzf ~/dotfiles-backup-*.tar.gz -C ~/
 ## 📊 Diagnostic Commands
 
 ### System Information
+
 ```bash
 # Hardware info
 lscpu
@@ -304,6 +330,7 @@ env | grep -E "(PATH|HOME|USER)"
 ```
 
 ### Log Analysis
+
 ```bash
 # System logs
 journalctl -xe | tail -50
@@ -316,6 +343,7 @@ cat /var/log/lightdm/lightdm.log | tail -50
 ```
 
 ### Network Diagnostics
+
 ```bash
 # DNS resolution
 nslookup github.com
@@ -347,5 +375,5 @@ If all else fails:
 
 ---
 
-*Last updated: $(date)*
-*For the latest troubleshooting information, check the repository.*
+_Last updated: $(date)_
+_For the latest troubleshooting information, check the repository._

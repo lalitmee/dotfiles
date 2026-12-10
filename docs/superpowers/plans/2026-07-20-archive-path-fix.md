@@ -13,6 +13,7 @@
 ### Task 1: Add `#+ARCHIVE:` to work brain source files
 
 **Files:**
+
 - Modify: `~/Projects/Work/Github/second-brain/daily/agenda/habits.org`
 - Modify: `~/Projects/Work/Github/second-brain/daily/agenda/inbox.org`
 - Modify: `~/Projects/Work/Github/second-brain/daily/journal/inbox.org`
@@ -23,18 +24,19 @@
 - [ ] Prepend `#+ARCHIVE:` as first line to each file
 
 Each addition follows the pattern:
+
 ```
 #+ARCHIVE: ~/Projects/Work/Github/second-brain/archive/<target>.org::
 ```
 
-| File | Target |
-|------|--------|
-| `daily/agenda/habits.org` | `archive/habits.org` |
-| `daily/agenda/inbox.org` | `archive/inbox.org` |
+| File                      | Target                |
+| ------------------------- | --------------------- |
+| `daily/agenda/habits.org` | `archive/habits.org`  |
+| `daily/agenda/inbox.org`  | `archive/inbox.org`   |
 | `daily/journal/inbox.org` | `archive/journal.org` |
-| `sandbox/ideas/inbox.org` | `archive/ideas.org` |
-| `brain/notes/inbox.org` | `archive/notes.org` |
-| `inbox.org` (root) | `archive/inbox.org` |
+| `sandbox/ideas/inbox.org` | `archive/ideas.org`   |
+| `brain/notes/inbox.org`   | `archive/notes.org`   |
+| `inbox.org` (root)        | `archive/inbox.org`   |
 
 - [ ] Verify no regression: confirm `daily/agenda/todos.org` still has its existing `#+ARCHIVE:` (unchanged)
 
@@ -43,6 +45,7 @@ Each addition follows the pattern:
 ### Task 2: Add `#+ARCHIVE:` to personal brain source files
 
 **Files:**
+
 - Modify: `~/Projects/Personal/Github/second-brain/daily/agenda/habits.org`
 - Modify: `~/Projects/Personal/Github/second-brain/daily/agenda/inbox.org`
 - Modify: `~/Projects/Personal/Github/second-brain/daily/journal/inbox.org`
@@ -56,27 +59,29 @@ Each addition follows the pattern:
 - [ ] Prepend `#+ARCHIVE:` as first line to each file
 
 Each addition follows the pattern:
+
 ```
 #+ARCHIVE: ~/Projects/Personal/Github/second-brain/archive/<target>.org::
 ```
 
-| File | Target |
-|------|--------|
-| `daily/agenda/habits.org` | `archive/habits.org` |
-| `daily/agenda/inbox.org` | `archive/inbox.org` |
-| `daily/journal/inbox.org` | `archive/journal.org` |
-| `sandbox/ideas/inbox.org` | `archive/ideas.org` |
-| `sandbox/ideas/project.org` | `archive/ideas.org` |
-| `sandbox/ideas/application.org` | `archive/ideas.org` |
-| `sandbox/ideas/neovim.org` | `archive/ideas.org` |
-| `brain/notes/inbox.org` | `archive/notes.org` |
-| `inbox.org` (root) | `archive/inbox.org` |
+| File                            | Target                |
+| ------------------------------- | --------------------- |
+| `daily/agenda/habits.org`       | `archive/habits.org`  |
+| `daily/agenda/inbox.org`        | `archive/inbox.org`   |
+| `daily/journal/inbox.org`       | `archive/journal.org` |
+| `sandbox/ideas/inbox.org`       | `archive/ideas.org`   |
+| `sandbox/ideas/project.org`     | `archive/ideas.org`   |
+| `sandbox/ideas/application.org` | `archive/ideas.org`   |
+| `sandbox/ideas/neovim.org`      | `archive/ideas.org`   |
+| `brain/notes/inbox.org`         | `archive/notes.org`   |
+| `inbox.org` (root)              | `archive/inbox.org`   |
 
 ---
 
 ### Task 3: Set `org-archive-location` in Doom Emacs
 
 **Files:**
+
 - Modify: `doom-emacs/.config/doom/+org-second-brain.el`
 
 - [ ] Add an `org-archive-location` setting that adapts to the active brain
@@ -99,6 +104,7 @@ Then wire it into the capture/resolve flow. The file-level `#+ARCHIVE:` directiv
 ### Task 4: Normalize stale `:ARCHIVE_FILE:` metadata
 
 **Files:**
+
 - Modify: `~/Projects/Personal/Github/second-brain/archive/todos.org` (223 lines, 23 stale entries)
 - Modify: `~/Projects/Personal/Github/second-brain/archive/inbox.org` (26 lines, 3 stale entries)
 
@@ -107,11 +113,13 @@ The `:ARCHIVE_FILE:` property values in archived entries have stale paths from t
 **Substitutions needed:**
 
 For `archive/todos.org`:
+
 - `s|/home/lalitmee/|/Users/lalit.kumar1/|g` (18 entries: 17 old-machine + agenda, 2 old-machine + archive)
 - `s|/agenda/todos.org|/daily/agenda/todos.org|g` (21 entries: 17 old-machine + 4 correct-machine)
   Note: The 2 entries with `archive/todos.org` must NOT be caught by this — the pattern `/agenda/` won't match `/archive/` so this is safe.
 
 For `archive/inbox.org`:
+
 - Line 5: `/Users/lalit.kumar1/Projects/Work/Github/second-brain/archive/todos.org` → `/Users/lalit.kumar1/Projects/Personal/Github/second-brain/archive/todos.org` (entry lives in personal archive, ARCHIVE_FILE should reference personal brain)
 - Line 13: `/home/lalitmee/Projects/Personal/Github/second-brain/archive/todos.org` → `/Users/lalit.kumar1/Projects/Personal/Github/second-brain/archive/todos.org`
 - Line 21: `/home/lalitmee/Projects/Work/Github/second-brain/daily/agenda/todos.org` → `/Users/lalit.kumar1/Projects/Work/Github/second-brain/daily/agenda/todos.org`

@@ -21,13 +21,13 @@ Auto-discover all dirty git repositories across the workspace, stage all changes
 
 ## Defaults & Overrides
 
-| Dimension | Default behavior | Rare / explicit overrides |
-|-----------|------------------|---------------------------|
-| **Workspace scope** | All dirty git repos in the workspace | `only <repo(s)>`, `skip/except <repo(s)>`, `current repo only`, or `--pick` / `ask which repos` |
-| **Staging** | Stage all (`git add -A`) per target repo | `staged only`, explicit file paths, or `ask before staging` |
-| **Commit grouping** | Single commit per repo | `--split` / `split commits` / `separate commits` (group unrelated changes into multiple commits before pushing) |
-| **Mode** | Commit + push (including bare `/workspace-push`) | `message-only` / `--message-only`, `--dry-run`, `--no-push` / `commit only` |
-| **Hook fallback** | Try normal first; retry with `--no-verify` on hook failure | `--strict` / `--no-fallback` (hard-stop on hook failure); `--no-verify` / `-n` (skip hooks immediately) |
+| Dimension           | Default behavior                                           | Rare / explicit overrides                                                                                       |
+| ------------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| **Workspace scope** | All dirty git repos in the workspace                       | `only <repo(s)>`, `skip/except <repo(s)>`, `current repo only`, or `--pick` / `ask which repos`                 |
+| **Staging**         | Stage all (`git add -A`) per target repo                   | `staged only`, explicit file paths, or `ask before staging`                                                     |
+| **Commit grouping** | Single commit per repo                                     | `--split` / `split commits` / `separate commits` (group unrelated changes into multiple commits before pushing) |
+| **Mode**            | Commit + push (including bare `/workspace-push`)           | `message-only` / `--message-only`, `--dry-run`, `--no-push` / `commit only`                                     |
+| **Hook fallback**   | Try normal first; retry with `--no-verify` on hook failure | `--strict` / `--no-fallback` (hard-stop on hook failure); `--no-verify` / `-n` (skip hooks immediately)         |
 
 ## Workflow
 
@@ -75,32 +75,32 @@ For multi-root workspaces, run discovery across every open workspace root. Dedup
 
 ### Repo Scope Overrides
 
-| User signal | Behavior |
-|-------------|----------|
-| No repo mentioned (default) | Process all dirty repos in workspace |
-| `only <repo>`, `just <repo1> and <repo2>`, `current repo` | Process only named repo(s) |
-| `except <repo>`, `skip <repo>`, `without <repo>` | Process all dirty repos except excluded ones |
-| `--pick`, `ask which repos`, `let me choose` | List dirty repos with file counts and wait for selection |
+| User signal                                               | Behavior                                                 |
+| --------------------------------------------------------- | -------------------------------------------------------- |
+| No repo mentioned (default)                               | Process all dirty repos in workspace                     |
+| `only <repo>`, `just <repo1> and <repo2>`, `current repo` | Process only named repo(s)                               |
+| `except <repo>`, `skip <repo>`, `without <repo>`          | Process all dirty repos except excluded ones             |
+| `--pick`, `ask which repos`, `let me choose`              | List dirty repos with file counts and wait for selection |
 
 ## Mode Detection
 
-| User intent | Mode | Action |
-|-------------|------|--------|
-| `/workspace-push`, `workspace push`, `push all`, flags like `--split`, `--no-verify` | `committed` | Stage (default: all) → commit (single or split) → push (unless `--no-push`) |
-| `message-only`, `--message-only` | `message-only` | Do **not** stage, commit, or push |
-| `--dry-run` passed | `dry-run` | Stage/plan per rule, validate messages (`git commit --dry-run` for single; group preview + commitlint check for `--split`); do **not** push |
-| All target repos clean | `no changes` | Do **not** stage, commit, or push |
+| User intent                                                                          | Mode           | Action                                                                                                                                      |
+| ------------------------------------------------------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/workspace-push`, `workspace push`, `push all`, flags like `--split`, `--no-verify` | `committed`    | Stage (default: all) → commit (single or split) → push (unless `--no-push`)                                                                 |
+| `message-only`, `--message-only`                                                     | `message-only` | Do **not** stage, commit, or push                                                                                                           |
+| `--dry-run` passed                                                                   | `dry-run`      | Stage/plan per rule, validate messages (`git commit --dry-run` for single; group preview + commitlint check for `--split`); do **not** push |
+| All target repos clean                                                               | `no changes`   | Do **not** stage, commit, or push                                                                                                           |
 
 **Violating mode detection is a skill failure.** Message-only requests must never run `git add`, `git commit`, or `git push`.
 
 ## Staging Rules
 
-| Signal | Behavior |
-|--------|----------|
-| Default (no staging flag mentioned) | `git -C <repo> add -A` (or per-group `git add -A -- <paths>` with `--split`), after secrets gate |
-| `staged only`, `commit staged`, `only staged` | Operate on currently staged files only; skip repos with 0 staged files |
-| Explicit path list (e.g., `only src/auth.ts`) | Restrict staging/splitting strictly to `<paths>` |
-| `ask before staging`, `--confirm-stage` | Pause and show staged/unstaged/untracked files before staging |
+| Signal                                        | Behavior                                                                                         |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Default (no staging flag mentioned)           | `git -C <repo> add -A` (or per-group `git add -A -- <paths>` with `--split`), after secrets gate |
+| `staged only`, `commit staged`, `only staged` | Operate on currently staged files only; skip repos with 0 staged files                           |
+| Explicit path list (e.g., `only src/auth.ts`) | Restrict staging/splitting strictly to `<paths>`                                                 |
+| `ask before staging`, `--confirm-stage`       | Pause and show staged/unstaged/untracked files before staging                                    |
 
 In `message-only` mode: read `git -C <repo> diff --staged` only. If staged is empty, return `Mode: no changes` (never stage automatically).
 
@@ -155,11 +155,11 @@ In `message-only` mode: read `git -C <repo> diff --staged` only. If staged is em
 
 Push runs automatically after every successful commit (or after all `--split` commits in a repo succeed) when attribution checks are clean.
 
-| Signal | Push? |
-|--------|-------|
-| Default (`committed` mode, bare `/workspace-push`, `--split`) | yes |
-| `--no-push`, `don't push`, `commit only`, `no push` | no (`Push: skipped`) |
-| `message-only`, `--dry-run`, `no changes`, `cancelled` | no |
+| Signal                                                        | Push?                |
+| ------------------------------------------------------------- | -------------------- |
+| Default (`committed` mode, bare `/workspace-push`, `--split`) | yes                  |
+| `--no-push`, `don't push`, `commit only`, `no push`           | no (`Push: skipped`) |
+| `message-only`, `--dry-run`, `no changes`, `cancelled`        | no                   |
 
 ## Hook Failure Fallback (`--no-verify`)
 
@@ -197,23 +197,23 @@ If `--strict` or `--no-fallback` was passed, do **not** retry with `--no-verify`
 
 ### Commit Flags (inserted between `git commit` and `-F`)
 
-| Flag | Gate |
-|------|------|
-| `--no-verify` / `-n` | Pass immediately if user requested; otherwise only via hook-failure fallback |
-| `--amend` | Only when user explicitly passes it; verify HEAD authorship + not pushed; incompatible with `--split` |
-| `--signoff` / `-s`, `--allow-empty`, `--no-edit` | Pass through |
-| `--author`, `--date`, `--fixup`, `--squash` | Pass through with values |
-| `--dry-run` | Pass through; set `Mode: dry-run` |
+| Flag                                             | Gate                                                                                                  |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `--no-verify` / `-n`                             | Pass immediately if user requested; otherwise only via hook-failure fallback                          |
+| `--amend`                                        | Only when user explicitly passes it; verify HEAD authorship + not pushed; incompatible with `--split` |
+| `--signoff` / `-s`, `--allow-empty`, `--no-edit` | Pass through                                                                                          |
+| `--author`, `--date`, `--fixup`, `--squash`      | Pass through with values                                                                              |
+| `--dry-run`                                      | Pass through; set `Mode: dry-run`                                                                     |
 
 ### Push Flags
 
-| Flag / form | Gate |
-|-------------|------|
-| `--no-verify` | Pass immediately if user requested; otherwise only via pre-push hook fallback |
-| `--force-with-lease` | Only when user explicitly passes it |
-| `--force` | Only when user explicitly passes it; **never** to `main`/`master` |
-| remote + branch (e.g., `origin my-branch`) | Pass through; default `origin` + current branch |
-| `-u` / `--set-upstream` | Auto-add (`git push -u origin HEAD`) when branch has no upstream |
+| Flag / form                                | Gate                                                                          |
+| ------------------------------------------ | ----------------------------------------------------------------------------- |
+| `--no-verify`                              | Pass immediately if user requested; otherwise only via pre-push hook fallback |
+| `--force-with-lease`                       | Only when user explicitly passes it                                           |
+| `--force`                                  | Only when user explicitly passes it; **never** to `main`/`master`             |
+| remote + branch (e.g., `origin my-branch`) | Pass through; default `origin` + current branch                               |
+| `-u` / `--set-upstream`                    | Auto-add (`git push -u origin HEAD`) when branch has no upstream              |
 
 ## No Agent Attribution
 
@@ -242,21 +242,22 @@ If `--strict` or `--no-fallback` was passed, do **not** retry with `--no-verify`
 
 For a **single repo**, output the repo block directly. For **multiple repos**, include the workspace overview table followed by one compact block per processed repo. When `--split` creates multiple commits in a repo, list each commit sequentially under that repo block.
 
-~~~markdown
+````markdown
 ## Workspace Push
 
 **Workspace:** N dirty / M total repos processed (skipped clean: repo-c, repo-d)
 
-| Repo | Branch | Mode | Grouping | Commits | Hook Fallback | Attribution | Push |
-|------|--------|------|----------|---------|---------------|-------------|------|
-| `repo-a` | `feat/x` | committed | split (2) | `abc1234`, `bcd2345` | none | clean | pushed (`origin/feat/x`) |
-| `repo-b` | `main` | committed | single | `def5678` | commit (`--no-verify`: lint-staged) | clean | pushed (`origin/main`) |
+| Repo     | Branch   | Mode      | Grouping  | Commits              | Hook Fallback                       | Attribution | Push                     |
+| -------- | -------- | --------- | --------- | -------------------- | ----------------------------------- | ----------- | ------------------------ |
+| `repo-a` | `feat/x` | committed | split (2) | `abc1234`, `bcd2345` | none                                | clean       | pushed (`origin/feat/x`) |
+| `repo-b` | `main`   | committed | single    | `def5678`            | commit (`--no-verify`: lint-staged) | clean       | pushed (`origin/main`)   |
 
 ### `repo-a`
 
 #### Commit 1/2 — `abc1234` (3 files)
 
 **Message:**
+
 ```
 feat(auth): add token refresh middleware
 
@@ -270,6 +271,7 @@ feat(auth): add token refresh middleware
 #### Commit 2/2 — `bcd2345` (1 file)
 
 **Message:**
+
 ```
 docs(readme): document auth environment variables
 ```
@@ -280,14 +282,15 @@ docs(readme): document auth environment variables
 
 **Git flags:** `none`
 **Push:** pushed (`origin/feat/x`)
-~~~
+````
 
 For a single-commit repo, keep the compact flat format (no `#### Commit 1/1` subheading needed):
 
-~~~markdown
+````markdown
 ### `repo-b`
 
 **Message:**
+
 ```
 <type>(<scope>): <subject>
 
@@ -300,24 +303,24 @@ For a single-commit repo, keep the compact flat format (no `#### Commit 1/1` sub
 **Commit SHA:** `def5678` (omit if not committed)
 **Attribution check:** clean | amended | blocked | n/a
 **Push:** pushed (`origin/branch`) | skipped | failed (<reason>) | blocked | n/a
-~~~
+````
 
 ## Safety Gates
 
-| Situation | Rule |
-|-----------|------|
-| Secrets in unstaged/untracked diff | Pause that repo; warn before staging `.env`, keys, or credentials |
-| `--split` + `--amend` together | Refuse; ask user to choose one |
-| Mid-sequence failure during `--split` | Stop remaining groups in that repo; do **not** push partial sequence |
-| Non-hook push failure (rejected/auth) | Report failure; **never** auto-retry with `--force` |
-| `--force` to `main`/`master` | Refuse; warn user |
-| `--amend` | Only when explicitly requested; verify HEAD authorship + not pushed |
-| Detached HEAD | Commit if requested, but skip push (`Push: skipped (detached HEAD)`) |
-| Attribution not clean | Remediate once; if still polluted, block push |
-| `message-only` mode | Never run `git add`, `git commit`, or `git push` |
-| `--strict` passed | Do not fall back to `--no-verify` on hook failure |
-| All target repos clean | `Mode: no changes`; do not stage, commit, or push |
-| Mixed unrelated changes without `--split` | One primary type + body bullets; mention `--split` if helpful |
+| Situation                                 | Rule                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| Secrets in unstaged/untracked diff        | Pause that repo; warn before staging `.env`, keys, or credentials    |
+| `--split` + `--amend` together            | Refuse; ask user to choose one                                       |
+| Mid-sequence failure during `--split`     | Stop remaining groups in that repo; do **not** push partial sequence |
+| Non-hook push failure (rejected/auth)     | Report failure; **never** auto-retry with `--force`                  |
+| `--force` to `main`/`master`              | Refuse; warn user                                                    |
+| `--amend`                                 | Only when explicitly requested; verify HEAD authorship + not pushed  |
+| Detached HEAD                             | Commit if requested, but skip push (`Push: skipped (detached HEAD)`) |
+| Attribution not clean                     | Remediate once; if still polluted, block push                        |
+| `message-only` mode                       | Never run `git add`, `git commit`, or `git push`                     |
+| `--strict` passed                         | Do not fall back to `--no-verify` on hook failure                    |
+| All target repos clean                    | `Mode: no changes`; do not stage, commit, or push                    |
+| Mixed unrelated changes without `--split` | One primary type + body bullets; mention `--split` if helpful        |
 
 ## Red Flags — STOP
 
@@ -338,16 +341,16 @@ For a single-commit repo, keep the compact flat format (no `#### Commit 1/1` sub
 
 ## Rationalizations
 
-| Excuse | Reality |
-|--------|---------|
-| "Only commit the current directory" | Scan all workspace repos unless user narrowed scope |
-| "Changes look unrelated, I'll split automatically" | Single commit is default; only split when user requests `--split` |
-| "Check attribution only on the final split commit" | Verify after every commit and across all `K` new commits before pushing |
-| "Push the commits that succeeded even though split 3/4 failed" | Never push a partially failed split sequence |
-| "Ask before staging every time" | Default is stage-all; only pause for secrets or explicit `--confirm-stage` |
-| "Ask before pushing" | Default is commit + push; skip only on `--no-push` / `commit only` |
-| "Skip hooks right away to save time" | Try hooks normally first; fall back to `--no-verify` only if a hook fails (unless user passed `-n`) |
-| "Push was rejected, retry with `--no-verify` or `--force`" | `--no-verify` is only for pre-push hook failures; never auto-force |
-| "It's just a `.env` file in a dev repo" | Secrets gate always pauses before staging |
-| "Agent attribution is harmless" | Policy forbids it; verify and block push if polluted |
-| "Summary table is redundant for multiple repos" | Always return the structured summary with fallback status clearly visible |
+| Excuse                                                         | Reality                                                                                             |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| "Only commit the current directory"                            | Scan all workspace repos unless user narrowed scope                                                 |
+| "Changes look unrelated, I'll split automatically"             | Single commit is default; only split when user requests `--split`                                   |
+| "Check attribution only on the final split commit"             | Verify after every commit and across all `K` new commits before pushing                             |
+| "Push the commits that succeeded even though split 3/4 failed" | Never push a partially failed split sequence                                                        |
+| "Ask before staging every time"                                | Default is stage-all; only pause for secrets or explicit `--confirm-stage`                          |
+| "Ask before pushing"                                           | Default is commit + push; skip only on `--no-push` / `commit only`                                  |
+| "Skip hooks right away to save time"                           | Try hooks normally first; fall back to `--no-verify` only if a hook fails (unless user passed `-n`) |
+| "Push was rejected, retry with `--no-verify` or `--force`"     | `--no-verify` is only for pre-push hook failures; never auto-force                                  |
+| "It's just a `.env` file in a dev repo"                        | Secrets gate always pauses before staging                                                           |
+| "Agent attribution is harmless"                                | Policy forbids it; verify and block push if polluted                                                |
+| "Summary table is redundant for multiple repos"                | Always return the structured summary with fallback status clearly visible                           |

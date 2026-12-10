@@ -8,7 +8,7 @@
       "j k": "vim::NormalBefore",
       "k j": "vim::NormalBefore",
       "ctrl-h": "editor::ShowSignatureHelp"
-    },
+    }
   },
 
   // NORMAL mode
@@ -117,15 +117,18 @@
       "space g B": "git::BranchDiff",
       "space g D": "editor::DiffClipboardWithSelection",
       "space g O": "git::CreatePullRequest",
-      "space g g": ["task::Spawn", { "task_name": "lazygit", "reveal_target": "center" }],
+      "space g g": [
+        "task::Spawn",
+        { "task_name": "lazygit", "reveal_target": "center" }
+      ],
       "space g w": "git::Worktree",
 
       // misc
       "shift-y": ["workspace::SendKeystrokes", "y $"],
 
       // diagnostics
-      "space e": "diagnostics::Deploy",
-    },
+      "space e": "diagnostics::Deploy"
+    }
   },
 
   // VISUAL mode
@@ -137,9 +140,8 @@
 
       // search & replace (grug-far muscle memory)
       "space s s": "buffer_search::DeployReplace",
-      "space s w": "buffer_search::DeployReplace",
-    },
-
+      "space s w": "buffer_search::DeployReplace"
+    }
   },
 
   {
@@ -147,10 +149,22 @@
     "bindings": {
       "H": ["workspace::SendKeystrokes", "0"],
       "L": ["workspace::SendKeystrokes", "$"],
-      "n": ["action::Sequence", ["vim::MoveToNextMatch", "editor::ScrollCursorCenter"]],
-      "shift-n": ["action::Sequence", ["vim::MoveToPreviousMatch", "editor::ScrollCursorCenter"]],
-      "ctrl-d": ["action::Sequence", ["vim::ScrollDown", "editor::ScrollCursorCenter"]],
-      "ctrl-u": ["action::Sequence", ["vim::ScrollUp", "editor::ScrollCursorCenter"]],
+      "n": [
+        "action::Sequence",
+        ["vim::MoveToNextMatch", "editor::ScrollCursorCenter"]
+      ],
+      "shift-n": [
+        "action::Sequence",
+        ["vim::MoveToPreviousMatch", "editor::ScrollCursorCenter"]
+      ],
+      "ctrl-d": [
+        "action::Sequence",
+        ["vim::ScrollDown", "editor::ScrollCursorCenter"]
+      ],
+      "ctrl-u": [
+        "action::Sequence",
+        ["vim::ScrollUp", "editor::ScrollCursorCenter"]
+      ],
 
       // lsp (g-prefix, no leader — matches neovim on_attach)
       "g d": "editor::GoToDefinition",
@@ -188,8 +202,8 @@
       "space j j": "vim::HelixJumpToWord",
       "space j w w": "vim::PushSneak",
       "] r": "vim::GoToNextReference",
-      "[ r": "vim::GoToPreviousReference",
-    },
+      "[ r": "vim::GoToPreviousReference"
+    }
   },
 
   // SUBWORD MOTIONS (camelCase navigation)
@@ -234,8 +248,8 @@
       "space g s": "git_panel::ToggleFocus",
       "space b s": "outline_panel::ToggleFocus",
       "space t t": "terminal_panel::ToggleFocus",
-      "space a a": "agent::ToggleFocus",
-    },
+      "space a a": "agent::ToggleFocus"
+    }
   },
 
   // CROSS-CONTEXT PANE NAVIGATION (dock + terminal)
@@ -253,7 +267,7 @@
       "space b s": "outline_panel::ToggleFocus",
       "space t t": "terminal_panel::ToggleFocus",
       "space a a": "agent::ToggleFocus",
-      "g w": "outline_panel::ToggleFocus",
+      "g w": "outline_panel::ToggleFocus"
     }
   },
 
@@ -262,26 +276,26 @@
     "context": "GitPanel",
     "bindings": {
       "space g s": "workspace::ToggleLeftDock",
-      "q": "workspace::ToggleLeftDock",
+      "q": "workspace::ToggleLeftDock"
     }
   },
   {
     "context": "OutlinePanel && !editing",
     "bindings": {
       "space b s": "workspace::ToggleRightDock",
-      "g w": "workspace::ToggleRightDock",
+      "g w": "workspace::ToggleRightDock"
     }
   },
   {
     "context": "AgentPanel",
     "bindings": {
-      "space a a": "workspace::ToggleRightDock",
+      "space a a": "workspace::ToggleRightDock"
     }
   },
   {
     "context": "Terminal",
     "bindings": {
-      "space t t": "workspace::ToggleBottomDock",
+      "space t t": "workspace::ToggleBottomDock"
     }
   },
 

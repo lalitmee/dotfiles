@@ -3,6 +3,7 @@
 # and removes selected repositories after confirmation.
 
 # Shared hint styling: keys blue, values yellow.
+# shellcheck source=tmux/.config/tmux/scripts/lib/popup-style.sh
 source "$(dirname "$0")/lib/popup-style.sh"
 
 # Check dependencies
@@ -147,9 +148,9 @@ if confirm_removal; then
             rm -f "$tmp_file"
         fi
     done
-    
+
     echo
-    if command -v gum >/dev/null 2>&1; then
+    if command -v gum > /dev/null 2>&1; then
         if gum spin --spinner dot --title "Updating package lists..." -- sudo apt update; then
             echo "Package lists updated successfully."
         else

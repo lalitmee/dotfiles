@@ -19,9 +19,11 @@
 ### Task 1: Update Parser in `bin/.config/bin/sxhkd-cheatsheet`
 
 **Files:**
+
 - Modify: [`bin/.config/bin/sxhkd-cheatsheet`](file:///home/lalitmee/dotfiles/bin/.config/bin/sxhkd-cheatsheet)
 
 **Interfaces:**
+
 - Consumes: `~/.config/sxhkd/sxhkdrc`
 - Produces: Formatted output stream `SECTION|KEYBINDING|DESCRIPTION` piped to `column -t -s '|'` and `rofi`.
 
@@ -86,9 +88,11 @@ get_keybinds | column -t -s '|' | rofi -dmenu -i -p "Search Keybindings: " -them
 - [ ] **Step 2: Verify parser output on current `sxhkdrc`**
 
 Run:
+
 ```zsh
 zsh -c 'source ./bin/.config/bin/sxhkd-cheatsheet; get_keybinds | head -n 25'
 ```
+
 Expected: Output showing `SECTION|KEYBINDING|DESCRIPTION` with extracted descriptions and fallbacks.
 
 ---
@@ -96,9 +100,11 @@ Expected: Output showing `SECTION|KEYBINDING|DESCRIPTION` with extracted descrip
 ### Task 2: Audit and Annotate Keybindings in `sxhkd/.config/sxhkd/sxhkdrc`
 
 **Files:**
+
 - Modify: [`sxhkd/.config/sxhkd/sxhkdrc`](file:///home/lalitmee/dotfiles/sxhkd/.config/sxhkd/sxhkdrc)
 
 **Interfaces:**
+
 - Consumes: Keybinding definitions in `sxhkdrc`
 - Produces: Uniform `# <Description>` comments directly above active keybindings across all sections.
 
@@ -107,6 +113,7 @@ Expected: Output showing `SECTION|KEYBINDING|DESCRIPTION` with extracted descrip
 Ensure every keybinding has a clear, concise description comment directly above it, and clean up any broken fold marker syntax (e.g. line 413 `#}}}````).
 
 Examples of updated annotations:
+
 - `super + Escape`: `# Reload sxhkd configuration`
 - `super + Return`: `# Open Ghostty terminal`
 - `ctrl + space`: `# Open Ulauncher`
@@ -151,9 +158,11 @@ Examples of updated annotations:
 - [ ] **Step 2: Validate `sxhkdrc` syntax and parser output**
 
 Run:
+
 ```zsh
 zsh -c 'source ./bin/.config/bin/sxhkd-cheatsheet; get_keybinds | column -t -s "|"'
 ```
+
 Expected: Clean tabular output with aligned columns and readable descriptions for every keybinding.
 
 ---
@@ -161,14 +170,17 @@ Expected: Clean tabular output with aligned columns and readable descriptions fo
 ### Task 3: Reload & End-to-End Verification
 
 **Files:**
+
 - None (Runtime verification)
 
 - [ ] **Step 1: Test sxhkd configuration reload**
 
 Run:
+
 ```zsh
 ~/.config/bin/sxhkd-reload
 ```
+
 Expected: Command exits successfully with 0 status code and sxhkd reloads cleanly without syntax errors.
 
 - [ ] **Step 2: Verify Rofi Cheatsheet invocation**

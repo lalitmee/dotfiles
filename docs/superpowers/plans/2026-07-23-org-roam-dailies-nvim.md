@@ -18,12 +18,15 @@
 - Which-key `<localleader>nd` group already defined — leave unchanged
 
 ---
+
 ### Task 1: Add dailies config, brain helpers, and custom keymaps
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/org-mode/init.lua` (org-roam.nvim spec block, lines 448-468)
 
 **Interfaces:**
+
 - Consumes: existing org-roam.nvim opts + keys table
 - Produces: working dailies under `<localleader>nd*` prefix
 
@@ -32,6 +35,7 @@
 Replace the static `opts` table (448-467) with a `config` function + `opts` that includes `extensions.dailies`. The `config` function calls `require("org-roam").setup(opts)` and registers our custom keymaps.
 
 Current:
+
 ```lua
 opts = {
     directory = "~/Projects/Personal/Github/second-brain/brain/notes",
@@ -56,6 +60,7 @@ opts = {
 ```
 
 Replace with:
+
 ```lua
 opts = {
     directory = "~/Projects/Personal/Github/second-brain/brain/notes",

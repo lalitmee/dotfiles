@@ -8,10 +8,10 @@ Generate a comprehensive report from data in: $ARGUMENTS
 Please analyze the data and create a detailed report:
 
 1. **Data Discovery:**
-    - List all data files in the directory: `find "$ARGUMENTS" -type f ( -name "*.csv" -o -name "*.json" -o -name "*.xlsx" -o -name "*.txt" -o -name "*.log" ) | head -15`
-    - Identify file types and formats
-    - Check file sizes and dates: `ls -lah "$ARGUMENTS" | head -10`
-    - Sample file contents: `head -5 "$ARGUMENTS"/*.csv 2>/dev/null || head -5 "$ARGUMENTS"/*.txt 2>/dev/null || echo "No readable data files found"`
+   - List all data files in the directory: `find "$ARGUMENTS" -type f ( -name "*.csv" -o -name "*.json" -o -name "*.xlsx" -o -name "*.txt" -o -name "*.log" ) | head -15`
+   - Identify file types and formats
+   - Check file sizes and dates: `ls -lah "$ARGUMENTS" | head -10`
+   - Sample file contents: `head -5 "$ARGUMENTS"/*.csv 2>/dev/null || head -5 "$ARGUMENTS"/*.txt 2>/dev/null || echo "No readable data files found"`
 
 2. **Data Structure Analysis:**
    - Identify columns/fields in structured data
@@ -60,6 +60,7 @@ Please analyze the data and create a detailed report:
 Please provide a comprehensive, professional report that transforms raw data into actionable business intelligence.
 
 Example outputs:
+
 - Sales increased 15% QoQ with strongest growth in Q3
 - Customer satisfaction scores show 85% positive rating
 - Top performing category: Electronics (40% of revenue)

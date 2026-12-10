@@ -4,7 +4,7 @@ const os = require('os');
 const { getCategory } = require('./categorize-skills.cjs');
 
 function filterManifest(manifest, categoriesToRemove) {
-  const filteredEntries = manifest.entries.filter(entry => {
+  const filteredEntries = manifest.entries.filter((entry) => {
     const category = getCategory(entry);
     return !categoriesToRemove.includes(category);
   });
@@ -12,7 +12,10 @@ function filterManifest(manifest, categoriesToRemove) {
 }
 
 function prune(categoriesToRemove, customHomedir = os.homedir()) {
-  const manifestPath = path.join(customHomedir, '.gemini/skills/.antigravity-install-manifest.json');
+  const manifestPath = path.join(
+    customHomedir,
+    '.gemini/skills/.antigravity-install-manifest.json'
+  );
   const skillsDir = path.join(customHomedir, '.gemini/skills');
 
   if (!fs.existsSync(manifestPath)) {
@@ -23,14 +26,16 @@ function prune(categoriesToRemove, customHomedir = os.homedir()) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const originalCount = manifest.entries.length;
 
-  const toDelete = manifest.entries.filter(entry => {
+  const toDelete = manifest.entries.filter((entry) => {
     const category = getCategory(entry);
     return categoriesToRemove.includes(category);
   });
 
-  console.log(`Deleting ${toDelete.length} skills from categories: ${categoriesToRemove.join(', ')}...`);
+  console.log(
+    `Deleting ${toDelete.length} skills from categories: ${categoriesToRemove.join(', ')}...`
+  );
 
-  toDelete.forEach(entry => {
+  toDelete.forEach((entry) => {
     const folderPath = path.join(skillsDir, entry);
     if (fs.existsSync(folderPath)) {
       fs.rmSync(folderPath, { recursive: true, force: true });
@@ -38,8 +43,14 @@ function prune(categoriesToRemove, customHomedir = os.homedir()) {
   });
 
   const updatedManifest = filterManifest(manifest, categoriesToRemove);
-  fs.writeFileSync(manifestPath, JSON.stringify(updatedManifest, null, 2), 'utf8');
-  console.log(`Pruning done. Skills remaining: ${updatedManifest.entries.length} (deleted ${originalCount - updatedManifest.entries.length}).`);
+  fs.writeFileSync(
+    manifestPath,
+    JSON.stringify(updatedManifest, null, 2),
+    'utf8'
+  );
+  console.log(
+    `Pruning done. Skills remaining: ${updatedManifest.entries.length} (deleted ${originalCount - updatedManifest.entries.length}).`
+  );
 }
 
 if (require.main === module) {

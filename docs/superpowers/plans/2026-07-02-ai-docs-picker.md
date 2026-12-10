@@ -21,9 +21,11 @@
 ### Task 1: Create ai-docs-picker.sh script
 
 **Files:**
+
 - Create: `tmux/.config/tmux/scripts/ai-docs-picker.sh`
 
 **Produces:** A standalone Zsh script that:
+
 - Sources `$HOME/.config/tmux/ai-docs-picker.conf` for `$AI_DOCS_FOLDERS`
 - Gets pane path via `tmux display-message -p "#{pane_current_path}"`
 - Resolves git root with `git rev-parse --show-toplevel`
@@ -152,6 +154,7 @@ git commit -m "feat: add ai-docs-picker script for browsing project .md files"
 ### Task 2: Add tmux key binding and help table entry
 
 **Files:**
+
 - Modify: `tmux/.tmux.conf.local` (add binding after line 904)
 - Modify: `tmux/.config/tmux/scripts/popup/help/tables/file-picker-mode.txt`
 
@@ -204,6 +207,7 @@ git commit -m "feat: add C-a C-f d binding for AI docs picker"
 ### Task 3: User setup and verification
 
 **Files:**
+
 - Create (user): `~/.config/tmux/ai-docs-picker.conf`
 
 **Produces:** A working end-to-end flow.
@@ -226,6 +230,7 @@ AI_DOCS_FOLDERS=(
 - [ ] **Step 2: End-to-end test**
 
 From a git repo with `.md` files in the configured folders:
+
 1. Press `C-a C-f d`
 2. Verify FZF popup appears with `.md` files listed
 3. Select a file → new tmux window named "docs" opens with nvim

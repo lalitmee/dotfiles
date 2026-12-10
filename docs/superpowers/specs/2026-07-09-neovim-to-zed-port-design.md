@@ -14,30 +14,30 @@ This is a **keybinding and settings port**, not a plugin rewrite. Zed's extensio
 
 ### Normal-mode tweaks
 
-| Key | Zed binding | Neovim equivalent | Notes |
-|-----|-------------|-------------------|-------|
-| `U` | `vim::Redo` | `redo` | Vim-style redo; Zed already exposes `vim::Redo` |
-| `H` | `vim::StartOfLine` | `0` | Move to first column |
-| `L` | `vim::EndOfLine` | `$` | Move to last column |
-| `0` | `vim::FirstNonWhitespace` | `^` | First non-blank character |
-| `^` | `vim::StartOfLine` | `0` | Swap with `0` |
-| `n` | `vim::MoveToNextMatch` then `editor::ScrollCursorCenter` via `action::Sequence` | `nzz` | Repeat last search forward, center cursor |
-| `N` (shift-n) | `vim::MoveToPreviousMatch` then `editor::ScrollCursorCenter` via `action::Sequence` | `Nzz` | Repeat last search backward, center cursor |
-| `C-d` | `vim::ScrollDown` then `editor::ScrollCursorCenter` via `action::Sequence` | `C-d` | Center cursor after half-page down |
-| `C-u` | `vim::ScrollUp` then `editor::ScrollCursorCenter` via `action::Sequence` | `C-u` | Center cursor after half-page up |
-| `Backspace` | `pane::GoBack` | `C-^` | Jump to alternate buffer/file |
+| Key           | Zed binding                                                                         | Neovim equivalent | Notes                                           |
+| ------------- | ----------------------------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
+| `U`           | `vim::Redo`                                                                         | `redo`            | Vim-style redo; Zed already exposes `vim::Redo` |
+| `H`           | `vim::StartOfLine`                                                                  | `0`               | Move to first column                            |
+| `L`           | `vim::EndOfLine`                                                                    | `$`               | Move to last column                             |
+| `0`           | `vim::FirstNonWhitespace`                                                           | `^`               | First non-blank character                       |
+| `^`           | `vim::StartOfLine`                                                                  | `0`               | Swap with `0`                                   |
+| `n`           | `vim::MoveToNextMatch` then `editor::ScrollCursorCenter` via `action::Sequence`     | `nzz`             | Repeat last search forward, center cursor       |
+| `N` (shift-n) | `vim::MoveToPreviousMatch` then `editor::ScrollCursorCenter` via `action::Sequence` | `Nzz`             | Repeat last search backward, center cursor      |
+| `C-d`         | `vim::ScrollDown` then `editor::ScrollCursorCenter` via `action::Sequence`          | `C-d`             | Center cursor after half-page down              |
+| `C-u`         | `vim::ScrollUp` then `editor::ScrollCursorCenter` via `action::Sequence`            | `C-u`             | Center cursor after half-page up                |
+| `Backspace`   | `pane::GoBack`                                                                      | `C-^`             | Jump to alternate buffer/file                   |
 
 `n`/`N`, `C-d`/`C-u`, and `H`/`L` are bound under `VimControl && !menu` context (covers normal + visual mode). `U`, `0`, `^`, and `Backspace` use `vim_mode == normal && !menu`. `action::Sequence` was confirmed working by a user on the Zed community (discussion #9494, Nov 2025).
 
 ### Preserved (already in keymap.json)
 
-| Key | Action |
-|-----|--------|
-| `jk` / `kj` | `vim::NormalBefore` in insert mode |
-| `Enter` | `editor::ToggleFold` in normal mode |
-| `Shift-y` | `vim::YankToEndOfLine` |
-| `J` / `K` | Move selected lines up/down in visual mode |
-| `H` / `L` | `0` / `$` in VimControl mode |
+| Key         | Action                                     |
+| ----------- | ------------------------------------------ |
+| `jk` / `kj` | `vim::NormalBefore` in insert mode         |
+| `Enter`     | `editor::ToggleFold` in normal mode        |
+| `Shift-y`   | `vim::YankToEndOfLine`                     |
+| `J` / `K`   | Move selected lines up/down in visual mode |
+| `H` / `L`   | `0` / `$` in VimControl mode               |
 
 ### Wave 1 gaps
 
@@ -55,27 +55,27 @@ These Neovim features have no direct Zed equivalent and are **not** in scope:
 
 #### LSP group: `space l`
 
-| Key | Zed action | Neovim equivalent |
-|-----|------------|-------------------|
-| `space l d` | `editor::GoToDefinition` | `gd` |
-| `space l D` | `editor::FindAllReferences` | `gD` |
-| `space l r` | `editor::Rename` | `gr` |
-| `space l n` | `editor::GoToDiagnostic` | next diagnostic |
-| `space l h` | `editor::Hover` | `K` |
-| `space l a` | `editor::ToggleCodeActions` | `gra` / `space c a` |
-| `space l i` | `editor::GoToImplementation` | `gi` |
-| `space l y` | `workspace::CopyPath` | copy relative file path |
-| `space l f` | `editor::Format` | `conform.nvim` / `gq` |
+| Key         | Zed action                   | Neovim equivalent       |
+| ----------- | ---------------------------- | ----------------------- |
+| `space l d` | `editor::GoToDefinition`     | `gd`                    |
+| `space l D` | `editor::FindAllReferences`  | `gD`                    |
+| `space l r` | `editor::Rename`             | `gr`                    |
+| `space l n` | `editor::GoToDiagnostic`     | next diagnostic         |
+| `space l h` | `editor::Hover`              | `K`                     |
+| `space l a` | `editor::ToggleCodeActions`  | `gra` / `space c a`     |
+| `space l i` | `editor::GoToImplementation` | `gi`                    |
+| `space l y` | `workspace::CopyPath`        | copy relative file path |
+| `space l f` | `editor::Format`             | `conform.nvim` / `gq`   |
 
 #### Git group: `space g`
 
-| Key | Zed action | Neovim equivalent |
-|-----|------------|-------------------|
+| Key         | Zed action               | Neovim equivalent            |
+| ----------- | ------------------------ | ---------------------------- |
 | `space g s` | `git_panel::ToggleFocus` | `Neogit` / `gitsigns` status |
-| `g b` | `editor::BlameHover` | `gitsigns blame_line` |
-| `g d` | `editor::GoToHunk` | `gitsigns next_hunk` |
-| `g j` | `editor::GoToHunk` | next hunk |
-| `g k` | `editor::GoToPrevHunk` | previous hunk |
+| `g b`       | `editor::BlameHover`     | `gitsigns blame_line`        |
+| `g d`       | `editor::GoToHunk`       | `gitsigns next_hunk`         |
+| `g j`       | `editor::GoToHunk`       | next hunk                    |
+| `g k`       | `editor::GoToPrevHunk`   | previous hunk                |
 
 `g b`, `g d`, `g j`, `g k` are bound in **normal mode without leader** to match gitsigns-style navigation.
 
@@ -83,35 +83,35 @@ These Neovim features have no direct Zed equivalent and are **not** in scope:
 
 Zed has built-in case conversion actions. These map to the abolish/vim-text-case-style `cr` operator:
 
-| Key | Zed action | Result |
-|-----|------------|--------|
-| `crs` | `editor::ConvertToSnakeCase` | `snake_case` |
+| Key   | Zed action                        | Result           |
+| ----- | --------------------------------- | ---------------- |
+| `crs` | `editor::ConvertToSnakeCase`      | `snake_case`     |
 | `crc` | `editor::ConvertToUpperCamelCase` | `UpperCamelCase` |
 | `crm` | `editor::ConvertToLowerCamelCase` | `lowerCamelCase` |
-| `cr-` | `editor::ConvertToKebabCase` | `kebab-case` |
-| `cru` | `editor::ConvertToUpperCase` | `UPPER_CASE` |
-| `cr.` | `editor::ConvertToTitleCase` | Title Case |
-| `cro` | `editor::ConvertToOppositeCase` | opposite case |
+| `cr-` | `editor::ConvertToKebabCase`      | `kebab-case`     |
+| `cru` | `editor::ConvertToUpperCase`      | `UPPER_CASE`     |
+| `cr.` | `editor::ConvertToTitleCase`      | Title Case       |
+| `cro` | `editor::ConvertToOppositeCase`   | opposite case    |
 
 Each binding is a `motion` operator that waits for a text-object selection (`iw`, `aw`, etc.) or visual selection.
 
 #### Diagnostics
 
-| Key | Zed action | Neovim equivalent |
-|-----|------------|-------------------|
+| Key       | Zed action            | Neovim equivalent            |
+| --------- | --------------------- | ---------------------------- |
 | `space e` | `diagnostics::Deploy` | `Trouble` / diagnostic float |
 
 ### Wave 2 gaps (not in scope)
 
-| Feature | Reason |
-|---------|--------|
-| Leader `v` introspection group (vim binds, options) | Zed has no command-window / vim introspection |
-| Project switcher (`space p` telescope variants) | Covered by `space space` / `space p f` / `space b l` |
+| Feature                                                   | Reason                                                     |
+| --------------------------------------------------------- | ---------------------------------------------------------- |
+| Leader `v` introspection group (vim binds, options)       | Zed has no command-window / vim introspection              |
+| Project switcher (`space p` telescope variants)           | Covered by `space space` / `space p f` / `space b l`       |
 | Telescope dropdowns (buffers, oldfiles, frecency, zoxide) | `tab_switcher` / `file_finder` / `recent` cover most cases |
-| CodeCompanion inline chat | Use Zed `agent::Toggle` (`space c` already exists) |
-| `grug-far.nvim` project-wide search/replace | Use `space /` and `space ?` built-in search |
-| `oil.nvim` file manager | Use `project_panel` / `file_finder` |
-| `lazygit` | Zed has its own `git_panel` |
+| CodeCompanion inline chat                                 | Use Zed `agent::Toggle` (`space c` already exists)         |
+| `grug-far.nvim` project-wide search/replace               | Use `space /` and `space ?` built-in search                |
+| `oil.nvim` file manager                                   | Use `project_panel` / `file_finder`                        |
+| `lazygit`                                                 | Zed has its own `git_panel`                                |
 
 ## Wave 3: Extension Configuration
 

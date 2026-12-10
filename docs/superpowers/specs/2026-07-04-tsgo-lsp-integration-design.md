@@ -6,7 +6,7 @@ This document outlines the design for integrating the experimental Go-native Typ
 
 ## 1. Context and Goals
 
-The goal is to integrate `tsgo` (from Microsoft's high-performance Go port of TypeScript) as the primary language server for JavaScript and TypeScript, replacing the default Node.js-based `ts_ls`. 
+The goal is to integrate `tsgo` (from Microsoft's high-performance Go port of TypeScript) as the primary language server for JavaScript and TypeScript, replacing the default Node.js-based `ts_ls`.
 
 Because `tsgo` is experimental and not yet built directly into `nvim-lspconfig`, we need to define it manually. To prevent conflicts and duplicate diagnostics, we also need a mechanism to toggle between `ts_ls` and `tsgo` easily.
 

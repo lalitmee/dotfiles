@@ -23,16 +23,16 @@ TOOL_DIR="${SCRIPT_DIR}/tools"
 
 # Ensure jq exists. We write errors to stderr and preserve stdout for the
 # required JSON array output.
-if ! command -v jq >/dev/null 2>&1; then
-  echo "jq is required but not installed." >&2
-  exit 1
+if ! command -v jq > /dev/null 2>&1; then
+    echo "jq is required but not installed." >&2
+    exit 1
 fi
 
 # If the tools directory does not exist, emit an empty array to indicate
 # there are no tools to discover.
 if [ ! -d "$TOOL_DIR" ]; then
-  echo "[]"
-  exit 0
+    echo "[]"
+    exit 0
 fi
 
 # Find all tool.json files deterministically, validate each, then slurp into
@@ -44,13 +44,13 @@ tool_files=$(find "$TOOL_DIR" -type f -name "tool.json" -print | LC_ALL=C sort)
 # If no tool.json files are found, still emit an empty array to conform to
 # the expected tools.discoveryCommand contract.
 if [ -z "$tool_files" ]; then
-  echo "[]"
-  exit 0
+    echo "[]"
+    exit 0
 fi
 
 # Read each discovered file, compact its JSON (one object per line), and
 # then aggregate them into a single array with jq -s. With 'set -o pipefail'
 # enabled, any invalid JSON will cause a non-zero exit.
-echo "$tool_files" | while IFS= read -r f;
-  jq -c . "$f"
-  done | jq -s '.'
+echo "$tool_files" | while IFS= read -r f; do
+    jq -c . "$f"
+done | jq -s '.'

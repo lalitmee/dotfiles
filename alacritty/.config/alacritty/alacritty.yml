@@ -134,46 +134,46 @@ draw_bold_text_with_bright_colors: true
 # Colors (Cobalt 2)
 colors:
   cursor:
-    text: "#fefff2"
-    cursor: "#f0cc09"
+    text: '#fefff2'
+    cursor: '#f0cc09'
 
   selection:
-    text: "#b5b5b5"
-    background: "#18354f"
+    text: '#b5b5b5'
+    background: '#18354f'
 
   primary:
-    background: "#193549"
-    foreground: "#ffffff"
+    background: '#193549'
+    foreground: '#ffffff'
 
   normal:
-    black: "#000000"
-    red: "#ff0000"
-    green: "#3AD900"
-    yellow: "#FFC600"
-    blue: "#00AAFF"
-    magenta: "#FF00FF"
-    cyan: "#80FCFF"
-    white: "#bbbbbb"
+    black: '#000000'
+    red: '#ff0000'
+    green: '#3AD900'
+    yellow: '#FFC600'
+    blue: '#00AAFF'
+    magenta: '#FF00FF'
+    cyan: '#80FCFF'
+    white: '#bbbbbb'
 
   bright:
-    black: "#555555"
-    red: "#FF628C"
-    green: "#88FF88"
-    yellow: "#F2ED7F"
-    blue: "#0088FF"
-    magenta: "#EE80E1"
-    cyan: "#6ae3fa"
-    white: "#ffffff"
+    black: '#555555'
+    red: '#FF628C'
+    green: '#88FF88'
+    yellow: '#F2ED7F'
+    blue: '#0088FF'
+    magenta: '#EE80E1'
+    cyan: '#6ae3fa'
+    white: '#ffffff'
 
   dim:
-    black: "#000000"
-    red: "#8c3336"
-    green: "#70b950"
-    yellow: "#FF9A00"
-    blue: "#0050A4"
-    magenta: "#FFA5F3"
-    cyan: "#668799"
-    white: "#9a9a9a"
+    black: '#000000'
+    red: '#8c3336'
+    green: '#70b950'
+    yellow: '#FF9A00'
+    blue: '#0050A4'
+    magenta: '#FFA5F3'
+    cyan: '#668799'
+    white: '#9a9a9a'
 
 ## Colors (Gruvbox dark)
 #colors:

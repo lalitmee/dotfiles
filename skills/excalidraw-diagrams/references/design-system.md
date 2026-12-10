@@ -4,24 +4,24 @@ Version 1. These are project-neutral defaults for all diagram families. A user-r
 
 ## Tokens
 
-| Token | Value | Meaning |
-| --- | --- | --- |
-| Canvas | `#ffffff` | White |
-| Ink | `#1e1e1e` | Text, outlines, relationship arrows |
-| Ordinary | `#a5d8ff` | Ordinary state, action, or application node |
-| Decision | `#fff3bf` | Branching predicate or choice |
-| Success | `#b2f2bb` | Successful outcome |
-| Failure | `#ffc9c9` | Failed or rejected outcome |
-| Structural | `#f1f3f5` | External actors, queues, stores, boundaries, notes |
-| Font | `fontFamily: 5` | Excalifont; use the same font across a collection |
-| Type sizes | 32 / 20 / 16 | Title / node and group heading / edge label and annotation |
-| Stroke | 2 | Same width for outlines and arrows |
-| Roughness | 1 | Restrained consistent hand-drawn appearance |
-| Fill | solid, opacity100 | Avoid hatch fills behind text |
-| Grid | 8 | Align positions and dimensions |
-| Node target | 192 × 80 | Grow to fit; never shrink text to fit |
-| Node gap | 64 minimum | Increase for labels and parallel routes |
-| Inner / outer padding | 24 / 48 | Keep group headings separate from contents |
+| Token                 | Value             | Meaning                                                    |
+| --------------------- | ----------------- | ---------------------------------------------------------- |
+| Canvas                | `#ffffff`         | White                                                      |
+| Ink                   | `#1e1e1e`         | Text, outlines, relationship arrows                        |
+| Ordinary              | `#a5d8ff`         | Ordinary state, action, or application node                |
+| Decision              | `#fff3bf`         | Branching predicate or choice                              |
+| Success               | `#b2f2bb`         | Successful outcome                                         |
+| Failure               | `#ffc9c9`         | Failed or rejected outcome                                 |
+| Structural            | `#f1f3f5`         | External actors, queues, stores, boundaries, notes         |
+| Font                  | `fontFamily: 5`   | Excalifont; use the same font across a collection          |
+| Type sizes            | 32 / 20 / 16      | Title / node and group heading / edge label and annotation |
+| Stroke                | 2                 | Same width for outlines and arrows                         |
+| Roughness             | 1                 | Restrained consistent hand-drawn appearance                |
+| Fill                  | solid, opacity100 | Avoid hatch fills behind text                              |
+| Grid                  | 8                 | Align positions and dimensions                             |
+| Node target           | 192 × 80          | Grow to fit; never shrink text to fit                      |
+| Node gap              | 64 minimum        | Increase for labels and parallel routes                    |
+| Inner / outer padding | 24 / 48           | Keep group headings separate from contents                 |
 
 Color never supplies the only meaning. Label success/failure explicitly. Component types use text such as `[Service]`, `[Queue]`, `[Data store]`; keep green reserved for success rather than an infrastructure tier. Ordinary lifecycle states are blue unless their outcome meaning calls for another token. Legends explain the actual notation used.
 

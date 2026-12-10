@@ -17,27 +17,17 @@
     "context7": {
       "enabled": true,
       "command": "npx",
-      "args": [
-        "-y",
-        "@upstash/context7-mcp"
-      ]
+      "args": ["-y", "@upstash/context7-mcp"]
     },
     "crash": {
       "enabled": true,
       "command": "npx",
-      "args": [
-        "-y",
-        "crash-mcp"
-      ]
+      "args": ["-y", "crash-mcp"]
     },
     "chrome-devtools": {
       "enabled": true,
       "command": "npx",
-      "args": [
-        "-y",
-        "chrome-devtools-mcp@latest",
-        "--autoConnect"
-      ]
+      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
     },
     "radius": {
       "enabled": true,

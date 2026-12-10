@@ -15,22 +15,22 @@ Every grilling node and every user decision uses the **question tool** — never
 
 Map each node from [decision-tree.md](decision-tree.md) to question options. Adapt labels to audit context; keep structure stable.
 
-| Node | Prompt (short) | Options (Recommended first) |
-|------|----------------|----------------------------|
-| 0 | Which repo for this PR? | `{repo A}` (Recommended) · `{repo B}` · Custom |
-| 1 | One PR or split? | Single PR (Recommended) · Split into separate PRs · Custom |
-| 2 | Working tree has changes — commit before PR? | Commit staged only (Recommended) · Include unstaged · Skip commit · Cancel |
-| 3 | Branch is unpushed — push now? | Push now (Recommended) · Don't push yet · Cancel |
-| 4 | Base branch for this PR? | `{inferred}` (Recommended) · `{alt}` · Custom |
-| 5 | Draft or ready for review? | Ready for review (Recommended) · Draft PR |
-| 6 | Which PR template? | `{resolved}` (Recommended) · `{other template}` · Custom |
-| 7 | PR title | `{draft title ≤72 chars}` (Recommended) · Custom |
-| 8 | Body section `{name}` | Accept as drafted (Recommended) · Edit this section · Skip unresolved gaps |
-| 9 | Link issues? | `{suggested Fixes #N}` (Recommended) · None · Custom |
-| 10 | Request reviewers? | `{codeowners}` (Recommended) · None · Custom |
-| 11 | Add labels? | `{suggested}` (Recommended) · None · Custom · `multiple: true` when picking labels |
-| 12 | Assignee? | None (Recommended) · Assign to me |
-| 13 | Create this PR? | Create PR (Recommended) · Request edits · Cancel |
+| Node | Prompt (short)                               | Options (Recommended first)                                                        |
+| ---- | -------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 0    | Which repo for this PR?                      | `{repo A}` (Recommended) · `{repo B}` · Custom                                     |
+| 1    | One PR or split?                             | Single PR (Recommended) · Split into separate PRs · Custom                         |
+| 2    | Working tree has changes — commit before PR? | Commit staged only (Recommended) · Include unstaged · Skip commit · Cancel         |
+| 3    | Branch is unpushed — push now?               | Push now (Recommended) · Don't push yet · Cancel                                   |
+| 4    | Base branch for this PR?                     | `{inferred}` (Recommended) · `{alt}` · Custom                                      |
+| 5    | Draft or ready for review?                   | Ready for review (Recommended) · Draft PR                                          |
+| 6    | Which PR template?                           | `{resolved}` (Recommended) · `{other template}` · Custom                           |
+| 7    | PR title                                     | `{draft title ≤72 chars}` (Recommended) · Custom                                   |
+| 8    | Body section `{name}`                        | Accept as drafted (Recommended) · Edit this section · Skip unresolved gaps         |
+| 9    | Link issues?                                 | `{suggested Fixes #N}` (Recommended) · None · Custom                               |
+| 10   | Request reviewers?                           | `{codeowners}` (Recommended) · None · Custom                                       |
+| 11   | Add labels?                                  | `{suggested}` (Recommended) · None · Custom · `multiple: true` when picking labels |
+| 12   | Assignee?                                    | None (Recommended) · Assign to me                                                  |
+| 13   | Create this PR?                              | Create PR (Recommended) · Request edits · Cancel                                   |
 
 ## Free-text via Custom
 
@@ -54,10 +54,10 @@ Show title, base, body preview (no AI attribution), draft/reviewers/labels in th
 
 ## Rationalizations
 
-| Excuse | Reality |
-|--------|---------|
-| "User already said main in chat" | Still run question unless they picked it in the same question flow |
-| "Body edits need conversation" | Custom → accept prose → next section via question |
-| "Questions are slow" | Structured gates prevent wrong-repo push and silent PR create |
-| "Only discrete choices need questions" | All nodes are decisions — question every time |
-| "I'll confirm at the end" | Node #13 is a question; intermediate nodes cannot be skipped |
+| Excuse                                 | Reality                                                            |
+| -------------------------------------- | ------------------------------------------------------------------ |
+| "User already said main in chat"       | Still run question unless they picked it in the same question flow |
+| "Body edits need conversation"         | Custom → accept prose → next section via question                  |
+| "Questions are slow"                   | Structured gates prevent wrong-repo push and silent PR create      |
+| "Only discrete choices need questions" | All nodes are decisions — question every time                      |
+| "I'll confirm at the end"              | Node #13 is a question; intermediate nodes cannot be skipped       |

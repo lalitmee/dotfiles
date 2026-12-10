@@ -1,21 +1,21 @@
 [[language]]
-name = "toml"
 auto-format = true
 formatter = { command = "taplo", args = ["fmt", "-", "stdin"] }
+name = "toml"
 
 [[language]]
-name = "javascript"
-formatter = { command = "prettierd", args = ["stdin"] }
 auto-format = true
+formatter = { command = "prettierd", args = ["stdin"] }
+name = "javascript"
 
 [[language]]
-name = "python"
-indent = { tab-width = 4, unit = " " }
-language-server = { command = "pyright-langserver", args = ["--stdio"] }
-formatter = { command = "black", args = ["-"] }
 auto-format = true
 config = {}
+formatter = { command = "black", args = ["-"] }
+indent = { tab-width = 4, unit = " " }
+language-server = { command = "pyright-langserver", args = ["--stdio"] }
+name = "python"
 
 [[language]]
-name = "rust"
 auto-format = true
+name = "rust"

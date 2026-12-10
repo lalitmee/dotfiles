@@ -6,6 +6,7 @@ description: >-
 disabled-environments:
   - cloud
 ---
+
 # Loop
 
 ## Parse
@@ -52,7 +53,7 @@ sleep <seconds>
 echo 'AGENT_LOOP_WAKE_<purpose> {"prompt":"<prompt>"}'
 ```
 
-   With a watcher armed, this is the **fallback heartbeat** — lean long so idle ticks aren't pure overhead. Without a watcher, this is the cadence — pick a delay based on when the result is worth checking again.
+With a watcher armed, this is the **fallback heartbeat** — lean long so idle ticks aren't pure overhead. Without a watcher, this is the cadence — pick a delay based on when the result is worth checking again.
 
 4. **On wake**, read the latest payload, execute its `prompt`, then re-arm the next heartbeat (and re-arm the watcher only if it exited). If both an output wake and a completion notification arrive, act on the output and ignore the completion.
 5. **To stop**, kill any watcher PID and don't arm the next heartbeat.

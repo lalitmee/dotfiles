@@ -13,6 +13,7 @@
 ### Task 1: Update SXHKD Keybindings
 
 **Files:**
+
 - Modify: `sxhkd/.config/sxhkd/sxhkdrc`
 
 - [ ] **Step 1: Edit `sxhkdrc` to replace nvim command with neovide command**
@@ -20,6 +21,7 @@
 Modify the bindings for `super + shift + n`, `super + shift + t`, and `super + alt + k` to comment out the old `ghostty` commands and add the new `neovide` commands.
 
 Target content in `sxhkd/.config/sxhkd/sxhkdrc` (Lines 332-343):
+
 ```sxhkdrc
 # >> floating-notes -> ghostty
 super + shift + n
@@ -35,6 +37,7 @@ super + alt + k
 ```
 
 Replacement content:
+
 ```sxhkdrc
 # >> floating-notes -> ghostty
 # super + shift + n
@@ -63,6 +66,7 @@ super + alt + k
 ### Task 2: Configure i3 Floating Window Rules
 
 **Files:**
+
 - Modify: `i3/.config/i3/scratchpads.conf`
 
 - [ ] **Step 1: Add new rules for neovide scratchpad window classes**
@@ -70,6 +74,7 @@ super + alt + k
 Open `i3/.config/i3/scratchpads.conf` and insert rules to match `neovide-notes`, `neovide-todos`, and `neovide-scratch`.
 
 Target location: Insert below the existing `for_window [title="floating-notes"]` lines:
+
 ```i3config
 for_window [title="floating-notes"] floating enable, resize set 1800 1000, move position center
 for_window [title="floating-scratch"] floating enable, resize set 1800 1000, move position center
@@ -77,6 +82,7 @@ for_window [title="floating-todos"] floating enable, resize set 1800 1000, move 
 ```
 
 Insert below those lines:
+
 ```i3config
 for_window [class="neovide-notes"] floating enable, resize set 1800 1000, move position center
 for_window [class="neovide-todos"] floating enable, resize set 1800 1000, move position center
@@ -88,27 +94,32 @@ for_window [class="neovide-scratch"] floating enable, resize set 1800 1000, move
 ### Task 3: Reload Configuration and Validate
 
 **Files:**
+
 - None (commands only)
 
 - [ ] **Step 1: Reload sxhkd configuration**
 
 Run: `sxhkd-reload` (or trigger reload binding `super + Escape` or restart `sxhkd`).
 Since we are editing, we can reload using:
+
 ```bash
 killall -USR1 sxhkd
 ```
+
 Expected: sxhkd reloads keybindings without error.
 
 - [ ] **Step 2: Reload i3 configuration**
 
 Run:
+
 ```bash
 i3-msg reload
 ```
+
 Expected: `[{"success":true}]`
 
 - [ ] **Step 3: Manually test keybindings**
 
-*   Press `super + shift + n` to summon the Neovide Notes window. Verify it opens centered and floating. Press the shortcut again to verify it hides.
-*   Press `super + shift + t` to summon the Neovide Todos window. Verify it opens centered and floating. Press the shortcut again to verify it hides.
-*   Press `super + alt + k` to summon the Neovide Scratch window. Verify it opens centered and floating. Press the shortcut again to verify it hides.
+* Press `super + shift + n` to summon the Neovide Notes window. Verify it opens centered and floating. Press the shortcut again to verify it hides.
+* Press `super + shift + t` to summon the Neovide Todos window. Verify it opens centered and floating. Press the shortcut again to verify it hides.
+* Press `super + alt + k` to summon the Neovide Scratch window. Verify it opens centered and floating. Press the shortcut again to verify it hides.

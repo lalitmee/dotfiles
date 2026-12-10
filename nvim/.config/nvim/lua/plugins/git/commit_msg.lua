@@ -205,9 +205,17 @@ function M.generate(bufnr, opts)
                 if vim.api.nvim_buf_is_valid(state.target_bufnr) then
                     local lines = vim.split(commit_message, "\n")
                     vim.api.nvim_buf_set_lines(state.target_bufnr, 0, 0, false, lines)
-                    notify("✨ Commit message generated and inserted into buffer!", vim.log.levels.INFO, { timeout = 2000 })
+                    notify(
+                        "✨ Commit message generated and inserted into buffer!",
+                        vim.log.levels.INFO,
+                        { timeout = 2000 }
+                    )
                 else
-                    notify("Gitcommit buffer closed. Antigravity response discarded.", vim.log.levels.WARN, { timeout = 5000 })
+                    notify(
+                        "Gitcommit buffer closed. Antigravity response discarded.",
+                        vim.log.levels.WARN,
+                        { timeout = 5000 }
+                    )
                 end
             end)
         end,

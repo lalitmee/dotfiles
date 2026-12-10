@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"exec" "python3" "$0" "$@"
+"exec" "python3" "$0" "$@"  # fmt: skip
+# ruff: noqa: E402
+
 """Omarchy theme-set hook: generate Vivaldi Custom CSS and native .zip theme from colors.toml."""
 
 import json
@@ -39,6 +41,7 @@ def mix(c1: str, c2: str, t: float) -> str:
 
 def luminance(color: str) -> float:
     """Compute WCAG relative luminance in [0, 1]."""
+
     def channel(c: int) -> float:
         s = c / 255.0
         return s / 12.92 if s <= 0.03928 else ((s + 0.055) / 1.055) ** 2.4
@@ -50,8 +53,12 @@ def luminance(color: str) -> float:
 def contrast_fg(bg: str, dark: str, light: str) -> str:
     """Pick dark or light foreground with higher contrast against bg."""
     lum_bg = luminance(bg)
-    c_dark = (max(lum_bg, luminance(dark)) + 0.05) / (min(lum_bg, luminance(dark)) + 0.05)
-    c_light = (max(lum_bg, luminance(light)) + 0.05) / (min(lum_bg, luminance(light)) + 0.05)
+    c_dark = (max(lum_bg, luminance(dark)) + 0.05) / (
+        min(lum_bg, luminance(dark)) + 0.05
+    )
+    c_light = (max(lum_bg, luminance(light)) + 0.05) / (
+        min(lum_bg, luminance(light)) + 0.05
+    )
     return dark if c_dark >= c_light else light
 
 
@@ -263,7 +270,9 @@ def main() -> int:
 
     palette = build_palette(colors)
 
-    vivaldi_dir = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "vivaldi"
+    vivaldi_dir = (
+        Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "vivaldi"
+    )
     css_path = vivaldi_dir / "custom-css/omarchy-theme.css"
     css_path.parent.mkdir(parents=True, exist_ok=True)
     css_path.write_text(render_css(palette, theme_name), encoding="utf-8")

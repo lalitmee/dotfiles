@@ -60,14 +60,14 @@ Already configured. Avy replaces flash.nvim's basic jumping.
 
 Port existing luasnippets to yasnippet `.yasnippet` format:
 
-| Source File | Target | Snippets |
-|---|---|---|
-| `javascript.lua` | `js-ts-mode/` | `de`, `clg`, `log`, `ptd`, `imr`, `rfc`, `useS`, `useE`, `usest`, `mocks`, `imrt`, `tid`, `befo`, `bfa`, `cst` |
-| `typescript.lua` | `typescript-ts-mode/` | Same as JS + `int`, `hook`, `atom` |
-| `typescriptreact.lua` | `tsx-ts-mode/` | Same as JS + `int` |
-| `javascriptreact.lua` | `js-ts-mode/` | Same as JS |
-| `all.lua` | `prog-mode/` | `td`, `hr`, `cbox`, `fdm` |
-| Auto-snippets | all TS modes | `ff\d{4}` → TODO comment |
+| Source File           | Target                | Snippets                                                                                                       |
+| --------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `javascript.lua`      | `js-ts-mode/`         | `de`, `clg`, `log`, `ptd`, `imr`, `rfc`, `useS`, `useE`, `usest`, `mocks`, `imrt`, `tid`, `befo`, `bfa`, `cst` |
+| `typescript.lua`      | `typescript-ts-mode/` | Same as JS + `int`, `hook`, `atom`                                                                             |
+| `typescriptreact.lua` | `tsx-ts-mode/`        | Same as JS + `int`                                                                                             |
+| `javascriptreact.lua` | `js-ts-mode/`         | Same as JS                                                                                                     |
+| `all.lua`             | `prog-mode/`          | `td`, `hr`, `cbox`, `fdm`                                                                                      |
+| Auto-snippets         | all TS modes          | `ff\d{4}` → TODO comment                                                                                       |
 
 ### 11. Snippet Directory Structure
 
@@ -94,32 +94,32 @@ Port existing luasnippets to yasnippet `.yasnippet` format:
 
 ### 12. Files Modified
 
-| File | Change |
-|---|---|
-| `init.el` | Enable `:editor copilot`, `:tools debugger` |
-| `packages.el` | Add `dape`, `gptel` |
-| `config.el` | tsgo priority, dape setup, gptel setup, formatting config, keybindings |
-| `snippets/` | 25+ yasnippet files |
+| File          | Change                                                                 |
+| ------------- | ---------------------------------------------------------------------- |
+| `init.el`     | Enable `:editor copilot`, `:tools debugger`                            |
+| `packages.el` | Add `dape`, `gptel`                                                    |
+| `config.el`   | tsgo priority, dape setup, gptel setup, formatting config, keybindings |
+| `snippets/`   | 25+ yasnippet files                                                    |
 
 ## Key Workflows
 
-| Action | Keybind | Provider |
-|---|---|---|
-| Go-to-def | `SPC c d` | lsp-mode (tsgo) |
-| Find refs | `SPC c r` | lsp-mode |
-| Rename | `SPC c R` | lsp-mode |
-| Code actions | `SPC c a` | lsp-mode |
-| Hover | `SPC c h` | lsp-mode |
-| Format | on-save | apheleia (prettierd) |
-| Debug | `SPC d d` | dape |
-| AI chat | gptel keybind | gptel |
-| AI complete | inline | copilot |
-| Run command | `SPC p !` | projectile |
-| Jump | `SPC j j` | avy |
-| Find file | `SPC .` | consult |
-| Search proj | `SPC s p` | consult-ripgrep |
-| Git | `SPC g` | magit |
-| Terminal | `SPC o t` | vterm |
+| Action       | Keybind       | Provider             |
+| ------------ | ------------- | -------------------- |
+| Go-to-def    | `SPC c d`     | lsp-mode (tsgo)      |
+| Find refs    | `SPC c r`     | lsp-mode             |
+| Rename       | `SPC c R`     | lsp-mode             |
+| Code actions | `SPC c a`     | lsp-mode             |
+| Hover        | `SPC c h`     | lsp-mode             |
+| Format       | on-save       | apheleia (prettierd) |
+| Debug        | `SPC d d`     | dape                 |
+| AI chat      | gptel keybind | gptel                |
+| AI complete  | inline        | copilot              |
+| Run command  | `SPC p !`     | projectile           |
+| Jump         | `SPC j j`     | avy                  |
+| Find file    | `SPC .`       | consult              |
+| Search proj  | `SPC s p`     | consult-ripgrep      |
+| Git          | `SPC g`       | magit                |
+| Terminal     | `SPC o t`     | vterm                |
 
 ## Verdict
 

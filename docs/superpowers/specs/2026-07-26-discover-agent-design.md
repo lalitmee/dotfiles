@@ -20,23 +20,27 @@ User input → Phase 1: research skill → Phase 2: intent elicitation → Phase
 ```
 
 ### Phase 1: Discovery
+
 Loads the existing `research` skill to systematically investigate the target across web, GitHub, community discussions, and official docs. The research skill handles tagging findings with source quality labels.
 
 ### Phase 2: Intent Elicitation
+
 Agent presents a digest of findings, then asks the user (via `question` tool):
+
 - What drew you to this?
 - What problem are you solving?
 - What's your desired outcome?
 
 ### Phase 3: Alignment
+
 Loads the existing `grill-me` skill to stress-test the user's desired outcome against research findings, walking decision tree branches until shared understanding.
 
 ## Files
 
-| File | Action | Description |
-|------|--------|-------------|
-| `opencode/.config/opencode/opencode.json` | Add `agent.discover` | Agent definition with permissions |
-| `opencode/.config/opencode/prompts/explore-mode.txt` | Create | Agent system prompt |
+| File                                                 | Action               | Description                       |
+| ---------------------------------------------------- | -------------------- | --------------------------------- |
+| `opencode/.config/opencode/opencode.json`            | Add `agent.discover` | Agent definition with permissions |
+| `opencode/.config/opencode/prompts/explore-mode.txt` | Create               | Agent system prompt               |
 
 ## Agent Configuration
 

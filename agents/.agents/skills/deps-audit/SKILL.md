@@ -25,24 +25,24 @@ A dependency is **used** if the repo references it in **executable or build-time
    - Read `package.json` at the repo root and, for monorepos, each workspace package that has its own `package.json`.
    - Collect keys from `dependencies`, `devDependencies`, and (if present) `optionalDependencies`. Treat `peerDependencies` separately (flag “peer — verify contract”, do not auto-mark unused).
 
-2. **Bucket each package** (determines *where* to look for usage)
+2. **Bucket each package** (determines _where_ to look for usage)
 
-   | Bucket | How it usually appears |
-   | --- | --- |
-   | Runtime JS/TS library | `import`, `require()`, dynamic `import()`, re-export |
-   | Types-only | `@types/foo` pairs with imports of `foo`; or `/// <reference types="…" />` |
-   | CLI / binary | `scripts` in `package.json`, CI YAML, Docker `RUN`, Makefile |
+   | Bucket                      | How it usually appears                                                                                                             |
+   | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+   | Runtime JS/TS library       | `import`, `require()`, dynamic `import()`, re-export                                                                               |
+   | Types-only                  | `@types/foo` pairs with imports of `foo`; or `/// <reference types="…" />`                                                         |
+   | CLI / binary                | `scripts` in `package.json`, CI YAML, Docker `RUN`, Makefile                                                                       |
    | Bundler / transpiler plugin | `webpack.config.*`, `vite.config.*`, `babel.config.*`, `postcss.config.*`, `tailwind.config.*`, `jest.config.*`, `eslint.config.*` |
-   | CSS / asset pipeline | `@import "pkg/..."`, `url(...)`, Sass `@use` |
-   | Framework convention | e.g. Next.js `next.config`, Storybook main/preview, Cypress plugins |
-   | Native / Node addon | `require` from native code, `.node` loads — rare; verify binary |
+   | CSS / asset pipeline        | `@import "pkg/..."`, `url(...)`, Sass `@use`                                                                                       |
+   | Framework convention        | e.g. Next.js `next.config`, Storybook main/preview, Cypress plugins                                                                |
+   | Native / Node addon         | `require` from native code, `.node` loads — rare; verify binary                                                                    |
 
 3. **Search strategy** (prefer ripgrep; respect repo `.gitignore` unless auditing intentionally includes ignored paths)
 
    For package name `name` from `package.json`:
 
-   - **Primary:** patterns that match module specifiers  
-     - Scoped: `@scope/pkg` → search `@scope/pkg`, `@scope/pkg/`, escapes as needed for regex.  
+   - **Primary:** patterns that match module specifiers
+     - Scoped: `@scope/pkg` → search `@scope/pkg`, `@scope/pkg/`, escapes as needed for regex.
      - Unscoped: `lodash` → `\blodash\b` in import/require strings; include subpaths `lodash/`.
    - **Configs:** search the **string** package name in `*.config.*`, `.babelrc*`, `tsconfig*.json`, `jest.config.*`, `.eslintrc*`, `knip.*`, `turbo.json`, CI workflows.
    - **Scripts:** grep `package.json` `"scripts"` values for the CLI name (often differs from package name — map via `node_modules/.bin` or package `bin` field when unsure).
@@ -71,15 +71,15 @@ A dependency is **used** if the repo references it in **executable or build-time
 
 ## Quick reference — common false “unused”
 
-| Situation | Where to look |
-| --- | --- |
-| PostCSS / Tailwind preset | `postcss.config.*`, `tailwind.config.*` |
-| Babel preset/plugin | `babel.config.*`, `.babelrc` |
-| ESLint plugin/parser | `eslint.config.*`, `.eslintrc*` |
-| Jest resolver/transform | `jest.config.*` |
-| Husky / lint-staged | `.husky/*`, `lint-staged` config |
-| Commitlint / semantic-release | Config files at repo root |
-| Vitest / Playwright | Dedicated config files |
+| Situation                     | Where to look                           |
+| ----------------------------- | --------------------------------------- |
+| PostCSS / Tailwind preset     | `postcss.config.*`, `tailwind.config.*` |
+| Babel preset/plugin           | `babel.config.*`, `.babelrc`            |
+| ESLint plugin/parser          | `eslint.config.*`, `.eslintrc*`         |
+| Jest resolver/transform       | `jest.config.*`                         |
+| Husky / lint-staged           | `.husky/*`, `lint-staged` config        |
+| Commitlint / semantic-release | Config files at repo root               |
+| Vitest / Playwright           | Dedicated config files                  |
 
 ## Common mistakes
 

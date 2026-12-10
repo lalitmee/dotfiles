@@ -4,7 +4,8 @@
 
 **Goal:** Fix the scratchpad toggling and workspace routing issues for the new Pake applications and Spotify.
 
-**Architecture:** 
+**Architecture:**
+
 1. Convert all `sxhkdrc` entries to use case-correct `--instance` selectors instead of `--class` for matching Pake applications, resolving case-sensitivity issues with `i3run` matching.
 2. Remove `spotify`, `pake-youtubemusic`, and `pake-programmusic` from the `assignments.json` workspace routing configurations to allow scratchpads to open on the active workspace rather than being forced to Workspace 5.
 
@@ -15,11 +16,12 @@
 ### Task 1: Update `sxhkdrc` selectors to use `--instance`
 
 **Files:**
+
 - Modify: `sxhkd/.config/sxhkd/sxhkdrc`
 
 - [ ] **Step 1: Edit sxhkdrc**
-  Modify `/home/lalitmee/dotfiles/sxhkd/.config/sxhkd/sxhkdrc` to replace `--class` with `--instance` for all Pake applications:
-  
+      Modify `/home/lalitmee/dotfiles/sxhkd/.config/sxhkd/sxhkdrc` to replace `--class` with `--instance` for all Pake applications:
+
   Specific remapping replacements:
   - ChatGPT:
     ```diff
@@ -58,8 +60,8 @@
     ```
 
 - [ ] **Step 2: Reload sxhkd configuration**
-  Run: `~/.config/bin/sxhkd-reload`
-  Expected: Reload runs successfully without errors.
+      Run: `~/.config/bin/sxhkd-reload`
+      Expected: Reload runs successfully without errors.
 
 - [ ] **Step 3: Commit sxhkdrc changes**
   ```bash
@@ -72,40 +74,42 @@
 ### Task 2: Remove scratchpads from `assignments.json`
 
 **Files:**
+
 - Modify: `i3/.config/i3/scripts/assignments.json`
 
 - [ ] **Step 1: Edit assignments.json**
-  Modify `/home/lalitmee/dotfiles/i3/.config/i3/scripts/assignments.json` to remove the `spotify`, `pake-youtubemusic`, and `pake-programmusic` mappings. The `pake-excalidraw` workspace mapping must be retained.
-  
+      Modify `/home/lalitmee/dotfiles/i3/.config/i3/scripts/assignments.json` to remove the `spotify`, `pake-youtubemusic`, and `pake-programmusic` mappings. The `pake-excalidraw` workspace mapping must be retained.
+
   Target file contents after deletion:
+
   ```json
   {
-      "slack": {
-          "classes": ["slack", "Slack"],
-          "workspace": "1"
-      },
-      "brave-browser": {
-          "classes": ["brave-browser", "Brave-browser"],
-          "workspace": "2"
-      },
-      "ghostty": {
-          "classes": ["ghostty", "com.mitchellh.ghostty"],
-          "workspace": "3"
-      },
-      "vivaldi": {
-          "classes": ["vivaldi-stable", "Vivaldi-stable"],
-          "workspace": "4"
-      },
-      "pake-excalidraw": {
-          "classes": ["pake-excalidraw", "Pake-excalidraw"],
-          "workspace": "6"
-      }
+    "slack": {
+      "classes": ["slack", "Slack"],
+      "workspace": "1"
+    },
+    "brave-browser": {
+      "classes": ["brave-browser", "Brave-browser"],
+      "workspace": "2"
+    },
+    "ghostty": {
+      "classes": ["ghostty", "com.mitchellh.ghostty"],
+      "workspace": "3"
+    },
+    "vivaldi": {
+      "classes": ["vivaldi-stable", "Vivaldi-stable"],
+      "workspace": "4"
+    },
+    "pake-excalidraw": {
+      "classes": ["pake-excalidraw", "Pake-excalidraw"],
+      "workspace": "6"
+    }
   }
   ```
 
 - [ ] **Step 2: Validate JSON format**
-  Run: `jq . i3/.config/i3/scripts/assignments.json`
-  Expected: Output displays valid formatted JSON.
+      Run: `jq . i3/.config/i3/scripts/assignments.json`
+      Expected: Output displays valid formatted JSON.
 
 - [ ] **Step 3: Commit assignments.json changes**
   ```bash
@@ -118,8 +122,8 @@
 ### Task 3: Reload and Verify
 
 - [ ] **Step 1: Reload i3**
-  Run: `i3-msg reload`
-  Expected: Success output from i3-msg.
+      Run: `i3-msg reload`
+      Expected: Success output from i3-msg.
 
 - [ ] **Step 2: Manual scratchpad validation**
   - Verify toggling (show/hide) works by pressing the key binding twice (e.g. `super + c` for ChatGPT).

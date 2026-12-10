@@ -13,4 +13,4 @@
 # @raycast.description Opens the Flameshot on the screen where the focus is
 # @raycast.author Lalit Kumar
 
-nohup /Applications/Flameshot.app/Contents/MacOS/flameshot gui >/dev/null 2>&1 &
+nohup /Applications/Flameshot.app/Contents/MacOS/flameshot gui > /dev/null 2>&1 &

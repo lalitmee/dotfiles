@@ -2,9 +2,10 @@
 
 ## 1. Problem Statement
 
-The user wants to establish a separate, private, local-first repository (`ai-brain`) to track notes, prompts, system requirements, plans, and session-based logs/discoveries related to LLMs and AI. This should be kept separate from the user's existing Org-mode second-brain. 
+The user wants to establish a separate, private, local-first repository (`ai-brain`) to track notes, prompts, system requirements, plans, and session-based logs/discoveries related to LLMs and AI. This should be kept separate from the user's existing Org-mode second-brain.
 
 The setup needs to:
+
 1. Initialize a private GitHub-connected local repository structured for AI interaction.
 2. Integrate this repository into the existing tmux `second-brain` key table with fast popup editor access.
 3. Establish prompt rules (`.cursorrules`) at the root of the repository so AI editors interact with it properly.
@@ -27,12 +28,15 @@ The setup needs to:
 ## 3. Components
 
 ### 3A. Folder Structure & Rules
+
 Inside `$HOME/Projects/Personal/Github/ai-brain`:
+
 - **`notes/`**: Folder for thematic markdown files. `notes/inbox.md` is the landing page.
 - **`journal/`**: Nested date folders like `journal/2026/07/03.md`.
 - **`.cursorrules`**: Root configuration containing workspace-specific instructions for AI assistants.
 
 **`.cursorrules` Content:**
+
 ```markdown
 # AI Brain Workspace Rules
 
@@ -46,10 +50,13 @@ You are assisting in editing and organizing a personal AI Brain. Follow these in
 ```
 
 ### 3B. Tmux configuration
+
 **File:** `tmux/.tmux.conf.local`
 
 **Changes:**
+
 1. Add `tmux-tpad` configuration variables:
+
 ```tmux
 set -g @tpad-ai-notes-cmd "nvim $HOME/Projects/Personal/Github/ai-brain/notes/inbox.md"
 set -g @tpad-ai-notes-title " AI Notes "
@@ -59,6 +66,7 @@ set -g @tpad-ai-journal-title " AI Journal "
 ```
 
 2. Add keybindings in the `second-brain` table:
+
 ```tmux
 # AI Brain
 bind-key -T second-brain i run-shell "#{@tpad-path} toggle ai-notes"
@@ -66,10 +74,12 @@ bind-key -T second-brain I run-shell "#{@tpad-path} toggle ai-journal"
 ```
 
 ### 3C. Help Table Update
+
 **File:** `tmux/.config/tmux/scripts/popup/help/tables/second-brain.txt`
 
 **Changes:**
 Add the following entries (sorted alphabetically):
+
 ```text
 i	AI Notes
 I	AI Journal
@@ -79,13 +89,13 @@ I	AI Journal
 
 ## 4. Files Modified / Created
 
-| File | Action | Description |
-|------|--------|-------------|
-| `$HOME/Projects/Personal/Github/ai-brain` | **Create** | Root directory of the new Git repository |
-| `ai-brain/.cursorrules` | **Create** | AI assistant guidelines |
-| `ai-brain/notes/inbox.md` | **Create** | Entry point for notes |
-| `tmux/.tmux.conf.local` | **Edit** | Add tmux-tpad setup & key bindings |
-| `tmux/.config/tmux/scripts/popup/help/tables/second-brain.txt` | **Edit** | Add help descriptions |
+| File                                                           | Action     | Description                              |
+| -------------------------------------------------------------- | ---------- | ---------------------------------------- |
+| `$HOME/Projects/Personal/Github/ai-brain`                      | **Create** | Root directory of the new Git repository |
+| `ai-brain/.cursorrules`                                        | **Create** | AI assistant guidelines                  |
+| `ai-brain/notes/inbox.md`                                      | **Create** | Entry point for notes                    |
+| `tmux/.tmux.conf.local`                                        | **Edit**   | Add tmux-tpad setup & key bindings       |
+| `tmux/.config/tmux/scripts/popup/help/tables/second-brain.txt` | **Edit**   | Add help descriptions                    |
 
 ---
 

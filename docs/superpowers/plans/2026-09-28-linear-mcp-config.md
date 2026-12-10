@@ -41,10 +41,12 @@
 ### Task 1: Configure and verify Gemini CLI
 
 **Files:**
+
 - Modify: `scripts/test/verify_settings.sh`
 - Modify: `gemini-cli/.gemini/settings.json`
 
 **Interfaces:**
+
 - Consumes: Existing `jq`-based Gemini settings checks.
 - Produces: `mcpServers.linear` with `httpUrl` exactly `https://mcp.linear.app/mcp`; no secret fields.
 
@@ -69,20 +71,24 @@ Expected: exit code 0; JSON syntax, existing settings, and Linear endpoint asser
 ### Task 2: Configure native Zed and MCPHub integrations
 
 **Files:**
+
 - Modify: `zed/.config/zed/settings.json`
 - Modify: `mcphub/.config/mcphub/servers.json`
 
 **Interfaces:**
+
 - Consumes: Existing Zed `context_servers` section and MCPHub `mcpServers` object.
 - Produces: Zed `context_servers.linear.url` set to `https://mcp.linear.app/mcp`; MCPHub `mcpServers.linear` with `type: "streamable-http"` and the same URL.
 
 - [ ] **Step 1: Record pre-change structural checks**
 
 Run:
+
 ```bash
 jq -e '.mcpServers.linear == null' mcphub/.config/mcphub/servers.json
 grep -n '"context_servers"' zed/.config/zed/settings.json
 ```
+
 Expected: MCPHub has no Linear entry and Zed's existing context-server section is present.
 
 - [ ] **Step 2: Add both native remote entries**
@@ -92,18 +98,22 @@ Add `linear: { url: "https://mcp.linear.app/mcp" }` to Zed's existing `context_s
 - [ ] **Step 3: Validate the JSON and JSONC structures**
 
 Run:
+
 ```bash
 jq -e '.mcpServers.linear.type == "streamable-http" and .mcpServers.linear.url == "https://mcp.linear.app/mcp" and (.mcpServers.linear | has("headers") | not)' mcphub/.config/mcphub/servers.json
 grep -A3 -B1 '"linear"' zed/.config/zed/settings.json
 ```
+
 Expected: MCPHub assertions pass; the Zed snippet shows one `linear` server with the correct `url`, no headers, and valid surrounding JSONC syntax. Review the complete diff to confirm no unrelated settings changed.
 
 ### Task 3: Document client coverage and setup
 
 **Files:**
+
 - Create: `docs/linear-mcp.md`
 
 **Interfaces:**
+
 - Consumes: Approved client inventory and security boundaries in the spec; the endpoint and config names produced by Tasks 1–2.
 - Produces: A concise user-facing guide that identifies the tracked clients, local/manual clients, and unverified clients, with official setup references.
 
@@ -123,21 +133,25 @@ Expected: no whitespace errors. Manually verify every client row distinguishes r
 ### Task 4: Full change validation and safety review
 
 **Files:**
+
 - Review: all files above.
 
 **Interfaces:**
+
 - Consumes: Completed Tasks 1–3.
 - Produces: A verified, narrowly scoped change ready for user review; no generated auth state, installer execution, or unrelated config changes.
 
 - [ ] **Step 1: Run focused repository validation**
 
 Run:
+
 ```bash
 bash scripts/test/verify_settings.sh
 jq . gemini-cli/.gemini/settings.json >/dev/null
 jq . mcphub/.config/mcphub/servers.json >/dev/null
 git diff --check
 ```
+
 Expected: all commands exit 0. For Zed's JSONC, validate the edited block with a JSONC-aware parser if available; otherwise perform the targeted structural check from Task 2 and inspect the diff.
 
 - [ ] **Step 2: Inspect scope and secrets**

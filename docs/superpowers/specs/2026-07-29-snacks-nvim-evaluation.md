@@ -18,6 +18,7 @@ lazy, luasnip, import, helpgrep, smart-open, live-grep-args), 4 custom telescope
 (multi-ripgrep, messages, dotfiles, git_hunks), 80+ keymaps.
 
 **snacks.picker pros:**
+
 - Faster startup (lua-based, no native fzf dependency, async pipelines)
 - 40+ built-in sources covering most telescope use cases
 - Built-in git diffs with fancy diff renderer (v2.28+)
@@ -29,6 +30,7 @@ lazy, luasnip, import, helpgrep, smart-open, live-grep-args), 4 custom telescope
 - Single plugin vs 14 separate declarations
 
 **telescope pros:**
+
 - Frecency is more mature (snacks has `smart` via sqlite but less refined)
 - Larger extension ecosystem (textcase, specific niche extensions)
 - Your custom extensions would need porting
@@ -45,11 +47,13 @@ equivalents. Main gap: frecency maturity and custom extensions need porting.
 lazygit, lazydocker, btm, tig), direction-based toggles, float handler logic.
 
 **snacks.terminal pros:**
+
 - Same API pattern (`Snacks.terminal(id)` vs `Terminal:new()`)
 - Inherits snacks win system (borders, styles, animations)
 - No separate plugin dependency
 
 **toggleterm pros:**
+
 - More mature terminal management
 - 7 custom terminals with handlers would need porting
 - `:ToggleTerm direction=horizontal` from cmdline is simpler
@@ -64,6 +68,7 @@ snacks.terminal API. The float handler keymap cleanup logic needs porting.
 **Current setup:** dressing.nvim with custom `insert_only`, `winblend`, `title_pos` config.
 
 **snacks.input pros:**
+
 - Author (stevearc) archived dressing and recommends snacks.input
 - Purpose-built input + picker integration for `vim.ui.select`
 - Inherits snacks style system
@@ -107,16 +112,18 @@ snacks.terminal API. The float handler keymap cleanup logic needs porting.
 ## Migration Impact
 
 ### Plugins that could be removed:
-| Plugin | Replaced By |
-|--------|------------|
-| telescope.nvim + 10 extensions + fzf-lua | snacks.picker |
-| toggleterm.nvim | snacks.terminal |
-| dressing.nvim | snacks.input |
-| fidget.nvim | Already replaced by snacks.notifier |
+
+| Plugin                                   | Replaced By                         |
+| ---------------------------------------- | ----------------------------------- |
+| telescope.nvim + 10 extensions + fzf-lua | snacks.picker                       |
+| toggleterm.nvim                          | snacks.terminal                     |
+| dressing.nvim                            | snacks.input                        |
+| fidget.nvim                              | Already replaced by snacks.notifier |
 
 **Total: ~14 plugin declarations → 1 (snacks.nvim)**
 
 ### Additions (no removals):
+
 - snacks.dashboard
 - snacks.indent
 - snacks.zen

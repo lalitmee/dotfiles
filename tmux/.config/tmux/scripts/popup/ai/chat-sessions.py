@@ -13,7 +13,12 @@ import time
 
 def run_cli(command, directory):
     return subprocess.run(
-        command, cwd=directory, text=True, capture_output=True, timeout=15, check=True,
+        command,
+        cwd=directory,
+        text=True,
+        capture_output=True,
+        timeout=15,
+        check=True,
     ).stdout
 
 
@@ -21,19 +26,24 @@ def text_from_parts(parts):
     if not isinstance(parts, list):
         return ""
     return "\n".join(
-        part.get("text", "") for part in parts
+        part.get("text", "")
+        for part in parts
         if isinstance(part, dict) and part.get("type") == "text"
     ).strip()
 
 
 def opencode_sessions(directory):
-    data = json.loads(run_cli(["opencode", "session", "list", "--format", "json"], directory))
+    data = json.loads(
+        run_cli(["opencode", "session", "list", "--format", "json"], directory)
+    )
     if not isinstance(data, list):
         raise ValueError("Invalid session list")
     sessions = []
     for item in data:
         if isinstance(item, dict) and isinstance(item.get("id"), str):
-            sessions.append({"id": item["id"], "title": str(item.get("title") or item["id"])})
+            sessions.append(
+                {"id": item["id"], "title": str(item.get("title") or item["id"])}
+            )
     return sessions
 
 
@@ -55,8 +65,13 @@ def opencode_prompt(directory, session_id):
 
 def codex_request(directory, method, params):
     process = subprocess.Popen(
-        ["codex", "app-server"], cwd=directory, stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1,
+        ["codex", "app-server"],
+        cwd=directory,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        bufsize=1,
     )
     responses = queue.Queue()
 
@@ -67,9 +82,17 @@ def codex_request(directory, method, params):
     threading.Thread(target=read_responses, daemon=True).start()
 
     def request(request_id, name, values):
-        process.stdin.write(json.dumps({
-            "jsonrpc": "2.0", "id": request_id, "method": name, "params": values,
-        }) + "\n")
+        process.stdin.write(
+            json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "id": request_id,
+                    "method": name,
+                    "params": values,
+                }
+            )
+            + "\n"
+        )
         process.stdin.flush()
         deadline = time.monotonic() + 15
         while time.monotonic() < deadline:
@@ -86,11 +109,21 @@ def codex_request(directory, method, params):
         raise ValueError("Codex app-server timed out")
 
     try:
-        request(1, "initialize", {
-            "clientInfo": {"name": "tmux-chat-name", "title": "tmux chat naming", "version": "1"},
-            "capabilities": {"experimentalApi": False},
-        })
-        process.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "initialized", "params": {}}) + "\n")
+        request(
+            1,
+            "initialize",
+            {
+                "clientInfo": {
+                    "name": "tmux-chat-name",
+                    "title": "tmux chat naming",
+                    "version": "1",
+                },
+                "capabilities": {"experimentalApi": False},
+            },
+        )
+        process.stdin.write(
+            json.dumps({"jsonrpc": "2.0", "method": "initialized", "params": {}}) + "\n"
+        )
         process.stdin.flush()
         return request(2, method, params)
     finally:
@@ -104,18 +137,26 @@ def codex_request(directory, method, params):
 
 
 def codex_sessions(directory):
-    result = codex_request(directory, "thread/list", {"cwd": str(directory), "limit": 100})
+    result = codex_request(
+        directory, "thread/list", {"cwd": str(directory), "limit": 100}
+    )
     threads = result.get("data", [])
     if not isinstance(threads, list):
         raise ValueError("Invalid Codex thread list")
     return [
-        {"id": thread["id"], "title": str(thread.get("preview") or thread.get("name") or thread["id"])}
-        for thread in threads if isinstance(thread, dict) and isinstance(thread.get("id"), str)
+        {
+            "id": thread["id"],
+            "title": str(thread.get("preview") or thread.get("name") or thread["id"]),
+        }
+        for thread in threads
+        if isinstance(thread, dict) and isinstance(thread.get("id"), str)
     ]
 
 
 def codex_prompt(directory, session_id):
-    result = codex_request(directory, "thread/read", {"threadId": session_id, "includeTurns": True})
+    result = codex_request(
+        directory, "thread/read", {"threadId": session_id, "includeTurns": True}
+    )
     thread = result.get("thread", {})
     for turn in thread.get("turns", []):
         for item in turn.get("items", []):
@@ -129,7 +170,13 @@ def codex_prompt(directory, session_id):
 
 
 def pi_sessions(directory):
-    encoded = str(directory).lstrip("/").replace("/", "-").replace("\\", "-").replace(":", "-")
+    encoded = (
+        str(directory)
+        .lstrip("/")
+        .replace("/", "-")
+        .replace("\\", "-")
+        .replace(":", "-")
+    )
     root = Path.home() / ".pi" / "agent" / "sessions" / f"--{encoded}--"
     for path in sorted(root.glob("*.jsonl"), reverse=True):
         try:
@@ -140,7 +187,14 @@ def pi_sessions(directory):
                 if not title:
                     try:
                         title = pi_prompt(path).splitlines()[0][:80]
-                    except (OSError, ValueError, TypeError, KeyError, AttributeError, json.JSONDecodeError):
+                    except (
+                        OSError,
+                        ValueError,
+                        TypeError,
+                        KeyError,
+                        AttributeError,
+                        json.JSONDecodeError,
+                    ):
                         title = header["id"]
                 yield header["id"], path, str(title)
         except (OSError, ValueError, KeyError, StopIteration, AttributeError):
@@ -157,7 +211,8 @@ def pi_prompt(path):
             content = message.get("content", "")
             if isinstance(content, list):
                 content = "\n".join(
-                    block.get("text", "") for block in content
+                    block.get("text", "")
+                    for block in content
                     if isinstance(block, dict) and block.get("type") == "text"
                 )
             if isinstance(content, str) and content.strip():
@@ -178,7 +233,10 @@ def main():
         elif provider == "codex":
             result = codex_sessions(directory)
         else:
-            result = [{"id": ident, "title": title} for ident, _, title in pi_sessions(directory)]
+            result = [
+                {"id": ident, "title": title}
+                for ident, _, title in pi_sessions(directory)
+            ]
     elif action == "prompt" and len(sys.argv) == 5:
         session_id = sys.argv[4]
         if provider == "opencode":
@@ -186,7 +244,9 @@ def main():
         elif provider == "codex":
             result = codex_prompt(directory, session_id)
         else:
-            matches = [path for ident, path, _ in pi_sessions(directory) if ident == session_id]
+            matches = [
+                path for ident, path, _ in pi_sessions(directory) if ident == session_id
+            ]
             if len(matches) != 1:
                 raise ValueError("Session not found or ambiguous")
             result = pi_prompt(matches[0])
@@ -198,6 +258,14 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError, json.JSONDecodeError):
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        KeyError,
+        AttributeError,
+        subprocess.SubprocessError,
+        json.JSONDecodeError,
+    ):
         print("Unable to read the requested session or prompt", file=sys.stderr)
         sys.exit(1)

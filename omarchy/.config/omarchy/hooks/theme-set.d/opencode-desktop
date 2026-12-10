@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"exec" "python3" "$0" "$@"
+"exec" "python3" "$0" "$@"  # fmt: skip
+# ruff: noqa: E402
+
 """Omarchy theme-set hook: generate OpenCode Desktop theme JSON from colors.toml."""
 
 import json
@@ -26,7 +28,9 @@ def build_variant(colors: dict) -> dict:
     bg = normalize_hex(colors.get("background"), "#193549")
     fg = normalize_hex(colors.get("foreground"), "#ffffff")
     accent = normalize_hex(colors.get("accent"), "#ffc600")
-    muted = normalize_hex(colors.get("muted"), normalize_hex(colors.get("dark_foreground"), "#9e9e9e"))
+    muted = normalize_hex(
+        colors.get("muted"), normalize_hex(colors.get("dark_foreground"), "#9e9e9e")
+    )
     red = normalize_hex(colors.get("red"), "#ff628c")
     yellow = normalize_hex(colors.get("yellow"), accent)
     orange = normalize_hex(colors.get("orange"), yellow)
@@ -113,8 +117,12 @@ def main() -> int:
 
     config_dir = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
     desktop_dir = config_dir / "ai.opencode.desktop"
-    atomic_write_text(desktop_dir / "omarchy-theme.json", json.dumps(theme, indent=2) + "\n")
-    update_settings_background(desktop_dir / "opencode.settings", variant["palette"]["neutral"])
+    atomic_write_text(
+        desktop_dir / "omarchy-theme.json", json.dumps(theme, indent=2) + "\n"
+    )
+    update_settings_background(
+        desktop_dir / "opencode.settings", variant["palette"]["neutral"]
+    )
     return 0
 
 

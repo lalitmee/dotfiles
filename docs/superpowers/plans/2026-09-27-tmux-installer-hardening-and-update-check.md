@@ -39,10 +39,12 @@ Use a **systemd user timer**, not cron, for this machine: PID 1 is systemd, `sys
 ### Task 1: Harden the source installer
 
 **Files:**
+
 - Modify: `bin/.config/bin/install-tmux`
 - Create: `scripts/test/test_install_tmux.zsh`
 
 **Interfaces:**
+
 - Keep the executable interface `install-tmux [--next|-n] [--help|-h]`.
 - Add a testable main guard/function boundary so tests can source or run the script with mock commands in `PATH`; production behavior remains command-line execution.
 
@@ -76,10 +78,12 @@ Expected: both commands exit zero. Do not run the installer itself as a test bec
 ### Task 2: Add a read-only stable-release checker
 
 **Files:**
+
 - Create: `bin/.config/bin/check-tmux-update`
 - Create: `scripts/test/test_check_tmux_update.zsh`
 
 **Interfaces:**
+
 - `check-tmux-update [--quiet]`; exit `0` when the check succeeds (whether current or update available), and exit `1` when it cannot determine a release. Print a concise status in all non-quiet cases. This keeps a successful systemd oneshot from being marked failed merely because an update exists.
 - Checker reads the installed `tmux -V`, queries upstream stable tags, and optionally calls `notify-send` only when an update is available.
 
@@ -104,11 +108,13 @@ Expected: both commands exit zero.
 ### Task 3: Remove the duplicate distro package safely
 
 **Files:**
+
 - Modify: `bin/.config/bin/install-tmux` (explicit cleanup option, if cleanup is kept in the installer)
 - Modify: `README.md` (document the one-time Ubuntu cleanup and how to confirm the single active executable)
 - Extend: `scripts/test/test_install_tmux.zsh`
 
 **Interfaces:**
+
 - Add explicit `--cleanup-distro` option; it only removes the package-managed tmux after confirming `/usr/local/bin/tmux -V` is valid and `dpkg-query` reports the Ubuntu `tmux` package installed.
 - Cleanup uses `apt-get -s remove tmux` for a preview, displays the proposed package removals, and requires an interactive confirmation before `sudo apt-get remove tmux`. It never uses `rm` on `/usr/bin/tmux` or `/bin/tmux`.
 
@@ -133,11 +139,13 @@ Expected: PASS. Document running `install-tmux --cleanup-distro` only after the 
 ### Task 4: Add an opt-in systemd user timer
 
 **Files:**
+
 - Create: `systemd/.config/systemd/user/tmux-update-check.service`
 - Create: `systemd/.config/systemd/user/tmux-update-check.timer`
 - Modify: `README.md` (document opt-in enable/disable commands and behavior)
 
 **Interfaces:**
+
 - Service runs `check-tmux-update` as the logged-in user, with no privilege escalation.
 - Timer uses `OnCalendar=weekly`, `Persistent=true`, and a short randomized delay; it is installed but not enabled automatically.
 

@@ -12,12 +12,12 @@ Provide fast, keyboard-driven access to search text and find files across the us
 
 A single shell script detects available brains at runtime by checking for directory existence:
 
-| Brain | Path |
-|-------|------|
+| Brain    | Path                                      |
+| -------- | ----------------------------------------- |
 | Personal | `~/Projects/Personal/Github/second-brain` |
-| Work | `~/Projects/Work/Github/second-brain` |
-| AI | `~/Projects/Personal/Github/ai-brain` |
-| Cursor | `~/Projects/Work/Github/cursor-brain` |
+| Work     | `~/Projects/Work/Github/second-brain`     |
+| AI       | `~/Projects/Personal/Github/ai-brain`     |
+| Cursor   | `~/Projects/Work/Github/cursor-brain`     |
 
 Only brains that exist on the current machine appear in the combined fzf flow. Order is always Personal, Work, then AI/Cursor.
 
@@ -26,12 +26,14 @@ Only brains that exist on the current machine appear in the combined fzf flow. O
 Single script at `~/.config/tmux/scripts/popup/second-brain-search.sh`
 
 **Modes** (first arg):
+
 - `text` — `rg --no-heading --line-number` across the brain directory, pipe to fzf, open at `file:line`
 - `file` — `fd --type f` across the brain directory, pipe to fzf, open file
 
 **Optional second arg**: brain name (personal/work/ai/cursor) — opens directly in that brain, skipping the combined picker.
 
 **Context detection**: The script checks `$TMUX` to determine launch environment:
+
 - From tmux: on selection, opens `nvim` in a **new tmux window**
 - From sxhkd: on selection, opens `neovide` in an **i3 floating scratchpad** (`--x11-wm-class floating-nvim`)
 
@@ -50,37 +52,40 @@ When no brain arg is given, fzf opens with Personal brain results as default.
 #### Tmux Second-Brain Table (`C-a C-b`)
 
 **Changes:**
+
 - Remove old workflow fallbacks (`a`, `A`, `w`, `W`, `k`, `K`) — superseded by tpad-based notes/todos/scratch
 - Repurpose `f` from old `search-notes` to combined smart text search
 
 **New bindings:**
 
-| Key | Action |
-|-----|--------|
+| Key | Action                                                            |
+| --- | ----------------------------------------------------------------- |
 | `f` | Combined text search (default personal, switch via alt-1/2/3/Tab) |
-| `g` | Combined file find (same brain-switching UX) |
-| `p` | Text search personal |
-| `w` | Text search work |
-| `a` | Text search ai/cursor |
-| `k` | File find personal |
-| `h` | File find work |
-| `c` | File find ai/cursor |
+| `g` | Combined file find (same brain-switching UX)                      |
+| `p` | Text search personal                                              |
+| `w` | Text search work                                                  |
+| `a` | Text search ai/cursor                                             |
+| `k` | File find personal                                                |
+| `h` | File find work                                                    |
+| `c` | File find ai/cursor                                               |
 
 #### SXHKD Global Bindings
 
-| Key | Action |
-|-----|--------|
+| Key                | Action               |
+| ------------------ | -------------------- |
 | `super + ctrl + f` | Combined text search |
-| `super + ctrl + g` | Combined file find |
+| `super + ctrl + g` | Combined file find   |
 
 From sxhkd, the script opens results in `neovide --x11-wm-class floating-nvim`. The i3 scratchpad rule floats this window.
 
 ### File Changes
 
 **New files:**
+
 - `tmux/.config/tmux/scripts/popup/second-brain-search.sh` — search/find script with combined brain-switching UX
 
 **Modified files:**
+
 - `tmux/.tmux.conf.local`
   - Remove old workflow bindings (lines 1141-1146, `a/A/w/W/k/K`)
   - Remove old `search-notes` tpad instance (line 715-716)

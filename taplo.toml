@@ -1,2 +1,3 @@
-reorder_keys = true
+[formatting]
 compact_arrays = true
+reorder_keys = true

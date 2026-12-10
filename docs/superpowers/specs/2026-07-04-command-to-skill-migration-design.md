@@ -55,6 +55,7 @@ The `/command` still works but now injects a single short line instead of dumpin
 ## Prototype: commit
 
 The `commit` command was converted first as a proof of concept:
+
 - `command/commit.md`: 98 lines → 5 lines, `agent: build` removed
 - `.agents/skills/commit/SKILL.md`: created with full workflow
 - AGENTS.md: updated with the skill-based pattern section

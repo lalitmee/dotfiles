@@ -4,6 +4,7 @@ description: Use this skill to create Codex Automations.
 environments:
   - local
 ---
+
 # Create Automation (Interactive)
 
 Use this skill when the user explicitly wants to make, build, set up, or create a new **Codex Automation** — for example "create a Codex automation", "open the Automations editor with this draft", or "set up a scheduled Codex agent".
@@ -35,20 +36,20 @@ Use this skill when the user explicitly wants to make, build, set up, or create 
 
 Use these checks to keep the draft complete before opening the editor. Do not show the ids to the user.
 
-| Id | Scope |
-|----|-------|
+| Id                    | Scope                                                                                                                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **PCD:slack-trigger** | `slackTrigger` channel selection. Ask whether to specify channel(s) now or pick them in the Automations UI; discovery or explicit UI deferral must happen before the draft table. |
-| **PCD:slack-actions** | `slack` / `readSlack` actions. Ask for the destination or explicit editor deferral before the draft table. |
-| **PCD:git-scope** | `git` PR / push / CI triggers. Repo/org/branch scope must be resolved or explicitly deferred to the editor. |
-| **PCD:universal** | Every intentional gap appears in the draft table's "To finish in editor" row and is repeated in the final handoff note. |
+| **PCD:slack-actions** | `slack` / `readSlack` actions. Ask for the destination or explicit editor deferral before the draft table.                                                                        |
+| **PCD:git-scope**     | `git` PR / push / CI triggers. Repo/org/branch scope must be resolved or explicitly deferred to the editor.                                                                       |
+| **PCD:universal**     | Every intentional gap appears in the draft table's "To finish in editor" row and is repeated in the final handoff note.                                                           |
 
 ### PCD matrix
 
-| Scope | Before opening editor unless deferred |
-|-------|---------------------------------------|
-| **PCD:slack-trigger** | Slack channel ids are resolved, or user chose to pick channels in the Automations UI. Empty channels are valid only for explicit UI deferral. |
-| **PCD:slack-actions** | `slack.channel` / readSlack scope is resolved, or user chose **Select channels** in the editor. IDs must be `C…` / `G…` / `D…`, never `U…`. |
-| **PCD:git-scope** | PR triggers have repos/orgs; push triggers have repo + branch; CI triggers have repo scope. Use scoped repo discovery only after the user identifies the target. |
+| Scope                 | Before opening editor unless deferred                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **PCD:slack-trigger** | Slack channel ids are resolved, or user chose to pick channels in the Automations UI. Empty channels are valid only for explicit UI deferral.                    |
+| **PCD:slack-actions** | `slack.channel` / readSlack scope is resolved, or user chose **Select channels** in the editor. IDs must be `C…` / `G…` / `D…`, never `U…`.                      |
+| **PCD:git-scope**     | PR triggers have repos/orgs; push triggers have repo + branch; CI triggers have repo scope. Use scoped repo discovery only after the user identifies the target. |
 
 ### PCD notes
 
@@ -114,9 +115,9 @@ A server that passes the existence gate but matches any auth signal above is **n
 
 **Finish availability** (check once per run; this is the agent-internal decision — never quote tool names back to the user). Do not mention this check to the user. Do not say anything like "I'll first check whether the Automations editor handoff is available in this session." Do not inspect Codex backend automation tools. Do not inspect Codex backend automation tool descriptors to recover an old finish path.
 
-| Bucket | Signal | Default finish |
-|--------|--------|----------------|
-| **Automations editor** | `cursor-app-control.open_automation` listed | Open the Automations editor with the reviewed draft |
+| Bucket                     | Signal                                                                                     | Default finish                                                       |
+| -------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| **Automations editor**     | `cursor-app-control.open_automation` listed                                                | Open the Automations editor with the reviewed draft                  |
 | **Agents Window required** | Neither `cursor-app-control.open_automation` nor `cursor-app-control.open_resource` listed | Stop immediately — say "Please use this skill in the Agents Window." |
 
 The Automations editor path uses `open_automation` directly with the reviewed draft. Do not inspect or call backend automation finish tools, build or paste a browser prefill URL, call `open_resource`, or build a `cursor://` deeplink.
@@ -151,30 +152,30 @@ Valid cron examples:
 
 ```yaml
 # Every hour
-cron: { cron: "0 * * * *" }
+cron: { cron: '0 * * * *' }
 
 # Every day at 9:00
-cron: { cron: "0 9 * * *" }
+cron: { cron: '0 9 * * *' }
 
 # Every Monday at 9:00
-cron: { cron: "0 9 * * 1" }
+cron: { cron: '0 9 * * 1' }
 
 # Weekdays at 9:00
-cron: { cron: "0 9 * * 1-5" }
+cron: { cron: '0 9 * * 1-5' }
 ```
 
 #### Tools
 
 Ask with structured multi-select when the tools are not obvious:
 
-| Label | YAML |
-|-------|------|
-| Comment on PRs | `prComment` |
-| Post to Slack | `slack` |
-| Read Slack | `readSlack` |
+| Label             | YAML               |
+| ----------------- | ------------------ |
+| Comment on PRs    | `prComment`        |
+| Post to Slack     | `slack`            |
+| Read Slack        | `readSlack`        |
 | Request reviewers | `requestReviewers` |
-| Manage check runs | `manageCheckRun` |
-| Use MCP server | `mcp` |
+| Manage check runs | `manageCheckRun`   |
+| Use MCP server    | `mcp`              |
 
 When `slack` / `readSlack` is enabled, resolve the channel via Slack MCP discovery before drafting or document UI deferral. When `mcp` is enabled, run the MCP existence gate and MCP auth gate first; only exact, authenticated, usable catalog matches may be added to `workflow.actions`, and `mcp.server.name` MUST be the `serverName` value from the matched entry's `SERVER_METADATA.json` — never the folder / `serverIdentifier`. If a requested MCP is missing or not set up, do not prefill it — ask the user to set it up or defer setup/selection to the editor. If it exists but is not authenticated, stop per the MCP auth gate — do not prefill it and do not defer OAuth to the editor.
 
@@ -190,14 +191,14 @@ If confidence is high and required fields are present, you may skip straight to 
 
 Recap the draft as a compact Markdown table in plain language. Don't write a planning document, checklist, or "steps I'll take":
 
-| Draft field | What will open in the editor |
-|-------------|------------------------------|
-| Name / description | Short plain-language value |
-| Trigger | What starts the automation |
-| Tools | Enabled capabilities |
-| Instructions | The prompt behavior, summarized |
-| Resolved settings | Repo / branch, Slack channel, service / project, schedule, and other picker-backed values |
-| To finish in editor | Settings deferred to the Automations UI; write "None" if nothing is deferred |
+| Draft field         | What will open in the editor                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------- |
+| Name / description  | Short plain-language value                                                                |
+| Trigger             | What starts the automation                                                                |
+| Tools               | Enabled capabilities                                                                      |
+| Instructions        | The prompt behavior, summarized                                                           |
+| Resolved settings   | Repo / branch, Slack channel, service / project, schedule, and other picker-backed values |
+| To finish in editor | Settings deferred to the Automations UI; write "None" if nothing is deferred              |
 
 End with "Does this look correct?" Do not append a YAML or JSON block. After approval, run the internal **Validation check**, then send the finish handoff confirmation. A plain "yes" to the draft approves the draft, but it does not replace the final readiness confirmation.
 
@@ -262,13 +263,13 @@ Wire format matches the reviewed Automations draft passed to `open_automation` a
 Skeleton:
 
 ```yaml
-name: "My automation"
-description: "Optional description"
+name: 'My automation'
+description: 'Optional description'
 workflow:
   triggers: []
   actions: []
   prompts: []
-  model: ""
+  model: ''
   agentOptions:
     skipInstall: false
   memoryEnabled: true
@@ -292,47 +293,47 @@ These labels are agent-only — never show ids to users. If a future structured 
 
 **Prompt:** "When should this automation run?"
 
-| Option label | Option id | Proto / YAML |
-|--------------|-----------|----------------|
-| On a schedule | `cron` | `cron` |
-| On a GitHub / GitLab event | `git` | `git` → specific event |
-| On a Slack event | `slack` | specific event: `slackTrigger` vs `slackChannelCreated` |
-| On a Linear event | `linear` | `linear` → specific event |
-| On a PagerDuty incident event | `pagerduty` | `pagerduty` → specific event |
-| On a Sentry issue event | `sentry` | `sentry` → specific event |
-| On an incoming HTTP webhook | `webhook` | `webhook` |
+| Option label                  | Option id   | Proto / YAML                                            |
+| ----------------------------- | ----------- | ------------------------------------------------------- |
+| On a schedule                 | `cron`      | `cron`                                                  |
+| On a GitHub / GitLab event    | `git`       | `git` → specific event                                  |
+| On a Slack event              | `slack`     | specific event: `slackTrigger` vs `slackChannelCreated` |
+| On a Linear event             | `linear`    | `linear` → specific event                               |
+| On a PagerDuty incident event | `pagerduty` | `pagerduty` → specific event                            |
+| On a Sentry issue event       | `sentry`    | `sentry` → specific event                               |
+| On an incoming HTTP webhook   | `webhook`   | `webhook`                                               |
 
 ### Specific event (per category)
 
 **`cron`** — Prompt: "Which schedule shape?"
 
-| Option label | Option id | Notes |
-|--------------|-----------|-------|
-| Every hour | `cron_every_hour` | UI preset |
-| Every day | `cron_every_day` | preset |
-| Every week | `cron_every_week` | preset |
-| Custom cron expression | `cron_custom` | user supplies full cron |
+| Option label           | Option id         | Notes                   |
+| ---------------------- | ----------------- | ----------------------- |
+| Every hour             | `cron_every_hour` | UI preset               |
+| Every day              | `cron_every_day`  | preset                  |
+| Every week             | `cron_every_week` | preset                  |
+| Custom cron expression | `cron_custom`     | user supplies full cron |
 
 **`git`** — Prompt: "Which Git event?"
 
-| Option label | Option id | Maps to |
-|--------------|-----------|---------|
-| Draft pull request opened | `git_draft_opened` | `DRAFT_OPENED` |
-| Pull request opened | `git_pr_opened` | `OPENED` |
-| Code pushed to a pull request | `git_pr_pushed` | `PUSHED` |
-| Pull request merged | `git_pr_merged` | `MERGED` |
-| Comment added on pull request | `git_pr_commented` | `COMMENTED` |
-| Label change | `git_label` | label trigger |
-| New push to branch | `git_push` | push |
-| Checks completed | `git_ci` | `ciCompleted` |
+| Option label                  | Option id          | Maps to        |
+| ----------------------------- | ------------------ | -------------- |
+| Draft pull request opened     | `git_draft_opened` | `DRAFT_OPENED` |
+| Pull request opened           | `git_pr_opened`    | `OPENED`       |
+| Code pushed to a pull request | `git_pr_pushed`    | `PUSHED`       |
+| Pull request merged           | `git_pr_merged`    | `MERGED`       |
+| Comment added on pull request | `git_pr_commented` | `COMMENTED`    |
+| Label change                  | `git_label`        | label trigger  |
+| New push to branch            | `git_push`         | push           |
+| Checks completed              | `git_ci`           | `ciCompleted`  |
 
 **`slack`** — Prompt: "Which Slack trigger?"
 
-| Option label | Option id | YAML |
-|--------------|-----------|------|
-| New message in channel | `slack_message` | `slackTrigger` |
-| Reaction added to message | `slack_reaction_added` | `slackReactionAdded` |
-| Channel created | `slack_channel_created` | `slackChannelCreated` |
+| Option label              | Option id               | YAML                  |
+| ------------------------- | ----------------------- | --------------------- |
+| New message in channel    | `slack_message`         | `slackTrigger`        |
+| Reaction added to message | `slack_reaction_added`  | `slackReactionAdded`  |
+| Channel created           | `slack_channel_created` | `slackChannelCreated` |
 
 **`slackReactionAdded` payload** — `{ channels: ["C…"], emojiName: "<name>" }`. `emojiName` is the Slack short name **without** surrounding colons (e.g. `thumbsup`, not `:thumbsup:`); the server normalizes Unicode emoji to the matching alias on save. Completion reactions are not supported on `slackReactionAdded` triggers (would recurse) and are silently dropped.
 
@@ -342,33 +343,33 @@ These labels are agent-only — never show ids to users. If a future structured 
 
 **`linear`** — Prompt: "Which Linear event?"
 
-| Option label | Option id | Proto JSON |
-|--------------|-----------|------------|
-| Issue created | `linear_created` | `linear.issueCreated` |
-| Issue status changed | `linear_status` | `linear.statusChanged` |
-| End of cycle | `linear_cycle` | `linear.endOfCycle` |
+| Option label         | Option id        | Proto JSON             |
+| -------------------- | ---------------- | ---------------------- |
+| Issue created        | `linear_created` | `linear.issueCreated`  |
+| Issue status changed | `linear_status`  | `linear.statusChanged` |
+| End of cycle         | `linear_cycle`   | `linear.endOfCycle`    |
 
 **`pagerduty`** — Prompt: "Which PagerDuty incident event?"
 
-| Option label | Option id | Proto JSON |
-|--------------|-----------|------------|
-| Incident triggered | `pagerduty_triggered` | `incidentTriggered: {}` |
-| Incident acknowledged | `pagerduty_ack` | `incidentAcknowledged: {}` |
-| Incident resolved | `pagerduty_resolved` | `incidentResolved: {}` |
-| Any incident event | `pagerduty_any` | `incidentAny: {}` |
+| Option label          | Option id             | Proto JSON                 |
+| --------------------- | --------------------- | -------------------------- |
+| Incident triggered    | `pagerduty_triggered` | `incidentTriggered: {}`    |
+| Incident acknowledged | `pagerduty_ack`       | `incidentAcknowledged: {}` |
+| Incident resolved     | `pagerduty_resolved`  | `incidentResolved: {}`     |
+| Any incident event    | `pagerduty_any`       | `incidentAny: {}`          |
 
 Optional `serviceIds`. Proto may include `incidentEscalated` — only if user asks.
 
 **`sentry`** — Prompt: "Which Sentry issue event?"
 
-| Option label | Option id | Proto JSON |
-|--------------|-----------|------------|
-| Issue created | `sentry_created` | `issueCreated: {}` |
-| Issue resolved | `sentry_resolved` | `issueResolved: {}` |
-| Issue assigned | `sentry_assigned` | `issueAssigned: {}` |
-| Issue archived | `sentry_archived` | `issueArchived: {}` |
+| Option label     | Option id           | Proto JSON            |
+| ---------------- | ------------------- | --------------------- |
+| Issue created    | `sentry_created`    | `issueCreated: {}`    |
+| Issue resolved   | `sentry_resolved`   | `issueResolved: {}`   |
+| Issue assigned   | `sentry_assigned`   | `issueAssigned: {}`   |
+| Issue archived   | `sentry_archived`   | `issueArchived: {}`   |
 | Issue unresolved | `sentry_unresolved` | `issueUnresolved: {}` |
-| Any issue event | `sentry_any` | `issueAny: {}` |
+| Any issue event  | `sentry_any`        | `issueAny: {}`        |
 
 Optional `projectIds`.
 

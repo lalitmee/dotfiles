@@ -12,12 +12,12 @@ A modular help system for tmux that displays keybindings in beautiful gum tables
 ## Usage
 
 ### From Command Line
+
 ```bash
 # Show help for a specific table
 ./help.sh ai-tools
 ./help.sh second-brain
 ./help.sh layout-mode
-./help.sh session-mgmt
 ./help.sh global
 
 # List all available tables
@@ -28,11 +28,11 @@ A modular help system for tmux that displays keybindings in beautiful gum tables
 ```
 
 ### From Tmux
+
 - `C-a C-i ?` → AI tools help
-- `C-a b ?` → Second brain help  
+- `C-a C-b ?` → Second brain help
 - `C-b ?` → Layout mode help
-- `C-a S ?` → Session management help
-- `C-a H` → Global help
+- `C-a /` → Global help
 
 ## File Structure
 
@@ -44,7 +44,6 @@ help/
 │   ├── ai-tools.txt    # AI tools keybindings
 │   ├── second-brain.txt # Second brain keybindings
 │   ├── layout-mode.txt # Layout mode keybindings
-│   ├── session-mgmt.txt # Session management keybindings
 │   └── global.txt      # Global keybindings
 └── templates/          # Future templates
 ```
@@ -73,16 +72,22 @@ q	Quit table
 
 ## Maintenance Notes
 
-When making changes to keybindings:
-1. Update the corresponding `.txt` file in `tables/`
-2. Test the help display: `./help.sh <table-name>`
-3. Ensure table formatting is correct (tab-separated)
+Use one key per row in each mode's help table. Add or remove the help row
+when a binding changes. The global table is a curated list of shortcuts.
+Descriptions are written by hand.
+
+Pre-commit runs `python3 scripts/test/tmux/keybinding-help.py` from the
+repository root. It checks for conflicting repository-owned bindings in the
+same key table, missing and stale mode entries, and stale global shortcuts.
+The check parses the repository config on a private socket. Installed plugins
+and machine-local themes are outside its binding scan.
 
 ## Customization
 
 Colors are defined in `help.sh` and match the tmux cobalt2 theme:
+
 - Header: Yellow text on dark blue background
-- Body: White text on dark background  
+- Body: White text on dark background
 - Border: Blue rounded border
 
 Modify the color variables in `help.sh` to match your theme.

@@ -12,6 +12,7 @@ Use the `excalidraw` CLI (`@excalidraw/cli`) for local diagram generation, rende
 ## Commands (Free, No Account)
 
 ### Render `.excalidraw` or element-skeleton `.json` to PNG or SVG
+
 ```bash
 excalidraw render drawing.excalidraw --out drawing.png
 excalidraw render drawing.excalidraw --out drawing.svg
@@ -19,7 +20,9 @@ excalidraw render deck.excalidraw --all-frames --out slides/
 ```
 
 ### Convert Mermaid to `.excalidraw`, PNG, or SVG
+
 Supports flowcharts, sequence, class, ER, state, mind maps, Gantt, quadrant charts, and timelines:
+
 ```bash
 excalidraw mermaid flow.mmd --out flow.excalidraw
 excalidraw mermaid flow.mmd --out flow.png
@@ -27,13 +30,16 @@ excalidraw mermaid flow.mmd --out flow.svg
 ```
 
 ### Lay out a JSON diagram spec (nodes, groups, edges)
+
 ```bash
 excalidraw diagram architecture.json --out map.excalidraw
 excalidraw diagram architecture.json --out map.png
 ```
 
 ### Check layout issues
+
 Detects text overflow, crossed arrows, and other layout problems:
+
 ```bash
 excalidraw check flow.excalidraw
 ```

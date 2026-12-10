@@ -1,6 +1,6 @@
 ---
 alwaysApply: false
-description: "Short, friendly thanks response"
+description: 'Short, friendly thanks response'
 ---
 
 # Gratitude Response

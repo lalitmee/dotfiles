@@ -22,11 +22,13 @@
 ### Task 1: Update CLI Paths and Selectors in skill-manager
 
 **Files:**
+
 - Modify: `bin/.config/bin/skill-manager:20-27` (Add OpenCode entry to `CLI_PATHS`)
 - Modify: `bin/.config/bin/skill-manager:65-72` (Include OpenCode in search selection menu)
 - Modify: `bin/.config/bin/skill-manager:130-142` (Include OpenCode in local management selection menu)
 
 **Interfaces:**
+
 - Consumes: Existing `ensure_dirs()`, `search_install()`, `manage_local()`
 - Produces: Integration of `OpenCode` in skill-manager options and file system symlinks
 
@@ -76,10 +78,10 @@ Include `OpenCode` in local management loops:
 Run: `bash -n bin/.config/bin/skill-manager`
 Expected: 0 exit code.
 
-
 ### Task 2: Verification and Checks
 
 **Files:**
+
 - Test: Manual execution of `skill-manager`
 
 - [ ] **Step 1: Run pre-commit checks**

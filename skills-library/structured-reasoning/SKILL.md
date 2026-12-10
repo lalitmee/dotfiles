@@ -26,11 +26,11 @@ Time pressure does not excuse skipping a step. Recommendation-first then backfil
 
 ## Visibility
 
-| Condition | Output |
-|-----------|--------|
-| Show work / reasoning / think out loud | `### Thought Process` (all 4 labeled steps) then `### Solution` |
-| Explicit invoke (/structured-reasoning or clear ask) | Same visible template (invoke = show structure) |
-| Auto on complex task | Run steps internally; concise answer only — no Task / Thought Process / Solution headings |
+| Condition                                            | Output                                                                                    |
+| ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Show work / reasoning / think out loud               | `### Thought Process` (all 4 labeled steps) then `### Solution`                           |
+| Explicit invoke (/structured-reasoning or clear ask) | Same visible template (invoke = show structure)                                           |
+| Auto on complex task                                 | Run steps internally; concise answer only — no Task / Thought Process / Solution headings |
 
 "Keep it short" after invoke shortens Solution, not the template.
 
@@ -38,24 +38,27 @@ Time pressure does not excuse skipping a step. Recommendation-first then backfil
 
 ```markdown
 ### Task
+
 [Problem]
 
 ### Thought Process
+
 1. Analyze: ...
 2. Deconstruct: ...
 3. Hypothesize: ...
 4. Draft: ...
 
 ### Solution
+
 [Answer matching the thought process]
 ```
 
 ## Common mistakes
 
-| Excuse | Reality |
-|--------|---------|
-| "Just pick something — meeting started" | Run all 4 steps; shorten Solution |
-| "Thinking out loud" without labels | Show-work / invoke needs the template |
-| "Be thorough" on a rename | Skip skill; ship the one-liner |
-| "Keep it short" after invoke | Short Solution; still emit template |
-| Recommendation then rationale | Recipe first, then Solution |
+| Excuse                                  | Reality                               |
+| --------------------------------------- | ------------------------------------- |
+| "Just pick something — meeting started" | Run all 4 steps; shorten Solution     |
+| "Thinking out loud" without labels      | Show-work / invoke needs the template |
+| "Be thorough" on a rename               | Skip skill; ship the one-liner        |
+| "Keep it short" after invoke            | Short Solution; still emit template   |
+| Recommendation then rationale           | Recipe first, then Solution           |

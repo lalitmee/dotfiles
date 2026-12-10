@@ -6,14 +6,14 @@ Run focused tests from the repository root. These are standalone scripts; there 
 
 ### Antigravity
 
-| Target | Behavior covered | Command |
-|---|---|---|
+| Target                | Behavior covered                                                                                                                                                   | Command                                    |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
 | Antigravity installer | Option parsing, version check, local archive installation, download upgrade, no-op when up-to-date, force re-install, sandbox permissions, and desktop integration | `zsh scripts/test/antigravity/install.zsh` |
 
 ### Ghostty
 
-| Target | Behavior covered | Command |
-|---|---|---|
+| Target          | Behavior covered                                                                                                 | Command                                |
+| --------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | Ghostty updater | Progress, up-to-date check, interactive exit, verified installation, rollback preservation, and checksum failure | `zsh scripts/test/ghostty/install.zsh` |
 
 ### Herdr
@@ -65,8 +65,8 @@ creating an unnamed session/tab; use the explicit terminal fallbacks instead.
 
 ### Zsh
 
-| Target | Behavior covered | Command |
-|---|---|---|
+| Target               | Behavior covered                                                                                                                                                               | Command                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
 | Tmux autostart guard | Skips tmux autostart in Antigravity, ChatGPT, T3 Code, Claude, Codex, OpenCode, Cursor, Windsurf, Herdr, Rex, and Pi via env vars and process ancestry without false positives | `zsh scripts/test/zsh/tmux-autostart.zsh` |
 
 ### Neovim
@@ -88,30 +88,30 @@ creating an unnamed session/tab; use the explicit terminal fallbacks instead.
 
 ### Tmux
 
-| Target | Behavior covered | Command |
-|---|---|---|
-| Global worktree manager | Config, multi-root discovery, actions, create picker, and interface (`all` runs all suites) | `zsh scripts/test/tmux/worktree/manager.zsh all` |
-| Worktree dependencies | Dependency detection and launch behavior | `zsh scripts/test/tmux/worktree/dependencies.zsh` |
-| Worktree command flows | Git worktree command flows | `zsh scripts/test/tmux/worktree/flows.zsh` |
-| Worktree setup runner | Setup success and failure behavior | `zsh scripts/test/tmux/worktree/setup-runner.zsh` |
-| Workmux palette | Palette behavior | `zsh scripts/test/tmux/workmux/palette.zsh` |
-| Workmux server palette | Node server-script discovery, project-type detection, and direct-key resolution | `zsh scripts/test/tmux/workmux/server-runner.zsh` |
-| File picker | Tmux file-picker argument handling | `zsh scripts/test/tmux/file-picker.zsh` |
-| Sesh folder startup | New folder sessions launch Neovim and OpenCode; existing and non-folder selections retain their behavior | `zsh scripts/test/tmux/sesh/startup.zsh` |
-| Tmux installer | Installer behavior | `zsh scripts/test/tmux/install.zsh` |
-| Tmux update checker | Update-check behavior | `zsh scripts/test/tmux/update-check.zsh` |
-| Native tmux config | Private-socket startup, baseline key identities/options, TPM bindings, status formats, and Cobalt2 colors | `zsh scripts/test/tmux/config.zsh` |
-| Truecolor detection | Real Gum RGB output for Foot/Ghostty terminal types inside/outside private tmux servers, with plain redirected output | `python3 scripts/test/tmux/truecolor.py` |
-| Message/command bar | Full-width background fill and command-mode style selection, with Cobalt2 and Omarchy palettes on a private socket | `python3 scripts/test/tmux/message-bar.py` |
-| Window index mover | Reorders windows to the typed index (others shift, indices stay contiguous), compacts existing gaps, follows the moved window, rejects invalid/out-of-range input | `zsh scripts/test/tmux/move-window-index.sh` |
-| Window switcher | Real tmux/fzf selection across linked sessions, no-match handling, column labels, and Escape cancellation on a private socket | `python3 scripts/test/tmux/window-switcher.py` |
-| Keybinding search | Cold startup, literal source lookup, aligned counts/colors, width-limited entry-key wrapping, real-fzf Ctrl-T browsing, continuation-row drill-down, and Shift-Tab return | `python3 scripts/test/tmux/search-keybindings.py` |
-| AI window launcher | Multiline input, empty/direct names, naming handoff to one reusable window, isolated-server window-switch regression, 20-second naming fallback, prompt delivery guard, and tmux status | `zsh scripts/test/tmux/ai/launcher.zsh` |
-| AI chat session adapter | OpenCode, Codex, and Pi session selection and first user prompt retrieval from isolated fixtures; unsupported Claude access fails closed | `python3 scripts/test/tmux/ai/chat-sessions.py` |
-| AI chat window renamer | Session picker, AGY manual fallback, naming validation, cancellation, timeout, success auto-close, failure retention, prompt safety, stable tmux target, and isolated binding load | `zsh scripts/test/tmux/ai/rename-chat.zsh` |
-| AI update launcher | Restores stderr after prompt setup in automatic, interactive, and default update modes | `python3 scripts/test/tmux/ai/update-launch.py` |
-| AI update spinner | Full-width temporary progress box and command exit status | `TMUX= zsh scripts/test/tmux/ai/update-spinner.zsh` |
-| AI update dispatch | Routes mise-managed, non-mise, node-only mise, and shadowed PATH tools, and surfaces failure output | `zsh scripts/test/tmux/ai/update-dispatch.zsh` |
+| Target                  | Behavior covered                                                                                                                                                                        | Command                                             |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Global worktree manager | Config, multi-root discovery, actions, create picker, and interface (`all` runs all suites)                                                                                             | `zsh scripts/test/tmux/worktree/manager.zsh all`    |
+| Worktree dependencies   | Dependency detection and launch behavior                                                                                                                                                | `zsh scripts/test/tmux/worktree/dependencies.zsh`   |
+| Worktree command flows  | Git worktree command flows                                                                                                                                                              | `zsh scripts/test/tmux/worktree/flows.zsh`          |
+| Worktree setup runner   | Setup success and failure behavior                                                                                                                                                      | `zsh scripts/test/tmux/worktree/setup-runner.zsh`   |
+| Workmux palette         | Palette behavior                                                                                                                                                                        | `zsh scripts/test/tmux/workmux/palette.zsh`         |
+| Workmux server palette  | Node server-script discovery, project-type detection, and direct-key resolution                                                                                                         | `zsh scripts/test/tmux/workmux/server-runner.zsh`   |
+| File picker             | Tmux file-picker argument handling                                                                                                                                                      | `zsh scripts/test/tmux/file-picker.zsh`             |
+| Sesh folder startup     | New folder sessions launch Neovim and OpenCode; existing and non-folder selections retain their behavior                                                                                | `zsh scripts/test/tmux/sesh/startup.zsh`            |
+| Tmux installer          | Installer behavior                                                                                                                                                                      | `zsh scripts/test/tmux/install.zsh`                 |
+| Tmux update checker     | Update-check behavior                                                                                                                                                                   | `zsh scripts/test/tmux/update-check.zsh`            |
+| Native tmux config      | Private-socket startup, binding changes relative to defaults, stubbed TPM startup, status formats, and Cobalt2 colors                                                                   | `zsh scripts/test/tmux/config.zsh`                  |
+| Truecolor detection     | Real Gum RGB output for Foot/Ghostty terminal types inside/outside private tmux servers, with plain redirected output                                                                   | `python3 scripts/test/tmux/truecolor.py`            |
+| Message/command bar     | Full-width background fill and command-mode style selection, with Cobalt2 and Omarchy palettes on a private socket                                                                      | `python3 scripts/test/tmux/message-bar.py`          |
+| Window index mover      | Reorders windows to the typed index (others shift, indices stay contiguous), compacts existing gaps, follows the moved window, rejects invalid/out-of-range input                       | `zsh scripts/test/tmux/move-window-index.sh`        |
+| Window switcher         | Real tmux/fzf selection across linked sessions, no-match handling, column labels, and Escape cancellation on a private socket                                                           | `python3 scripts/test/tmux/window-switcher.py`      |
+| Keybinding search       | Cold startup, literal source lookup, aligned counts/colors, width-limited entry-key wrapping, real-fzf Ctrl-T browsing, continuation-row drill-down, and Shift-Tab return               | `python3 scripts/test/tmux/search-keybindings.py`   |
+| AI window launcher      | Multiline input, empty/direct names, naming handoff to one reusable window, isolated-server window-switch regression, 20-second naming fallback, prompt delivery guard, and tmux status | `zsh scripts/test/tmux/ai/launcher.zsh`             |
+| AI chat session adapter | OpenCode, Codex, and Pi session selection and first user prompt retrieval from isolated fixtures; unsupported Claude access fails closed                                                | `python3 scripts/test/tmux/ai/chat-sessions.py`     |
+| AI chat window renamer  | Session picker, AGY manual fallback, naming validation, cancellation, timeout, success auto-close, failure retention, prompt safety, stable tmux target, and isolated binding load      | `zsh scripts/test/tmux/ai/rename-chat.zsh`          |
+| AI update launcher      | Restores stderr after prompt setup in automatic, interactive, and default update modes                                                                                                  | `python3 scripts/test/tmux/ai/update-launch.py`     |
+| AI update spinner       | Full-width temporary progress box and command exit status                                                                                                                               | `TMUX= zsh scripts/test/tmux/ai/update-spinner.zsh` |
+| AI update dispatch      | Routes mise-managed, non-mise, node-only mise, and shadowed PATH tools, and surfaces failure output                                                                                     | `zsh scripts/test/tmux/ai/update-dispatch.zsh`      |
 
 Run an individual manager suite with one of these exact commands:
 
@@ -122,21 +122,32 @@ zsh scripts/test/tmux/worktree/manager.zsh interface
 zsh scripts/test/tmux/worktree/manager.zsh colors
 ```
 
+### Git
+
+| Target               | Behavior covered                                                                                | Command                                       |
+| -------------------- | ----------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Commit message guard | Accepts Conventional Commit headers and the automated backup header, rejects malformed messages | `zsh scripts/test/bin/git/commit-message.zsh` |
+
 ### User commands
 
-| Target | Behavior covered | Command |
-|---|---|---| 
-| Workmux agent palette | Agent discovery, priority ordering, index/mnemonic resolution, and formatting | `zsh scripts/test/bin/workmux-agent-palette/palette.zsh` |
-| Bluetooth audio command | Audio sink selection | `zsh scripts/test/bin/bluetooth/audio-selection.zsh` |
-| Process killer | Port/process table merge, details view, kill guards, and SIGTERM/SIGKILL escalation | `zsh scripts/test/bin/process/kill-flow.zsh` |
-| Git email guard | Rejects unexpected author and committer identities | `zsh scripts/test/bin/git/email-guard.zsh` |
-| Gum input styling | Input/write palette, custom hints, password/flag forwarding, stdin/stdout preservation, and cancellation | `python3 scripts/test/bin/gum/input.py` |
-| Gum quote styling | Cobalt2 fallback, optional palette, explicit colors, and inherited background cleanup | `python3 scripts/test/bin/gum/style.py` |
-| Workmux palette colors | Real Gum agent/history and server rendering preserves RGB row colors without inherited backgrounds | `python3 scripts/test/bin/gum/palettes.py` |
-| Node global packages sync | Installs all packages from `node/global-packages.txt` for the active Node version | `zsh scripts/node/sync-global-packages.zsh` |
-| Node global packages sync (specific version) | Installs all packages for a given fnm-managed Node version | `zsh scripts/node/sync-global-packages.zsh --version 22` |
+| Target                                       | Behavior covered                                                                                         | Command                                                  |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| Workmux agent palette                        | Agent discovery, priority ordering, index/mnemonic resolution, and formatting                            | `zsh scripts/test/bin/workmux-agent-palette/palette.zsh` |
+| Bluetooth audio command                      | Audio sink selection                                                                                     | `zsh scripts/test/bin/bluetooth/audio-selection.zsh`     |
+| Process killer                               | Port/process table merge, details view, kill guards, and SIGTERM/SIGKILL escalation                      | `zsh scripts/test/bin/process/kill-flow.zsh`             |
+| Git email guard                              | Rejects unexpected author and committer identities                                                       | `zsh scripts/test/bin/git/email-guard.zsh`               |
+| Gum input styling                            | Input/write palette, custom hints, password/flag forwarding, stdin/stdout preservation, and cancellation | `python3 scripts/test/bin/gum/input.py`                  |
+| Gum quote styling                            | Cobalt2 fallback, optional palette, explicit colors, and inherited background cleanup                    | `python3 scripts/test/bin/gum/style.py`                  |
+| Workmux palette colors                       | Real Gum agent/history and server rendering preserves RGB row colors without inherited backgrounds       | `python3 scripts/test/bin/gum/palettes.py`               |
+| Node global packages sync                    | Installs all packages from `node/global-packages.txt` for the active Node version                        | `zsh scripts/node/sync-global-packages.zsh`              |
+| Node global packages sync (specific version) | Installs all packages for a given fnm-managed Node version                                               | `zsh scripts/node/sync-global-packages.zsh --version 22` |
 
 ## Validators and security checks
+
+- Tmux binding conflicts and help coverage:
+  `python3 scripts/test/tmux/keybinding-help.py`. Uses tmux's parser and an
+  isolated socket. The regression fixture checks overwrites, missing rows, and
+  stale rows with `python3 scripts/test/tmux/keybinding-help.py --self-test`.
 
 - Excalidraw pilot scenes and reciprocal arrow bindings: `python3 skills/excalidraw-diagrams/scripts/validate_scene.py skills/excalidraw-diagrams/examples/*.excalidraw`. Regression mode: `python3 skills/excalidraw-diagrams/scripts/validate_scene.py --self-test`. Static checks do not replace editor movement tests.
 
@@ -144,14 +155,14 @@ zsh scripts/test/tmux/worktree/manager.zsh colors
   `python3 scripts/test/config/tuicr-theme.py`. Also validates native template
   rendering when the local Omarchy renderer is installed.
 
-| Target | Behavior covered | Command |
-|---|---|---|
-| Settings | Validate settings configuration | `bash scripts/test/config/settings.sh` |
-| Omarchy agents | Isolated, idempotent Stow; preserve system skills/themes and local Codex config; validate shared skills, hooks, and disabled integrations | `python3 scripts/test/config/omarchy-agents.py` |
-| Portable theme fallbacks | Missing/present fzf and popup palettes, stale bat paths, mocked Neovim selection, delta includes, and tmux overlay order | `python3 scripts/test/config/theme-fallbacks.py` |
-| Linear MCP | Validate Linear MCP configuration | `bash scripts/test/config/linear-mcp.sh` |
-| Gitleaks pre-commit | Exercise secret-blocking hooks in a temporary repository | `python3 scripts/test/security/gitleaks-precommit.py` |
-| Installed environment | Verify installation tools and configuration | `bash scripts/test/install/verify.sh` |
+| Target                   | Behavior covered                                                                                                                          | Command                                               |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Settings                 | Validate settings configuration                                                                                                           | `bash scripts/test/config/settings.sh`                |
+| Omarchy agents           | Isolated, idempotent Stow; preserve system skills/themes and local Codex config; validate shared skills, hooks, and disabled integrations | `python3 scripts/test/config/omarchy-agents.py`       |
+| Portable theme fallbacks | Missing/present fzf and popup palettes, stale bat paths, mocked Neovim selection, delta includes, and tmux overlay order                  | `python3 scripts/test/config/theme-fallbacks.py`      |
+| Linear MCP               | Validate Linear MCP configuration                                                                                                         | `bash scripts/test/config/linear-mcp.sh`              |
+| Gitleaks pre-commit      | Exercise secret-blocking hooks in a temporary repository                                                                                  | `python3 scripts/test/security/gitleaks-precommit.py` |
+| Installed environment    | Verify installation tools and configuration                                                                                               | `bash scripts/test/install/verify.sh`                 |
 
 ## Docker installation harness
 

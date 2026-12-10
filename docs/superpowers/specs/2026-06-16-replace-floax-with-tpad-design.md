@@ -5,6 +5,7 @@ This specification describes replacing the `omerxx/tmux-floax` plugin with `Subb
 ## Background & Rationale
 
 Currently, `tmux-floax` is used solely to provide a single generic floating shell scratchpad (toggled via `C-a m`). However, `tmux-tpad` is already installed and extensively configured in this dotfiles repository for several other tools and note files. By replacing `tmux-floax` with a new `tpad` instance:
+
 1. We eliminate an extra plugin dependency (`tmux-floax`).
 2. We free up the highly accessible first-level prefix binding `C-a m`.
 3. We place the generic scratchpad under `dev-mode` (`C-a C-d` followed by `s`), which is highly ergonomic on a QWERTY keyboard as it can be typed entirely with the left hand.
@@ -31,7 +32,7 @@ Currently, `tmux-floax` is used solely to provide a single generic floating shel
   ```tmux
   bind -T dev-mode s run-shell "#{@tpad-path} toggle scratchpad"
   ```
-  *(Note: We follow the repository convention of using `bind` instead of `bind-key` for consistency).*
+  _(Note: We follow the repository convention of using `bind` instead of `bind-key` for consistency)._
 
 ---
 
@@ -58,12 +59,14 @@ Currently, `tmux-floax` is used solely to provide a single generic floating shel
 ## Verification Plan
 
 ### Automated Verification
+
 - Run tmux configuration syntax check:
   ```bash
   tmux -f /home/lalitmee/dotfiles/tmux/.tmux.conf.local -c "echo 'valid'"
   ```
 
 ### Manual Verification
+
 - Reload the tmux configuration:
   ```bash
   tmux source-file ~/.config/tmux/.tmux.conf

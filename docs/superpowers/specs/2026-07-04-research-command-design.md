@@ -29,6 +29,7 @@ Configurable via flags: `--sources web,github,community,docs` (default: all).
 **Phase 2: Cross-Reference & Synthesize**
 
 The agent must:
+
 - Compare findings across sources — note where they agree and where they diverge
 - Tag information quality: `[official]`, `[community consensus]`, `[debated]`, `[version specific]`, `[opinion]`
 - Prioritize findings from the last 2 years over older sources
@@ -41,31 +42,40 @@ The agent must:
 
 ```markdown
 # Research: <Topic>
+
 Generated: <date>
 
 ## Executive Summary
+
 Brief 3-5 sentence overview.
 
 ## Best Practices
+
 - Finding 1 [source type]
 - Finding 2 [source type]
 
 ## Trends & Patterns
+
 - Trend 1 with evidence
 
 ## Real-World Examples
+
 - Example from GitHub repo / Reddit thread
 
 ## Official Documentation
+
 - Key docs pages with takeaways
 
 ## Community Discussion
+
 - Notable Reddit/HN threads with sentiment
 
 ## Recommendations
+
 - Synthesis and actionable guidance
 
 ## Sources
+
 - List of all URLs consulted
 ```
 
@@ -80,12 +90,12 @@ Brief 3-5 sentence overview.
 
 ### 3C. Files Modified
 
-| File | Action |
-|------|--------|
-| `.agents/skills/research/SKILL.md` | **Create** — agent skill definition |
-| `skills-library/research/SKILL.md` | **Create** — same skill for the installer |
-| `zsh/.zsh_functions` | **Append** — add `research()` CLI function |
-| `docs/superpowers/specs/2026-07-04-research-command-design.md` | **Create** — this spec document |
+| File                                                           | Action                                     |
+| -------------------------------------------------------------- | ------------------------------------------ |
+| `.agents/skills/research/SKILL.md`                             | **Create** — agent skill definition        |
+| `skills-library/research/SKILL.md`                             | **Create** — same skill for the installer  |
+| `zsh/.zsh_functions`                                           | **Append** — add `research()` CLI function |
+| `docs/superpowers/specs/2026-07-04-research-command-design.md` | **Create** — this spec document            |
 
 ## 4. Verification
 

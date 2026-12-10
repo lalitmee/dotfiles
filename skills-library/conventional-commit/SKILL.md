@@ -27,12 +27,12 @@ Generate commitlint-compliant Conventional Commit messages from staged diffs. Pa
 
 ## Mode Detection
 
-| User intent | Mode | Action |
-|-------------|------|--------|
-| "commit", "commit with …", flags like `--no-verify` | `committed` | Run staging gate, then `git commit` |
-| "write/generate/suggest commit message", `/conventional-commit` alone | `message-only` | Do **not** commit; never stage |
-| `--dry-run` passed | `dry-run` | Run staging gate, then `git commit --dry-run` |
-| Clean tree (no staged, unstaged, or untracked) | `no changes` | Do **not** commit or stage |
+| User intent                                                           | Mode           | Action                                        |
+| --------------------------------------------------------------------- | -------------- | --------------------------------------------- |
+| "commit", "commit with …", flags like `--no-verify`                   | `committed`    | Run staging gate, then `git commit`           |
+| "write/generate/suggest commit message", `/conventional-commit` alone | `message-only` | Do **not** commit; never stage                |
+| `--dry-run` passed                                                    | `dry-run`      | Run staging gate, then `git commit --dry-run` |
+| Clean tree (no staged, unstaged, or untracked)                        | `no changes`   | Do **not** commit or stage                    |
 
 **Violating mode detection is a skill failure.** Message-only requests must never run `git commit` or `git add`.
 
@@ -40,14 +40,14 @@ Generate commitlint-compliant Conventional Commit messages from staged diffs. Pa
 
 Classify from `git status` after gather-context:
 
-| State | Staged | Unstaged | Untracked | Action (`committed` / `dry-run`) |
-|-------|--------|----------|-----------|----------------------------------|
-| `clean` | 0 | 0 | 0 | Stop → `Mode: no changes` |
-| `staged-only` | >0 | 0 | 0 | Proceed: draft + commit (no ask) |
-| `unstaged-only` | 0 | >0 | 0 | Staging confirmation (default: stage all) |
-| `untracked-only` | 0 | 0 | >0 | Staging confirmation (default: stage all) |
-| `worktree-only` | 0 | >0 | >0 | Staging confirmation (default: stage all) |
-| `mixed` | >0 | >0 and/or untracked | | Staging confirmation (default: stage all) |
+| State            | Staged | Unstaged            | Untracked | Action (`committed` / `dry-run`)          |
+| ---------------- | ------ | ------------------- | --------- | ----------------------------------------- |
+| `clean`          | 0      | 0                   | 0         | Stop → `Mode: no changes`                 |
+| `staged-only`    | >0     | 0                   | 0         | Proceed: draft + commit (no ask)          |
+| `unstaged-only`  | 0      | >0                  | 0         | Staging confirmation (default: stage all) |
+| `untracked-only` | 0      | 0                   | >0        | Staging confirmation (default: stage all) |
+| `worktree-only`  | 0      | >0                  | >0        | Staging confirmation (default: stage all) |
+| `mixed`          | >0     | >0 and/or untracked |           | Staging confirmation (default: stage all) |
 
 `no changes` means **clean tree only**. Message-only with empty staged → `Mode: no changes` (do not draft from unstaged).
 
@@ -66,7 +66,8 @@ Classify from `git status` after gather-context:
 **Untracked:** N paths — …
 
 What should I do?
-1. Stage all (`git add -A`) and commit  ← recommended
+
+1. Stage all (`git add -A`) and commit ← recommended
 2. Commit staged only
 3. Stage specific paths (reply with paths)
 4. Cancel
@@ -81,11 +82,11 @@ What should I do?
 
 If the user message already contains clear staging intent, **do not ask**:
 
-| Signal | Behavior |
-|--------|----------|
-| `stage all`, `add all`, `commit everything`, `commit all`, `git add -A` | `git add -A` then proceed |
-| `staged only`, `commit staged`, `only staged` | Commit index as-is (even if mixed) |
-| Explicit path list + stage/commit | `git add -- <paths>` then proceed |
+| Signal                                                                  | Behavior                           |
+| ----------------------------------------------------------------------- | ---------------------------------- |
+| `stage all`, `add all`, `commit everything`, `commit all`, `git add -A` | `git add -A` then proceed          |
+| `staged only`, `commit staged`, `only staged`                           | Commit index as-is (even if mixed) |
+| Explicit path list + stage/commit                                       | `git add -- <paths>` then proceed  |
 
 Ambiguous "commit my changes" with unstaged/untracked → **still ask** (default option 1).
 
@@ -93,24 +94,24 @@ Ambiguous "commit my changes" with unstaged/untracked → **still ask** (default
 
 Push runs **only** after a successful `committed` mode (not dry-run, message-only, no changes, or cancelled).
 
-| Signal | Push? |
-|--------|-------|
-| `commit and push`, `commit & push`, `push`, `--push` | yes |
-| plain `commit`, message-only, `--dry-run` | no |
-| `--no-push`, `don't push` | no (overrides push keywords) |
+| Signal                                               | Push?                        |
+| ---------------------------------------------------- | ---------------------------- |
+| `commit and push`, `commit & push`, `push`, `--push` | yes                          |
+| plain `commit`, message-only, `--dry-run`            | no                           |
+| `--no-push`, `don't push`                            | no (overrides push keywords) |
 
 ## Git Commit Flag Passthrough
 
 Parse flags from the user message. Insert between `git commit` and `-F`:
 
-| Flag | Gate |
-|------|------|
-| `--no-verify` / `-n` | Only when user explicitly passes it this request |
-| `--amend` | Only when user explicitly passes it; enforce amend safety rules from user commit policy |
-| `--signoff` / `-s`, `--allow-empty`, `--no-edit` | Pass through |
-| `--author`, `--date` | Pass through with values |
-| `--fixup`, `--squash` | Pass through with commit ref |
-| `--dry-run` | Pass through; set `Mode: dry-run` |
+| Flag                                             | Gate                                                                                    |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| `--no-verify` / `-n`                             | Only when user explicitly passes it this request                                        |
+| `--amend`                                        | Only when user explicitly passes it; enforce amend safety rules from user commit policy |
+| `--signoff` / `-s`, `--allow-empty`, `--no-edit` | Pass through                                                                            |
+| `--author`, `--date`                             | Pass through with values                                                                |
+| `--fixup`, `--squash`                            | Pass through with commit ref                                                            |
+| `--dry-run`                                      | Pass through; set `Mode: dry-run`                                                       |
 
 Write the message to a temp file and commit with `-F` so the agent controls exact bytes:
 
@@ -124,12 +125,12 @@ Also follow the user's commit policy: parallel status/diff/log before commit, `g
 
 Parse from user message; pass through to `git push`.
 
-| Flag / form | Gate |
-|-------------|------|
-| `--force-with-lease` | only when user explicitly passes |
-| `--force` | only when user explicitly passes; **never** to `main`/`master` |
-| remote + branch (e.g. `origin my-branch`) | pass through; default `origin` + current branch |
-| `-u` / `--set-upstream` | use when branch has no upstream (`git status -sb` shows no tracking) |
+| Flag / form                               | Gate                                                                 |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| `--force-with-lease`                      | only when user explicitly passes                                     |
+| `--force`                                 | only when user explicitly passes; **never** to `main`/`master`       |
+| remote + branch (e.g. `origin my-branch`) | pass through; default `origin` + current branch                      |
+| `-u` / `--set-upstream`                   | use when branch has no upstream (`git status -sb` shows no tracking) |
 
 Default when upstream missing: `git push -u origin HEAD`.
 
@@ -176,7 +177,7 @@ cat /tmp/conventional-commit-msg.txt | npx commitlint
 <type>(<scope>): <subject>
 
 - bullet if needed
-\`\`\`
+  \`\`\`
 
 **Git flags:** `none` or list commit flags used
 **Staging:** stage-all | staged-only | paths | skipped | n/a
@@ -189,22 +190,22 @@ cat /tmp/conventional-commit-msg.txt | npx commitlint
 
 ## Safety Gates
 
-| Situation | Rule |
-|-----------|------|
-| `--no-verify` | Never add unless user passed it in this request |
-| `--amend` | Never unless user passed it; verify HEAD authorship + not pushed |
-| Clean tree | `Mode: no changes`; do not commit or stage |
-| Unstaged/untracked with commit intent | Staging confirmation or same-turn override before `git add` |
-| Staged-only tree | Proceed without staging ask |
-| Secrets in diff | Warn; do not commit `.env`, credentials |
-| Mixed unrelated changes | One type + body bullets; suggest split if types conflict |
-| Nothing to commit | Message body: `No changes to commit.` |
-| Message-only, empty staged | `Mode: no changes`; never stage |
-| No push intent | skip push; `Push: skipped` |
-| Commit failed / attribution not clean | never push |
-| `--force` to main/master | refuse; warn user |
-| Amend + already pushed | align with existing amend safety; no push unless user re-requests |
-| Push fails (auth, rejected) | report failure; do not retry force without explicit request |
+| Situation                             | Rule                                                              |
+| ------------------------------------- | ----------------------------------------------------------------- |
+| `--no-verify`                         | Never add unless user passed it in this request                   |
+| `--amend`                             | Never unless user passed it; verify HEAD authorship + not pushed  |
+| Clean tree                            | `Mode: no changes`; do not commit or stage                        |
+| Unstaged/untracked with commit intent | Staging confirmation or same-turn override before `git add`       |
+| Staged-only tree                      | Proceed without staging ask                                       |
+| Secrets in diff                       | Warn; do not commit `.env`, credentials                           |
+| Mixed unrelated changes               | One type + body bullets; suggest split if types conflict          |
+| Nothing to commit                     | Message body: `No changes to commit.`                             |
+| Message-only, empty staged            | `Mode: no changes`; never stage                                   |
+| No push intent                        | skip push; `Push: skipped`                                        |
+| Commit failed / attribution not clean | never push                                                        |
+| `--force` to main/master              | refuse; warn user                                                 |
+| Amend + already pushed                | align with existing amend safety; no push unless user re-requests |
+| Push fails (auth, rejected)           | report failure; do not retry force without explicit request       |
 
 ## Red Flags — STOP
 
@@ -224,18 +225,18 @@ cat /tmp/conventional-commit-msg.txt | npx commitlint
 
 ## Rationalizations
 
-| Excuse | Reality |
-|--------|---------|
-| "They probably want it committed" | Only commit when intent is explicit |
-| "Quickly" needs `--no-verify` | Time pressure ≠ skip hooks |
-| "Removing dead code isn't breaking" | Public export removal is breaking |
-| "Summary is redundant" | Template is required every time |
-| "Commit my changes" with mixed tree | Ask staging confirmation; default stage all |
-| "Stage everything" without confirm | OK only after user picks option 1 or same-turn override |
-| "Always confirm before commit" | Skip ask on `staged-only` fast path |
-| "They said commit, push is implied" | Push is opt-in only |
-| "Agent attribution is harmless" | Company policy forbids it; block push |
-| "Hooks will handle it" | Hooks may add the trailer; verify after commit |
-| "Push failed, use --force" | Never force unless user explicitly passes flag |
-| "Skip verify to save time" | Verify is mandatory before push |
-| "Message-only needs full diff" | Never stage; staged diff only |
+| Excuse                              | Reality                                                 |
+| ----------------------------------- | ------------------------------------------------------- |
+| "They probably want it committed"   | Only commit when intent is explicit                     |
+| "Quickly" needs `--no-verify`       | Time pressure ≠ skip hooks                              |
+| "Removing dead code isn't breaking" | Public export removal is breaking                       |
+| "Summary is redundant"              | Template is required every time                         |
+| "Commit my changes" with mixed tree | Ask staging confirmation; default stage all             |
+| "Stage everything" without confirm  | OK only after user picks option 1 or same-turn override |
+| "Always confirm before commit"      | Skip ask on `staged-only` fast path                     |
+| "They said commit, push is implied" | Push is opt-in only                                     |
+| "Agent attribution is harmless"     | Company policy forbids it; block push                   |
+| "Hooks will handle it"              | Hooks may add the trailer; verify after commit          |
+| "Push failed, use --force"          | Never force unless user explicitly passes flag          |
+| "Skip verify to save time"          | Verify is mandatory before push                         |
+| "Message-only needs full diff"      | Never stage; staged diff only                           |

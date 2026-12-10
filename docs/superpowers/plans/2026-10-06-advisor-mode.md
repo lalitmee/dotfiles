@@ -33,10 +33,12 @@
 ### Task 1: Create the portable critical-advisor skill
 
 **Files:**
+
 - Create: `agents/.agents/skills/advisor/SKILL.md`
 - Create: `agents/.agents/skills/advisor/agents/openai.yaml`
 
 **Interfaces:**
+
 - Consumes: the user's agreed advisor wording from the conversation.
 - Produces: one on-demand Agent Skill named `advisor`, usable through shared skill discovery.
 
@@ -63,10 +65,12 @@ Confirm it contains no forced disagreement, no universal confidence-prefix requi
 ### Task 2: Add an OpenCode slash-command entry point
 
 **Files:**
+
 - Create: `opencode/.config/opencode/AGENTS.md`
 - Create: `opencode/.config/opencode/commands/advisor.md`
 
 **Interfaces:**
+
 - Consumes: the `advisor` skill from the shared Agent Skills directory.
 - Produces: OpenCode's global baseline instructions and an `/advisor` command that activates the skill and applies it to `$ARGUMENTS` or the current discussion.
 
@@ -89,9 +93,11 @@ Validate the new Markdown/frontmatter and confirm its path matches the installed
 ### Task 3: Add Codex global instructions
 
 **Files:**
+
 - Create: `codex/.codex/AGENTS.md`
 
 **Interfaces:**
+
 - Consumes: the user's concise always-on style preferences and shared `advisor` skill.
 - Produces: Codex user-level instructions when this Stow package is deployed to `~/.codex`.
 
@@ -106,11 +112,13 @@ Confirm `~/.codex/AGENTS.md` is the global instruction location and that the sha
 ### Task 4: Add Gemini CLI and Antigravity global instructions
 
 **Files:**
+
 - Modify: `gemini-cli/.gemini/GEMINI.md`
 - Create: Antigravity IDE global skill link under `gemini-cli/.gemini/config/skills/advisor/` pointing to `agents/.agents/skills/advisor/`
 - Create: Antigravity CLI global skill link under `gemini-cli/.gemini/antigravity-cli/skills/advisor/` pointing to `agents/.agents/skills/advisor/`
 
 **Interfaces:**
+
 - Consumes: baseline preferences and the shared `advisor` skill.
 - Produces: global Gemini CLI instructions and Antigravity skill-path adapters in the Stow package, ready to deploy to `~/.gemini`; an advisor skill visible to all three surfaces through their distinct discovery roots.
 
@@ -133,9 +141,11 @@ Validate Markdown and links locally. Document the Gemini CLI context status/relo
 ### Task 5: Add Pi global instructions
 
 **Files:**
+
 - Modify: `pi/.pi/agent/APPEND_SYSTEM.md`
 
 **Interfaces:**
+
 - Consumes: baseline preferences and shared `advisor` skill.
 - Produces: Pi user-level appended system instructions when deployed to `~/.pi/agent`.
 
@@ -150,9 +160,11 @@ Validate the Markdown and confirm the canonical skill is in Pi's documented shar
 ### Task 6: Add Cursor global instructions
 
 **Files:**
+
 - Create: `cursor/.cursor/rules/advisor-baseline.mdc`
 
 **Interfaces:**
+
 - Consumes: baseline preferences and shared `advisor` skill.
 - Produces: machine-local Cursor global instructions managed by this Stow package; account-synced User Rules remain a documented alternative.
 
@@ -171,9 +183,11 @@ Validate Markdown/frontmatter and document the Cursor UI/skill-discovery smoke c
 ### Task 7: Document the per-platform locations and deployment boundary
 
 **Files:**
+
 - Create: `docs/assistant-instructions.md`
 
 **Interfaces:**
+
 - Consumes: official platform documentation and the implemented config paths above.
 - Produces: a compact map of global instruction locations, skill discovery locations, invocation syntax, and whether each setting is account-synced or Stow-managed.
 

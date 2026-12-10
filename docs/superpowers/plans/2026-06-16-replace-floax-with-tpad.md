@@ -13,11 +13,13 @@
 ### Task 1: Remove tmux-floax Configuration
 
 **Files:**
+
 - Modify: [tmux/.tmux.conf.local](file:///home/lalitmee/dotfiles/tmux/.tmux.conf.local)
 
 - [ ] **Step 1: Edit `tmux/.tmux.conf.local` to remove `tmux-floax`**
 
   Remove the entire block of code between lines 576 and 591 in `/home/lalitmee/dotfiles/tmux/.tmux.conf.local`:
+
   ```tmux
   # --- NOTE: Floax (Floating Panes) {{{
   #-------------------------------------------------------------------------------
@@ -45,11 +47,13 @@
 ### Task 2: Configure the new tpad Scratchpad Instance
 
 **Files:**
+
 - Modify: [tmux/.tmux.conf.local](file:///home/lalitmee/dotfiles/tmux/.tmux.conf.local)
 
 - [ ] **Step 1: Add `scratchpad` to the dynamic styling list**
 
   In `/home/lalitmee/dotfiles/tmux/.tmux.conf.local` around line 663 (within the `tpad` dynamic style loop), append `scratchpad` to the end of the loop list:
+
   ```tmux
     for inst in lazygit lazydocker gh-dash process-viewer grimoire \
                 notes-personal notes-work todos-personal todos-work \
@@ -60,6 +64,7 @@
 - [ ] **Step 2: Add instance options configuration**
 
   Add configuration for `@tpad-scratchpad-cmd` and `@tpad-scratchpad-title` below the grimoire section in `/home/lalitmee/dotfiles/tmux/.tmux.conf.local`:
+
   ```tmux
   set -g @tpad-scratchpad-cmd ""
   set -g @tpad-scratchpad-title " Scratchpad "
@@ -70,27 +75,32 @@
 ### Task 3: Bind the Scratchpad Key in Dev-Mode
 
 **Files:**
+
 - Modify: [tmux/.tmux.conf.local](file:///home/lalitmee/dotfiles/tmux/.tmux.conf.local)
 
 - [ ] **Step 1: Add keybinding under dev-mode**
 
   In `/home/lalitmee/dotfiles/tmux/.tmux.conf.local` around line 1360 (inside the dev-mode keybindings block), add the following line:
+
   ```tmux
   bind -T dev-mode s run-shell "#{@tpad-path} toggle scratchpad"
   ```
-  *(Note: We use `bind` instead of `bind-key` per formatting standard).*
+
+  _(Note: We use `bind` instead of `bind-key` per formatting standard)._
 
 ---
 
 ### Task 4: Update Help Tables
 
 **Files:**
+
 - Modify: [tmux/.config/tmux/scripts/popup/help/tables/global.txt](file:///home/lalitmee/dotfiles/tmux/.config/tmux/scripts/popup/help/tables/global.txt)
 - Modify: [tmux/.config/tmux/scripts/popup/help/tables/dev-mode.txt](file:///home/lalitmee/dotfiles/tmux/.config/tmux/scripts/popup/help/tables/dev-mode.txt)
 
 - [ ] **Step 1: Update `global.txt`**
 
   In `/home/lalitmee/dotfiles/tmux/.config/tmux/scripts/popup/help/tables/global.txt`, remove line 9:
+
   ```text
   C-a C-	tmux-floax (floating pane)
   ```
@@ -98,6 +108,7 @@
 - [ ] **Step 2: Update `dev-mode.txt`**
 
   In `/home/lalitmee/dotfiles/tmux/.config/tmux/scripts/popup/help/tables/dev-mode.txt`, add a line for `s` after `a` and before `q` (use tab character to align):
+
   ```text
   s	Scratchpad
   ```
@@ -107,6 +118,7 @@
 ### Task 5: Update AGENTS.md
 
 **Files:**
+
 - Modify: [AGENTS.md](file:///home/lalitmee/dotfiles/AGENTS.md)
 
 - [ ] **Step 1: Document keybinding migration**
@@ -118,22 +130,27 @@
 ### Task 6: Syntax Check & Verification
 
 **Files:**
+
 - None
 
 - [ ] **Step 1: Validate tmux syntax**
 
   Run:
+
   ```bash
   tmux -f /home/lalitmee/dotfiles/tmux/.tmux.conf.local -c "echo 'valid'"
   ```
+
   Expected output: `valid` with no errors.
 
 - [ ] **Step 2: Reload tmux configuration**
 
   Run:
+
   ```bash
   tmux source-file ~/.config/tmux/.tmux.conf
   ```
+
   Expected output: Reloads successfully without errors.
 
 - [ ] **Step 3: Test new keybinding**

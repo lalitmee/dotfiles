@@ -30,4 +30,3 @@ vim.filetype.add({
         [".{jscs,jshint,eslint,babel}rc"] = "json",
     },
 })
-

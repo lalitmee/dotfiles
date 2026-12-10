@@ -4,21 +4,21 @@ onboarding = false
 
 [theme]
 # Cobalt2 UI palette, matching Omarchy and the Herdr desktop theme.
-name = "terminal"
 auto_switch = false
+name = "terminal"
 
 [theme.custom]
-panel_bg = "#193549"
-sidebar_bg = "#152c3d"
-active_row_bg = "#0d3a58"
-selection_bg = "#0050a4"
-surface_dim = "#102331"
 accent = "#ffc600"
-text = "#ffffff"
-green = "#3ad900"
-yellow = "#ffc600"
-red = "#ff628c"
+active_row_bg = "#0d3a58"
 blue = "#00aaff"
+green = "#3ad900"
+panel_bg = "#193549"
+red = "#ff628c"
+selection_bg = "#0050a4"
+sidebar_bg = "#152c3d"
+surface_dim = "#102331"
+text = "#ffffff"
+yellow = "#ffc600"
 
 [terminal]
 # Matches -c "#{pane_current_path}" on every split, window, and session
@@ -28,54 +28,59 @@ new_cwd = "follow"
 prefix = "ctrl+space"
 
 # Config and help
-reload_config = "prefix+q"
-help = "prefix+?"
 detach = "prefix+d"
+help = "prefix+?"
+reload_config = "prefix+q"
 
 # Copy mode
 copy_mode = "prefix+["
 
 # Panes
+close_pane = ["prefix+x", "alt+esc"]
+last_pane = "prefix+;"
 split_horizontal = ["prefix+h", "alt+enter"]
 split_vertical = ["prefix+v", "alt+shift+enter"]
-close_pane = ["prefix+x", "alt+esc"]
 zoom = "prefix+z"
-last_pane = "prefix+;"
 
-focus_pane_left = "ctrl+alt+left"
 focus_pane_down = "ctrl+alt+down"
-focus_pane_up = "ctrl+alt+up"
+focus_pane_left = "ctrl+alt+left"
 focus_pane_right = "ctrl+alt+right"
+focus_pane_up = "ctrl+alt+up"
 
-resize_mode = ["prefix+ctrl+left", "prefix+ctrl+down", "prefix+ctrl+up", "prefix+ctrl+right"]
+resize_mode = [
+  "prefix+ctrl+left",
+  "prefix+ctrl+down",
+  "prefix+ctrl+up",
+  "prefix+ctrl+right",
+]
 
 # Like resize-pane on C-M-S-arrows
-resize_pane_left = "ctrl+alt+shift+left"
 resize_pane_down = "ctrl+alt+shift+down"
-resize_pane_up = "ctrl+alt+shift+up"
+resize_pane_left = "ctrl+alt+shift+left"
 resize_pane_right = "ctrl+alt+shift+right"
+resize_pane_up = "ctrl+alt+shift+up"
 
 # No tmux equivalent; herdr's default prefix+shift+p is taken by previous session
 rename_pane = "prefix+shift+o"
 
 # Windows -> tabs
-new_tab = "prefix+c"
-rename_tab = "prefix+r"
 close_tab = "prefix+k"
-switch_tab = ["prefix+1..9", "alt+1..9"]
-previous_tab = ["prefix+p", "alt+left"]
+new_tab = "prefix+c"
 next_tab = ["prefix+n", "alt+right"]
+previous_tab = ["prefix+p", "alt+left"]
+rename_tab = "prefix+r"
+switch_tab = ["prefix+1..9", "alt+1..9"]
 
 # Like swap-window -t -1/+1 on M-S-Left/Right
-move_tab_previous = "alt+shift+left"
 move_tab_next = "alt+shift+right"
+move_tab_previous = "alt+shift+left"
 
 # Sessions -> workspaces
-new_workspace = "prefix+shift+c"
-rename_workspace = "prefix+shift+r"
 close_workspace = "prefix+shift+k"
-previous_workspace = ["prefix+shift+p", "alt+up"]
+new_workspace = "prefix+shift+c"
 next_workspace = ["prefix+shift+n", "alt+down"]
+previous_workspace = ["prefix+shift+p", "alt+up"]
+rename_workspace = "prefix+shift+r"
 
 [ui]
 accent = "#ffc600"

@@ -1,83 +1,34 @@
 ---
 name: linear
-description: Use when managing personal Linear issues, projects, cycles, or reviews in the LAB workspace, or when spotting deferred work (refactoring, performance, tech debt, future ideas) during a coding session that may be worth tracking.
+description: Manage personal Linear work in Lalit's LAB workspace, including capturing issues and deferred work, planning cycles, syncing progress, and reviewing the backlog.
 ---
 
 # Personal Linear (`LAB`)
 
-## Overview
+## Verify the workspace first
 
-Manage Lalit's personal Linear execution lab (`LAB`) cleanly across any agent runtime using Linear MCP tools.
+Before any issue, project, or other workspace reads or writes, verify the connection with `get_workspace` or `whoami` if it returns workspace identity. The allowed workspace is `https://linear.app/lalitmee`, ID `f686941e-fd91-407c-abbb-53e905607efb`, and the target team is `LAB`. Require an exact workspace ID match. If the tool also reports a workspace URL, it must match too. Resolve the live `LAB` team before acting on team-scoped records.
 
-**Core principle:** Verify the personal workspace first, never mutate Linear without explicit confirmation, and keep `LAB` structured so every issue has a project, label, priority, and intentional cycle placement.
+If the workspace differs or cannot be verified, stop live work and explain the mismatch or missing evidence. If Linear MCP is unavailable, provide drafts on request and state that live data was not checked. Use the connected Linear MCP tools exposed by the current runtime. Resolve current names and IDs from Linear and use the [LAB conventions](references/conventions.md) for taxonomy and defaults.
 
-## Hard Gate 1: Personal Workspace Only
+## Authorize the write
 
-Before **any** Linear read or write in a session, verify the connected workspace via `whoami` or `get_workspace`.
+- A direct, unambiguous request authorizes the specified ordinary issue creation, update, assignment, status or cycle placement, or comment. Apply the pre-write checks and honor any confirmation required by the host or Linear.
+- Reviews, vague requests, drafts, and proposals are read-only. Present the proposed changes and wait for approval before applying them. An acceptance of a deferred-work offer authorizes capture when the offer identifies the work clearly.
+- Changes to workspace structure require separate explicit confirmation after a preview. This includes creating or modifying projects, labels, cycles, status definitions, teams, views, templates, initiatives, and automations. Show the target, current and proposed values, and material risks.
+- Deleting, archiving, canceling, retiring, and other destructive actions require separate explicit confirmation naming the exact target after the preview. Marking an issue as a duplicate also closes it and follows this rule.
+- In mixed batches, apply authorization to each item. Approval for routine changes does not cover structural or destructive items.
 
-- **Allowed workspace:** `https://linear.app/lalitmee` (workspace ID `f686941e-fd91-407c-abbb-53e905607efb`, team `LAB`).
-- **If the connected workspace is anything else** (for example, a work workspace on a work laptop): **STOP immediately.** Do not list issues, do not suggest updates, and do not write. Reply:
-  > Connected Linear workspace is `<name>` (`<url>`), not your personal `lalitmee` workspace. Stopping — this skill only runs against your personal `LAB` workspace.
+## Check before writing
 
-## Hard Gate 2: Confirm Every Write
+- Resolve the live team, target, and fields relevant to the action, including project, status, labels, cycle, or assignee as applicable. Use exact IDs for writes. Ask which target to use if multiple plausible matches remain.
+- Before creating an issue, search for its identifying phrases and related terms, and inspect plausible matches. If an existing issue covers the work, propose updating it and let the user choose before creating a separate issue. If the search cannot be completed, report the blocker and keep the issue as a draft.
+- Before editing, read the current record, compare the intended changes to live values, and preserve unrelated fields. Before proposing structural changes, inspect existing objects and explain why they do not suffice.
 
-- **Read-only calls** (`whoami`, `get_workspace`, `list_issues`, `list_projects`, `list_cycles`, `list_custom_views`, `list_issue_labels`, `list_issue_statuses`, `get_issue`) may run freely after Hard Gate 1 passes.
-- **Every write call** (`save_issue`, `save_project`, `save_comment`, status/priority/cycle/label edits, cancellations) **MUST** wait for explicit user approval first.
-- Show a compact preview before asking:
+## Verify after writing
 
-```text
-Proposed Linear write:
-- Action: Create / Update issue
-- Team: LAB
-- Title: <imperative title>
-- Project: <existing project name>
-- Label: <Feature | Improvement | Bug | Research | Experiment>
-- Priority: <Urgent | High | Medium | Low>
-- Status: <Backlog | Todo | In Progress | Done | Canceled>
-- Cycle: <None | Current cycle (Focus)>
-- Description: <1-3 concise lines>
+Check each mutation response and re-read the affected record when the runtime supports it. For comments, check the comment response and list the issue's comments when available. Compare the persisted result with the authorized change. Report actual IDs or URLs and the fields that changed, with any failures or verification gaps listed explicitly. If the outcome of a write is uncertain, read or search for its result before retrying. Keep an unresolved outcome pending to avoid creating duplicate issues or comments.
 
-Proceed?
-```
+## LAB workflows
 
-Even if the user says "I'm in a rush", "just log it", or "don't overthink it", show the compact preview and wait for a quick confirmation.
-
-## Proactive Deferred-Work Offer
-
-During normal coding, debugging, or review sessions (when Linear is connected to `lalitmee`), if you notice deferred work worth tracking — such as a performance optimization, refactor, tech debt, or future idea — **do not** create an issue silently and **do not** let it disappear.
-
-Offer in one line:
-> Want me to capture `<short title>` in Linear (`<Project>`, `<Label>`, `Backlog`)?
-
-Only proceed to the Capture preview if the user says yes.
-
-## Workflow Routing
-
-Read [references/conventions.md](references/conventions.md) for the `LAB` taxonomy (projects, labels, statuses, custom views) and [references/workflows.md](references/workflows.md) for step-by-step playbooks.
-
-| Trigger | Workflow | Key Output |
-| :--- | :--- | :--- |
-| "Log / capture / track this", or user accepts a deferred-work offer | **1. Capture** | Complete issue preview (`Project`, `Label`, `Priority`, `Status: Backlog`, `Cycle: None`) → confirm → `save_issue` |
-| "Plan my cycle", "triage backlog", "what should I focus on" | **2. Triage & Cycle Planning** | Audit `Focus` rollovers + propose `Backlog` → `Todo` promotions → confirm batch |
-| "Start working on LAB-X", "log progress", "mark done" | **3. Execution Sync** | Status transition + concise progress/outcome comment → confirm → `save_issue` / `save_comment` |
-| "Weekly review", "digest", "status of my Linear" | **4. Review / Digest** | Read-only summary of `Focus`, `Active By Project`, and hygiene gaps |
-
-## Tool-Agnostic MCP Usage
-
-Agents expose Linear MCP tools under different prefixes (`linear:*`, `mcp__linear__*`, `call_mcp_tool` with `ServerName: "linear"`). Always use whichever Linear MCP tool surface is available in your runtime.
-
-Resolve live projects, cycles, and statuses via MCP rather than hardcoding UUIDs; treat [references/conventions.md](references/conventions.md) as the convention contract and live MCP responses as the source of truth for current records.
-
-## Rationalizations & Red Flags
-
-| Rationalization | Reality |
-| :--- | :--- |
-| "User said they're in a rush / just log it, so I'll skip confirmation." | Confirmation is always required before any write. A 5-line preview takes 2 seconds to approve. |
-| "User asked to create an issue on this laptop, so I'll use the connected work workspace." | Hard Gate 1 has zero exceptions. Never touch a non-`lalitmee` workspace. |
-| "I'll skip priority/project/label to keep it fast." | Unlabeled, unprioritized issues are the exact clutter this skill prevents. Always populate all fields in the preview. |
-| "User said throw this 'someday' idea into the current cycle." | Current cycle (`Focus`) is for intentional 2-week commitments. Push back and default to `Backlog`, letting the user explicitly override if they insist. |
-
-**Red Flags — STOP and correct yourself:**
-- Calling `save_issue`, `save_project`, or `save_comment` before calling `whoami` / `get_workspace`.
-- Calling any write tool without a prior user confirmation in this turn.
-- Creating an issue with `Project: None`, `Label: []`, or `Priority: No priority`.
+Use the [workflow playbooks](references/workflows.md) for issue capture, triage and cycle planning, execution sync, and reviews. During coding, debugging, or review, offer to capture deferred work when it is worth tracking and the personal workspace has been verified. Identify the item, proposed project, label, and `Backlog` status in the offer.

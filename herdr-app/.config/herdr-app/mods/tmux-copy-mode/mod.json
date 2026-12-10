@@ -1,8 +1,8 @@
 {
-    "place": "none",
-    "focusable": true,
-    "overlay": {
-        "width": 620,
-        "height": 44
-    }
+  "place": "none",
+  "focusable": true,
+  "overlay": {
+    "width": 620,
+    "height": 44
+  }
 }

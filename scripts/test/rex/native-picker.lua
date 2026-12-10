@@ -139,7 +139,9 @@ local function reset_actions()
         if argv[1] == "test" then
             return { ok = not directory_missing }
         elseif argv[1] == "fd" then
-            if failure == "projects" then return nil, "fd unavailable" end
+            if failure == "projects" then
+                return nil, "fd unavailable"
+            end
             return { ok = true, stdout = project_output }
         end
         assert(argv[1] == "rex" and argv[2] == "session" and argv[3] == "inspect")
@@ -148,20 +150,28 @@ local function reset_actions()
         end
         return { ok = true, stdout = argv[4] == "session:first" and "first" or "second" }
     end
-    rex.json = { decode = function(text) return views[text] end }
+    rex.json = {
+        decode = function(text)
+            return views[text]
+        end,
+    }
     local create = rex.call
     rex.call = function(method, args)
         if method == "session.list" then
-            return { sessions = {
-                { session_id = "session:first", label = "Same label" },
-                { session_id = "session:second", label = "Same label" },
-            } }
+            return {
+                sessions = {
+                    { session_id = "session:first", label = "Same label" },
+                    { session_id = "session:second", label = "Same label" },
+                },
+            }
         end
         return create(method, args)
     end
     rex.ui.input = function(options)
         assert(options.title and not options.prompt)
-        if cancel then return nil, "cancelled" end
+        if cancel then
+            return nil, "cancelled"
+        end
         return typed_name
     end
 end
@@ -238,7 +248,9 @@ picker.named_tab(ctx, open_tab)
 assert(#opened == 1)
 typed_name = "No session"
 assert(not pcall(picker.named_tab, nil, open_tab))
-assert(not pcall(picker.named_tab, ctx, function() return nil, "creation refused" end))
+assert(not pcall(picker.named_tab, ctx, function()
+    return nil, "creation refused"
+end))
 print("PASS: native tab naming preserves context, cancellation and creation failures")
 
 local init = assert(io.open("rex/.config/rex/init.lua")):read("*a")

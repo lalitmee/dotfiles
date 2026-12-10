@@ -20,7 +20,7 @@ printf '{"version": 1, "externalBookmarkFiles": []}\n' > "$TMP_DIR/runtime/confi
 
 # 1. init
 "$SYNC_BIN" init
-head -n 1 "$BOOKMARKS_VAULT_FILE" | grep -q '^\$ANSIBLE_VAULT;'
+grep -q '^\$ANSIBLE_VAULT;' <<< "$(head -n 1 "$BOOKMARKS_VAULT_FILE")"
 
 # 2. pull
 "$SYNC_BIN" pull
@@ -29,14 +29,14 @@ PERMS="$(stat -c '%a' "$BOOKMARKS_RUNTIME_FILE")"
 [[ "$PERMS" == "600" ]]
 
 # Verify config.json has runtime file registered once
-python3 - "$BROWSE_CONFIG_FILE" "$BOOKMARKS_RUNTIME_FILE" <<'PY'
+python3 - "$BROWSE_CONFIG_FILE" "$BOOKMARKS_RUNTIME_FILE" << 'PY'
 import json, sys
 cfg = json.load(open(sys.argv[1]))
 assert cfg["externalBookmarkFiles"] == [sys.argv[2]], cfg["externalBookmarkFiles"]
 PY
 
 # 3. push after modifying runtime file
-cat > "$BOOKMARKS_RUNTIME_FILE" <<'JSON'
+cat > "$BOOKMARKS_RUNTIME_FILE" << 'JSON'
 {
   "version": 1,
   "bookmarks": [
@@ -48,7 +48,7 @@ cat > "$BOOKMARKS_RUNTIME_FILE" <<'JSON'
 }
 JSON
 "$SYNC_BIN" push
-head -n 1 "$BOOKMARKS_VAULT_FILE" | grep -q '^\$ANSIBLE_VAULT;'
+grep -q '^\$ANSIBLE_VAULT;' <<< "$(head -n 1 "$BOOKMARKS_VAULT_FILE")"
 
 rm -f "$BOOKMARKS_RUNTIME_FILE"
 "$SYNC_BIN" pull

@@ -13,6 +13,7 @@
 ### Task 1: Update tmux work-sessions bindings and help copy
 
 **Files:**
+
 - Modify: `tmux/.tmux.conf.local:1544-1570`
 - Modify: `tmux/.config/tmux/scripts/popup/help/tables/work-sessions.txt:1-8`
 
@@ -26,6 +27,7 @@ sed -n '1,40p' tmux/.config/tmux/scripts/popup/help/tables/work-sessions.txt
 ```
 
 Expected:
+
 - `tmux/.tmux.conf.local` shows numeric bindings `1` through `9`
 - the help table still lists the current launcher labels and does not mention `0`
 
@@ -52,6 +54,7 @@ bind-key -T work-sessions 5 display-popup -E -w 80% -h 80% "~/.config/tmux/scrip
 ```
 
 Requirements:
+
 - add a comment that makes `0` clearly special-purpose
 - remove bindings `6`, `7`, `8`, and `9`
 - do not alter `p`, `l`, `k`, `q`, or `?`
@@ -76,6 +79,7 @@ q	Quit work-sessions mode
 ```
 
 Constraint:
+
 - keep the table format as tab-separated plain text
 
 - [ ] **Step 4: Reload tmux and verify the live keymap**
@@ -88,6 +92,7 @@ tmux list-keys -T work-sessions
 ```
 
 Expected:
+
 - reload succeeds with no tmux parse errors
 - `list-keys` shows bindings for `0`, `1`, `2`, `3`, `4`, `5`
 - `list-keys` does not show bindings for `6`, `7`, `8`, or `9`
@@ -102,6 +107,7 @@ git commit -m "fix(tmux): add work-sessions zero launcher"
 ### Task 2: Add hard-coded `0` mode to the work-sessions launcher script
 
 **Files:**
+
 - Modify: `tmux/.config/tmux/scripts/work-sessions/work-sessions.sh:1-260`
 
 - [ ] **Step 1: Snapshot the script entrypoints before changing behavior**
@@ -113,6 +119,7 @@ sed -n '1,260p' tmux/.config/tmux/scripts/work-sessions/work-sessions.sh
 ```
 
 Expected:
+
 - usage text mentions direct preset opening only for `1-9`
 - the `case` dispatch only accepts `[1-9]`
 - file-based path loading is currently tied to the preset config model
@@ -143,6 +150,7 @@ read_custom_dirs_file() {
 ```
 
 Requirements:
+
 - preserve the current comment/blank-line filtering semantics
 - expand `~` before returning paths
 - log missing-file failures through `debug_log`
@@ -188,6 +196,7 @@ create_sessions_from_full_paths() {
 ```
 
 Requirements:
+
 - keep the current session naming rule: basename of the repo path
 - skip invalid directories instead of failing the whole run
 - leave the single-parent preset path unchanged
@@ -212,6 +221,7 @@ open_custom_dirs_file() {
 ```
 
 Requirements:
+
 - the custom mode should not invoke `load_config`
 - the custom mode should not open `fzf`
 - the popup should remain open on failure using the script's current prompt pattern
@@ -266,6 +276,7 @@ tmux/.config/tmux/scripts/work-sessions/work-sessions.sh 6
 ```
 
 Expected:
+
 - `zsh -n` returns no syntax errors
 - help output mentions `0` and `~/.work-sessions-dirs.txt`
 - `--list` still reports the configured presets
@@ -282,6 +293,7 @@ tmux list-keys -T work-sessions | rg 'work-sessions\\.sh 0|work-sessions\\.sh [1
 ```
 
 Expected:
+
 - the `0` binding points at `work-sessions.sh 0`
 - only `1` through `5` appear as numeric preset launchers in the live table
 
@@ -295,6 +307,7 @@ git commit -m "fix(tmux): support custom work-sessions file"
 ### Task 3: Final verification and handoff
 
 **Files:**
+
 - Review: `tmux/.tmux.conf.local`
 - Review: `tmux/.config/tmux/scripts/work-sessions/work-sessions.sh`
 - Review: `tmux/.config/tmux/scripts/popup/help/tables/work-sessions.txt`
@@ -308,6 +321,7 @@ git diff -- tmux/.tmux.conf.local tmux/.config/tmux/scripts/work-sessions/work-s
 ```
 
 Expected:
+
 - diff contains only the `0` launcher, numeric binding trim to `5`, script support for `0`, and help text sync
 
 - [ ] **Step 2: Verify no accidental regressions in the work-sessions surface**
@@ -321,6 +335,7 @@ tmux list-keys -T work-sessions
 ```
 
 Expected:
+
 - help and live bindings describe the same numeric surface
 - `--list` still represents the configured preset model
 - no binding exists for `6..9` in tmux even though the script still supports those preset numbers

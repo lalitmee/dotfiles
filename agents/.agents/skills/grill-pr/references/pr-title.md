@@ -10,13 +10,13 @@ The `gh pr create --title` value must be **one line**: a commitlint-compliant Co
 <type>[optional scope][optional !]: <subject>
 ```
 
-| Rule | Requirement |
-|------|-------------|
-| Lines | **Exactly 1** — no `\n`, no body, no footers |
-| Length | **≤72 characters** total |
-| Subject | Imperative mood, lowercase start, no trailing period |
-| Type | One of commitlint `type-enum` (`feat`, `fix`, `docs`, …) |
-| Scope | lowerCase when present; omit if unclear |
+| Rule     | Requirement                                                                    |
+| -------- | ------------------------------------------------------------------------------ |
+| Lines    | **Exactly 1** — no `\n`, no body, no footers                                   |
+| Length   | **≤72 characters** total                                                       |
+| Subject  | Imperative mood, lowercase start, no trailing period                           |
+| Type     | One of commitlint `type-enum` (`feat`, `fix`, `docs`, …)                       |
+| Scope    | lowerCase when present; omit if unclear                                        |
 | Breaking | `!` after type/scope only when PR is breaking; body carries `BREAKING CHANGE:` |
 
 ## Deriving the title
@@ -64,9 +64,9 @@ If commitlint fails or length >72: redraft in grilling — do not create the PR.
 
 ## Examples
 
-| Bad | Why | Good |
-|-----|-----|------|
-| `fix: long title that wraps in GitHub UI because it exceeds 72 characters` | 77 chars — wraps | `fix(scope): shorten subject under 72 chars` |
-| `Fix memory leaks in SSR` | no conventional type | `fix(ssr): prevent interceptor leak` |
-| `feat: add X\n\nAlso fixes Y` | newline / body in title | `feat(widget): add lazy-load banner` |
-| `chore: update files.` | trailing period | `chore(deps): bump dependencies` |
+| Bad                                                                        | Why                     | Good                                         |
+| -------------------------------------------------------------------------- | ----------------------- | -------------------------------------------- |
+| `fix: long title that wraps in GitHub UI because it exceeds 72 characters` | 77 chars — wraps        | `fix(scope): shorten subject under 72 chars` |
+| `Fix memory leaks in SSR`                                                  | no conventional type    | `fix(ssr): prevent interceptor leak`         |
+| `feat: add X\n\nAlso fixes Y`                                              | newline / body in title | `feat(widget): add lazy-load banner`         |
+| `chore: update files.`                                                     | trailing period         | `chore(deps): bump dependencies`             |

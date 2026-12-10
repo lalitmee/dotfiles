@@ -1,23 +1,23 @@
 default_install_hook_types: [pre-commit, pre-push, prepare-commit-msg]
 repos:
--   repo: https://github.com/gitleaks/gitleaks
+  - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2
     hooks:
-    -   id: gitleaks
+      - id: gitleaks
         name: Scan staged changes for secrets
         stages: [pre-commit]
--   repo: https://github.com/gitleaks/gitleaks
+  - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2
     hooks:
-    -   id: gitleaks
+      - id: gitleaks
         name: Scan commits being pushed for secrets
         entry: gitleaks detect --verbose --redact --log-opts="HEAD --not --remotes"
         language: golang
         pass_filenames: false
         stages: [pre-push]
--   repo: local
+  - repo: local
     hooks:
-    -   id: check-cursor-cli-config
+      - id: check-cursor-cli-config
         name: Check Cursor CLI config for identity/cache keys
         entry: scripts/hooks/check-cursor-cli-config.zsh
         language: system
@@ -25,16 +25,121 @@ repos:
         pass_filenames: false
         always_run: true
         stages: [pre-commit]
-    -   id: check-dotfiles-git-email
+      - id: check-dotfiles-git-email
         name: Check dotfiles author and committer email
         entry: scripts/hooks/prepare-commit-msg
         language: system
         stages: [prepare-commit-msg]
         pass_filenames: false
         always_run: true
-    -   id: check-secret-bookmarks
+      - id: check-commit-message
+        name: Validate commit message
+        entry: python3 scripts/hooks/check-commit-message.py
+        language: system
+        stages: [commit-msg]
+      - id: check-secret-bookmarks
         name: Ensure open-bookmarks.json is ansible-vault encrypted
         entry: scripts/hooks/check-secret-bookmarks.zsh
         language: system
         files: (^|/)open-bookmarks\.json$
+        stages: [pre-commit]
+      - id: tmux-keybinding-help
+        name: Check tmux binding conflicts and popup help
+        entry: python3 scripts/test/tmux/keybinding-help.py
+        language: system
+        # Run for deletions too, which pre-commit omits from filename filters.
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+      - id: zsh-syntax
+        name: Check Zsh syntax
+        entry: python3 scripts/hooks/check-shell.py zsh
+        language: system
+        types: [shell]
+        stages: [pre-commit]
+      - id: shellcheck
+        name: Lint POSIX shell and Bash
+        entry: python3 scripts/hooks/check-shell.py shellcheck
+        language: node
+        additional_dependencies: [shellcheck@4.1.0]
+        types: [shell]
+        exclude_types: [zsh, csh, tcsh, fish]
+        stages: [pre-commit]
+      - id: ruff-lint
+        name: Lint Python
+        entry: ruff check --isolated
+        language: python
+        additional_dependencies: [ruff==0.15.7]
+        types: [python]
+        stages: [pre-commit]
+      - id: ruff-format
+        name: Check Python formatting
+        entry: ruff format --check --isolated
+        language: python
+        additional_dependencies: [ruff==0.15.7]
+        types: [python]
+        stages: [pre-commit]
+      - id: stylua
+        name: Parse and check Lua formatting
+        entry: stylua --check --config-path stylua.toml
+        language: node
+        additional_dependencies: ['@johnnymorganz/stylua-bin@2.6.0']
+        types: [lua]
+        stages: [pre-commit]
+      - id: taplo-lint
+        name: Lint TOML
+        entry: taplo lint --config taplo.toml
+        language: node
+        additional_dependencies: ['@taplo/cli@0.7.0']
+        types: [toml]
+        stages: [pre-commit]
+      - id: taplo
+        name: Parse and check TOML formatting
+        entry: taplo format --check --config taplo.toml
+        language: node
+        additional_dependencies: ['@taplo/cli@0.7.0']
+        types: [toml]
+        stages: [pre-commit]
+      - id: prettier
+        name: Check web, data, and Markdown formatting
+        entry: prettier --check --config prettier/.prettierrc.json
+        language: node
+        additional_dependencies: [prettier@3.10.2]
+        files: \.(css|html|[cm]?js|jsx|[cm]?ts|tsx|jsonc?|md|ya?ml)$
+        # i3 append_layout consumes a stream of JSON objects with comments.
+        exclude: ^(bookmarks/vault/open-bookmarks\.json|i3-layout-manager/\.config/i3-layout-manager/layouts/layout-4-RAMBOX\.json)$
+        stages: [pre-commit]
+      - id: oxlint
+        name: Lint JavaScript and TypeScript
+        entry: oxlint
+        language: node
+        additional_dependencies: [oxlint@1.97.0]
+        files: \.(?:[cm]?[jt]s|[jt]sx)$
+        stages: [pre-commit]
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.12.0-2
+    hooks:
+      - id: shfmt
+        entry: python3 scripts/hooks/check-shell.py shfmt
+        args: []
+        exclude_types: [zsh, csh, tcsh, fish]
+        stages: [pre-commit]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+        args: [--assume-in-merge]
+        stages: [pre-commit]
+      - id: mixed-line-ending
+        args: [--fix=no]
+        stages: [pre-commit]
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+        stages: [pre-commit]
+      - id: check-json
+        exclude: ^(bookmarks/vault/open-bookmarks\.json|zed/\.config/zed/(keymap|settings)\.json|i3-layout-manager/\.config/i3-layout-manager/layouts/layout-4-RAMBOX\.json)$
+        stages: [pre-commit]
+      - id: check-xml
+        types: [text]
+        files: \.(xml|svg|tmTheme)$
         stages: [pre-commit]

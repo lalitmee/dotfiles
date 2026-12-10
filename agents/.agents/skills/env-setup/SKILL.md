@@ -7,6 +7,7 @@ description: >-
 environments:
   - cloud
 ---
+
 # Cloud Agent Environment Setup
 
 Use this skill to teach users how Cloud Agent environments work and, when requested, to inspect or improve the current repository's setup. Match the response to the request: explain a concept, audit configuration, make a focused patch, or troubleshoot a failed setup.
@@ -46,19 +47,19 @@ Use the schema for validation, but do not add a `$schema` property to `.cursor/e
 
 Common fields:
 
-| Field | Purpose |
-| --- | --- |
-| `name` | Human-readable environment name. |
-| `user` | User that runs commands in the environment. It must exist in the image. |
-| `build.dockerfile` | Dockerfile path, relative to the directory containing `environment.json`. |
-| `build.context` | Docker build context, also relative to that directory. It defaults to `.cursor`. |
-| `snapshot` | Saved base-environment snapshot ID. |
-| `install` | Idempotent repository bootstrap/update command run after source is available. |
-| `start` | Command run when the environment starts; failure prevents a successful start. |
-| `terminals` | Named persistent processes presented to the agent and run in tmux-backed terminals. |
-| `ports` | Container ports to expose. |
-| `repositoryDependencies` | Additional repositories that must be in the generated GitHub token's access scope. |
-| `agentCanUpdateSnapshot` | Whether the agent may update a snapshot-backed environment. |
+| Field                    | Purpose                                                                             |
+| ------------------------ | ----------------------------------------------------------------------------------- |
+| `name`                   | Human-readable environment name.                                                    |
+| `user`                   | User that runs commands in the environment. It must exist in the image.             |
+| `build.dockerfile`       | Dockerfile path, relative to the directory containing `environment.json`.           |
+| `build.context`          | Docker build context, also relative to that directory. It defaults to `.cursor`.    |
+| `snapshot`               | Saved base-environment snapshot ID.                                                 |
+| `install`                | Idempotent repository bootstrap/update command run after source is available.       |
+| `start`                  | Command run when the environment starts; failure prevents a successful start.       |
+| `terminals`              | Named persistent processes presented to the agent and run in tmux-backed terminals. |
+| `ports`                  | Container ports to expose.                                                          |
+| `repositoryDependencies` | Additional repositories that must be in the generated GitHub token's access scope.  |
+| `agentCanUpdateSnapshot` | Whether the agent may update a snapshot-backed environment.                         |
 
 Check the live schema before adding less-common fields. Product behavior can evolve faster than this skill.
 
@@ -66,11 +67,11 @@ Check the live schema before adding less-common fields. Product behavior can evo
 
 Classify each setup action by the lifetime of the state it creates:
 
-| Location | Use it for | Expected behavior |
-| --- | --- | --- |
-| `install` | Durable repository setup tied to checked-out source: package installation, compilation, code generation, and local configuration that can be recreated. | Runs after source is available and may run again after changes or against cached state. It must be idempotent, non-interactive, and terminate successfully. No process started here should be expected to survive into a later boot. |
-| `start` | Per-boot runtime initialization: starting system daemons, restoring ephemeral service state, or launching a supervised/background service required whenever the machine starts. | Runs every time the environment starts. It must tolerate restarts, avoid duplicate processes, and reach a clear success or failure state. |
-| `terminals` | Long-running foreground processes the agent should see, inspect, restart, or read logs from: development servers, watchers, and workers. | Runs as named tmux-backed processes after startup. Commands may remain active for the lifetime of the environment. |
+| Location    | Use it for                                                                                                                                                                      | Expected behavior                                                                                                                                                                                                                    |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `install`   | Durable repository setup tied to checked-out source: package installation, compilation, code generation, and local configuration that can be recreated.                         | Runs after source is available and may run again after changes or against cached state. It must be idempotent, non-interactive, and terminate successfully. No process started here should be expected to survive into a later boot. |
+| `start`     | Per-boot runtime initialization: starting system daemons, restoring ephemeral service state, or launching a supervised/background service required whenever the machine starts. | Runs every time the environment starts. It must tolerate restarts, avoid duplicate processes, and reach a clear success or failure state.                                                                                            |
+| `terminals` | Long-running foreground processes the agent should see, inspect, restart, or read logs from: development servers, watchers, and workers.                                        | Runs as named tmux-backed processes after startup. Commands may remain active for the lifetime of the environment.                                                                                                                   |
 
 A development server does not belong in `install`: cached setup or a snapshot may preserve its files but not its process, and a foreground server can prevent installation from completing. Put it in `terminals` when the agent benefits from visible logs and direct restarts. Use `start` when a startup script launches or reconciles the service under a process manager, confirms readiness, and then returns.
 
@@ -110,18 +111,18 @@ Codex checks out the requested repository revision separately after preparing th
 
 ### Minimal default-image setup
 
-~~~json
+```json
 {
   "name": "My project",
   "install": "npm ci"
 }
-~~~
+```
 
 ### Custom Dockerfile
 
 `.cursor/environment.json`:
 
-~~~json
+```json
 {
   "name": "My project",
   "build": {
@@ -131,11 +132,11 @@ Codex checks out the requested repository revision separately after preparing th
   "user": "ubuntu",
   "install": "./scripts/cloud-agent-install.sh"
 }
-~~~
+```
 
 `.cursor/Dockerfile`:
 
-~~~dockerfile
+```dockerfile
 FROM node:22-bookworm-slim
 
 RUN apt-get update \
@@ -144,17 +145,17 @@ RUN apt-get update \
     && corepack enable
 
 USER node
-~~~
+```
 
 ### Idempotent install script
 
-~~~bash
+```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
 corepack pnpm install --frozen-lockfile
 corepack pnpm generate
-~~~
+```
 
 This Node example assumes `package.json` pins pnpm with `packageManager` and defines a deterministic `generate` script. Adapt the image and commands to the repository. Prefer its pinned package manager and lockfile; avoid broad upgrades or lockfile rewrites during environment setup unless the user explicitly requests them.
 
@@ -174,7 +175,6 @@ This Node example assumes `package.json` pins pnpm with `packageManager` and def
 3. For dashboard-managed environments, do not pretend a repository patch changes dashboard state. Explain the dashboard action or use a supported environment workflow when explicitly requested.
 4. Validate JSON against the current schema and run lightweight checks for changed scripts or Dockerfiles.
 
-
 ## Troubleshooting
 
 Find the earliest failing layer:
@@ -192,7 +192,6 @@ Use setup or build logs as evidence. Reproduce the smallest safe failing command
 - Do not deploy, publish, apply infrastructure, or mutate production resources as part of environment setup.
 - Keep Dockerfiles and install scripts deterministic, non-interactive, and narrowly scoped.
 - Do not weaken network, certificate, or package-integrity controls merely to make setup pass.
-
 
 ## Response
 

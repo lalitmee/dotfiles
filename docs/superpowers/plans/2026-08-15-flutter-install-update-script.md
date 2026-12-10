@@ -21,9 +21,11 @@
 ### Task 1: Scaffolding and CLI Help Interface
 
 **Files:**
+
 - Create: `bin/.config/bin/install-flutter`
 
 **Interfaces:**
+
 - Produces: `show_help()`, `gum_log()`, `ensure_path()`, CLI argument parser (`-h`, `--help`, `-i`, `-u`, `-c`, `-d`, `-p`, `-s`)
 
 - [ ] **Step 1: Write base script structure and CLI parser**
@@ -45,9 +47,11 @@ Expected: Formatted help output with usage instructions and flag descriptions.
 ### Task 2: System Dependencies & Environmental Pre-checks
 
 **Files:**
+
 - Modify: `bin/.config/bin/install-flutter`
 
 **Interfaces:**
+
 - Produces: `check_dependencies()`, `is_installed()`
 
 - [ ] **Step 1: Implement dependency check logic**
@@ -64,14 +68,17 @@ Expected: Return 0 (no syntax errors)
 ### Task 3: Core SDK Actions (Install, Update, Channel Switch, Precache, Doctor, Status, Repair)
 
 **Files:**
+
 - Modify: `bin/.config/bin/install-flutter`
 
 **Interfaces:**
+
 - Produces: `install_flutter()`, `update_flutter()`, `switch_channel()`, `run_doctor()`, `precache_artifacts()`, `show_status()`, `repair_flutter()`
 
 - [ ] **Step 1: Implement core SDK operations**
 
 Implement:
+
 - `install_flutter()`: Clone `stable` branch into `$HOME/development/flutter`, run `flutter precache`, and run `flutter doctor -v`.
 - `update_flutter()`: Check SDK existence, execute `flutter upgrade`, and precache artifacts.
 - `switch_channel(channel)`: Prompt or use argument to switch branch (`stable`, `beta`, `master`) via `flutter channel <name>` and `flutter upgrade`.
@@ -90,14 +97,17 @@ Expected: Return 0 (no syntax errors)
 ### Task 4: Interactive Searchable Menu (`gum filter`) & Dispatcher
 
 **Files:**
+
 - Modify: `bin/.config/bin/install-flutter`
 
 **Interfaces:**
+
 - Produces: `main_menu()`, script entrypoint
 
 - [ ] **Step 1: Implement `main_menu()` with `gum filter`**
 
 Render a searchable action list using `gum filter --placeholder "Search Flutter actions..." --height 12 --indicator "👉"`:
+
 - `📥 Install Flutter (Fresh setup to ~/development/flutter)`
 - `🔄 Update / Upgrade Flutter (flutter upgrade + precache)`
 - `🔀 Switch Channel (stable, beta, master)`
@@ -120,6 +130,7 @@ Expected: Return 0 (no syntax errors)
 ### Task 5: Permissions, Symlink & End-to-End Verification
 
 **Files:**
+
 - Permissions: `bin/.config/bin/install-flutter`
 
 - [ ] **Step 1: Set executable permissions**

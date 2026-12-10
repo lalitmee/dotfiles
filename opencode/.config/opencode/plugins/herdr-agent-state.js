@@ -4,10 +4,10 @@
 // HERDR_INTEGRATION_ID=opencode
 // HERDR_INTEGRATION_VERSION=9
 
-import net from "node:net";
+import net from 'node:net';
 
-const SOURCE = "herdr:opencode";
-const AGENT = "opencode";
+const SOURCE = 'herdr:opencode';
+const AGENT = 'opencode';
 let reportSeq = Date.now() * 1000;
 let requestChain = Promise.resolve();
 let reportedRootSessionID;
@@ -23,26 +23,26 @@ function nextReportSeq() {
 }
 
 function sessionIDFromProperties(properties) {
-  return typeof properties?.sessionID === "string" && properties.sessionID
+  return typeof properties?.sessionID === 'string' && properties.sessionID
     ? properties.sessionID
     : undefined;
 }
 
 function stateFromSessionStatus(status) {
   // session.status carries { type: "idle" | "busy" | "retry" }; older builds used a bare string.
-  const kind = typeof status === "string" ? status : status?.type;
-  if (typeof kind !== "string") return undefined;
+  const kind = typeof status === 'string' ? status : status?.type;
+  if (typeof kind !== 'string') return undefined;
   switch (kind.toLowerCase()) {
-    case "idle":
-      return "idle";
-    case "active":
-    case "busy":
-    case "pending":
-    case "running":
-    case "streaming":
-    case "working":
-    case "retry":
-      return "working";
+    case 'idle':
+      return 'idle';
+    case 'active':
+    case 'busy':
+    case 'pending':
+    case 'running':
+    case 'streaming':
+    case 'working':
+    case 'retry':
+      return 'working';
     default:
       return undefined;
   }
@@ -63,11 +63,13 @@ function requestOnce(method, params) {
   }
 
   const socketEndpoint =
-    process.platform === "win32" ? `\\\\.\\pipe\\${socketPath}` : socketPath;
+    process.platform === 'win32' ? `\\\\.\\pipe\\${socketPath}` : socketPath;
 
-  const requestId = `${SOURCE}:${Date.now()}:${Math.floor(Math.random() * 1_000_000)
+  const requestId = `${SOURCE}:${Date.now()}:${Math.floor(
+    Math.random() * 1_000_000
+  )
     .toString()
-    .padStart(6, "0")}`;
+    .padStart(6, '0')}`;
   const request = {
     id: requestId,
     method,
@@ -91,10 +93,10 @@ function requestOnce(method, params) {
     };
 
     client.setTimeout(500, finish);
-    client.on("data", finish);
-    client.on("error", finish);
-    client.on("end", finish);
-    client.on("close", resolve);
+    client.on('data', finish);
+    client.on('error', finish);
+    client.on('end', finish);
+    client.on('close', resolve);
   });
 }
 
@@ -106,7 +108,7 @@ function reportSession(sessionID, sessionStartSource) {
   if (sessionStartSource) {
     params.session_start_source = sessionStartSource;
   }
-  return request("pane.report_agent_session", params);
+  return request('pane.report_agent_session', params);
 }
 
 function reportState(state, sessionID) {
@@ -115,12 +117,12 @@ function reportState(state, sessionID) {
     reportedRootSessionID = sessionID;
     params.agent_session_id = sessionID;
   }
-  return request("pane.report_agent", params);
+  return request('pane.report_agent', params);
 }
 
 export const HerdrAgentStatePlugin = async () => {
   if (
-    process.env.HERDR_ENV !== "1" ||
+    process.env.HERDR_ENV !== '1' ||
     !process.env.HERDR_SOCKET_PATH ||
     !process.env.HERDR_PANE_ID
   ) {
@@ -128,11 +130,11 @@ export const HerdrAgentStatePlugin = async () => {
   }
 
   return {
-    "chat.message": async ({ sessionID }) => {
+    'chat.message': async ({ sessionID }) => {
       if (sessionID && childSessions.has(sessionID)) {
         return;
       }
-      await reportState("working", sessionID);
+      await reportState('working', sessionID);
     },
     event: async ({ event }) => {
       const type = event?.type;
@@ -149,14 +151,14 @@ export const HerdrAgentStatePlugin = async () => {
         // surface as blocked (and clear once answered). Report state only,
         // without an agent_session_id, so the pane keeps the root session.
         switch (type) {
-          case "permission.asked":
-          case "question.asked":
-            await reportState("blocked");
+          case 'permission.asked':
+          case 'question.asked':
+            await reportState('blocked');
             break;
-          case "permission.replied":
-          case "question.replied":
-          case "question.rejected":
-            await reportState("working");
+          case 'permission.replied':
+          case 'question.replied':
+          case 'question.rejected':
+            await reportState('working');
             break;
           default:
             break;
@@ -165,18 +167,18 @@ export const HerdrAgentStatePlugin = async () => {
       }
 
       switch (type) {
-        case "session.created":
+        case 'session.created':
           // A root session.created is a genuine new-session start (subagent
           // creates are dropped above). Signal it so herdr replaces the pane's
           // prior session id instead of treating the change as cross-talk.
-          await reportSession(sessionID, "new");
+          await reportSession(sessionID, 'new');
           break;
-        case "session.updated":
+        case 'session.updated':
           if (sessionID && sessionID !== reportedRootSessionID) {
             await reportSession(sessionID);
           }
           break;
-        case "session.status": {
+        case 'session.status': {
           const state = stateFromSessionStatus(properties.status);
           if (state) {
             await reportState(state, sessionID);
@@ -185,23 +187,23 @@ export const HerdrAgentStatePlugin = async () => {
           }
           break;
         }
-        case "tool.execute.before":
-        case "tool.execute.after":
-        case "permission.replied":
-        case "question.replied":
-        case "question.rejected":
-        case "session.compacted":
-          await reportState("working", sessionID);
+        case 'tool.execute.before':
+        case 'tool.execute.after':
+        case 'permission.replied':
+        case 'question.replied':
+        case 'question.rejected':
+        case 'session.compacted':
+          await reportState('working', sessionID);
           break;
-        case "permission.asked":
-        case "question.asked":
-        case "session.error":
-          await reportState("blocked", sessionID);
+        case 'permission.asked':
+        case 'question.asked':
+        case 'session.error':
+          await reportState('blocked', sessionID);
           break;
-        case "session.idle":
-          await reportState("idle", sessionID);
+        case 'session.idle':
+          await reportState('idle', sessionID);
           break;
-        case "session.deleted":
+        case 'session.deleted':
           break;
         default:
           break;

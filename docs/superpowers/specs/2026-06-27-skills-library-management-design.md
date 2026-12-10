@@ -21,18 +21,20 @@ graph TD
 ## Detailed Component Specifications
 
 ### 1. Centralized Workspace Configuration
+
 - Directory: `~/dotfiles/skills-library/`
 - Workspace Config: `~/dotfiles/.agents/skills.json`
+
 ```json
 {
-  "entries": [
-    { "path": "../skills-library" }
-  ]
+  "entries": [{ "path": "../skills-library" }]
 }
 ```
 
 ### 2. Interactive Skill Manager (`~/dotfiles/bin/skill-manager`)
+
 The bash script will use `gum` to render a Terminal User Interface (TUI):
+
 - **Main Menu Options**:
   1. `🔍 Search & Install Skill (Remote)`
   2. `🛠️ Manage Local Skills (Enable/Disable in CLIs)`
@@ -55,23 +57,28 @@ The bash script will use `gum` to render a Terminal User Interface (TUI):
   - Presents a checkbox list to enable/disable (create/remove symlinks).
 
 ### 3. Global Skill Manager Playbook (`skill-manager/SKILL.md`)
+
 We will create a global skill definition for the manager itself:
+
 - **Path**: `~/dotfiles/skills-library/skill-manager/SKILL.md`
 - **Symlinked target directories**:
   - `~/.claude/skills/skill-manager` -> `~/dotfiles/skills-library/skill-manager`
   - `~/.gemini/skills/skill-manager` -> `~/dotfiles/skills-library/skill-manager`
   - `~/.cursor/skills/skill-manager` -> `~/dotfiles/skills-library/skill-manager`
 - **YAML Frontmatter**:
+
 ```yaml
 name: skill-manager
 description: Manage and install active agentic skills. Use when the user asks to search, install, list, or enable/disable skills.
 ---
 ```
+
 - **Instructions**: Directs the AI to run the command `~/dotfiles/bin/skill-manager` in the terminal when managing skills is requested.
 
 ## Verification Plan
 
 ### Manual Verification
+
 1. Run `skill-manager` in the terminal.
 2. Select `🧹 Clean Up Global CLI Skills` and verify all global awesome-skills are deleted.
 3. Select `🔍 Search & Install Skill` and type `karpathy-guidelines` (or `andrej-karpathy`), selecting Claude and Gemini. Verify directories and symlinks are created.

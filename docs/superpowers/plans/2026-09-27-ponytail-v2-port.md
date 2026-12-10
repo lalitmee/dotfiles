@@ -32,10 +32,12 @@
 ### Task 1: Create and baseline the Ponytail fork
 
 **Files:**
+
 - Clone repository: `~/Projects/Personal/Github/ponytail`
 - Inspect: upstream package manifest, OpenCode plugin entrypoint, tests, and contributor guidance
 
 **Interfaces:**
+
 - Consumes: upstream Ponytail repository and `lalitmee` GitHub access.
 - Produces: a clean dedicated working branch named `opencode-v2` in the personal fork, with upstream as a comparison base.
 
@@ -60,10 +62,12 @@ Expected: baseline results and the current V1 hook-to-behavior mapping are recor
 ### Task 2: Port and validate Ponytail's OpenCode integration
 
 **Files:**
+
 - Modify: the OpenCode plugin entrypoint identified in Task 1
 - Modify/create tests: alongside the repository's existing tests, only where needed to cover migrated behavior
 
 **Interfaces:**
+
 - Consumes: Task 1's upstream source map, test commands, and baseline.
 - Produces: the same supported Ponytail integration behavior exposed through V2 plugin hooks and context.
 
@@ -90,10 +94,12 @@ Expected: all migration tests and applicable repository checks pass; document an
 ### Task 3: Validate the personal Ponytail port
 
 **Files:**
+
 - Modify: Ponytail OpenCode integration and tests only
 - Inspect: complete branch diff against upstream
 
 **Interfaces:**
+
 - Consumes: validated Task 2 branch.
 - Produces: a validated, focused personal-fork branch; no upstream PR materials are prepared.
 

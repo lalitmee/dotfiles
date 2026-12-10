@@ -43,6 +43,7 @@ plugins/snacks/
 ### Task 1: Create modular snacks structure + port opts/keys/setup
 
 **Files:**
+
 - Create: `plugins/snacks/init.lua` — main spec, composes sub-modules
 - Create: `plugins/snacks/opts.lua` — all opts from current snacks.lua
 - Create: `plugins/snacks/keys_general.lua` — non-picker keymaps
@@ -53,6 +54,7 @@ plugins/snacks/
 - Delete: `plugins/snacks.lua` — replaced by directory
 
 **Interfaces:**
+
 - Consumes: current `plugins/snacks.lua` content (326 lines)
 - Produces: 7 files under `plugins/snacks/` with identical behavior
 
@@ -126,6 +128,7 @@ return {
 - [ ] **Step 5: Create `plugins/snacks/picker/config.lua`**
 
 Picker-specific config file that's merged into opts:
+
 ```lua
 return {
     enabled = true,
@@ -145,6 +148,7 @@ Note: this config is merged into the main opts table in `opts.lua` for simplicit
 - [ ] **Step 6: Create `plugins/snacks/picker/keys.lua`**
 
 All picker keymaps (~60 entries organized by group):
+
 ```lua
 return {
     -- search/file
@@ -182,6 +186,7 @@ git commit -m "feat(nvim): modularize snacks config into plugins/snacks/ directo
 ### Task 2: Remove telescope + fzf-lua specs + custom/telescope.lua
 
 **Files:**
+
 - Delete: `plugins/telescope/` (entire directory — 6 files)
 - Delete: `plugins/fzf-lua.lua`
 - Delete: `custom/telescope.lua`
@@ -208,10 +213,12 @@ git commit -m "feat(nvim): remove telescope.nvim, fzf-lua, and custom/telescope.
 ### Task 3: Port custom extensions + commands to picker/sources.lua
 
 **Files:**
+
 - Modify: `plugins/snacks/picker/sources.lua` — add ported extension + command functions
 - Modify: `plugins/snacks/picker/keys.lua` — add keymaps for ported commands
 
 **Interfaces:**
+
 - Consumes: logic from `plugins/telescope/commands.lua` (250 lines), `plugins/telescope/finders.lua` (90 lines), `plugins/telescope/lens.lua` (70 lines)
 - Produces: Snacks.picker-based equivalents in `sources.lua`
 
@@ -287,6 +294,7 @@ git commit -m "feat(nvim): port custom telescope extensions to snacks.picker sou
 ### Task 4: Remove telescope extension loads from other plugin specs
 
 **Files:**
+
 - Modify: `plugins/editor.lua:371` — yanky telescope extension load
 - Modify: `plugins/tools.lua:450` — textcase telescope extension load
 - Modify: `plugins/git/init.lua:190` — git_worktree telescope extension load
@@ -339,6 +347,7 @@ git commit -m "feat(nvim): remove telescope extension loads from plugin specs"
 ### Task 5: Update remaining references across codebase
 
 **Files:**
+
 - Modify: `plugins/lsp/utils.lua` — Telescope → Snacks.picker in `on_attach`
 - Modify: `utils/reload.lua` — telescope.find_files → snacks.picker
 - Modify: `plugins/tools.lua` — todo-comments Telescope → Snacks, http-codes dep
@@ -375,6 +384,7 @@ Replace the telescope `find_files` call with `Snacks.picker.files()` with custom
 - [ ] **Step 3: tools.lua — update todo-comments**
 
 Replace `TodoTelescope` commands with snacks.picker calls:
+
 ```lua
 { "<leader>qt", function() Snacks.picker.todo_comments() end, desc = "Todo" },
 { "<leader>qf", function() Snacks.picker.todo_comments({ keywords = { "TODO", "FIX" } }) end, desc = "TODO/FIX Telescope" },
@@ -428,6 +438,7 @@ git commit -m "feat(nvim): update remaining telescope references to snacks picke
 ### Task 6: Port git worktree picker to snacks.picker
 
 **Files:**
+
 - Create: `plugins/git/worktree/picker.lua` — snacks-based worktree picker
 - Delete: `plugins/git/worktree/telescope.lua` — old telescope-based picker
 - Modify: `plugins/git/init.lua` — update requires
@@ -466,6 +477,7 @@ require("telescope").load_extension("git_worktree")
 require("plugins.git.worktree.picker").create_worktree_picker()
 require("plugins.git.worktree.picker").delete_worktree_picker()
 ```
+
 Also remove or replace the `<leader>gwl` Telescope git_worktree keymap.
 
 - [ ] **Step 3: Delete telescope.lua**

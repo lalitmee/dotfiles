@@ -2,18 +2,20 @@
 
 **Date**: 2026-10-03  
 **Status**: Approved  
-**Topic**: Pi Agent Configuration and Parity with OpenCode & Gemini  
+**Topic**: Pi Agent Configuration and Parity with OpenCode & Gemini
 
 ---
 
 ## 1. Overview & Goals
 
 The user uses multiple agentic coding assistants across their terminal workflows:
+
 - **Gemini / Antigravity CLI** (`gemini-cli/.gemini/`)
 - **OpenCode** (`opencode/.config/opencode/`)
 - **Pi Agent** (`@earendil-works/pi-coding-agent`, `~/.pi/agent/`)
 
 The goal is to bring **Pi Agent** into the dotfiles management workflow alongside OpenCode and Gemini, ensuring:
+
 1. Dotfiles modularity via GNU Stow (`pi/.pi/agent/`).
 2. Unified theming using the user's preferred **Cobalt2** palette.
 3. Full access to the existing 58 agent skills in `~/.agents/skills`.
@@ -39,6 +41,7 @@ dotfiles/
 ```
 
 ### Stowing Strategy
+
 - `~/.pi/agent` holds local runtime and authentication state (`auth.json`, `install/`, `sessions/`, `models-store.json`, `bin/`).
 - Existing `~/.pi/agent/settings.json` (auto-generated 4-line stub) will be backed up / replaced by the stowed link.
 - GNU Stow (`stow -v pi`) will link:
@@ -56,18 +59,9 @@ dotfiles/
 ```json
 {
   "theme": "cobalt2",
-  "skills": [
-    "~/.agents/skills"
-  ],
-  "prompts": [
-    "~/.config/opencode/command"
-  ],
-  "defaultTools": [
-    "read",
-    "bash",
-    "edit",
-    "write"
-  ],
+  "skills": ["~/.agents/skills"],
+  "prompts": ["~/.config/opencode/command"],
+  "defaultTools": ["read", "bash", "edit", "write"],
   "enableSkillCommands": true,
   "tuiMode": "fullscreen",
   "quietStartup": "header",
@@ -85,6 +79,7 @@ dotfiles/
 ```
 
 ### Key Field Responsibilities:
+
 - `theme`: Points to the new custom `cobalt2` theme.
 - `skills`: Recursively discovers the 58 skills in `~/.agents/skills` per the Agent Skills spec.
 - `prompts`: Loads existing Markdown command templates from OpenCode as slash commands.
@@ -189,12 +184,14 @@ File path: `pi/.pi/agent/APPEND_SYSTEM.md`
 # User Directives & Preferences
 
 ## Core Directives
+
 1. **Confirmation Before Changes**: Always explain proposed changes and ask for explicit user confirmation before modifying or creating files in any project.
 2. **Never Auto-Commit**: Do not commit or push changes without explicit user approval.
 3. **Iterative Problem-Solving**: Prefer an iterative approach—start with the simplest workable solution and refine it, rather than over-engineering upfront.
 4. **Syntax Verification**: Always verify code syntax immediately after making changes to prevent regressions.
 
 ## Coding & Tooling Preferences
+
 - **Package Management**: Prefer `yarn` over `npm` whenever JavaScript/Node package management is required.
 - **Shell Scripts**: Use fold markers for functions in shell scripts (`# {{{ function_name` and `# }}}`).
 - **Dotfiles & Symlinks**: The user's dotfiles are managed via GNU Stow. Never execute `./install.sh` without explicit user confirmation.
@@ -208,6 +205,7 @@ File path: `pi/.pi/agent/APPEND_SYSTEM.md`
 File path: `tmux/.tmux.conf.local`
 
 Under `# -- user customizations`:
+
 ```tmux
 # enable extended keys (kitty keyboard protocol / modified Enter keys)
 set -g extended-keys on

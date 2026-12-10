@@ -1,3 +1,6 @@
+# shellcheck shell=bash
+# The sourcing scripts consume the shared palette variables.
+# shellcheck disable=SC2034
 # Shared popup styling: keys blue, values yellow, table labels pink.
 # Source from any popup script (bash or zsh).
 

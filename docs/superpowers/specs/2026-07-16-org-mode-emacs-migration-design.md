@@ -78,22 +78,22 @@ Strip `org_todo_keyword_faces` to only the 5 matching entries. Remove IN-REVIEW,
 
 #### Template Inventory
 
-| Key | Group | Sub | Description | Tags | Target (Personal) | Target (Work) |
-|-----|-------|-----|-------------|------|--------------------|----------------|
-| `i` | 💡 Idea | `i` | Raw Idea | `:IDEA:RAW:` | `sandbox/ideas/inbox.org` | — |
-| `i` | | `p` | Project | `:IDEA:PROJECT:` | `sandbox/ideas/project.org` | — |
-| `i` | | `a` | Application | `:IDEA:APPLICATION:` | `sandbox/ideas/application.org` | — |
-| `i` | | `n` | Neovim | `:IDEA:NEOVIM:` | `sandbox/ideas/neovim.org` | — |
-| `i` | | `w` | Work | `:IDEA:WORK:` | — | `ideas/inbox.org` |
-| `t` | 📋 Task | `p` | Personal | `:TASK:` | `daily/agenda/todos.org` | — |
-| `t` | | `n` | Neovim | `:NEOVIM:TASK:` | `daily/agenda/todos.org` | — |
-| `t` | | `w` | Work | `:TASK:WORK:` | — | `agenda/todos.org` |
-| `n` | 📓 Note | `p` | Personal | `:NOTE:` | `brain/notes/system/inbox.org` | — |
-| `n` | | `w` | Work | `:NOTE:WORK:` | — | `notes/inbox.org` |
-| `j` | 📝 Journal | `p` | Personal | — | `daily/journal/inbox.org` | — |
-| `j` | | `w` | Work | `:WORK:` | — | `journal/inbox.org` |
-| `h` | ⚡ Habit | `p` | Personal | `:HABIT:` | `daily/agenda/habits.org` | — |
-| `h` | | `w` | Work | `:HABIT:WORK:` | — | `agenda/habits.org` |
+| Key | Group      | Sub | Description | Tags                 | Target (Personal)               | Target (Work)       |
+| --- | ---------- | --- | ----------- | -------------------- | ------------------------------- | ------------------- |
+| `i` | 💡 Idea    | `i` | Raw Idea    | `:IDEA:RAW:`         | `sandbox/ideas/inbox.org`       | —                   |
+| `i` |            | `p` | Project     | `:IDEA:PROJECT:`     | `sandbox/ideas/project.org`     | —                   |
+| `i` |            | `a` | Application | `:IDEA:APPLICATION:` | `sandbox/ideas/application.org` | —                   |
+| `i` |            | `n` | Neovim      | `:IDEA:NEOVIM:`      | `sandbox/ideas/neovim.org`      | —                   |
+| `i` |            | `w` | Work        | `:IDEA:WORK:`        | —                               | `ideas/inbox.org`   |
+| `t` | 📋 Task    | `p` | Personal    | `:TASK:`             | `daily/agenda/todos.org`        | —                   |
+| `t` |            | `n` | Neovim      | `:NEOVIM:TASK:`      | `daily/agenda/todos.org`        | —                   |
+| `t` |            | `w` | Work        | `:TASK:WORK:`        | —                               | `agenda/todos.org`  |
+| `n` | 📓 Note    | `p` | Personal    | `:NOTE:`             | `brain/notes/system/inbox.org`  | —                   |
+| `n` |            | `w` | Work        | `:NOTE:WORK:`        | —                               | `notes/inbox.org`   |
+| `j` | 📝 Journal | `p` | Personal    | —                    | `daily/journal/inbox.org`       | —                   |
+| `j` |            | `w` | Work        | `:WORK:`             | —                               | `journal/inbox.org` |
+| `h` | ⚡ Habit   | `p` | Personal    | `:HABIT:`            | `daily/agenda/habits.org`       | —                   |
+| `h` |            | `w` | Work        | `:HABIT:WORK:`       | —                               | `agenda/habits.org` |
 
 #### Emacs Implementation
 
@@ -277,15 +277,15 @@ No changes — `org-super-agenda.nvim` stays as-is.
 
 ### Emacs
 
-| File | Change |
-|------|--------|
+| File                                           | Change                                                                                                     |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `doom-emacs/.config/doom/+org-second-brain.el` | Add TODO keywords, capture templates, agenda commands, agenda settings, tag faces, org-super-agenda config |
-| `doom-emacs/.config/doom/packages.el` | Add `(package! org-super-agenda)` |
+| `doom-emacs/.config/doom/packages.el`          | Add `(package! org-super-agenda)`                                                                          |
 
 ### Nvim
 
-| File | Change |
-|------|--------|
+| File                                              | Change                                                                                                                                              |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `nvim/.config/nvim/lua/plugins/org-mode/init.lua` | Strip TODO keywords (10→5), remove 3 capture groups, fix habit bug, remove 2 agenda commands, strip tag faces (25+→9), remove special keyword faces |
 
 ## Verification & Testing Plan

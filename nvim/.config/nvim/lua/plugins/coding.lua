@@ -348,16 +348,85 @@ return {
             default_view = "body",
         },
         keys = {
-            { "<leader>rhr", function() require("kulala").run() end, desc = "Run Request", ft = "http" },
-            { "<leader>rha", function() require("kulala").run_all() end, desc = "Run All Requests", ft = "http" },
-            { "<leader>rhl", function() require("kulala").replay() end, desc = "Replay Last Request", ft = "http" },
-            { "<leader>rhc", function() require("kulala").copy() end, desc = "Copy as cURL", ft = "http" },
-            { "<leader>rht", function() require("kulala").toggle_view() end, desc = "Toggle Headers/Body", ft = "http" },
-            { "<leader>rhi", function() require("kulala").inspect() end, desc = "Inspect Request", ft = "http" },
-            { "<leader>rhe", function() require("kulala").set_selected_env() end, desc = "Select Env", ft = "http" },
-            { "<leader>rhn", function() require("kulala").jump_next() end, desc = "Next Request", ft = "http" },
-            { "<leader>rhp", function() require("kulala").jump_prev() end, desc = "Prev Request", ft = "http" },
-            { "<leader>rhb", function() require("kulala").scratchpad() end, desc = "Open Scratchpad" },
+            {
+                "<leader>rhr",
+                function()
+                    require("kulala").run()
+                end,
+                desc = "Run Request",
+                ft = "http",
+            },
+            {
+                "<leader>rha",
+                function()
+                    require("kulala").run_all()
+                end,
+                desc = "Run All Requests",
+                ft = "http",
+            },
+            {
+                "<leader>rhl",
+                function()
+                    require("kulala").replay()
+                end,
+                desc = "Replay Last Request",
+                ft = "http",
+            },
+            {
+                "<leader>rhc",
+                function()
+                    require("kulala").copy()
+                end,
+                desc = "Copy as cURL",
+                ft = "http",
+            },
+            {
+                "<leader>rht",
+                function()
+                    require("kulala").toggle_view()
+                end,
+                desc = "Toggle Headers/Body",
+                ft = "http",
+            },
+            {
+                "<leader>rhi",
+                function()
+                    require("kulala").inspect()
+                end,
+                desc = "Inspect Request",
+                ft = "http",
+            },
+            {
+                "<leader>rhe",
+                function()
+                    require("kulala").set_selected_env()
+                end,
+                desc = "Select Env",
+                ft = "http",
+            },
+            {
+                "<leader>rhn",
+                function()
+                    require("kulala").jump_next()
+                end,
+                desc = "Next Request",
+                ft = "http",
+            },
+            {
+                "<leader>rhp",
+                function()
+                    require("kulala").jump_prev()
+                end,
+                desc = "Prev Request",
+                ft = "http",
+            },
+            {
+                "<leader>rhb",
+                function()
+                    require("kulala").scratchpad()
+                end,
+                desc = "Open Scratchpad",
+            },
         },
     },
 

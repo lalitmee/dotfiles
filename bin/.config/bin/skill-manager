@@ -7,11 +7,10 @@ CACHE_FILE="/tmp/antigravity-skills-index.json"
 REPO_INDEX_URL="https://raw.githubusercontent.com/sickn33/antigravity-awesome-skills/main/skills_index.json"
 
 # Cobalt2 theme-inspired ANSI colors
-COLOR_SUCCESS=$'\e[1;32m'      # Bright green (success checkmark, Enabled status)
-COLOR_PRIMARY=$'\e[1;33m'      # Yellow (primary text/accent highlight)
-COLOR_ACCENT=$'\e[1;35m'       # Pink (accent highlight)
-COLOR_INFO=$'\e[1;34m'         # Blue (information)
-COLOR_DANGER=$'\e[1;31m'       # Red (error cross, Disabled status)
+COLOR_SUCCESS=$'\e[1;32m' # Bright green (success checkmark, Enabled status)
+COLOR_PRIMARY=$'\e[1;33m' # Yellow (primary text/accent highlight)
+COLOR_INFO=$'\e[1;34m'    # Blue (information)
+COLOR_DANGER=$'\e[1;31m'  # Red (error cross, Disabled status)
 COLOR_RESET=$'\e[0m'
 
 # Resolve fzf path dynamically
@@ -54,8 +53,8 @@ search_install() {
     local selection
     selection=$(jq -r \
         '.[] | "\(.id + (" " * (([40 - (.id | length), 0] | max))))  \(.description)"' \
-        "$CACHE_FILE" |
-        "$FZF_BIN" --prompt="Fuzzy search remote skills > " \
+        "$CACHE_FILE" \
+        | "$FZF_BIN" --prompt="Fuzzy search remote skills > " \
             --bind="change:first" --height=15 --layout=reverse)
 
     if [[ -z "$selection" ]]; then
@@ -69,8 +68,8 @@ search_install() {
     # Target selection
     local selected_clis
     selected_clis=$(printf "%s\n" \
-        "Claude Code" "Gemini CLI" "Cursor" "Codex CLI" "OpenCode" |
-        "$FZF_BIN" --multi \
+        "Claude Code" "Gemini CLI" "Cursor" "Codex CLI" "OpenCode" \
+        | "$FZF_BIN" --multi \
             --prompt="Select CLIs to enable skill (Tab to toggle, Enter to confirm) > " \
             --bind="change:first" --height=10 --layout=reverse)
 
@@ -94,7 +93,7 @@ search_install() {
     local dest_dir="$SKILLS_LIB_DIR/$skill_id"
     if [[ -d "skills/$skill_id" ]]; then
         mkdir -p "$dest_dir"
-        cp -r "skills/$skill_id/"* "$dest_dir/"
+        cp -R "skills/$skill_id/"* "$dest_dir/"
         echo -e "${COLOR_SUCCESS}✓${COLOR_RESET} ${COLOR_PRIMARY}Saved skill to $dest_dir${COLOR_RESET}"
 
         # Create symlinks
@@ -142,15 +141,15 @@ manage_local() {
     done
 
     local action_choices
-    action_choices=$(printf "%s\n" "${options[@]}" |
-        "$FZF_BIN" --ansi --multi \
+    action_choices=$(printf "%s\n" "${options[@]}" \
+        | "$FZF_BIN" --ansi --multi \
             --prompt="Toggle CLI activation for $skill_id (Tab to toggle, Enter to confirm) > " \
             --bind="change:first" --height=10 --layout=reverse)
 
     # Update symlinks based on selection
     for cli in "${!CLI_PATHS[@]}"; do
         local cli_path="${CLI_PATHS[$cli]}"
-        if echo "$action_choices" | grep -q "$cli"; then
+        if grep -q "$cli" <<< "$action_choices"; then
             # Keep or create symlink
             ln -sf "$dest_dir" "$cli_path/$skill_id"
             echo -e "${COLOR_SUCCESS}✓${COLOR_RESET} ${COLOR_PRIMARY}Enabled in $cli${COLOR_RESET}"

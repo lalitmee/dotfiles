@@ -51,7 +51,7 @@ create_container() {
     # Remove existing container if it exists
     if container_exists; then
         log_warning "Removing existing container..."
-        docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1
+        docker rm -f "$CONTAINER_NAME" > /dev/null 2>&1
     fi
 
     # Create new container
@@ -252,11 +252,11 @@ cleanup() {
     log_info "Cleaning up..."
 
     if container_running; then
-        docker stop "$CONTAINER_NAME" >/dev/null 2>&1
+        docker stop "$CONTAINER_NAME" > /dev/null 2>&1
     fi
 
     if container_exists; then
-        docker rm "$CONTAINER_NAME" >/dev/null 2>&1
+        docker rm "$CONTAINER_NAME" > /dev/null 2>&1
     fi
 
     log_success "Cleanup completed"
@@ -311,7 +311,7 @@ case "${1:-help}" in
 
         if ! container_running; then
             log_info "Starting container..."
-            docker start "$CONTAINER_NAME" >/dev/null 2>&1
+            docker start "$CONTAINER_NAME" > /dev/null 2>&1
         fi
 
         run_installation_phase "$2"
@@ -325,7 +325,7 @@ case "${1:-help}" in
 
         if ! container_running; then
             log_info "Starting container..."
-            docker start "$CONTAINER_NAME" >/dev/null 2>&1
+            docker start "$CONTAINER_NAME" > /dev/null 2>&1
         fi
 
         run_full_installation
@@ -339,7 +339,7 @@ case "${1:-help}" in
 
         if ! container_running; then
             log_info "Starting container..."
-            docker start "$CONTAINER_NAME" >/dev/null 2>&1
+            docker start "$CONTAINER_NAME" > /dev/null 2>&1
         fi
 
         validate_installation
@@ -353,7 +353,7 @@ case "${1:-help}" in
 
         if ! container_running; then
             log_info "Starting container..."
-            docker start "$CONTAINER_NAME" >/dev/null 2>&1
+            docker start "$CONTAINER_NAME" > /dev/null 2>&1
         fi
 
         enter_container
@@ -386,7 +386,7 @@ case "${1:-help}" in
         fi
         ;;
 
-    "help"|*)
+    "help" | *)
         show_usage
         ;;
 esac

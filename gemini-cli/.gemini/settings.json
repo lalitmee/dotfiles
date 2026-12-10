@@ -1,10 +1,6 @@
 {
   "context": {
-    "fileName": [
-      "GEMINI.md",
-      "AGENTS.md",
-      "CONTEXT.md"
-    ]
+    "fileName": ["GEMINI.md", "AGENTS.md", "CONTEXT.md"]
   },
   "general": {
     "checkpointing": {
@@ -117,20 +113,12 @@
   },
   "inactiveMcpServers": {
     "filesystem": {
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "~/Projects/"
-      ],
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "~/Projects/"],
       "command": "npx",
       "trust": true
     },
     "git": {
-      "args": [
-        "mcp-server-git",
-        "--repository",
-        "."
-      ],
+      "args": ["mcp-server-git", "--repository", "."],
       "command": "uvx",
       "trust": true
     },
@@ -142,34 +130,22 @@
       "trust": true
     },
     "gitmcp": {
-      "args": [
-        "mcp-remote",
-        "https://gitmcp.io/{owner}/{repo}"
-      ],
+      "args": ["mcp-remote", "https://gitmcp.io/{owner}/{repo}"],
       "command": "npx"
     },
     "mcp-sequentialthinking-tools": {
-      "args": [
-        "-y",
-        "mcp-sequentialthinking-tools"
-      ],
+      "args": ["-y", "mcp-sequentialthinking-tools"],
       "command": "npx",
       "env": {
         "MAX_HISTORY_SIZE": "1000"
       }
     },
     "memory": {
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-memory"
-      ],
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
       "command": "npx"
     },
     "next-devtools": {
-      "args": [
-        "-y",
-        "next-devtools-mcp@latest"
-      ],
+      "args": ["-y", "next-devtools-mcp@latest"],
       "command": "npx",
       "trust": true
     },
@@ -184,34 +160,22 @@
       "command": "uvx"
     },
     "server-sequential-thinking": {
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-sequential-thinking"
-      ],
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
       "command": "npx"
     },
     "time": {
-      "args": [
-        "mcp-server-time"
-      ],
+      "args": ["mcp-server-time"],
       "command": "uvx"
     }
   },
   "mcpServers": {
     "chrome-devtools": {
-      "args": [
-        "-y",
-        "chrome-devtools-mcp@latest",
-        "--autoConnect"
-      ],
+      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"],
       "command": "npx",
       "trust": true
     },
     "context7": {
-      "args": [
-        "-y",
-        "@upstash/context7-mcp"
-      ],
+      "args": ["-y", "@upstash/context7-mcp"],
       "command": "npx",
       "env": {
         "DEFAULT_MINIMUM_TOKENS": "6000"
@@ -219,17 +183,12 @@
       "trust": true
     },
     "crash": {
-      "args": [
-        "-y",
-        "crash-mcp"
-      ],
+      "args": ["-y", "crash-mcp"],
       "command": "npx",
       "trust": true
     },
     "fetch": {
-      "args": [
-        "mcp-server-fetch"
-      ],
+      "args": ["mcp-server-fetch"],
       "command": "uvx",
       "trust": true
     },
@@ -237,10 +196,7 @@
       "httpUrl": "https://mcp.linear.app/mcp"
     },
     "playwright": {
-      "args": [
-        "@playwright/mcp@latest",
-        "--extension"
-      ],
+      "args": ["@playwright/mcp@latest", "--extension"],
       "command": "npx",
       "env": {
         "PLAYWRIGHT_MCP_EXTENSION_TOKEN": "$PLAYWRIGHT_MCP_EXTENSION_TOKEN"
@@ -265,11 +221,7 @@
         "DiffAdded": "#2D7067",
         "DiffRemoved": "#700009",
         "Foreground": "#FFFFFF",
-        "GradientColors": [
-          "#FFC600",
-          "#00AAFF",
-          "#FF628C"
-        ],
+        "GradientColors": ["#FFC600", "#00AAFF", "#FF628C"],
         "Gray": "#808080",
         "LightBlue": "#80FCFF",
         "AccentBlue": "#00AAFF",

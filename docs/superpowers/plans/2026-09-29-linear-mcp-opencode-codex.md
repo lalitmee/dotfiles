@@ -40,11 +40,13 @@
 ### Task 1: Add and verify OpenCode and Codex entries
 
 **Files:**
+
 - Modify: `opencode/.config/opencode/opencode.json`
 - Modify: `codex/.codex/config.toml`
 - Create: `scripts/test/verify_linear_mcp.sh`
 
 **Interfaces:**
+
 - Consumes: Existing OpenCode top-level `mcp` map; existing Codex TOML `mcp_servers` table.
 - Produces: OpenCode `mcp.linear` exactly `{ "type": "remote", "url": "https://mcp.linear.app/mcp", "enabled": true }`; Codex `mcp_servers.linear` exactly `{ "url": "https://mcp.linear.app/mcp" }`.
 
@@ -75,11 +77,13 @@ Expected: exit code 0; OpenCode JSON shape and Codex TOML table assertions pass 
 ### Task 2: Update client guide and validate the complete change
 
 **Files:**
+
 - Modify: `docs/linear-mcp.md`
 - Modify: `scripts/test/verify_linear_mcp.sh`
 - Review: `opencode/.config/opencode/opencode.json`, `codex/.codex/config.toml`
 
 **Interfaces:**
+
 - Consumes: OpenCode and Codex entries produced by Task 1.
 - Produces: Guide rows showing both clients as repository-configured, with client OAuth steps and no obsolete local-only config instructions.
 
@@ -94,6 +98,7 @@ Update the OpenCode and Codex coverage rows to point to their tracked config pat
 - [ ] **Step 3: Run focused validation**
 
 Run:
+
 ```bash
 bash scripts/test/verify_linear_mcp.sh
 bash scripts/test/verify_settings.sh

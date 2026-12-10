@@ -19,19 +19,19 @@ Companion to `SKILL.md`. Load when choosing type, scope, or validating against c
 
 ## Allowed Types
 
-| Type | When to use |
-|------|-------------|
-| `feat` | New user-facing capability or API |
-| `fix` | Bug fix for users or production behavior |
-| `docs` | Documentation only |
-| `style` | Formatting, whitespace; no logic change |
-| `refactor` | Code change that is neither feat nor fix |
-| `perf` | Performance improvement |
-| `test` | Adding or correcting tests |
-| `build` | Build system, bundler, dependencies |
-| `ci` | CI/CD config and scripts |
-| `chore` | Maintenance, tooling, non-user-facing housekeeping |
-| `revert` | Reverts a prior commit |
+| Type       | When to use                                        |
+| ---------- | -------------------------------------------------- |
+| `feat`     | New user-facing capability or API                  |
+| `fix`      | Bug fix for users or production behavior           |
+| `docs`     | Documentation only                                 |
+| `style`    | Formatting, whitespace; no logic change            |
+| `refactor` | Code change that is neither feat nor fix           |
+| `perf`     | Performance improvement                            |
+| `test`     | Adding or correcting tests                         |
+| `build`    | Build system, bundler, dependencies                |
+| `ci`       | CI/CD config and scripts                           |
+| `chore`    | Maintenance, tooling, non-user-facing housekeeping |
+| `revert`   | Reverts a prior commit                             |
 
 ## Type Selection
 
@@ -54,6 +54,7 @@ flowchart TD
 **Breaking changes:** use `!` after type/scope **and** a `BREAKING CHANGE:` footer describing migration impact.
 
 Triggers for breaking:
+
 - Removed or renamed public export
 - Changed function signature consumers rely on
 - Changed default behavior without opt-in
@@ -62,23 +63,23 @@ Triggers for breaking:
 
 In multi-package repos, infer scope from the folder structure:
 
-| Repo pattern | Scope source | Example |
-|--------------|--------------|---------|
-| Monorepo `packages/*` | package folder name | `nes-image-utils` |
-| App repos | feature area or top-level module | `plp`, `checkout` |
-| Single-package repo | omit scope or use repo shorthand | `fix: resolve login redirect` |
+| Repo pattern          | Scope source                     | Example                       |
+| --------------------- | -------------------------------- | ----------------------------- |
+| Monorepo `packages/*` | package folder name              | `nes-image-utils`             |
+| App repos             | feature area or top-level module | `plp`, `checkout`             |
+| Single-package repo   | omit scope or use repo shorthand | `fix: resolve login redirect` |
 
 Read `packages/<folder>/package.json` `name` field when publishing context matters; use folder name for scope in commits.
 
 ## Subject Line Rules
 
-| Rule | Target | commitlint default |
-|------|--------|-------------------|
-| Mood | imperative ("add" not "added") | — |
-| Case | lowercase start | subject-case |
-| Length | ≤50 chars (skill target) | header-max-length 100 |
-| Punctuation | no trailing period | subject-full-stop: never |
-| Empty | not allowed | subject-empty: false |
+| Rule        | Target                         | commitlint default       |
+| ----------- | ------------------------------ | ------------------------ |
+| Mood        | imperative ("add" not "added") | —                        |
+| Case        | lowercase start                | subject-case             |
+| Length      | ≤50 chars (skill target)       | header-max-length 100    |
+| Punctuation | no trailing period             | subject-full-stop: never |
+| Empty       | not allowed                    | subject-empty: false     |
 
 ## Body and Footer
 
@@ -91,17 +92,17 @@ Read `packages/<folder>/package.json` `name` field when publishing context matte
 
 Repos extend this via `.commitlintrc.js`. Default rules the message must pass:
 
-| Rule | Value |
-|------|-------|
-| type-enum | feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert |
-| type-case | lowerCase |
-| type-empty | false |
-| scope-case | lowerCase |
-| subject-empty | false |
-| subject-full-stop | never |
-| header-max-length | 100 |
-| body-leading-blank | always |
-| footer-leading-blank | always |
+| Rule                 | Value                                                                  |
+| -------------------- | ---------------------------------------------------------------------- |
+| type-enum            | feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert |
+| type-case            | lowerCase                                                              |
+| type-empty           | false                                                                  |
+| scope-case           | lowerCase                                                              |
+| subject-empty        | false                                                                  |
+| subject-full-stop    | never                                                                  |
+| header-max-length    | 100                                                                    |
+| body-leading-blank   | always                                                                 |
+| footer-leading-blank | always                                                                 |
 
 If repo has custom `.commitlintrc.js`, read and apply overrides.
 
@@ -142,10 +143,10 @@ chore(nes-image-utils): bump package version for release
 
 ## Anti-Patterns
 
-| Bad | Why | Fix |
-|-----|-----|-----|
-| `Fixed bug` | no type, capitalized | `fix(scope): describe bug` |
-| `feat: stuff` | vague subject | imperative, specific |
-| `fix(nes-image-utils): fixed the image.` | trailing period | remove period |
-| Breaking removal without footer | consumers unaware | add `BREAKING CHANGE:` |
-| `WIP` / `temp` | not conventional | use proper type or don't commit |
+| Bad                                      | Why                  | Fix                             |
+| ---------------------------------------- | -------------------- | ------------------------------- |
+| `Fixed bug`                              | no type, capitalized | `fix(scope): describe bug`      |
+| `feat: stuff`                            | vague subject        | imperative, specific            |
+| `fix(nes-image-utils): fixed the image.` | trailing period      | remove period                   |
+| Breaking removal without footer          | consumers unaware    | add `BREAKING CHANGE:`          |
+| `WIP` / `temp`                           | not conventional     | use proper type or don't commit |

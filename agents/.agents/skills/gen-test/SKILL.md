@@ -6,6 +6,7 @@ description: Automatically generates comprehensive test cases for functions, cla
 Generate comprehensive test cases for the specified code component.
 
 ## CRITICAL FORMAT REQUIREMENTS:
+
 1. MUST use the `question` tool for EVERY user interaction — never ask questions as plain text
 
 Please follow these steps:

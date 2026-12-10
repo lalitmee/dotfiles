@@ -74,34 +74,18 @@
   },
   "beforeEach": {
     "prefix": "befo",
-    "body": [
-      "beforeEach(() => {",
-      "  ${1:// TODO: body}",
-      "})"
-    ]
+    "body": ["beforeEach(() => {", "  ${1:// TODO: body}", "})"]
   },
   "beforeAll": {
     "prefix": "bfa",
-    "body": [
-      "beforeAll(() => {",
-      "  ${1:// TODO: body}",
-      "})"
-    ]
+    "body": ["beforeAll(() => {", "  ${1:// TODO: body}", "})"]
   },
   "export const object": {
     "prefix": "cst",
-    "body": [
-      "export const ${1:name} = {",
-      "  ${2:// TODO: body}",
-      "}"
-    ]
+    "body": ["export const ${1:name} = {", "  ${2:// TODO: body}", "}"]
   },
   "interface": {
     "prefix": "int",
-    "body": [
-      "interface ${1:Component} {",
-      "  ${2:type: string}",
-      "}"
-    ]
+    "body": ["interface ${1:Component} {", "  ${2:type: string}", "}"]
   }
 }

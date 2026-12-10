@@ -90,7 +90,13 @@ return {
             vim.api.nvim_create_autocmd("FileType", {
                 callback = function(ev)
                     local ft = ev.match
-                    if ft == "tmux" or ft == "tmuxconf" or ft == "tmux.conf.local" or ft:match("^tmux") or ft:find("tmux") then
+                    if
+                        ft == "tmux"
+                        or ft == "tmuxconf"
+                        or ft == "tmux.conf.local"
+                        or ft:match("^tmux")
+                        or ft:find("tmux")
+                    then
                         pcall(vim.treesitter.stop)
                         vim.b.treesitter_highlight = false
                         return

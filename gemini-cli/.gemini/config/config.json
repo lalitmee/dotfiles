@@ -179,10 +179,7 @@
     "enableSoundsForSpecialEvents": true,
     "enableTerminalSandbox": false,
     "globalPermissionGrants": {
-      "allow": [
-        "mcp(fetch/fetch)",
-        "mcp(chrome-devtools/list_pages)"
-      ]
+      "allow": ["mcp(fetch/fetch)", "mcp(chrome-devtools/list_pages)"]
     },
     "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
     "permissionGrantsV2Migrated": true,

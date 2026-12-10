@@ -50,7 +50,16 @@
   "lsp": {
     "typescript": {
       "command": ["typescript-language-server", "--stdio"],
-      "extensions": [".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"]
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mts",
+        ".cts",
+        ".mjs",
+        ".cjs"
+      ]
     },
     "python": {
       "command": ["pyright-langserver", "--stdio"],
@@ -95,20 +104,11 @@
       "crash": {
         "disabled": false,
         "type": "local",
-        "command": [
-          "npx",
-          "-y",
-          "crash-mcp"
-        ]
+        "command": ["npx", "-y", "crash-mcp"]
       },
       "chrome-devtools": {
         "disabled": false,
-        "command": [
-          "npx",
-          "-y",
-          "chrome-devtools-mcp@latest",
-          "--autoConnect"
-        ],
+        "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--autoConnect"],
         "type": "local"
       }
     }

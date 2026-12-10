@@ -644,13 +644,55 @@ return {
         },
         keys = {
             { "<leader>qa", "<cmd>TodoTrouble<cr>", desc = "Todo Trouble" },
-            { "<leader>qt", function() Snacks.picker.todo_comments() end, desc = "Todo" },
-            { "<leader>qf", function() Snacks.picker.todo_comments({ keywords = { "TODO", "FIX" } }) end, desc = "TODO/FIX" },
-            { "<leader>qe", function() Snacks.picker.todo_comments({ keywords = { "ERROR", "WARN" } }) end, desc = "ERROR/WARN" },
-            { "<leader>qN", function() Snacks.picker.todo_comments({ keywords = { "NOTE" } }) end, desc = "NOTE" },
-            { "<leader>qF", function() Snacks.picker.todo_comments({ keywords = { "FIXME" } }) end, desc = "FIXME" },
-            { "<leader>qP", function() Snacks.picker.todo_comments({ keywords = { "PERF" } }) end, desc = "PERF" },
-            { "<leader>qh", function() Snacks.picker.todo_comments({ keywords = { "HACK" } }) end, desc = "HACK" },
+            {
+                "<leader>qt",
+                function()
+                    Snacks.picker.todo_comments()
+                end,
+                desc = "Todo",
+            },
+            {
+                "<leader>qf",
+                function()
+                    Snacks.picker.todo_comments({ keywords = { "TODO", "FIX" } })
+                end,
+                desc = "TODO/FIX",
+            },
+            {
+                "<leader>qe",
+                function()
+                    Snacks.picker.todo_comments({ keywords = { "ERROR", "WARN" } })
+                end,
+                desc = "ERROR/WARN",
+            },
+            {
+                "<leader>qN",
+                function()
+                    Snacks.picker.todo_comments({ keywords = { "NOTE" } })
+                end,
+                desc = "NOTE",
+            },
+            {
+                "<leader>qF",
+                function()
+                    Snacks.picker.todo_comments({ keywords = { "FIXME" } })
+                end,
+                desc = "FIXME",
+            },
+            {
+                "<leader>qP",
+                function()
+                    Snacks.picker.todo_comments({ keywords = { "PERF" } })
+                end,
+                desc = "PERF",
+            },
+            {
+                "<leader>qh",
+                function()
+                    Snacks.picker.todo_comments({ keywords = { "HACK" } })
+                end,
+                desc = "HACK",
+            },
             { "<leader>qq", "<cmd>TodoQuickFix<cr>", desc = "Todo Quickfix" },
         },
         opts = {},
@@ -793,7 +835,14 @@ return {
         end,
         cmd = "Dbee",
         keys = {
-            { "<leader>at", function() require("dbee").toggle() end, desc = "DBee Toggle", silent = true },
+            {
+                "<leader>at",
+                function()
+                    require("dbee").toggle()
+                end,
+                desc = "DBee Toggle",
+                silent = true,
+            },
         },
         opts = {},
     },

@@ -8,13 +8,13 @@ prompt: enabled
 pager: delta
 # Aliases allow you to create nicknames for gh commands
 aliases:
-    co: pr checkout
-    prs: pr list
-    clo: repo clone
-    prsBy: pr list --author="$1" --label="$2"
-    al: alias list
-    o: browse
-    fco: '!id="$(gh pr list -L100 | fzf | cut -f1)"; [ -n "$id" ] && gh pr checkout "$id"'
+  co: pr checkout
+  prs: pr list
+  clo: repo clone
+  prsBy: pr list --author="$1" --label="$2"
+  al: alias list
+  o: browse
+  fco: '!id="$(gh pr list -L100 | fzf | cut -f1)"; [ -n "$id" ] && gh pr checkout "$id"'
 # The path to a unix socket through which send HTTP connections. If blank, HTTP traffic will be handled by net/http.DefaultTransport.
 http_unix_socket:
-version: "1"
+version: '1'

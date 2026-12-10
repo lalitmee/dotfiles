@@ -145,11 +145,11 @@ tmux display-popup -E -w 90% -h 90% "
         --cycle \
         --height=100% \
         --header='$browse_hint' \
-        --bind='ctrl-t:reload(cat $TMP_TABLES_FILE)+clear-query+change-prompt(Tables> )+change-header($tables_hint
+        --bind='ctrl-t:reload-sync(cat $TMP_TABLES_FILE)+clear-query+change-prompt(Tables> )+change-header($tables_hint
 $table_header)' \
-        --bind='enter:transform:if [ {3} = __table__ ]; then printf \"reload(cat $TMP_DIR/keys-%s.txt)+clear-query+change-prompt(Bindings> )+change-header($bindings_hint)\" {2}; else echo accept; fi' \
-        --bind='tab:reload(cat $TMP_DIR/keys-{2}.txt)+clear-query+change-prompt(Bindings> )+change-header($bindings_hint)' \
-        --bind='btab:reload(cat $TMP_KEYS_FILE)+clear-query+change-prompt(🔍 Search tmux keybindings: )+change-header($browse_hint)' \
+        --bind='enter:transform:if [ {3} = __table__ ]; then printf \"reload-sync(cat $TMP_DIR/keys-%s.txt)+clear-query+change-prompt(Bindings> )+change-header($bindings_hint)\" {2}; else echo accept; fi' \
+        --bind='tab:reload-sync(cat $TMP_DIR/keys-{2}.txt)+clear-query+change-prompt(Bindings> )+change-header($bindings_hint)' \
+        --bind='btab:reload-sync(cat $TMP_KEYS_FILE)+clear-query+change-prompt(🔍 Search tmux keybindings: )+change-header($browse_hint)' \
         < \"$TMP_KEYS_FILE\")
 
     code=\$?

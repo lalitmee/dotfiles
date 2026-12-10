@@ -1,27 +1,27 @@
 {
-    "slack": {
-        "classes": ["slack", "Slack"],
-        "workspace": "1"
-    },
-    "brave-browser": {
-        "classes": ["brave-browser", "Brave-browser"],
-        "workspace": "2"
-    },
-    "ghostty": {
-        "classes": ["ghostty", "com.mitchellh.ghostty"],
-        "workspace": "3"
-    },
-    "vivaldi": {
-        "classes": ["vivaldi-stable", "Vivaldi-stable"],
-        "workspace": "4"
-    },
-    "excalidraw": {
-        "instances": ["crx_dnfpoenibinnbbckgbhendmlljoobcfg"],
-        "workspace": "6"
-    },
-    "spotify": {
-        "classes": ["spotify", "Spotify"],
-        "instances": ["spotify"],
-        "workspace": "10"
-    }
+  "slack": {
+    "classes": ["slack", "Slack"],
+    "workspace": "1"
+  },
+  "brave-browser": {
+    "classes": ["brave-browser", "Brave-browser"],
+    "workspace": "2"
+  },
+  "ghostty": {
+    "classes": ["ghostty", "com.mitchellh.ghostty"],
+    "workspace": "3"
+  },
+  "vivaldi": {
+    "classes": ["vivaldi-stable", "Vivaldi-stable"],
+    "workspace": "4"
+  },
+  "excalidraw": {
+    "instances": ["crx_dnfpoenibinnbbckgbhendmlljoobcfg"],
+    "workspace": "6"
+  },
+  "spotify": {
+    "classes": ["spotify", "Spotify"],
+    "instances": ["spotify"],
+    "workspace": "10"
+  }
 }

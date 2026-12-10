@@ -3,6 +3,7 @@
 This plan has been refined to address the concern of tracking environment-specific files, such as Python virtual environments, within the dotfiles repository.
 
 ## 📋 Todo Checklist
+
 - [x] ✅ Step 1: Update `.gitignore` to exclude virtual environments.
 - [x] ✅ Step 2: Create Virtual Environment and Install Dependencies.
 - [x] ✅ Step 3: Create the assignments configuration file.
@@ -15,15 +16,19 @@ This plan has been refined to address the concern of tracking environment-specif
 ## 🔍 Analysis & Investigation
 
 ### Codebase Structure
+
 The relevant files are the i3 configuration files located in `i3/.config/i3/`. The main configuration file is `i3/.config/i3/config`, which includes other files. The problematic configuration is in `i3/.config/i3/autostart/workspaces.conf`. The new script and its configuration will be stored in `i3/.config/i3/scripts/`.
 
 ### Current Architecture
+
 The current setup uses i3's `assign` command to move all windows of a specific class to a designated workspace. This is not conditional and applies to every new window, which is the behavior the user wants to change. The refined plan makes the solution more modular by separating the assignment configuration from the script logic.
 
 ### Dependencies & Integration Points
+
 The proposed solution will introduce a new dependency on Python 3 and the `i3ipc` library. The script will integrate with i3 through the i3 IPC socket. The Python dependencies will be managed in a virtual environment, which will be ignored by git.
 
 ### Considerations & Challenges
+
 - The user needs to have Python 3 installed.
 - The `i3ipc` library needs to be installed via pip into a virtual environment.
 - The script needs to be robust and handle potential errors gracefully, especially if the JSON configuration file is missing or malformed.
@@ -33,6 +38,7 @@ The proposed solution will introduce a new dependency on Python 3 and the `i3ipc
 ## 📝 Implementation Plan
 
 ### Prerequisites
+
 - Python 3 must be installed on the system.
 - `pip` for Python 3 must be installed.
 
@@ -63,10 +69,10 @@ The proposed solution will introduce a new dependency on Python 3 and the `i3ipc
 
       ```json
       {
-          "slack": "1",
-          "brave-browser": "2",
-          "ghostty": "3",
-          "vivaldi": "4"
+        "slack": "1",
+        "brave-browser": "2",
+        "ghostty": "3",
+        "vivaldi": "4"
       }
       ```
 
@@ -125,10 +131,10 @@ The proposed solution will introduce a new dependency on Python 3 and the `i3ipc
       if __name__ == "__main__":
           i3 = i3ipc.Connection()
           assignments = load_assignments()
-          
+
           # The lambda function is used to pass the assignments dictionary to the callback
           i3.on(i3ipc.Event.WINDOW_NEW, lambda i3, event: on_window_new(i3, event, assignments))
-          
+
           i3.main()
       ```
 
@@ -149,7 +155,9 @@ The proposed solution will introduce a new dependency on Python 3 and the `i3ipc
       ```
       exec_always --no-startup-id $HOME/.config/i3/scripts/venv/bin/python $HOME/.config/i3/scripts/i3-smart-assign.py
       ```
+
       The section could look like this:
+
       ```
       #-------------------------------------------------------------------------------
       #  NOTE: 1. Essential system setup (early and light)
@@ -162,6 +170,7 @@ The proposed solution will introduce a new dependency on Python 3 and the `i3ipc
       ```
 
 ### Testing Strategy
+
 1.  After making the changes, restart i3 (`$mod+Shift+r`).
 2.  Open an application that is in `assignments.json` (e.g., Slack). The first window should open on the designated workspace.
 3.  Go to a different workspace.
@@ -171,7 +180,9 @@ The proposed solution will introduce a new dependency on Python 3 and the `i3ipc
 7.  Check the i3 logs for any errors related to the script.
 
 ## 🎯 Success Criteria
+
 The feature is successfully implemented when:
+
 - The first window of a configured application opens on its designated workspace.
 - Subsequent windows of the same application open on the workspace that is currently active.
 - The window assignments can be modified by editing the `assignments.json` file without needing to change the Python script.

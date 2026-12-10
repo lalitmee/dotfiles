@@ -498,9 +498,9 @@ return {
             require("org-roam").setup(opts)
 
             local personal_dir = "~/Projects/Personal/Github/second-brain/brain/notes"
-            local personal_db  = "~/Projects/Personal/Github/second-brain/.org-roam.db"
-            local work_dir     = "~/Projects/Work/Github/second-brain/brain/notes"
-            local work_db      = "~/Projects/Work/Github/second-brain/.org-roam.db"
+            local personal_db = "~/Projects/Personal/Github/second-brain/.org-roam.db"
+            local work_dir = "~/Projects/Work/Github/second-brain/brain/notes"
+            local work_db = "~/Projects/Work/Github/second-brain/.org-roam.db"
 
             local function resolve_brain()
                 local cwd = vim.fn.expand("%:p")
@@ -516,8 +516,8 @@ return {
                     directory = roam.config.directory,
                     database = roam.config.database,
                 }
-                local dir, db = target == "work" and work_dir or personal_dir,
-                                target == "work" and work_db or personal_db
+                local dir, db =
+                    target == "work" and work_dir or personal_dir, target == "work" and work_db or personal_db
                 roam.setup({
                     directory = dir,
                     database = { path = db },

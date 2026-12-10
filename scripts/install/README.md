@@ -15,12 +15,14 @@ chmod +x scripts/install/main-installer.zsh
 ## 📋 Installation Phases
 
 ### Phase 0: Base Ubuntu Setup ⭐ (Critical)
+
 - git (version control)
 - curl and wget (download tools)
 - build-essential (compilation tools)
 - software-properties-common (package management)
 
 ### Phase 1: i3 Core ⭐ (Critical)
+
 - i3-wm (window manager)
 - i3lock (screen locker)
 - xss-lock (screen locking integration)
@@ -28,6 +30,7 @@ chmod +x scripts/install/main-installer.zsh
 - lxappearance (GTK theme management)
 
 ### Phase 2: i3 Enhanced ⭐ (Critical)
+
 - **i3ass suite**: i3run, i3viswiz, i3flip, i3Kornhe, i3fyra, i3zen
 - sxhkd (hotkey daemon)
 - rofi (application launcher)
@@ -46,6 +49,7 @@ chmod +x scripts/install/main-installer.zsh
 - playerctl (media control)
 
 ### Phase 3: System Foundation ⭐ (Critical)
+
 - zsh + oh-my-zsh + powerlevel10k
 - tmux + TPM
 - fzf (fuzzy finder)
@@ -61,6 +65,7 @@ chmod +x scripts/install/main-installer.zsh
 - tmuxinator (tmux session manager)
 
 ### Phase 4: Development Core ⭐ (Critical)
+
 - neovim (editor)
 - pyenv (Python version manager)
 - rbenv (Ruby version manager)
@@ -68,15 +73,18 @@ chmod +x scripts/install/main-installer.zsh
 - lazygit (git TUI)
 
 ### Phase 5: Productivity Layer 🟡 (High Priority)
+
 - ghostty (terminal)
 
 ### Phase 6: Desktop Apps 🟡 (Medium Priority)
+
 - **Browsers**: Brave, Firefox
 - **Communication**: Slack, Telegram
 - **Music**: Spotify
 - **Password Manager**: Bitwarden
 
 ### Phase 7: Final Setup 🔵 (Low Priority)
+
 - **Fonts**: FiraCode, JetBrains Mono Nerd Fonts
 - **Themes**: Arc GTK theme
 - Post-installation script
@@ -84,6 +92,7 @@ chmod +x scripts/install/main-installer.zsh
 ## 🎯 What Gets Installed
 
 ### Core System (Always Recommended)
+
 - ✅ i3 window manager with full i3ass suite
 - ✅ zsh + tmux + neovim
 - ✅ Development tools (pyenv, rbenv, fnm, lazygit)
@@ -92,6 +101,7 @@ chmod +x scripts/install/main-installer.zsh
 - ✅ Desktop applications (brave, firefox, spotify)
 
 ### Installation Philosophy
+
 - **Apt-only**: Uses only apt, cargo, and go for installations (no snap, no brew)
 - **Context-driven**: Strictly follows `SYSTEM_SETUP_CONTEXT.md` decisions
 - **Minimal**: Only installs tools explicitly listed in the context file
@@ -136,24 +146,28 @@ After installation completes:
 ### Common Issues
 
 **i3 doesn't start automatically:**
+
 ```bash
 # Check your display manager configuration
 sudo dpkg-reconfigure lightdm
 ```
 
 **Fonts don't display correctly:**
+
 ```bash
 # Update font cache
 fc-cache -fv
 ```
 
 **Polybar doesn't start:**
+
 ```bash
 # Check if all dependencies are installed
 ./scripts/install/phases/02-i3-enhanced.zsh
 ```
 
 **Neovim plugins don't load:**
+
 ```bash
 # Ensure Lazy.nvim is properly installed
 nvim --headless -c 'Lazy sync' -c 'qa'
@@ -162,6 +176,7 @@ nvim --headless -c 'Lazy sync' -c 'qa'
 ### Recovery Options
 
 **Reset to clean state:**
+
 ```bash
 # Remove i3 configuration
 rm -rf ~/.config/i3
@@ -170,6 +185,7 @@ rm -rf ~/.config/i3
 ```
 
 **Reinstall specific component:**
+
 ```bash
 # Reinstall polybar
 ./scripts/install/phases/02-i3-enhanced.zsh
@@ -198,16 +214,21 @@ scripts/install/
 ## 🎨 Customization
 
 ### Skip Specific Applications
+
 Edit the context file to mark applications as skipped:
+
 ```markdown
 ### 2. BROWSERS
+
 ❌ SKIP: vivaldi, chromium
 ```
 
 ### Add Custom Applications
+
 Add new installation commands to the appropriate phase script (following apt-only rule).
 
 ### Modify Installation Order
+
 Reorder phases in the main installer if needed.
 
 ## 📞 Support
@@ -222,6 +243,7 @@ If you encounter issues:
 ## 🔄 Updates
 
 To update the installation system:
+
 ```bash
 cd ~/dotfiles
 git pull
@@ -236,5 +258,5 @@ This installation system is part of your personal dotfiles and follows the same 
 
 **Happy coding! 🎉**
 
-*Generated for Lalit Kumar's development environment*
-*Strictly follows SYSTEM_SETUP_CONTEXT.md decisions*
+_Generated for Lalit Kumar's development environment_
+_Strictly follows SYSTEM_SETUP_CONTEXT.md decisions_

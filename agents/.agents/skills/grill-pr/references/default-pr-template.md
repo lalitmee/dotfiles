@@ -4,12 +4,12 @@ Use **only** when [template-resolution.md](template-resolution.md) finds no repo
 
 ## Sources (research)
 
-| Source | Pattern |
-|--------|---------|
-| [GitHub Docs](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) | Description, related issues, @mentions |
-| [google/nearby](https://github.com/google/nearby/blob/main/.github/PULL_REQUEST_TEMPLATE.md) | Summary + How did you test |
-| [android/nowinandroid](https://github.com/android/nowinandroid/blob/main/.github/pull_request_template.md) | What/why + testing instructions |
-| Industry consensus | **5 sections max**; short or developers delete the template |
+| Source                                                                                                                                                                  | Pattern                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [GitHub Docs](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) | Description, related issues, @mentions                      |
+| [google/nearby](https://github.com/google/nearby/blob/main/.github/PULL_REQUEST_TEMPLATE.md)                                                                            | Summary + How did you test                                  |
+| [android/nowinandroid](https://github.com/android/nowinandroid/blob/main/.github/pull_request_template.md)                                                              | What/why + testing instructions                             |
+| Industry consensus                                                                                                                                                      | **5 sections max**; short or developers delete the template |
 
 **Maintenance:** Do not web-search per PR. Re-research only when user says `refresh PR template` or during skill updates.
 
@@ -17,21 +17,26 @@ Use **only** when [template-resolution.md](template-resolution.md) finds no repo
 
 ```markdown
 ## Summary
+
 <!-- What changed and why (1-3 bullets) -->
 
 ## Type of change
+
 - [ ] Bug fix
 - [ ] New feature
 - [ ] Refactor / chore
 - [ ] Docs / tests only
 
 ## Test plan
+
 - [ ] <!-- Steps reviewers can replay to verify -->
 
 ## Related issues
+
 <!-- Fixes #123, Closes PROJ-456 -->
 
 ## Checklist
+
 - [ ] Self-reviewed the diff
 - [ ] Tests added or updated (or N/A with reason)
 - [ ] Docs updated (or N/A)

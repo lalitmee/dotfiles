@@ -31,16 +31,45 @@ o.bind("SUPER + D", "omacast launcher", hl.dsp.global("omacast:toggle"))
 o.bind("SUPER + B", "Browse bookmarks", hl.dsp.global("browse:toggle"))
 o.bind("SUPER + ALT + B", "New bookmark", hl.dsp.global("browse:new-bookmark"))
 o.bind("SUPER + ALT + T", "Browse tabs", hl.dsp.global("browse:tabs"))
-o.bind("SUPER + ALT + I", "Edit Espanso snippets", "xdg-terminal-exec -e nvim /home/lalitmee/.config/espanso/match/base.yml")
+o.bind(
+    "SUPER + ALT + I",
+    "Edit Espanso snippets",
+    "xdg-terminal-exec -e nvim /home/lalitmee/.config/espanso/match/base.yml"
+)
 o.rebind("SUPER + SHIFT + S", "Screenshot", "omarchy-capture-screenshot")
 -- Each app owns a special workspace; existing windows are adopted on summon.
 local scratchpads = {
-    gemini = { key = "G", label = "Gemini web", pattern = "^brave%-gemini%.google%.com", command = o.launch_webapp("https://gemini.google.com") },
-    chatgpt = { key = "C", label = "ChatGPT web", pattern = "^brave%-chatgpt%.com", command = o.launch_webapp("https://chatgpt.com") },
-    youtube = { key = "Y", label = "YouTube Music", pattern = "^brave%-music%.youtube%.com", command = o.launch_webapp("https://music.youtube.com") },
+    gemini = {
+        key = "G",
+        label = "Gemini web",
+        pattern = "^brave%-gemini%.google%.com",
+        command = o.launch_webapp("https://gemini.google.com"),
+    },
+    chatgpt = {
+        key = "C",
+        label = "ChatGPT web",
+        pattern = "^brave%-chatgpt%.com",
+        command = o.launch_webapp("https://chatgpt.com"),
+    },
+    youtube = {
+        key = "Y",
+        label = "YouTube Music",
+        pattern = "^brave%-music%.youtube%.com",
+        command = o.launch_webapp("https://music.youtube.com"),
+    },
     spotify = { key = "S", label = "Spotify", pattern = "^[Ss]potify$", command = o.launch("spotify") },
-    discord = { key = "I", label = "Discord", pattern = "^brave%-discord%.com", command = o.launch_webapp("https://discord.com/channels/@me") },
-    whatsapp = { key = "A", label = "WhatsApp web", pattern = "^brave%-web%.whatsapp%.com", command = o.launch_webapp("https://web.whatsapp.com/") },
+    discord = {
+        key = "I",
+        label = "Discord",
+        pattern = "^brave%-discord%.com",
+        command = o.launch_webapp("https://discord.com/channels/@me"),
+    },
+    whatsapp = {
+        key = "A",
+        label = "WhatsApp web",
+        pattern = "^brave%-web%.whatsapp%.com",
+        command = o.launch_webapp("https://web.whatsapp.com/"),
+    },
     zapfast = { key = "P", label = "ZapFast", pattern = "^[Zz]apfast$", command = o.launch("zapfast") },
     files = { key = "F", label = "Files", pattern = "^folio$", command = o.launch("folio") },
     bitwarden = { key = "B", label = "Bitwarden", pattern = "^[Bb]itwarden$", command = o.launch("bitwarden-desktop") },
@@ -80,7 +109,9 @@ hl.on("window.open", function(window)
 end)
 
 for name, app in pairs(scratchpads) do
-    local toggle = function() hl.dispatch(toggle_app_scratchpad(name)) end
+    local toggle = function()
+        hl.dispatch(toggle_app_scratchpad(name))
+    end
     o.bind_expressions[toggle] = string.format("toggle_app_scratchpad(%q)", name)
     -- ChatGPT replaces the former Google Maps shortcut.
     o.rebind("SUPER + CTRL + ALT + " .. app.key, app.label .. " scratchpad", toggle)

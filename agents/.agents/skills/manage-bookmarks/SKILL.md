@@ -9,14 +9,14 @@ Manage both **public** bookmarks (tracked in `dotfiles`) and **secret** bookmark
 
 ## Where Everything Lives
 
-| Purpose | Path | Tracked in Git? |
-|---|---|---|
-| Public bookmarks | `~/dotfiles/bookmarks/.config/bookmarks/bookmarks.json` | Yes (plaintext) |
-| Secret bookmarks (vault) | `~/dotfiles/bookmarks/vault/open-bookmarks.json` | Yes (`$ANSIBLE_VAULT;` encrypted) |
-| Secret bookmarks (runtime) | `~/.config/omarchy/browse/open-bookmarks.json` | No (`0600` plaintext) |
-| Sync helper | `~/dotfiles/bookmarks/sync-secret-bookmarks` | Yes |
-| `lalitmee.browse` config | `~/.config/omarchy/browse/config.json` | No (`externalBookmarkFiles`) |
-| `lalitmee.browse` local starter | `~/.config/omarchy/browse/bookmarks.json` | No (UI-managed global bookmarks) |
+| Purpose                         | Path                                                    | Tracked in Git?                   |
+| ------------------------------- | ------------------------------------------------------- | --------------------------------- |
+| Public bookmarks                | `~/dotfiles/bookmarks/.config/bookmarks/bookmarks.json` | Yes (plaintext)                   |
+| Secret bookmarks (vault)        | `~/dotfiles/bookmarks/vault/open-bookmarks.json`        | Yes (`$ANSIBLE_VAULT;` encrypted) |
+| Secret bookmarks (runtime)      | `~/.config/omarchy/browse/open-bookmarks.json`          | No (`0600` plaintext)             |
+| Sync helper                     | `~/dotfiles/bookmarks/sync-secret-bookmarks`            | Yes                               |
+| `lalitmee.browse` config        | `~/.config/omarchy/browse/config.json`                  | No (`externalBookmarkFiles`)      |
+| `lalitmee.browse` local starter | `~/.config/omarchy/browse/bookmarks.json`               | No (UI-managed global bookmarks)  |
 
 > **CRITICAL:** Never write plaintext secret bookmarks anywhere inside `~/dotfiles/` (even temporarily). An hourly cron job (`cron/jobs.cron`) runs `git add --all && git commit` on `dotfiles`. Always edit `~/.config/omarchy/browse/open-bookmarks.json` (`0600`) or use `sync-secret-bookmarks edit`.
 
@@ -47,6 +47,7 @@ Both `bookmarks.json` and `open-bookmarks.json` use:
 ## Workflows
 
 ### 1. Add, Edit, or Remove Public Bookmarks
+
 1. Edit `~/dotfiles/bookmarks/.config/bookmarks/bookmarks.json`.
 2. Validate JSON and check `lalitmee.browse` loads it cleanly:
    ```bash
@@ -60,11 +61,14 @@ Both `bookmarks.json` and `open-bookmarks.json` use:
    ```
 
 ### 2. Add, Edit, or Remove Secret Bookmarks
+
 `ansible-vault` prompts for a password unless `ANSIBLE_VAULT_PASSWORD_FILE` is set. In non-interactive agent shells without `ANSIBLE_VAULT_PASSWORD_FILE`:
+
 - If `~/.config/omarchy/browse/open-bookmarks.json` already exists, you can update it directly (`0600`) and then ask the user to run `~/dotfiles/bookmarks/sync-secret-bookmarks push`.
 - If it does not exist, ask the user to run `~/dotfiles/bookmarks/sync-secret-bookmarks pull` (or `edit`) in their terminal.
 
 Standard flow:
+
 ```bash
 # Check vault & runtime state
 ~/dotfiles/bookmarks/sync-secret-bookmarks status
@@ -84,6 +88,7 @@ Standard flow:
 ## Verification & Safety Checks
 
 Before finishing any bookmark change:
+
 1. Confirm `~/dotfiles/bookmarks/vault/open-bookmarks.json` starts with `$ANSIBLE_VAULT;` (never plaintext).
 2. Confirm `~/.config/omarchy/browse/open-bookmarks.json` has `0600` permissions if present.
 3. Run the hook/sync tests when modifying scripts or hooks:

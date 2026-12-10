@@ -1,6 +1,7 @@
 # Feature Implementation Plan: zoxide-zsh-completion-fix
 
 ## 📋 Todo Checklist
+
 - [ ] Verify `zoxide` and `fzf` are installed on the Ubuntu system.
 - [ ] Ensure `zsh` is correctly configured to load `zoxide` and its completion scripts.
 - [ ] Test the tab completion for the `z` command.
@@ -9,28 +10,35 @@
 ## 🔍 Analysis & Investigation
 
 ### Codebase Structure
+
 The relevant files for this feature are within the `zsh/` directory, specifically:
+
 - `zsh/.zshrc`: This is the main configuration file for `zsh`, and it's where `zoxide` is initialized.
 - `zsh/.zsh_aliases`: This file was checked to ensure no conflicting aliases for `z` were present.
 
 ### Current Architecture
+
 The current setup uses `oh-my-zsh` with a `powerlevel10k` theme. `zoxide` is initialized in `.zshrc` using `eval "$(zoxide init zsh)"`. This command is responsible for setting up the `z` command and its associated tab completion. The `.zshrc` file also includes the `fzf-tab` plugin, which suggests that `fzf` should be a dependency.
 
 ### Dependencies & Integration Points
+
 - **zoxide**: The core dependency for this feature.
 - **fzf**: `zoxide`'s interactive completion relies on `fzf`.
 - **zsh**: The shell environment where the completion is expected to work.
 - **oh-my-zsh**: The framework used to manage `zsh` configuration and plugins.
 
 ### Considerations & Challenges
+
 The main challenge is that the issue is environment-specific, occurring on Ubuntu but not on macOS. This suggests that the problem is not with the dotfiles configuration itself but with the underlying system setup on Ubuntu. The plan must account for verifying the presence and correct installation of dependencies on the Ubuntu machine.
 
 ## 📝 Implementation Plan
 
 ### Prerequisites
+
 Before starting, ensure that you are on your Ubuntu system and have a terminal open.
 
 ### Step-by-Step Implementation
+
 1. **Step 1**: Verify `zoxide` installation.
    - In your terminal, run `command -v zoxide`.
    - **Expected Output**: The command should output the path to the `zoxide` executable (e.g., `/usr/bin/zoxide`).
@@ -66,10 +74,12 @@ Before starting, ensure that you are on your Ubuntu system and have a terminal o
    - Reload your shell and try to use the completion again. This will generate a lot of output that can help diagnose where the completion system is failing. You can also try running `zoxide init zsh` in your terminal directly to see if it outputs the completion script.
 
 ### Testing Strategy
+
 - The primary test is to type `z ` and press `Tab`. This should trigger the `fzf` interactive directory selection.
 - Test with partial paths, e.g., `z /u/s/` and press `Tab`. It should complete to `/usr/share/`.
 - Test with queries, e.g., `z git` and press `Tab`. It should show directories related to git projects.
 
 ## 🎯 Success Criteria
+
 - Tab completion for the `z` command works as expected on the Ubuntu system, providing interactive directory selection via `fzf`.
 - The user can navigate to directories using `z` and tab completion without any issues.

@@ -22,3 +22,4 @@ t	Todos (personal)
 T	Todos (work)
 q	Quit table
 ?	Show help
+0	Debug the temporary search helper

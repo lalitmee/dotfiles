@@ -24,9 +24,17 @@ The active guide advertises raw binding shorthand, but the locally inspected 0.1
 
 ```json
 {
-  "type": "arrow", "id": "submit-review",
-  "x": 240, "y": 120, "width": 96, "height": 0,
-  "points": [[0, 0], [96, 0]], "endArrowhead": "arrow",
+  "type": "arrow",
+  "id": "submit-review",
+  "x": 240,
+  "y": 120,
+  "width": 96,
+  "height": 0,
+  "points": [
+    [0, 0],
+    [96, 0]
+  ],
+  "endArrowhead": "arrow",
   "start": { "id": "submit" },
   "end": { "id": "review" },
   "startBinding": { "elementId": "submit", "focus": 0, "gap": 1 },
@@ -50,10 +58,10 @@ Read the original file. Determine the intended endpoints from existing reference
 
 ## Verification levels
 
-| Level | Evidence | Allowed claim |
-| --- | --- | --- |
-| Payload | Input parses, IDs and reference structure valid | Binding structure checked |
-| Saved result | Exported native scene has valid endpoints and reciprocal references | Saved bindings checked |
+| Level           | Evidence                                                                 | Allowed claim                                             |
+| --------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| Payload         | Input parses, IDs and reference structure valid                          | Binding structure checked                                 |
+| Saved result    | Exported native scene has valid endpoints and reciprocal references      | Saved bindings checked                                    |
 | Editor behavior | Independently drag source and target; resize; save/reopen and move again | Attachment behavior verified in the tested editor/version |
 
 If a check is unavailable, mark it pending. A screenshot proves appearance only. If conversion drops bindings, stop claiming success and provide the native scene or a supported adapter; changing the MCP server itself requires task scope to include that work.

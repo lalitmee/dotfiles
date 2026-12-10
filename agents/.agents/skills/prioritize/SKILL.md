@@ -6,6 +6,7 @@ description: Analyzes tasks and priorities to create organized, actionable task 
 Analyze and prioritize the provided tasks.
 
 ## CRITICAL FORMAT REQUIREMENTS:
+
 1. MUST use the `question` tool for EVERY user interaction — never ask questions as plain text
 
 Please help organize and prioritize tasks effectively:
@@ -62,6 +63,7 @@ Please help organize and prioritize tasks effectively:
 
 8. **Actionable Output Format:**
    Present as organized, scannable list:
+
    ```
    ## 🔥 TODAY (Urgent + Important)
    - [ ] Task name [30min] [High energy] - Due: Today

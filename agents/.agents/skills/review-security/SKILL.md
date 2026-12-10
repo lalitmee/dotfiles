@@ -2,6 +2,7 @@
 name: review-security
 description: Review code changes with Security Review subagent.
 ---
+
 # Review Security
 
 Use this skill when the user asks to run `/review-security`.
@@ -17,6 +18,7 @@ The review subagent computes the local diff from the repository path, so do not 
 By default, the review subagent infers the repository's actual base branch, such as `main`, when computing `branch changes`. In most cases, do not provide `Base Branch`. Only provide it if you know the current branch or PR should be compared against a specific branch other than the repository's default base branch, such as when you created the current branch from another branch.
 
 Special case: if the user explicitly asks to review a specific PR or branch, make sure that target is checked out before launching the subagent:
+
 - Examples include `github.com/... /review`, `review {link}`, or `review {branch-name}`.
 - Resolve the provided PR link, PR number, or branch name to the PR head branch or named branch.
 - Check whether the target branch is already the currently checked out local branch. If it is, continue.

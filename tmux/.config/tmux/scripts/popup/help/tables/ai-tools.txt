@@ -1,5 +1,6 @@
 Key	Description
-C-i / l	Workmux agent launcher palette (new window)
+C-i	Workmux agent launcher palette (new window)
+l	Workmux agent launcher palette (new window)
 a	🚀 Antigravity (agy) AI assistant
 c	🟠 Claude AI assistant
 x	🧬 ChatGPT Codex AI assistant
@@ -13,5 +14,7 @@ g	🖱️ Cursor Agent
 n	Name the current agent chat window
 i	Select and install/update a tool
 m	Install custom package on the fly (npm, cargo, go, brew, pip)
-u/U	Update AI tools
+u	Update AI tools without prompts
+U	Update AI tools interactively
 q	Quit table
+?	Show help

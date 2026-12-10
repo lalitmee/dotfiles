@@ -85,7 +85,8 @@ local function pick_session(title, items, targets, allow_other)
     -- so queued navigation retains the original local invocation.
     local picked, why, detail = rex.ui.pick({
         title = title,
-        placeholder = allow_other and "Filter projects or enter an absolute directory…" or "Filter sessions or directories…",
+        placeholder = allow_other and "Filter projects or enter an absolute directory…"
+            or "Filter sessions or directories…",
         items = items,
         allow_other = allow_other or false,
     })
@@ -130,8 +131,18 @@ function M.projects()
     if directory and directory.ok then
         -- Include hidden .git markers, including files used by git worktrees.
         local listing, err = rex.exec({
-            "fd", "--hidden", "--no-ignore", "--max-depth", "3",
-            "--type", "d", "--type", "f", "--glob", ".git", HOME .. "/Projects",
+            "fd",
+            "--hidden",
+            "--no-ignore",
+            "--max-depth",
+            "3",
+            "--type",
+            "d",
+            "--type",
+            "f",
+            "--glob",
+            ".git",
+            HOME .. "/Projects",
         }, { timeout = 5 })
         if not listing or not listing.ok then
             error("Could not list projects: " .. tostring(err or (listing and listing.stderr)), 0)
@@ -180,8 +191,13 @@ function M.tabs()
                 end
             end
         else
-            rex.log("warn", "Could not inspect session " .. session.session_id .. ": "
-                .. tostring(decode_error or (snapshot and snapshot.stderr)))
+            rex.log(
+                "warn",
+                "Could not inspect session "
+                    .. session.session_id
+                    .. ": "
+                    .. tostring(decode_error or (snapshot and snapshot.stderr))
+            )
         end
     end
     if #items == 0 then

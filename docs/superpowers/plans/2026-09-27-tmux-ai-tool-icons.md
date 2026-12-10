@@ -28,11 +28,13 @@
 ## Task 1: Choose and apply a distinct CLI icon mapping
 
 **Files:**
+
 - Modify: `tmux/.config/tmux/scripts/popup/ai/tool.sh`
 - Modify: `tmux/.config/tmux/scripts/popup/ai/manage.sh`
 - Modify: `tmux/.config/tmux/scripts/popup/help/tables/ai-tools.txt`
 
 **Interfaces:**
+
 - Consumes: Existing tool identifiers (`agy`, `claude`, `codex`, `opencode`, `copilot`, `plandex`, `crush`, `kiro`, `grok`, `cursor-agent`).
 - Produces: One distinct icon for each identifier, with the same icon displayed in launcher/title, management picker, and help description.
 

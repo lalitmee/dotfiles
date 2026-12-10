@@ -9,6 +9,7 @@
 **Tech Stack:** Bash/Zsh, tmux, Neovim, Git, GitHub CLI (`gh`).
 
 ## Global Constraints
+
 - Target local repository path: `$HOME/Projects/Personal/Github/ai-brain`
 - Repository structure: Markdown files only, structured with `notes/` and `journal/` folders.
 - Journal structure: `journal/YYYY/MM/DD.md` files.
@@ -20,11 +21,13 @@
 ### Task 1: Setup Local & Remote Git Repository
 
 **Files:**
+
 - Create: `$HOME/Projects/Personal/Github/ai-brain/.cursorrules`
 - Create: `$HOME/Projects/Personal/Github/ai-brain/notes/inbox.md`
 - Create: `$HOME/Projects/Personal/Github/ai-brain/journal/.gitkeep`
 
 **Interfaces:**
+
 - Consumes: None
 - Produces: A newly initialized local and remote private git repository under the user's GitHub account.
 
@@ -41,6 +44,7 @@
 - [ ] **Step 3: Create .cursorrules file**
 
   Create file `$HOME/Projects/Personal/Github/ai-brain/.cursorrules` with the following content:
+
   ```markdown
   # AI Brain Workspace Rules
 
@@ -56,12 +60,14 @@
 - [ ] **Step 4: Create notes/inbox.md starter note**
 
   Create file `$HOME/Projects/Personal/Github/ai-brain/notes/inbox.md` with the following content:
+
   ```markdown
   # AI Brain Inbox
 
   Welcome to your AI Brain. This repository is optimized for collaboration with AI agents.
 
   ## Quick Links
+
   - Journal: `journal/`
   - Notes: `notes/`
   ```
@@ -73,6 +79,7 @@
 - [ ] **Step 6: Initialize git repository and create remote**
 
   Run commands from `$HOME/Projects/Personal/Github/ai-brain`:
+
   ```bash
   git init
   git checkout -b main
@@ -80,6 +87,7 @@
   git commit -m "feat: initial commit with workspace structure and rules"
   gh repo create ai-brain --private --source=. --remote=origin --push
   ```
+
   Expected: Repo created on GitHub, pushed successfully, remote set to `origin`.
 
 ---
@@ -87,15 +95,18 @@
 ### Task 2: Configure Tmux-Tpad Variables and Keybindings
 
 **Files:**
+
 - Modify: `/home/lalitmee/dotfiles/tmux/.tmux.conf.local`
 
 **Interfaces:**
+
 - Consumes: Local files `$HOME/Projects/Personal/Github/ai-brain/notes/inbox.md` and `journal/YYYY/MM/DD.md`.
 - Produces: Tmux bindings `i` and `I` mapped in `second-brain` table to toggle these files.
 
 - [ ] **Step 1: Open tmux/.tmux.conf.local and insert tpad configs**
 
   In `tmux/.tmux.conf.local` around line 700 (after the scratchpad and journal definitions), insert:
+
   ```tmux
   set -g @tpad-ai-notes-cmd "nvim $HOME/Projects/Personal/Github/ai-brain/notes/inbox.md"
   set -g @tpad-ai-notes-title " AI Notes "
@@ -107,6 +118,7 @@
 - [ ] **Step 2: Add key bindings to the second-brain table**
 
   In `tmux/.tmux.conf.local` around line 1130 (after the journal keybindings), insert:
+
   ```tmux
   # AI Brain
   bind-key -T second-brain i run-shell "#{@tpad-path} toggle ai-notes"
@@ -124,15 +136,18 @@
 ### Task 3: Update help tables and reload
 
 **Files:**
+
 - Modify: `tmux/.config/tmux/scripts/popup/help/tables/second-brain.txt`
 
 **Interfaces:**
+
 - Consumes: Modified help text.
 - Produces: Refreshed help popup detailing the new `i` and `I` binds.
 
 - [ ] **Step 1: Add help table descriptions**
 
   In `tmux/.config/tmux/scripts/popup/help/tables/second-brain.txt`, insert the descriptions sorted alphabetically:
+
   ```text
   i	AI Notes
   I	AI Journal

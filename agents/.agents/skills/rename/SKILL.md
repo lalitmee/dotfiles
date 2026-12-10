@@ -8,9 +8,9 @@ Analyze and rename photos in the specified directory: $ARGUMENTS
 Please help organize photos by following these steps:
 
 1. **Directory Analysis:**
-    - List all image files in the directory: `find "$ARGUMENTS" -type f ( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.heic" -o -iname "*.tiff" ) | head -20`
-    - Check directory structure and existing naming patterns
-    - Identify file creation dates: `ls -la "$ARGUMENTS" | head -10`
+   - List all image files in the directory: `find "$ARGUMENTS" -type f ( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.heic" -o -iname "*.tiff" ) | head -20`
+   - Check directory structure and existing naming patterns
+   - Identify file creation dates: `ls -la "$ARGUMENTS" | head -10`
 
 2. **Photo Content Analysis:**
    For each photo, analyze and suggest names based on:
@@ -20,7 +20,7 @@ Please help organize photos by following these steps:
    - Group related photos together
 
 3. **Metadata Extraction:**
-    - Extract EXIF data: `exiftool "$ARGUMENTS"/*.jpg 2>/dev/null | head -20 || echo "exiftool not available, using file dates"`
+   - Extract EXIF data: `exiftool "$ARGUMENTS"/*.jpg 2>/dev/null | head -20 || echo "exiftool not available, using file dates"`
    - Get creation dates and times
    - Extract GPS coordinates if available
    - Identify camera settings and device info
@@ -50,6 +50,7 @@ Please help organize photos by following these steps:
    - Highlight exceptional or important photos
 
 Please provide:
+
 - Suggested new names for each photo with reasoning
 - Safe bash commands to perform the renaming
 - Organization recommendations

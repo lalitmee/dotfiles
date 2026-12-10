@@ -17,7 +17,7 @@ Baseline startup (`zsh -i -c exit`, ×3): ~0.44–0.59s.
 The current setup runs three plugin-management mechanisms with overlapping responsibilities:
 
 - **oh-my-zsh** loads plugins via `plugins=(git fast-syntax-highlighting fzf-tab vi-mode
-  zsh-autosuggestions)` + `source $ZSH/oh-my-zsh.sh`.
+zsh-autosuggestions)` + `source $ZSH/oh-my-zsh.sh`.
 - **znap (zsh-snap)** is installed and sourced, but only used for `znap eval` / `znap compadd`
   caching of pyenv/rbenv/fnm/brew. It manages no plugins.
 - Prompt is OMZ's `ZSH_THEME="powerlevel10k/powerlevel10k"`; the `znap prompt` / starship
@@ -25,7 +25,7 @@ The current setup runs three plugin-management mechanisms with overlapping respo
 
 This produces concrete redundancies and conflicts:
 
-- **Two vi-mode systems loaded simultaneously:** OMZ's `vi-mode` plugin *and* `zsh-vi-mode`
+- **Two vi-mode systems loaded simultaneously:** OMZ's `vi-mode` plugin _and_ `zsh-vi-mode`
   (sourced from `init.zsh`). `zsh-vi-mode` is the superior, intended one.
 - **Duplicate `fast-syntax-highlighting`** installed in both
   `~/.oh-my-zsh/custom/plugins/` and `~/.config/zdharma-continuum/`.
@@ -66,6 +66,7 @@ the existing performance overrides (`POWERLEVEL9K_VCS_*`) are preserved.
 ## Detailed Changes
 
 ### 1. Remove redundancy / conflicts
+
 - Remove OMZ's `vi-mode` from plugin loading (keep `zsh-vi-mode`).
 - Remove `source $ZSH/oh-my-zsh.sh`, `ZSH_THEME`, `UPDATE_ZSH_DAYS`,
   `COMPLETION_WAITING_DOTS`, and the large commented OMZ configuration block.
@@ -73,6 +74,7 @@ the existing performance overrides (`POWERLEVEL9K_VCS_*`) are preserved.
 - Remove `init.zsh` line 2 (commented duplicate fzf source).
 
 ### 2. Port what we keep from OMZ
+
 - **Git aliases:** The user relies on OMZ `git`-plugin aliases (`gst`, `gco`, `gp`, `gd`,
   `gaa`, `glog`, `gb`, `gc`, …) which are **not** in `.zsh_aliases` today. Before
   finalizing, confirm the exact subset actually used (check atuin/shell history for `g*`
@@ -81,15 +83,19 @@ the existing performance overrides (`POWERLEVEL9K_VCS_*`) are preserved.
 - p10k prompt via `znap prompt` (above).
 
 ### 3. Speed — `znap eval` caching
+
 Wrap eager inits so output is cached to disk and replayed instantly; shell hooks still
 register live on each session:
+
 - `pyenv` (currently 3× uncached → single cached eval), preserving the deliberate
   `add-zsh-hook -d precmd _pyenv_virtualenv_hook` latency fix.
 - `rbenv`, `fnm`, `atuin`, `zoxide` — cached via `znap eval`.
 - Keep `FNM_RESOLVE_ENGINES=false` and atuin's forced `Ctrl+R` rebindings.
 
 ### 4. On-disk cleanup
+
 Delete genuinely unused plugin clones from `~/.oh-my-zsh/custom/plugins/`:
+
 - `example/`
 - `fzf-zsh-completions/`
 - `fzf-zsh-plugin/`
@@ -101,22 +107,25 @@ These are git clones, **not** tracked in the dotfiles repo, so deletion is real
 after parity is confirmed.
 
 **Note:** After full migration, the remaining standalone plugins become znap-managed, so the
-entire `~/.oh-my-zsh` tree *could* be removed. That full removal is treated as a final,
+entire `~/.oh-my-zsh` tree _could_ be removed. That full removal is treated as a final,
 **optional** step — not bundled with the unused-plugin deletion — so parity can be verified
 first.
 
 ### 5. Duplicate env/PATH cleanup
+
 - Consolidate the triplicate "Antigravity CLI installer" PATH export
   (`.profile`, `.zprofile`, `.zshrc`).
 - Remove the duplicate trailing `. "$HOME/.cargo/env"` in `.zshenv` (already sourced earlier
   in the file).
 
 ## Out of Scope (YAGNI)
+
 - No edits to `.p10k.zsh`, `.fzf_config`, `.zsh_functions` internals, or keybinding logic.
 - No switch to lazy-loading version managers (caching was chosen instead).
 - Full `~/.oh-my-zsh` removal deferred to an optional post-parity step.
 
 ## Testing & Safety
+
 - All work on a dedicated git branch; rollback = discard branch.
 - **Startup timing:** measure `zsh -i -c exit` ×3 before and after.
 - **Parity diff:** capture the set of available aliases, functions, and `bindkey` output
@@ -127,6 +136,7 @@ first.
   pass.
 
 ## Success Criteria
+
 - Single plugin manager (znap); no `source oh-my-zsh.sh` in the load path.
 - No duplicate vi-mode or fast-syntax-highlighting loading.
 - Used git aliases preserved.

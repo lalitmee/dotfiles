@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-cat <<EOF
+cat << EOF
 [
   {
     "name": "create_todo_list",

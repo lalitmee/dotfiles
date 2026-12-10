@@ -22,6 +22,36 @@ All of my dotfiles are here. 👍
 
 Keep the root for repository-wide documentation, shared tool configuration, and the `install.sh` bootstrap entry point.
 
+## Linting and formatting
+
+The Git hooks check staged files and report failures without rewriting them.
+First-time setup needs network access for pinned tool packages. Python 3, tmux,
+and Zsh must be available on the host.
+
+```sh
+pre-commit install
+pre-commit run
+pre-commit run --files path/to/file
+pre-commit run --all-files
+```
+
+| Files                                                       | Checks and formatters                                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| POSIX shell and Bash, including scripts detected by shebang | ShellCheck warnings and errors, plus shfmt                                                                  |
+| Zsh scripts and startup files                               | Zsh syntax and four-space EditorConfig indentation                                                          |
+| Python                                                      | Ruff lint and format                                                                                        |
+| Lua                                                         | StyLua parsing and formatting with `stylua.toml`                                                            |
+| TOML                                                        | Taplo lint and format with `taplo.toml`                                                                     |
+| JavaScript, TypeScript, JSX, TSX                            | Oxlint and Prettier                                                                                         |
+| CSS, HTML, JSON, JSONC, YAML, Markdown                      | Prettier using `prettier/.prettierrc.json`, plus strict JSON and YAML validation where applicable           |
+| XML, SVG, TextMate themes                                   | XML well-formedness                                                                                         |
+| Tmux                                                        | Duplicate bindings and popup help coverage                                                                  |
+| Other text and app-specific formats                         | Line-ending and conflict-marker checks, EditorConfig, and available [runtime tests](scripts/test/README.md) |
+
+Use the corresponding formatter in your editor to apply fixes. App-specific formats such as i3 config,
+Rasi, KDL, and Emacs Lisp use their native tooling for syntax and formatting.
+The encrypted bookmarks file uses the vault check.
+
 ## Configurations
 
 This dotfiles repository includes configuration for:

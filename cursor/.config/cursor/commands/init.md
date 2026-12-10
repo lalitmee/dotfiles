@@ -72,7 +72,7 @@ This document provides guidelines for AI agents to effectively understand, inter
 
 ### 2. Project Setup
 
-```markdown
+````markdown
 ## 2. Project Setup
 
 ### Dependencies
@@ -84,6 +84,7 @@ This document provides guidelines for AI agents to effectively understand, inter
 ```bash
 [Relevant command, e.g., npm install]
 ```
+````
 
 ### Running Locally
 
@@ -158,7 +159,7 @@ This document provides guidelines for AI agents to effectively understand, inter
 
 ### 7. Testing
 
-```markdown
+````markdown
 ## 7. Testing
 
 ### Framework
@@ -174,6 +175,7 @@ This document provides guidelines for AI agents to effectively understand, inter
 ```bash
 [Relevant command, e.g., npm test]
 ```
+````
 
 ### Guidelines
 

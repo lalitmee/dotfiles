@@ -2,7 +2,8 @@ local M = {}
 
 local HOME = os.getenv("HOME") or ""
 local FLOAT_BG = "#0b1926"
-local FLOAT_NVIM_AUTOCMD = "lua vim.api.nvim_create_autocmd({'ColorScheme','VimEnter','UIEnter'}, { callback = function() for _, g in ipairs({'Normal','NormalNC','LineNr','SignColumn','EndOfBuffer','FoldColumn'}) do local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = g, link = false }); if ok then hl.bg = 0x0b1926; pcall(vim.api.nvim_set_hl, 0, g, hl) end end end })"
+local FLOAT_NVIM_AUTOCMD =
+    "lua vim.api.nvim_create_autocmd({'ColorScheme','VimEnter','UIEnter'}, { callback = function() for _, g in ipairs({'Normal','NormalNC','LineNr','SignColumn','EndOfBuffer','FoldColumn'}) do local ok, hl = pcall(vim.api.nvim_get_hl, 0, { name = g, link = false }); if ok then hl.bg = 0x0b1926; pcall(vim.api.nvim_set_hl, 0, g, hl) end end end })"
 
 local function sh_quote(s)
     return "'" .. tostring(s):gsub("'", "'\\''") .. "'"
@@ -32,7 +33,7 @@ end
 local function build_floating_command(sh_cmd, ctx, sid, dir)
     if sh_cmd and sh_cmd ~= "" then
         local env_prefix = build_env_prefix(ctx, sid, dir, true)
-        local nvim_fn = string.format("nvim() { command nvim --cmd %q \"$@\"; }; ", FLOAT_NVIM_AUTOCMD)
+        local nvim_fn = string.format('nvim() { command nvim --cmd %q "$@"; }; ', FLOAT_NVIM_AUTOCMD)
         return { "zsh", "-lc", env_prefix .. nvim_fn .. sh_cmd }
     end
     return nil
@@ -55,18 +56,55 @@ M.ENTRIES = {
     ["tome-playbook"] = { title = "Tome Playbook", sh = "nvim .playbook.md", per_dir = true },
 
     -- Second-brain instances
-    ["notes-personal"] = { title = "Personal Notes", sh = "nvim " .. HOME .. "/Projects/Personal/Github/second-brain/brain/notes/inbox.org" },
-    ["notes-work"] = { title = "Work Notes", sh = "nvim " .. HOME .. "/Projects/Work/Github/second-brain/notes/inbox.org" },
-    ["todos-personal"] = { title = "Personal Todos", sh = "nvim " .. HOME .. "/Projects/Personal/Github/second-brain/daily/agenda/todos.org" },
-    ["todos-work"] = { title = "Work Todos", sh = "nvim " .. HOME .. "/Projects/Work/Github/second-brain/agenda/todos.org" },
-    ["daily-personal-todo"] = { title = "Daily Personal Todos", sh = 'nvim "' .. HOME .. '/Projects/Personal/Github/second-brain/daily/agenda/daily/$(date +%Y-%m-%d).org"' },
-    ["daily-work-todo"] = { title = "Daily Work Todos", sh = 'nvim "' .. HOME .. '/Projects/Work/Github/second-brain/agenda/daily/$(date +%Y-%m-%d).org"' },
-    ["scratch-personal"] = { title = "Personal Scratchpad", sh = "nvim " .. HOME .. "/Projects/Personal/Github/second-brain/sandbox/scratch/inbox.org" },
-    ["scratch-work"] = { title = "Work Scratchpad", sh = "nvim " .. HOME .. "/Projects/Work/Github/second-brain/scratch/inbox.org" },
-    ["journal-personal"] = { title = "Personal Journal", sh = 'nvim "' .. HOME .. '/Projects/Personal/Github/second-brain/daily/journal/$(date +%Y-%m-%d).org"' },
-    ["journal-work"] = { title = "Work Journal", sh = 'nvim "' .. HOME .. '/Projects/Work/Github/second-brain/journal/$(date +%Y-%m-%d).org"' },
+    ["notes-personal"] = {
+        title = "Personal Notes",
+        sh = "nvim " .. HOME .. "/Projects/Personal/Github/second-brain/brain/notes/inbox.org",
+    },
+    ["notes-work"] = {
+        title = "Work Notes",
+        sh = "nvim " .. HOME .. "/Projects/Work/Github/second-brain/notes/inbox.org",
+    },
+    ["todos-personal"] = {
+        title = "Personal Todos",
+        sh = "nvim " .. HOME .. "/Projects/Personal/Github/second-brain/daily/agenda/todos.org",
+    },
+    ["todos-work"] = {
+        title = "Work Todos",
+        sh = "nvim " .. HOME .. "/Projects/Work/Github/second-brain/agenda/todos.org",
+    },
+    ["daily-personal-todo"] = {
+        title = "Daily Personal Todos",
+        sh = 'nvim "' .. HOME .. '/Projects/Personal/Github/second-brain/daily/agenda/daily/$(date +%Y-%m-%d).org"',
+    },
+    ["daily-work-todo"] = {
+        title = "Daily Work Todos",
+        sh = 'nvim "' .. HOME .. '/Projects/Work/Github/second-brain/agenda/daily/$(date +%Y-%m-%d).org"',
+    },
+    ["scratch-personal"] = {
+        title = "Personal Scratchpad",
+        sh = "nvim " .. HOME .. "/Projects/Personal/Github/second-brain/sandbox/scratch/inbox.org",
+    },
+    ["scratch-work"] = {
+        title = "Work Scratchpad",
+        sh = "nvim " .. HOME .. "/Projects/Work/Github/second-brain/scratch/inbox.org",
+    },
+    ["journal-personal"] = {
+        title = "Personal Journal",
+        sh = 'nvim "' .. HOME .. '/Projects/Personal/Github/second-brain/daily/journal/$(date +%Y-%m-%d).org"',
+    },
+    ["journal-work"] = {
+        title = "Work Journal",
+        sh = 'nvim "' .. HOME .. '/Projects/Work/Github/second-brain/journal/$(date +%Y-%m-%d).org"',
+    },
     ["ai-notes"] = { title = "AI Notes", sh = "nvim " .. HOME .. "/Projects/Personal/Github/ai-brain/notes/inbox.md" },
-    ["ai-journal"] = { title = "AI Journal", sh = 'mkdir -p "' .. HOME .. '/Projects/Personal/Github/ai-brain/journal/$(date +%Y/%m)" && nvim "' .. HOME .. '/Projects/Personal/Github/ai-brain/journal/$(date +%Y/%m/%d).md"' },
+    ["ai-journal"] = {
+        title = "AI Journal",
+        sh = 'mkdir -p "'
+            .. HOME
+            .. '/Projects/Personal/Github/ai-brain/journal/$(date +%Y/%m)" && nvim "'
+            .. HOME
+            .. '/Projects/Personal/Github/ai-brain/journal/$(date +%Y/%m/%d).md"',
+    },
     ["backup-logs"] = { title = "Backup Logs", sh = "nvim " .. HOME .. "/.local/share/backup-logs/" },
 }
 
@@ -321,7 +359,12 @@ function M.toggle(ctx, name)
         end
     end
 
-    return M.open_floating({ session_id = sid, window_id = win and win.window_id, block_id = ctx and ctx.block_id }, label, entry.sh, { cwd = dir, bounds = { 0.05, 0.05, 0.9, 0.9 } })
+    return M.open_floating(
+        { session_id = sid, window_id = win and win.window_id, block_id = ctx and ctx.block_id },
+        label,
+        entry.sh,
+        { cwd = dir, bounds = { 0.05, 0.05, 0.9, 0.9 } }
+    )
 end
 
 return M

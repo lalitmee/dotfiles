@@ -7,7 +7,7 @@ CODEX_CONFIG="codex/.codex/config.toml"
 GUIDE="docs/linear-mcp.md"
 LINEAR_URL="https://mcp.linear.app/mcp"
 
-python3 - "$OPENCODE_CONFIG" "$LINEAR_URL" <<'PY'
+python3 - "$OPENCODE_CONFIG" "$LINEAR_URL" << 'PY'
 import json
 import re
 import sys
@@ -29,7 +29,7 @@ if linear_server != {
 print("OpenCode Linear MCP entry is valid and credential-free.")
 PY
 
-python3 - "$CODEX_CONFIG" <<'PY'
+python3 - "$CODEX_CONFIG" << 'PY'
 import sys
 import tomllib
 from pathlib import Path
@@ -64,7 +64,7 @@ for forbidden in (
 print("Tracked Codex config snapshot is portable, credential-free, and preserves Cobalt2.")
 PY
 
-if ! git ls-files --error-unmatch "$CODEX_CONFIG" >/dev/null 2>&1; then
+if ! git ls-files --error-unmatch "$CODEX_CONFIG" > /dev/null 2>&1; then
     echo "The sanitized Codex base config must remain tracked." >&2
     exit 1
 fi
@@ -79,13 +79,16 @@ if ! grep -Fqx '^/\.codex(?:/|$)' "codex/.stow-local-ignore"; then
     exit 1
 fi
 
+# Normalize table padding so the checks are independent of Markdown formatting.
+guide_text=$(sed -E 's/[[:blank:]]*\|[[:blank:]]*/ | /g' "$GUIDE")
+
 for expected in \
     '| OpenCode | Configured and enabled in' \
     '| Codex CLI / IDE extension | Sanitized preference snapshot is tracked; live runtime config is local-only and not stowed' \
     'codex/.codex/config.toml' \
     'Open `/mcps`, select Linear, and sign in.' \
     'codex mcp login linear'; do
-    if ! grep -Fq "$expected" "$GUIDE"; then
+    if ! grep -Fq "$expected" <<< "$guide_text"; then
         echo "Linear MCP guide is missing expected coverage or login guidance: $expected" >&2
         exit 1
     fi
@@ -97,7 +100,7 @@ for stale in \
     '### OpenCode' \
     '### Codex CLI / IDE extension' \
     "Do not edit the repository's tracked OpenCode/Codex/ VS Code files"; do
-    if grep -Fq "$stale" "$GUIDE"; then
+    if grep -Fq "$stale" <<< "$guide_text"; then
         echo "Linear MCP guide still contains stale client setup guidance: $stale" >&2
         exit 1
     fi

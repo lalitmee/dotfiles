@@ -28,15 +28,15 @@ Neovim parity is explicitly deferred.
 
 ## Current state
 
-| Piece | Location / behavior |
-|-------|---------------------|
-| Org module | `(org +… +journal +roam2 …)` in `init.el` |
-| Dual brains | [`+org-second-brain.el`](../../../doom-emacs/.config/doom/+org-second-brain.el) |
-| Default `org-directory` | Personal second-brain (`config.el`) |
-| Roam notes | `<brain-root>/brain/notes/` (+ dual roam-find helpers) |
-| Journal | `org-journal` → `journal/%Y/%m/%d.org` (do not touch) |
-| Root `daily/` | GTD/agenda/habits/journal inbox under brain root — **not** roam dailies |
-| Dailies config | Not set; package defaults unused in second-brain map |
+| Piece                   | Location / behavior                                                             |
+| ----------------------- | ------------------------------------------------------------------------------- |
+| Org module              | `(org +… +journal +roam2 …)` in `init.el`                                       |
+| Dual brains             | [`+org-second-brain.el`](../../../doom-emacs/.config/doom/+org-second-brain.el) |
+| Default `org-directory` | Personal second-brain (`config.el`)                                             |
+| Roam notes              | `<brain-root>/brain/notes/` (+ dual roam-find helpers)                          |
+| Journal                 | `org-journal` → `journal/%Y/%m/%d.org` (do not touch)                           |
+| Root `daily/`           | GTD/agenda/habits/journal inbox under brain root — **not** roam dailies         |
+| Dailies config          | Not set; package defaults unused in second-brain map                            |
 
 ## Design
 
@@ -113,19 +113,19 @@ No special casing. `brain/` is already in `my/org-second-brain-curated-subdirs`,
 
 Add under `SPC n <my/org-second-brain-leader-key>` (default `B`), prefix `d` (dailies):
 
-| Key | Command wrapper target |
-|-----|------------------------|
-| `t` | goto today |
-| `T` / `n` | capture today |
-| `y` | goto yesterday |
-| `Y` | capture yesterday |
-| `m` | goto tomorrow |
-| `M` | capture tomorrow |
-| `d` | goto date |
-| `D` | capture date |
-| `b` | previous daily note |
-| `f` | next daily note |
-| `-` | find dailies directory |
+| Key       | Command wrapper target |
+| --------- | ---------------------- |
+| `t`       | goto today             |
+| `T` / `n` | capture today          |
+| `y`       | goto yesterday         |
+| `Y`       | capture yesterday      |
+| `m`       | goto tomorrow          |
+| `M`       | capture tomorrow       |
+| `d`       | goto date              |
+| `D`       | capture date           |
+| `b`       | previous daily note    |
+| `f`       | next daily note        |
+| `-`       | find dailies directory |
 
 Update the file header help comment in `+org-second-brain.el` to document `d` dailies.
 
@@ -149,12 +149,12 @@ Leave Doom stock `SPC n r d` alone (continues to use default `org-roam-directory
 
 ### Purpose boundaries
 
-| System | Role |
-|--------|------|
-| org-roam-dailies | Day-scoped log / scratchpad; linkable roam nodes |
-| org-journal | Automated journal — leave alone |
-| `brain/notes/inbox.org` | Quick inbox capture (`SPC n B c/W/P`) |
-| Root `daily/agenda/` | GTD todos / habits |
+| System                  | Role                                             |
+| ----------------------- | ------------------------------------------------ |
+| org-roam-dailies        | Day-scoped log / scratchpad; linkable roam nodes |
+| org-journal             | Automated journal — leave alone                  |
+| `brain/notes/inbox.org` | Quick inbox capture (`SPC n B c/W/P`)            |
+| Root `daily/agenda/`    | GTD todos / habits                               |
 
 ## Verification
 

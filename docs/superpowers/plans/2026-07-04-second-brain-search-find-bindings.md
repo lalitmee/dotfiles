@@ -21,9 +21,11 @@
 ### Task 1: Create the second-brain-search.sh script
 
 **Files:**
+
 - Create: `tmux/.config/tmux/scripts/popup/second-brain-search.sh`
 
 **Interfaces:**
+
 - Consumes: existing `fzf`, `rg`, `fd` tools
 - Produces: executable script called by tmux `run-shell` and sxhkd command
 
@@ -177,6 +179,7 @@ git commit -m "feat: add second-brain search/find script with dynamic brain dete
 ### Task 2: Update tmux.conf — remove old bindings and replace search-notes, add new search/find bindings
 
 **Files:**
+
 - Modify: `tmux/.tmux.conf.local:715-716` (remove old search-notes tpad)
 - Modify: `tmux/.tmux.conf.local:1141-1146` (remove old workflow fallbacks)
 - Modify: `tmux/.tmux.conf.local:1148-1149` (replace `f` binding)
@@ -184,12 +187,14 @@ git commit -m "feat: add second-brain search/find script with dynamic brain dete
 - Modify: `tmux/.config/tmux/scripts/popup/help/tables/second-brain.txt` (update help table)
 
 **Interfaces:**
+
 - Consumes: the script from Task 1
 - Produces: working tmux second-brain key table with `f`, `g`, `p`, `w`, `a`, `k`, `h`, `c` bindings
 
 - [ ] **Step 1: Remove old `search-notes` tpad config**
 
 Remove these two lines from `tmux/.tmux.conf.local`:
+
 ```
 set -g @tpad-search-notes-cmd 'rg --no-heading --line-number . $HOME/Projects/Personal/Github/second-brain/brain/notes | fzf --bind="change:first"'
 set -g @tpad-search-notes-title " Search Notes "
@@ -202,6 +207,7 @@ New: `journal-personal journal-work backup-logs scratchpad \`
 - [ ] **Step 2: Remove old workflow fallback bindings**
 
 Remove these 6 lines (1141-1146):
+
 ```
 bind-key -T second-brain a display-popup -w 90% -h 90% -E "~/.config/tmux/scripts/popup/second-brain.sh notes personal"
 bind-key -T second-brain A display-popup -w 90% -h 90% -E "~/.config/tmux/scripts/popup/second-brain.sh notes work"
@@ -214,10 +220,13 @@ bind-key -T second-brain K display-popup -w 90% -h 90% -E "~/.config/tmux/script
 - [ ] **Step 3: Replace `f` binding and add new search/find bindings**
 
 Replace the old `f` binding (line 1149):
+
 ```
 bind-key -T second-brain f run-shell "#{@tpad-path} toggle search-notes"
 ```
+
 With:
+
 ```
 bind-key -T second-brain f display-popup -w 90% -h 90% -E "~/.config/tmux/scripts/popup/second-brain-search.sh text"
 bind-key -T second-brain g display-popup -w 90% -h 90% -E "~/.config/tmux/scripts/popup/second-brain-search.sh file"
@@ -234,6 +243,7 @@ bind-key -T second-brain c display-popup -w 90% -h 90% -E "~/.config/tmux/script
 Update `tmux/.config/tmux/scripts/popup/help/tables/second-brain.txt` — remove old workflow entries, update `f` description, add new search/find entries.
 
 Old content:
+
 ```
 Key	Description
 a	Notes (personal old workflow)
@@ -261,6 +271,7 @@ q	Quit table
 ```
 
 New content:
+
 ```
 Key	Description
 d	Todos Daily (personal)
@@ -305,10 +316,12 @@ git commit -m "feat(tmux): add second-brain search/find keybindings, remove old 
 ### Task 3: Update sxhkdrc and i3 scratchpads config
 
 **Files:**
+
 - Modify: `sxhkd/.config/sxhkd/sxhkdrc`
 - Modify: `i3/.config/i3/scratchpads.conf`
 
 **Interfaces:**
+
 - Consumes: the script from Task 1
 - Produces: global keybindings for text search and file find from i3
 
@@ -356,11 +369,13 @@ git commit -m "feat: add global second-brain search/find keybindings for sxhkd a
 ### Task 4: Verify and test the complete feature
 
 **Files:**
+
 - No file changes — integration testing
 
 - [ ] **Step 1: Test text search from tmux**
 
 In a tmux session, press `C-a C-b f`. Verify:
+
 - Fzf popup appears with Personal brain results
 - Header shows `[ Personal ]` with brain switching hints
 - Press `alt-2` to switch to Work brain, verify results change
@@ -370,6 +385,7 @@ In a tmux session, press `C-a C-b f`. Verify:
 - [ ] **Step 2: Test file find from tmux**
 
 In a tmux session, press `C-a C-b g`. Verify:
+
 - Fzf popup appears with file list from Personal brain
 - Brain switching via alt-1/2/3 and alt-Tab works
 - Select a file, verify a new tmux window opens with nvim
@@ -377,6 +393,7 @@ In a tmux session, press `C-a C-b g`. Verify:
 - [ ] **Step 3: Test per-brain direct keys from tmux**
 
 Test each:
+
 - `C-a C-b p` → text search, Personal brain only
 - `C-a C-b w` → text search, Work brain only
 - `C-a C-b a` → text search, AI brain only
@@ -389,6 +406,7 @@ Verify each opens directly in the correct brain without the combined picker.
 - [ ] **Step 4: Test from sxhkd**
 
 From any i3 window (no tmux):
+
 - Press `super + ctrl + f` → verify neovide opens in a floating window with the selected file
 - Press `super + ctrl + g` → verify neovide opens in a floating window
 - Verify the floating window is positioned center and sized at 1200x800

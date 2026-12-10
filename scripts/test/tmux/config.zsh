@@ -8,7 +8,7 @@ repo_root="${script_dir}/../../.."
 cd "$repo_root"
 
 config_file="$repo_root/tmux/.config/tmux/tmux.conf"
-baseline_file="$repo_root/results/tmux-native-config-baseline.md"
+baseline_file="$script_dir/native-bindings.tsv"
 
 fail() {
     print -u2 -- "FAIL: $*"
@@ -31,7 +31,7 @@ assert_color() {
 }
 
 [[ -f "$config_file" ]] || fail "native entrypoint not found: tmux/.config/tmux/tmux.conf"
-[[ -f "$baseline_file" ]] || fail "baseline not found: results/tmux-native-config-baseline.md"
+[[ -f "$baseline_file" ]] || fail "baseline not found: $baseline_file"
 
 for native_file in \
     "$config_file" \
@@ -45,19 +45,20 @@ done
 tmp_dir="$(mktemp -d)"
 socket="nc-$$"
 test_home="$tmp_dir/home"
-plugin_path="$tmp_dir/plugins"
-
-mkdir -p "$test_home/.config/tmux/plugins" "$test_home/.config/tmux/themes" "$plugin_path"
+mkdir -p "$test_home/.config/tmux/plugins/tpm" "$test_home/.config/tmux/themes"
 ln -s "$config_file" "$test_home/.config/tmux/tmux.conf"
 ln -s "$repo_root/tmux/.config/tmux/tmux.conf.local" "$test_home/.config/tmux/tmux.conf.local"
 ln -s "$repo_root/tmux/.config/tmux/themes/cobalt2.conf" \
     "$test_home/.config/tmux/themes/cobalt2.conf"
-ln -s "$HOME/.config/tmux/plugins/tpm" "$test_home/.config/tmux/plugins/tpm"
-for installed_plugin in "$HOME"/.config/tmux/plugins/*; do
-    [[ -d "$installed_plugin" && "${installed_plugin:t}" != tpm ]] \
-        || continue
-    ln -s "$installed_plugin" "$plugin_path/${installed_plugin:t}"
-done
+
+# Exercise the startup hook in isolation from the user's mutable plugin checkout.
+cat > "$test_home/.config/tmux/plugins/tpm/tpm" <<'EOF'
+#!/bin/sh
+tmux bind-key I display-message install_plugins
+tmux bind-key "$(tmux show-option -gqv @tpm-update)" display-message update_plugins
+tmux bind-key M-u display-message clean_plugins
+EOF
+chmod +x "$test_home/.config/tmux/plugins/tpm/tpm"
 
 tmux_private() {
     TMUX_TMPDIR="$tmp_dir" tmux -L "$socket" "$@"
@@ -77,70 +78,39 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-# The isolated manager path prevents accidental plugin installation while the
-# server loads plugin declarations and TPM's startup hook.
-export TMUX_TMPDIR="$tmp_dir"
 export HOME="$test_home"
-export TMUX_PLUGIN_MANAGER_PATH="$plugin_path"
+unset TMUX TMUX_PANE
 
-test_config="$tmp_dir/test.conf"
-printf 'set-environment -g TMUX_PLUGIN_MANAGER_PATH "%s"\nsource-file "%s"\n' \
-    "$plugin_path" "$test_home/.config/tmux/tmux.conf" > "$test_config"
+tmux_private -f /dev/null new-session -d -s native-config-test
+tmux_private list-keys -a > "$tmp_dir/default.keys"
+tmux_private source-file "$test_home/.config/tmux/tmux.conf" \
+    || fail "tmux could not source tmux/.config/tmux/tmux.conf"
+tmux_private list-keys -a > "$tmp_dir/configured.keys"
 
-tmux_private -f "$test_config" new-session -d -s native-config-test \
-    || fail "tmux could not start with tmux/.config/tmux/tmux.conf"
+# Compare changed and removed bindings against the same tmux binary's defaults.
+# Collapse display padding before comparing commands across key table widths.
+python3 - "$tmp_dir/default.keys" "$tmp_dir/configured.keys" > "$tmp_dir/actual.ids" <<'PYTHON'
+import re
+import sys
+from pathlib import Path
 
-baseline_tables="$tmp_dir/baseline.tables"
-baseline_ids="$tmp_dir/baseline.ids"
-actual_bindings="$tmp_dir/actual.bindings"
-actual_ids="$tmp_dir/actual.ids"
+def bindings(filename):
+    result = {}
+    for line in Path(filename).read_text().splitlines():
+        match = re.match(r"bind-key(.*?)\s+-T\s+(\S+)\s+(\S+)\s+(.*)", line)
+        if match:
+            flags, table, key, command = match.groups()
+            result[table, key] = (flags.strip(), command)
+    return result
 
-awk '
-    /^## Effective key tables$/ { in_tables = 1; next }
-    /^Binding count:/ { exit }
-    in_tables && /^\| `/ {
-        table = $2
-        gsub(/`/, "", table)
-        print table
-    }
-' "$baseline_file" | LC_ALL=C sort -u > "$baseline_tables"
+default, configured = map(bindings, sys.argv[1:])
+for (table, key) in sorted(default.keys() | configured.keys()):
+    if default.get((table, key)) != configured.get((table, key)):
+        change = "-" if (table, key) not in configured else "+"
+        print(change, table, key, sep="\t")
+PYTHON
 
-awk '
-    /^## Effective bindings$/ { in_bindings = 1; next }
-    in_bindings && /^```text$/ { in_code = 1; next }
-    in_code && /^```$/ { exit }
-    in_code && /^bind-key/ {
-        for (i = 1; i <= NF; i++) {
-            if ($i == "-T") {
-                print $(i + 1) "\t" $(i + 2)
-                break
-            }
-        }
-    }
-' "$baseline_file" | LC_ALL=C sort -u > "$baseline_ids"
-
-tmux_private list-keys -a > "$actual_bindings" \
-    || fail "could not read isolated key tables"
-awk '
-    /^bind-key/ {
-        for (i = 1; i <= NF; i++) {
-            if ($i == "-T") {
-                print $(i + 1) "\t" $(i + 2)
-                break
-            }
-        }
-    }
-' "$actual_bindings" | LC_ALL=C sort -u > "$actual_ids"
-
-assert_eq 597 "$(wc -l < "$baseline_ids" | tr -d ' ')" "baseline binding identities"
-assert_eq 597 "$(wc -l < "$actual_ids" | tr -d ' ')" "isolated binding identities"
-diff -u "$baseline_ids" "$actual_ids" || fail "isolated key table/binding identities differ from baseline"
-
-while IFS= read -r table; do
-    [[ -n "$table" ]] || continue
-    tmux_private list-keys -T "$table" >/dev/null \
-        || fail "expected key table is missing: $table"
-done < "$baseline_tables"
+diff -u "$baseline_file" "$tmp_dir/actual.ids" || fail "repository binding changes differ from baseline"
 
 assert_eq C-a "$(tmux_private show-option -gqv prefix)" "prefix"
 assert_eq C-a "$(tmux_private show-option -gqv prefix2)" "secondary prefix"
@@ -158,7 +128,7 @@ assert_eq 1000 "$(tmux_private show-option -gqv status-left-length)" "status lef
 assert_eq 1000 "$(tmux_private show-option -gqv status-right-length)" "status right length"
 assert_eq on "$(tmux_private show-option -gqv set-titles)" "terminal titles"
 assert_eq '#h ❐ #S ● #I #W' "$(tmux_private show-option -gqv set-titles-string)" "terminal title format"
-assert_eq off "$(tmux_private show-option -gqv focus-events)" "focus events"
+assert_eq on "$(tmux_private show-option -gqv focus-events)" "focus events"
 assert_eq on "$(tmux_private show-option -gqv extended-keys)" "extended keys"
 assert_eq csi-u "$(tmux_private show-option -gqv extended-keys-format)" "extended key format"
 assert_eq on "$(tmux_private show-option -gqv set-clipboard)" "clipboard integration"
@@ -252,8 +222,8 @@ assert_color "$last_style" 'fg=#ffc600' "last-active window foreground"
 assert_color "$last_style" 'bg=#193549' "last-active window background"
 assert_color "$current_style" 'fg=#1c1c1c' "active window foreground"
 assert_color "$current_style" 'bg=#00aaff' "active window background"
-assert_contains "${inactive_format:l}" '#[fg=#e4e4e4,bg=#185294] #i #[fg=#e4e4e4,bg=#0d3a58] #w' "inactive window labels"
-assert_contains "${current_format:l}" '#[fg=#1c1c1c,bg=#00aaff,bold] #i #[fg=#ffc600,bg=#0f3c5a,bold] #w' "active window labels"
+assert_contains "${inactive_format:l}" '#[fg=#e4e4e4,bg=#0d3a58] #i:#w' "inactive window labels"
+assert_contains "${current_format:l}" '#[fg=#1c1c1c,bg=#00aaff,bold] #i #[fg=#ffc600,bg=#0050a4,bold] #w' "active window labels"
 [[ "${inactive_format:l}" != *'#[fg=#ffffff'* ]] \
     || fail "inactive format hard-codes white over last-window style"
-print -- "PASS: isolated native tmux config matches all $(wc -l < "$baseline_ids" | tr -d ' ') binding identities and required options, plugins, formats, and colors"
+print -- "PASS: isolated native tmux config matches $(wc -l < "$baseline_file" | tr -d ' ') binding changes and required options, plugins, formats, and colors"

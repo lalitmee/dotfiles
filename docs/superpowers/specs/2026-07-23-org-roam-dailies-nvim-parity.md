@@ -31,13 +31,13 @@ covers only the Neovim-specific implementation.
 
 ## Current state
 
-| Piece | Location / behavior |
-|-------|---------------------|
-| nvim-orgmode | Installed, fully configured with 5 capture groups, custom agenda commands |
-| org-roam.nvim | Installed (chipsenkbeil/org-roam.nvim), roam find/insert/buffer working |
-| Dailies extension | Not configured — `extensions.dailies` absent from opts |
-| Dual-brain pattern | `<localleader>nW` toggle for roam find; separate agenda commands |
-| Which-key | `<localleader>nd` group defined but empty |
+| Piece              | Location / behavior                                                       |
+| ------------------ | ------------------------------------------------------------------------- |
+| nvim-orgmode       | Installed, fully configured with 5 capture groups, custom agenda commands |
+| org-roam.nvim      | Installed (chipsenkbeil/org-roam.nvim), roam find/insert/buffer working   |
+| Dailies extension  | Not configured — `extensions.dailies` absent from opts                    |
+| Dual-brain pattern | `<localleader>nW` toggle for roam find; separate agenda commands          |
+| Which-key          | `<localleader>nd` group defined but empty                                 |
 
 ## Design
 
@@ -107,28 +107,28 @@ All under `<localleader>nd` prefix (matching existing which-key group):
 
 #### Personal dailies (auto-detect brain from buffer context)
 
-| Key | Action |
-|-----|--------|
-| `n` | goto today |
-| `N` | capture today |
-| `y` | goto yesterday |
-| `Y` | capture yesterday |
-| `t` | goto tomorrow |
-| `T` | capture tomorrow |
-| `d` | goto date |
-| `D` | capture date |
-| `b` | previous daily note |
-| `f` | next daily note |
+| Key | Action                 |
+| --- | ---------------------- |
+| `n` | goto today             |
+| `N` | capture today          |
+| `y` | goto yesterday         |
+| `Y` | capture yesterday      |
+| `t` | goto tomorrow          |
+| `T` | capture tomorrow       |
+| `d` | goto date              |
+| `D` | capture date           |
+| `b` | previous daily note    |
+| `f` | next daily note        |
 | `.` | find dailies directory |
 
 #### Work dailies (explicit override for when context is unavailable)
 
-| Key | Action |
-|-----|--------|
-| `Wn` | work goto today |
-| `WN` | work capture today |
+| Key  | Action              |
+| ---- | ------------------- |
+| `Wn` | work goto today     |
+| `WN` | work capture today  |
 | `Wy` | work goto yesterday |
-| `Wd` | work goto date |
+| `Wd` | work goto date      |
 
 ### Bootstrap
 
@@ -147,12 +147,12 @@ Modify only `nvim/.config/nvim/lua/plugins/org-mode/init.lua`:
 
 ### Purpose boundaries
 
-| System | Role |
-|--------|------|
-| org-roam-dailies | Day-scoped log / scratchpad; linkable roam nodes |
+| System                      | Role                                             |
+| --------------------------- | ------------------------------------------------ |
+| org-roam-dailies            | Day-scoped log / scratchpad; linkable roam nodes |
 | Journal capture (`jj`/`jw`) | Timestamped journal to `daily/journal/inbox.org` |
-| Inbox capture (`np`/`nw`) | Quick notes to `brain/notes/inbox.org` |
-| GTD tasks (`tp`/`tw`) | Todos to `daily/agenda/todos.org` |
+| Inbox capture (`np`/`nw`)   | Quick notes to `brain/notes/inbox.org`           |
+| GTD tasks (`tp`/`tw`)       | Todos to `daily/agenda/todos.org`                |
 
 ## Verification
 

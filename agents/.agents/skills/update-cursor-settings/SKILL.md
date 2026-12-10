@@ -8,17 +8,18 @@ metadata:
   surfaces:
     - ide
 ---
+
 # Updating Codex Settings
 
 This skill guides you through modifying Codex/VSCode user settings. Use this when you want to change editor settings, preferences, configuration, themes, keybindings, or any `settings.json` values.
 
 ## Settings File Location
 
-| OS | Path |
-|----|------|
-| macOS | ~/Library/Application Support/Codex/User/settings.json |
-| Linux | ~/.config/Codex/User/settings.json |
-| Windows | %APPDATA%\Codex\User\settings.json |
+| OS      | Path                                                   |
+| ------- | ------------------------------------------------------ |
+| macOS   | ~/Library/Application Support/Codex/User/settings.json |
+| Linux   | ~/.config/Codex/User/settings.json                     |
+| Windows | %APPDATA%\Codex\User\settings.json                     |
 
 ## Before Modifying Settings
 
@@ -32,13 +33,14 @@ This skill guides you through modifying Codex/VSCode user settings. Use this whe
 
 ```typescript
 // Read the settings file first
-const settingsPath = "~/Library/Application Support/Codex/User/settings.json";
+const settingsPath = '~/Library/Application Support/Codex/User/settings.json';
 // Use the Read tool to get current contents
 ```
 
 ### Step 2: Identify the Setting to Change
 
 Common setting categories:
+
 - **Editor**: `editor.fontSize`, `editor.tabSize`, `editor.wordWrap`, `editor.formatOnSave`
 - **Workbench**: `workbench.colorTheme`, `workbench.iconTheme`, `workbench.sideBar.location`
 - **Files**: `files.autoSave`, `files.exclude`, `files.associations`
@@ -48,6 +50,7 @@ Common setting categories:
 ### Step 3: Update the Setting
 
 When modifying settings.json:
+
 1. Parse the existing JSON (handle comments - VSCode settings support JSON with comments)
 2. Add or update the requested setting
 3. Preserve all other existing settings
@@ -99,19 +102,19 @@ If user says "use dark theme" or "change my theme":
 
 ## Common User Requests → Settings
 
-| User Request | Setting |
-|--------------|---------|
-| "bigger/smaller font" | `editor.fontSize` |
-| "change tab size" | `editor.tabSize` |
-| "format on save" | `editor.formatOnSave` |
-| "word wrap" | `editor.wordWrap` |
-| "change theme" | `workbench.colorTheme` |
-| "hide minimap" | `editor.minimap.enabled` |
-| "auto save" | `files.autoSave` |
-| "line numbers" | `editor.lineNumbers` |
-| "bracket matching" | `editor.bracketPairColorization.enabled` |
-| "cursor style" | `editor.cursorStyle` |
-| "smooth scrolling" | `editor.smoothScrolling` |
+| User Request          | Setting                                  |
+| --------------------- | ---------------------------------------- |
+| "bigger/smaller font" | `editor.fontSize`                        |
+| "change tab size"     | `editor.tabSize`                         |
+| "format on save"      | `editor.formatOnSave`                    |
+| "word wrap"           | `editor.wordWrap`                        |
+| "change theme"        | `workbench.colorTheme`                   |
+| "hide minimap"        | `editor.minimap.enabled`                 |
+| "auto save"           | `files.autoSave`                         |
+| "line numbers"        | `editor.lineNumbers`                     |
+| "bracket matching"    | `editor.bracketPairColorization.enabled` |
+| "cursor style"        | `editor.cursorStyle`                     |
+| "smooth scrolling"    | `editor.smoothScrolling`                 |
 
 ## Workflow
 

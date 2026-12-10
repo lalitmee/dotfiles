@@ -5,4 +5,4 @@ root: ~/Projects/Personal/Github/markdown-previewer
 
 windows:
   - server: pnpm build && pnpm preview
-  - "🧑‍💻 openCode": opencode
+  - '🧑‍💻 openCode': opencode

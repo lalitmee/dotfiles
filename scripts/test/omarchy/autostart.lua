@@ -1,11 +1,16 @@
 -- Run from the repository root; no real apps or compositor state are changed.
 local config = "omarchy/.config/hypr/autostart.lua"
 local classes = {
-    [21] = "co.hyprlab.Hylki", [22] = "brave-browser",
-    [11] = "com.mitchellh.ghostty", [1] = "slack",
-    [12] = "herdr-app", [23] = "dev.shuv.rex-rune", [24] = "t3code",
+    [21] = "co.hyprlab.Hylki",
+    [22] = "brave-browser",
+    [11] = "com.mitchellh.ghostty",
+    [1] = "slack",
+    [12] = "herdr-app",
+    [23] = "dev.shuv.rex-rune",
+    [24] = "t3code",
     [2] = "vivaldi-stable",
-    [13] = "antigravity", [14] = "chatgpt",
+    [13] = "antigravity",
+    [14] = "chatgpt",
 }
 
 local function scenario(restored, reload)
@@ -13,15 +18,23 @@ local function scenario(restored, reload)
     local delayed = {}
     local now = 0
     hl = {
-        on = function(event, fn) hooks[event] = fn end,
-        workspace_rule = function(rule) rules[tonumber(rule.workspace)] = rule.monitor end,
-        get_windows = function() return windows end,
+        on = function(event, fn)
+            hooks[event] = fn
+        end,
+        workspace_rule = function(rule)
+            rules[tonumber(rule.workspace)] = rule.monitor
+        end,
+        get_windows = function()
+            return windows
+        end,
         timer = function(fn, opts)
             assert(opts.type == "oneshot")
             timers[#timers + 1] = { fn = fn, at = now + opts.timeout }
         end,
         exec_cmd = function(command, opts)
-            if command == "true" then return end
+            if command == "true" then
+                return
+            end
             local seconds, expression = command:match("^sleep (%d+) && hyprctl dispatch '(.+)'$")
             if seconds then
                 delayed[#delayed + 1] = { expression = expression, at = now + tonumber(seconds) * 1000 }
@@ -31,14 +44,24 @@ local function scenario(restored, reload)
             launches[#launches + 1] = { command = command, id = id, at = now }
         end,
     }
-    hl.dsp = { exec_cmd = function(command, opts)
-        return function() hl.exec_cmd(command, opts) end
-    end }
+    hl.dsp = {
+        exec_cmd = function(command, opts)
+            return function()
+                hl.exec_cmd(command, opts)
+            end
+        end,
+    }
     o = {
         window = function(_match, _rules) end,
-        launch = function(cmd) return "uwsm-app -- " .. cmd end,
-        launch_webapp = function(url) return "omarchy-launch-webapp '" .. url .. "'" end,
-        launch_on_start = function(command) assert(command == "hyprsunset") end,
+        launch = function(cmd)
+            return "uwsm-app -- " .. cmd
+        end,
+        launch_webapp = function(url)
+            return "omarchy-launch-webapp '" .. url .. "'"
+        end,
+        launch_on_start = function(command)
+            assert(command == "hyprsunset")
+        end,
     }
     dofile(config)
     hooks["hyprland.start"]()
@@ -69,12 +92,13 @@ local function scenario(restored, reload)
     for _, job in ipairs(delayed) do
         now = job.at
         local action = assert(load("return " .. job.expression))()
-        if action then action() end
+        if action then
+            action()
+        end
     end
     assert(#launches == 10, "Discord scratchpad must not autostart")
     for _, launch in ipairs(launches) do
-        assert(launch.id ~= 3 and launch.id ~= 4 and launch.id ~= 15,
-            "scratchpads must not autostart")
+        assert(launch.id ~= 3 and launch.id ~= 4 and launch.id ~= 15, "scratchpads must not autostart")
     end
     for _, id in ipairs({ 21, 22, 23, 24 }) do
         assert(rules[id] == "desc:BNQ BenQ GW2480 C6K0150601Q", "middle workspace must bind to middle monitor")

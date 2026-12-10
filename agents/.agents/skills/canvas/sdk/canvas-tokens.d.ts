@@ -4,31 +4,31 @@
  * Color values are aligned with the Cursor app dark theme (`packages/ui` `cursor-dark` sources).
  */
 export declare const canvasPaletteDark: {
-    readonly foreground: "#E4E4E4EB";
-    readonly foregroundSecondary: "#E4E4E48D";
-    readonly foregroundTertiary: "#E4E4E45E";
-    readonly foregroundQuaternary: "#E4E4E442";
-    readonly editor: "#181818";
-    readonly chrome: "#141414";
-    readonly sidebar: "#141414";
-    readonly elevated: "#181818";
-    readonly fillPrimary: "#E4E4E430";
-    readonly fillSecondary: "#E4E4E41E";
-    readonly fillTertiary: "#E4E4E411";
-    readonly fillQuaternary: "#E4E4E40A";
-    readonly strokePrimary: "#E4E4E433";
-    readonly strokeSecondary: "#E4E4E41F";
-    readonly strokeTertiary: "#E4E4E414";
-    readonly strokeFocused: "#E4E4E4";
-    readonly accent: "#599CE7";
-    readonly buttonBackground: "#599CE7";
-    readonly buttonForeground: "#191c22";
-    readonly buttonHoverBackground: "#6AABE9";
-    readonly link: "#87c3ff";
-    readonly diffInsertedLine: "#3FA26633";
-    readonly diffRemovedLine: "#B8004933";
-    readonly diffStripAdded: "#3FA2668F";
-    readonly diffStripRemoved: "#FC6B838F";
+  readonly foreground: '#E4E4E4EB';
+  readonly foregroundSecondary: '#E4E4E48D';
+  readonly foregroundTertiary: '#E4E4E45E';
+  readonly foregroundQuaternary: '#E4E4E442';
+  readonly editor: '#181818';
+  readonly chrome: '#141414';
+  readonly sidebar: '#141414';
+  readonly elevated: '#181818';
+  readonly fillPrimary: '#E4E4E430';
+  readonly fillSecondary: '#E4E4E41E';
+  readonly fillTertiary: '#E4E4E411';
+  readonly fillQuaternary: '#E4E4E40A';
+  readonly strokePrimary: '#E4E4E433';
+  readonly strokeSecondary: '#E4E4E41F';
+  readonly strokeTertiary: '#E4E4E414';
+  readonly strokeFocused: '#E4E4E4';
+  readonly accent: '#599CE7';
+  readonly buttonBackground: '#599CE7';
+  readonly buttonForeground: '#191c22';
+  readonly buttonHoverBackground: '#6AABE9';
+  readonly link: '#87c3ff';
+  readonly diffInsertedLine: '#3FA26633';
+  readonly diffRemovedLine: '#B8004933';
+  readonly diffStripAdded: '#3FA2668F';
+  readonly diffStripRemoved: '#FC6B838F';
 };
 /**
  * Light-mode palette derived from `packages/ui/src/tokens/themes/cursor-core/light.ts`.
@@ -36,31 +36,31 @@ export declare const canvasPaletteDark: {
  * in CURSOR_SEMANTIC_OVERRIDES — only high-contrast does).
  */
 export declare const canvasPaletteLight: {
-    readonly foreground: "#141414F0";
-    readonly foregroundSecondary: "#141414BD";
-    readonly foregroundTertiary: "#1414148A";
-    readonly foregroundQuaternary: "#1414145C";
-    readonly editor: "#FCFCFC";
-    readonly chrome: "#F8F8F8";
-    readonly sidebar: "#F3F3F3";
-    readonly elevated: "#FCFCFC";
-    readonly fillPrimary: "#14141433";
-    readonly fillSecondary: "#14141424";
-    readonly fillTertiary: "#14141414";
-    readonly fillQuaternary: "#1414140F";
-    readonly strokePrimary: "#14141433";
-    readonly strokeSecondary: "#1414141F";
-    readonly strokeTertiary: "#14141414";
-    readonly strokeFocused: "#3685BF";
-    readonly accent: "#3685BF";
-    readonly buttonBackground: "#3685BF";
-    readonly buttonForeground: "#FCFCFC";
-    readonly buttonHoverBackground: "#2E76AB";
-    readonly link: "#3685BF";
-    readonly diffInsertedLine: "#1F8A651F";
-    readonly diffRemovedLine: "#CF2D5614";
-    readonly diffStripAdded: "#1F8A65CC";
-    readonly diffStripRemoved: "#CF2D56CC";
+  readonly foreground: '#141414F0';
+  readonly foregroundSecondary: '#141414BD';
+  readonly foregroundTertiary: '#1414148A';
+  readonly foregroundQuaternary: '#1414145C';
+  readonly editor: '#FCFCFC';
+  readonly chrome: '#F8F8F8';
+  readonly sidebar: '#F3F3F3';
+  readonly elevated: '#FCFCFC';
+  readonly fillPrimary: '#14141433';
+  readonly fillSecondary: '#14141424';
+  readonly fillTertiary: '#14141414';
+  readonly fillQuaternary: '#1414140F';
+  readonly strokePrimary: '#14141433';
+  readonly strokeSecondary: '#1414141F';
+  readonly strokeTertiary: '#14141414';
+  readonly strokeFocused: '#3685BF';
+  readonly accent: '#3685BF';
+  readonly buttonBackground: '#3685BF';
+  readonly buttonForeground: '#FCFCFC';
+  readonly buttonHoverBackground: '#2E76AB';
+  readonly link: '#3685BF';
+  readonly diffInsertedLine: '#1F8A651F';
+  readonly diffRemovedLine: '#CF2D5614';
+  readonly diffStripAdded: '#1F8A65CC';
+  readonly diffStripRemoved: '#CF2D56CC';
 };
 /**
  * Overlay a host-provided primary/accent color (e.g. the active VS Code
@@ -74,43 +74,52 @@ export declare const canvasPaletteLight: {
  * parse, keeping behaviour identical to hosts that only report a theme `kind`.
  */
 export interface CanvasHostThemeOverrides {
-    readonly primary?: string;
-    readonly editorBackground?: string;
-    readonly editorForeground?: string;
+  readonly primary?: string;
+  readonly editorBackground?: string;
+  readonly editorForeground?: string;
 }
 /**
  * Overlay workbench editor surface colors onto the base palette so the canvas
  * body and primitives using `bg.editor` match the active VS Code theme
  * instead of the fixed Cursor light/dark editor hex.
  */
-export declare function applyWorkbenchSurfaces(palette: CanvasPalette, surfaces: Pick<CanvasHostThemeOverrides, "editorBackground" | "editorForeground">): CanvasPalette;
-export declare function applyPrimaryColor(palette: CanvasPalette, primary: string): CanvasPalette;
+export declare function applyWorkbenchSurfaces(
+  palette: CanvasPalette,
+  surfaces: Pick<
+    CanvasHostThemeOverrides,
+    'editorBackground' | 'editorForeground'
+  >
+): CanvasPalette;
+export declare function applyPrimaryColor(
+  palette: CanvasPalette,
+  primary: string
+): CanvasPalette;
 export interface CanvasPalette {
-    readonly foreground: string;
-    readonly foregroundSecondary: string;
-    readonly foregroundTertiary: string;
-    readonly foregroundQuaternary: string;
-    readonly editor: string;
-    readonly chrome: string;
-    readonly sidebar: string;
-    readonly elevated: string;
-    readonly fillPrimary: string;
-    readonly fillSecondary: string;
-    readonly fillTertiary: string;
-    readonly fillQuaternary: string;
-    readonly strokePrimary: string;
-    readonly strokeSecondary: string;
-    readonly strokeTertiary: string;
-    readonly strokeFocused: string;
-    readonly accent: string;
-    readonly buttonBackground: string;
-    readonly buttonForeground: string;
-    readonly buttonHoverBackground: string;
-    readonly link: string;
-    readonly diffInsertedLine: string;
-    readonly diffRemovedLine: string;
-    readonly diffStripAdded: string;
-    readonly diffStripRemoved: string;
+  readonly foreground: string;
+  readonly foregroundSecondary: string;
+  readonly foregroundTertiary: string;
+  readonly foregroundQuaternary: string;
+  readonly editor: string;
+  readonly chrome: string;
+  readonly sidebar: string;
+  readonly elevated: string;
+  readonly fillPrimary: string;
+  readonly fillSecondary: string;
+  readonly fillTertiary: string;
+  readonly fillQuaternary: string;
+  readonly strokePrimary: string;
+  readonly strokeSecondary: string;
+  readonly strokeTertiary: string;
+  readonly strokeFocused: string;
+  readonly accent: string;
+  readonly buttonBackground: string;
+  readonly buttonForeground: string;
+  readonly buttonHoverBackground: string;
+  readonly link: string;
+  readonly diffInsertedLine: string;
+  readonly diffRemovedLine: string;
+  readonly diffStripAdded: string;
+  readonly diffStripRemoved: string;
 }
 /**
  * Chart color palette — distilled from portal-website analytics charts.
@@ -118,26 +127,26 @@ export interface CanvasPalette {
  * hue + luminosity spread for distinguishable multi-series charts.
  */
 export declare const chartPalette: {
-    readonly green: "#1F8A65E8";
-    readonly darkGreen: "#0D855AE0";
-    readonly lightGreen: "#52B896E0";
-    readonly mintGreen: "#7DCAB0E0";
-    readonly blue: "#2E79B5E0";
-    readonly lightBlue: "#70B0D8E0";
-    readonly indigo: "#5A6CC0F0";
-    readonly lightIndigo: "#9AAADCE0";
-    readonly purple: "#7B64B8F0";
-    readonly lightPurple: "#AA98D8E0";
-    readonly warmPink: "#C85898E0";
-    readonly lightPink: "#E8A0C4E0";
-    readonly brightOrange: "#F0A040E0";
-    readonly deepOrange: "#C06028E0";
-    readonly goldenYellow: "#E8C030E0";
-    readonly darkAmber: "#C04848E0";
-    readonly warmPeach: "#F0A088E0";
-    readonly vibrantTeal: "#2A9A8AE0";
-    readonly muted: "#8888A8E0";
-    readonly neutralLine: "#888899D0";
+  readonly green: '#1F8A65E8';
+  readonly darkGreen: '#0D855AE0';
+  readonly lightGreen: '#52B896E0';
+  readonly mintGreen: '#7DCAB0E0';
+  readonly blue: '#2E79B5E0';
+  readonly lightBlue: '#70B0D8E0';
+  readonly indigo: '#5A6CC0F0';
+  readonly lightIndigo: '#9AAADCE0';
+  readonly purple: '#7B64B8F0';
+  readonly lightPurple: '#AA98D8E0';
+  readonly warmPink: '#C85898E0';
+  readonly lightPink: '#E8A0C4E0';
+  readonly brightOrange: '#F0A040E0';
+  readonly deepOrange: '#C06028E0';
+  readonly goldenYellow: '#E8C030E0';
+  readonly darkAmber: '#C04848E0';
+  readonly warmPeach: '#F0A088E0';
+  readonly vibrantTeal: '#2A9A8AE0';
+  readonly muted: '#8888A8E0';
+  readonly neutralLine: '#888899D0';
 };
 /**
  * Shared category palette for canvas primitives that show categorical tints
@@ -152,26 +161,26 @@ export declare const chartPalette: {
  * `color`) cycle through these keys in order.
  */
 export declare const categoryPaletteDark: {
-    readonly gray: "#E4E4E48A";
-    readonly purple: "#9386F2";
-    readonly green: "#3FA266";
-    readonly yellow: "#F1B467";
-    readonly cyan: "#81A1C1";
-    readonly pink: "#B48EAD";
-    readonly blue: "#7BAFE9";
-    readonly orange: "#DD7F76";
-    readonly red: "#FC6B83";
+  readonly gray: '#E4E4E48A';
+  readonly purple: '#9386F2';
+  readonly green: '#3FA266';
+  readonly yellow: '#F1B467';
+  readonly cyan: '#81A1C1';
+  readonly pink: '#B48EAD';
+  readonly blue: '#7BAFE9';
+  readonly orange: '#DD7F76';
+  readonly red: '#FC6B83';
 };
 export declare const categoryPaletteLight: {
-    readonly gray: "#1414148A";
-    readonly purple: "#7754D9";
-    readonly green: "#1F8A65";
-    readonly yellow: "#C08532";
-    readonly cyan: "#4C7F8C";
-    readonly pink: "#B8448B";
-    readonly blue: "#3685BF";
-    readonly orange: "#D75C4E";
-    readonly red: "#CF2D56";
+  readonly gray: '#1414148A';
+  readonly purple: '#7754D9';
+  readonly green: '#1F8A65';
+  readonly yellow: '#C08532';
+  readonly cyan: '#4C7F8C';
+  readonly pink: '#B8448B';
+  readonly blue: '#3685BF';
+  readonly orange: '#D75C4E';
+  readonly red: '#CF2D56';
 };
 /** Legacy `colorPalette` name kept for back-compat; per-theme tables are `categoryPalette{Dark,Light}`. React consumers should read `useHostTheme().category` so the color flips with the host theme. */
 export declare const colorPalette: typeof categoryPaletteDark;
@@ -193,43 +202,43 @@ export declare const usageColorSequence: readonly Color[];
 export declare const chartColorSequence: readonly string[];
 /** Semantic colors for components (spacing and radius live in `theme.ts`). */
 export interface CanvasTokens {
-    bg: {
-        editor: string;
-        chrome: string;
-        elevated: string;
-    };
-    text: {
-        primary: string;
-        secondary: string;
-        tertiary: string;
-        quaternary: string;
-        link: string;
-        onAccent: string;
-    };
-    stroke: {
-        primary: string;
-        secondary: string;
-        tertiary: string;
-        focused: string;
-    };
-    fill: {
-        primary: string;
-        secondary: string;
-        tertiary: string;
-        quaternary: string;
-    };
-    accent: {
-        primary: string;
-        control: string;
-        controlHover: string;
-    };
-    diff: {
-        insertedLine: string;
-        removedLine: string;
-        stripAdded: string;
-        stripRemoved: string;
-    };
-    category: CategoryPalette;
+  bg: {
+    editor: string;
+    chrome: string;
+    elevated: string;
+  };
+  text: {
+    primary: string;
+    secondary: string;
+    tertiary: string;
+    quaternary: string;
+    link: string;
+    onAccent: string;
+  };
+  stroke: {
+    primary: string;
+    secondary: string;
+    tertiary: string;
+    focused: string;
+  };
+  fill: {
+    primary: string;
+    secondary: string;
+    tertiary: string;
+    quaternary: string;
+  };
+  accent: {
+    primary: string;
+    control: string;
+    controlHover: string;
+  };
+  diff: {
+    insertedLine: string;
+    removedLine: string;
+    stripAdded: string;
+    stripRemoved: string;
+  };
+  category: CategoryPalette;
 }
 export declare const canvasTokens: CanvasTokens;
 export declare const canvasTokensLight: CanvasTokens;
@@ -241,8 +250,11 @@ export declare const canvasTokensLight: CanvasTokens;
  * other kind uses the dark ones. Centralizing the palette + category choice
  * here keeps `useHostTheme` a thin reader of host state.
  */
-export declare function buildHostTokens(kind: string, overrides?: CanvasHostThemeOverrides): {
-    tokens: CanvasTokens;
-    palette: CanvasPalette;
+export declare function buildHostTokens(
+  kind: string,
+  overrides?: CanvasHostThemeOverrides
+): {
+  tokens: CanvasTokens;
+  palette: CanvasPalette;
 };
 //# sourceMappingURL=canvas-tokens.d.ts.map

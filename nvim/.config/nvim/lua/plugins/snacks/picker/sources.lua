@@ -24,7 +24,7 @@ M.set_wallpaper = function()
                 action = function(picker, item)
                     local path = item.file
                     vim.fn.system("feh --bg-scale " .. path)
-                    vim.notify('Wallpaper set to ' .. path)
+                    vim.notify("Wallpaper set to " .. path)
                     picker:close()
                 end,
             },

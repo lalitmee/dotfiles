@@ -75,9 +75,7 @@ def run_case(
         staged = run(["git", "diff", "--staged", "--name-only"], repo)
         candidates = sorted(
             str(p)
-            for p in Path.home().glob(
-                ".cache/pre-commit/*/golangenv-*/bin/gitleaks"
-            )
+            for p in Path.home().glob(".cache/pre-commit/*/golangenv-*/bin/gitleaks")
         )
         rerun = None
         if candidates:
@@ -157,33 +155,55 @@ def main() -> int:
             if configured.returncode != 0:
                 raise SystemExit("could not initialize fixture Git identity")
 
-        added = run(["git", "add", "--", ".gitleaks.toml", ".pre-commit-config.yaml"], repo)
+        added = run(
+            ["git", "add", "--", ".gitleaks.toml", ".pre-commit-config.yaml"], repo
+        )
         if added.returncode != 0:
             raise SystemExit("could not stage fixture baseline")
-        baseline_commit = run(["git", "commit", "--quiet", "-m", "fixture baseline"], repo)
+        baseline_commit = run(
+            ["git", "commit", "--quiet", "-m", "fixture baseline"], repo
+        )
         if baseline_commit.returncode != 0:
             raise SystemExit("could not commit fixture baseline")
         baseline = run(["git", "rev-parse", "HEAD"], repo).stdout.strip()
 
         installed = run(
-            [pre_commit, "install", "--hook-type", "pre-commit", "--hook-type", "pre-push", "--install-hooks"],
+            [
+                pre_commit,
+                "install",
+                "--hook-type",
+                "pre-commit",
+                "--hook-type",
+                "pre-push",
+                "--install-hooks",
+            ],
             repo,
         )
         if installed.returncode != 0:
             raise SystemExit("could not install Gitleaks in fixture repository")
 
         secret_cases = [
-            ("json", "configs/example.json", lambda value: json.dumps({"api_key": value})),
+            (
+                "json",
+                "configs/example.json",
+                lambda value: json.dumps({"api_key": value}),
+            ),
             ("toml", "configs/example.toml", lambda value: f'api_key = "{value}"\n'),
             ("yaml", "configs/example.yaml", lambda value: f'api_key: "{value}"\n'),
-            ("yaml-bare", "configs/bare.yaml", lambda value: f'api_key: {value}\n'),
+            ("yaml-bare", "configs/bare.yaml", lambda value: f"api_key: {value}\n"),
             (
                 "jsonc",
                 "configs/example.jsonc",
-                lambda value: f'{{\n  // test config\n  "Authorization": "Bearer {value}"\n}}\n',
+                lambda value: (
+                    f'{{\n  // test config\n  "Authorization": "Bearer {value}"\n}}\n'
+                ),
             ),
-            ("markdown", "assistant/command.md", lambda value: f'Authorization: Bearer {value}\n'),
-            ("markdown-token", "assistant/token.md", lambda value: f'token: {value}\n'),
+            (
+                "markdown",
+                "assistant/command.md",
+                lambda value: f"Authorization: Bearer {value}\n",
+            ),
+            ("markdown-token", "assistant/token.md", lambda value: f"token: {value}\n"),
             (
                 "allowlist-mixed-line",
                 "assistant/mixed-line.md",
@@ -213,7 +233,9 @@ def main() -> int:
             + "\n-----END RSA "
             + "PRIVATE KEY-----\n"
         )
-        run_case(repo, baseline, "keys/example.pem", private_key, True, (private_key_body,))
+        run_case(
+            repo, baseline, "keys/example.pem", private_key, True, (private_key_body,)
+        )
 
         # pre-push must scan only commits that are not on any remote-tracking ref.
         remote_ref = "refs/remotes/origin/main"

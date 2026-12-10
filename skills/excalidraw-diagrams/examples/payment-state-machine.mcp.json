@@ -193,14 +193,8 @@
     "roundness": null,
     "boundElements": [],
     "points": [
-      [
-        0,
-        0
-      ],
-      [
-        72,
-        0
-      ]
+      [0, 0],
+      [72, 0]
     ],
     "startArrowhead": null,
     "endArrowhead": "arrow",
@@ -235,14 +229,8 @@
     "roundness": null,
     "boundElements": [],
     "points": [
-      [
-        0,
-        0
-      ],
-      [
-        144,
-        0
-      ]
+      [0, 0],
+      [144, 0]
     ],
     "startArrowhead": null,
     "endArrowhead": "arrow",
@@ -281,14 +269,8 @@
     "roundness": null,
     "boundElements": [],
     "points": [
-      [
-        0,
-        0
-      ],
-      [
-        192,
-        0
-      ]
+      [0, 0],
+      [192, 0]
     ],
     "startArrowhead": null,
     "endArrowhead": "arrow",
@@ -327,14 +309,8 @@
     "roundness": null,
     "boundElements": [],
     "points": [
-      [
-        0,
-        0
-      ],
-      [
-        0,
-        184
-      ]
+      [0, 0],
+      [0, 184]
     ],
     "startArrowhead": null,
     "endArrowhead": "arrow",
@@ -373,26 +349,11 @@
     "roundness": null,
     "boundElements": [],
     "points": [
-      [
-        0,
-        0
-      ],
-      [
-        -48,
-        0
-      ],
-      [
-        -48,
-        -136
-      ],
-      [
-        48,
-        -136
-      ],
-      [
-        48,
-        -224
-      ]
+      [0, 0],
+      [-48, 0],
+      [-48, -136],
+      [48, -136],
+      [48, -224]
     ],
     "startArrowhead": null,
     "endArrowhead": "arrow",

@@ -29,11 +29,13 @@
 ### Task 1: Portable agent theme selection
 
 **Files:**
+
 - Modify: `claude/.claude/settings.json`, `pi/.pi/agent/settings.json`, `opencode/.config/opencode/cli.json`.
 - Modify: `scripts/test/config/omarchy-agents.py`, `omarchy/README.md`.
 - Potentially modify: `omarchy/.config/omarchy/hooks/theme-set.d/cli-tools`, only if supported local overrides require it.
 
 **Interfaces:**
+
 - Consumes: shipped Cobalt2 theme files and locally installed Omarchy theme files.
 - Produces: shared defaults that select shipped Cobalt2 themes, with documented machine-local Omarchy selection.
 
@@ -47,11 +49,13 @@
 ### Task 2: Theme-aware Gum and quote rendering
 
 **Files:**
+
 - Modify: `bin/.config/bin/gum-input`, `bin/.config/bin/gum_style`, `bin/.config/bin/quote`.
 - Modify: `zsh/.zsh_plugins_config/gum.zsh`, `tmux/.config/tmux/scripts/popup/ai/tool.sh`.
 - Test: `scripts/test/bin/gum/input.py`; add focused quote/style checks alongside it and document commands in `scripts/test/README.md`.
 
 **Interfaces:**
+
 - Consumes: active Omarchy palette at `${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current/theme/colors.toml`, when readable.
 - Produces: existing Gum helper command interfaces and submitted values, unchanged; only automatic styling changes on Omarchy hosts.
 
@@ -66,11 +70,13 @@
 ### Task 3: Verify the existing fallback integrations
 
 **Files:**
+
 - Add: `scripts/test/config/theme-fallbacks.py`.
 - Modify: `scripts/test/README.md`, `omarchy/README.md`.
 - Change existing integration code only if a regression check demonstrates a failure within this scope.
 
 **Interfaces:**
+
 - Consumes: existing tmux overlays, fzf refresh function, popup styling, Neovim theme loader, bat config, and delta Git include.
 - Produces: standalone isolated checks runnable with `python3 scripts/test/config/theme-fallbacks.py`.
 

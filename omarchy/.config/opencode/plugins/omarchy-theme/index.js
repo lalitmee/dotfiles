@@ -1,4 +1,4 @@
 export default {
-  id: "omarchy-theme",
+  id: 'omarchy-theme',
   setup() {},
 };

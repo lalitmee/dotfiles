@@ -183,7 +183,11 @@ local function create_flutter_project(opts)
                 default = default_name or "",
             }, function(name)
                 if not name or name:match("^%s*$") then
-                    vim.notify("Flutter project creation canceled (name required)", vim.log.levels.WARN, { title = "Flutter" })
+                    vim.notify(
+                        "Flutter project creation canceled (name required)",
+                        vim.log.levels.WARN,
+                        { title = "Flutter" }
+                    )
                     return
                 end
 
@@ -191,7 +195,10 @@ local function create_flutter_project(opts)
                 -- Validate Dart identifier
                 if not name:match("^[a-z][a-z0-9_]*$") then
                     vim.notify(
-                        string.format("Invalid project name '%s'. Must be lowercase with underscores (e.g., my_flutter_app)", name),
+                        string.format(
+                            "Invalid project name '%s'. Must be lowercase with underscores (e.g., my_flutter_app)",
+                            name
+                        ),
                         vim.log.levels.ERROR,
                         { title = "Flutter" }
                     )
@@ -239,7 +246,10 @@ local function create_flutter_project(opts)
                                     end
                                 else
                                     vim.notify(
-                                        string.format("Failed to create Flutter project:\n%s", obj.stderr or obj.stdout or ""),
+                                        string.format(
+                                            "Failed to create Flutter project:\n%s",
+                                            obj.stderr or obj.stdout or ""
+                                        ),
                                         vim.log.levels.ERROR,
                                         { title = "Flutter" }
                                     )

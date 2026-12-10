@@ -1,6 +1,4 @@
 Key	Description
-a	AI ask assistant
-c	AI chat session
 f	Toggle floating pane
 g	Git Pull/Merge
 H	Horizontal split
@@ -10,9 +8,11 @@ k	Split up (30%)
 l	Split right (40%)
 m	Documentation browser
 n	New named window
-s	Site-specific search
 v	Vertical split
 x	Kill process (search & kill)
-/	Web search
 ?	Help
-q	Quit table
+q	Kill the bottom pane
+C-b	Toggle the status bar
+C-o	Open tsnv in a new window
+E	Edit full pane scrollback in Neovim
+e	Edit visible pane content in Neovim

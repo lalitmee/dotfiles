@@ -23,7 +23,6 @@ SUCCESS_LOG="$LOG_DIR/success.log"
 ERROR_LOG="$LOG_DIR/error.log"
 MAX_LOG_SIZE=$((5 * 1024 * 1024)) # 5 MB in bytes
 SUCCESS_RETENTION_DAYS=7
-ERROR_RETENTION_DAYS=30
 
 ICON_PATH="$HOME/.config/icons/brain.png"
 
@@ -32,7 +31,8 @@ mkdir -p "$LOG_DIR"
 rotate_log_if_needed() {
     local log_file="$1"
     if [[ -f "$log_file" ]]; then
-        local log_size=$(stat -f%z "$log_file" 2> /dev/null || stat -c%s "$log_file" 2> /dev/null)
+        local log_size
+        log_size=$(stat -f%z "$log_file" 2> /dev/null || stat -c%s "$log_file" 2> /dev/null)
         if [[ $log_size -gt $MAX_LOG_SIZE ]]; then
             mv "$log_file" "${log_file}.old"
             echo "🔄 Rotated log file (exceeded 5 MB)" > "$log_file"
@@ -126,9 +126,8 @@ else
     log_message "$SUCCESS_LOG" "Pull completed successfully"
 fi
 
-HAS_CHANGES=false
 if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git ls-files --others --exclude-standard)" ]; then
-    HAS_CHANGES=true
+
     echo "📝 Changes detected, committing..."
     log_message "$SUCCESS_LOG" "Commit started..."
 
@@ -155,9 +154,9 @@ else
     log_message "$SUCCESS_LOG" "No changes to commit"
 fi
 
-if git rev-parse @{u} > /dev/null 2>&1; then
+if git rev-parse "@{u}" > /dev/null 2>&1; then
     LOCAL=$(git rev-parse @)
-    REMOTE=$(git rev-parse @{u})
+    REMOTE=$(git rev-parse "@{u}")
 
     if [ "$LOCAL" != "$REMOTE" ]; then
         echo "📤 Local is ahead of remote, pushing..."
@@ -165,7 +164,6 @@ if git rev-parse @{u} > /dev/null 2>&1; then
 
         MAX_RETRIES=3
         RETRY_DELAY=5
-        PUSH_SUCCESS=false
 
         for i in $(seq 1 $MAX_RETRIES); do
             PUSH_OUTPUT=$(git push 2>&1)
@@ -174,11 +172,11 @@ if git rev-parse @{u} > /dev/null 2>&1; then
             if [[ $PUSH_STATUS -eq 0 ]]; then
                 echo "✅ $REPO_NAME backup pushed successfully"
                 log_message "$SUCCESS_LOG" "Push successful"
-                PUSH_SUCCESS=true
+
                 send_notification "🧠 $REPO_NAME Backup Success" "$REPO_NAME backed up successfully" "normal"
                 break
             else
-                if [ $i -lt $MAX_RETRIES ]; then
+                if [ "$i" -lt $MAX_RETRIES ]; then
                     echo "⚠️  Push failed, retrying in ${RETRY_DELAY}s... (attempt $i/$MAX_RETRIES)"
                     sleep $RETRY_DELAY
                 else

@@ -5,22 +5,26 @@
 **Goal:** Configure the X (Twitter) Brave PWA (`super + t`) as a toggleable i3 scratchpad.
 
 **Architecture:**
+
 1. Add a `super + t` binding in `sxhkdrc` that summons/hides the X Brave PWA via its app-id `lodlkdfmihgonocnmddehnfgiljnadcf`, placed in the scratchpads section near the other social/communication PWAs.
 2. Add a `for_window` rule in `scratchpads.conf` to float, size, and center the X PWA window.
 
 **Tech Stack:** i3wm, sxhkd, i3run (i3ass), Brave PWA.
 
 ## Global Constraints
+
 - Do not commit or push without explicit user approval.
 - Commit messages: Conventional Commits, lowercase (except names/abbreviations like X, PWA, i3), bullet-point bodies, no `Co-Authored-By` trailer.
 - After modifying config, reload and verify no parse errors before considering it done.
 
 ## App Identity (from xprop)
+
 - **instance / WM_CLASS:** `crx_lodlkdfmihgonocnmddehnfgiljnadcf`
 - **app-id:** `lodlkdfmihgonocnmddehnfgiljnadcf`
 - **Window title:** `X - (1) Home / X`
 
 ## Keybinding Decision
+
 - **`super + t`** → X. Confirmed free (the only active use was a commented-out
   scratch-terminal block at lines 284-286, which stays as a dead comment).
   Single key, mnemonic (**t**witter), faster than any two-modifier chord.
@@ -30,10 +34,12 @@
 ### Task 1: Add X keybinding and scratchpad window rule
 
 **Files:**
+
 - Modify: `sxhkd/.config/sxhkd/sxhkdrc` (scratchpads section)
 - Modify: `i3/.config/i3/scratchpads.conf` (brave pwa scratchpads block)
 
 **Interfaces:**
+
 - Consumes: existing `i3run --summon --instance crx_<id> -- brave-browser --app-id=<id>` PWA pattern.
 - Produces: `super + t` summon/hide binding for X; matching `for_window` float rule.
 
@@ -67,9 +73,11 @@
 - [ ] **Step 4: Reload sxhkd and i3, check for parse errors**
 
   Run:
+
   ```bash
   ~/.config/bin/sxhkd-reload && i3-msg reload
   ```
+
   Expected: sxhkd reload exits 0 (no error output); i3 returns `[{"success":true}]`.
 
 - [ ] **Step 5: Manual smoke test**

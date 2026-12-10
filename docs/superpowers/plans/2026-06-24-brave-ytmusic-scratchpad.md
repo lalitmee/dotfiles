@@ -13,17 +13,21 @@
 ### Task 1: Update sxhkdrc Configuration
 
 **Files:**
+
 - Modify: `sxhkd/.config/sxhkd/sxhkdrc:312-315`
 
 - [ ] **Step 1: Replace pake-youtubemusic launcher with Brave PWA launcher**
 
   Replace:
+
   ```
   # >> music player -> youtube music
   super + y
       i3run --summon --instance pake-youtubemusic -- pake-youtubemusic
   ```
+
   With:
+
   ```
   # >> music player -> youtube music (brave pwa)
   super + y
@@ -34,6 +38,7 @@
 
   Run: `git diff sxhkd/.config/sxhkd/sxhkdrc`
   Expected:
+
   ```diff
   -# >> music player -> youtube music
   -super + y
@@ -46,6 +51,7 @@
 - [ ] **Step 3: Commit changes**
 
   Run:
+
   ```bash
   git add sxhkd/.config/sxhkd/sxhkdrc
   git commit -m "feat(sxhkd): replace pake-youtubemusic with brave PWA launcher"
@@ -56,15 +62,19 @@
 ### Task 2: Update i3 scratchpads.conf Configuration
 
 **Files:**
+
 - Modify: `i3/.config/i3/scratchpads.conf:32-32`
 
 - [ ] **Step 1: Replace the window rule for pake-youtubemusic with Brave PWA rule**
 
   Replace:
+
   ```
   for_window [class="(?i)pake-youtubemusic"] floating enable, resize set 1800 1000, move position center
   ```
+
   With:
+
   ```
   for_window [instance="crx_cinhimbnkkaeohfgghhklpknlkffjgod"] floating enable, resize set 1800 1000, move position center
   ```
@@ -73,6 +83,7 @@
 
   Run: `git diff i3/.config/i3/scratchpads.conf`
   Expected:
+
   ```diff
   -for_window [class="(?i)pake-youtubemusic"] floating enable, resize set 1800 1000, move position center
   +for_window [instance="crx_cinhimbnkkaeohfgghhklpknlkffjgod"] floating enable, resize set 1800 1000, move position center
@@ -81,6 +92,7 @@
 - [ ] **Step 3: Commit changes**
 
   Run:
+
   ```bash
   git add i3/.config/i3/scratchpads.conf
   git commit -m "feat(i3): map brave PWA to floating scratchpad rule"
@@ -93,9 +105,11 @@
 - [ ] **Step 1: Reload i3 and sxhkd configurations**
 
   Run:
+
   ```bash
   i3-msg reload && pkill -USR1 -x sxhkd
   ```
+
   Expected:
   `[{"success":true}]` for i3, and sxhkd reloads keybindings.
 

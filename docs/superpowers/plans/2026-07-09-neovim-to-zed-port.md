@@ -21,9 +21,11 @@
 ### Task 1: Wave 1 — Core Vim Keybindings
 
 **Files:**
+
 - Modify: `zed/.config/zed/keymap.json` — add VimControl and normal-mode contexts
 
 **Interfaces:**
+
 - Consumes: existing keymap.json structure (4 context blocks: insert, normal, visual, VimControl)
 - Produces: normal-mode tweaks for U/H/L/0/^/n/N/C-d/C-u/BS
 
@@ -33,15 +35,27 @@ Replace the existing `VimControl && !menu` block to add search centering and scr
 
 ```json
 {
-    "context": "VimControl && !menu",
-    "bindings": {
-      "H": ["workspace::SendKeystrokes", "0"],
-      "L": ["workspace::SendKeystrokes", "$"],
-      "n": ["action::Sequence", ["vim::MoveToNextMatch", "editor::ScrollCursorCenter"]],
-      "shift-n": ["action::Sequence", ["vim::MoveToPreviousMatch", "editor::ScrollCursorCenter"]],
-      "ctrl-d": ["action::Sequence", ["vim::ScrollDown", "editor::ScrollCursorCenter"]],
-      "ctrl-u": ["action::Sequence", ["vim::ScrollUp", "editor::ScrollCursorCenter"]]
-    }
+  "context": "VimControl && !menu",
+  "bindings": {
+    "H": ["workspace::SendKeystrokes", "0"],
+    "L": ["workspace::SendKeystrokes", "$"],
+    "n": [
+      "action::Sequence",
+      ["vim::MoveToNextMatch", "editor::ScrollCursorCenter"]
+    ],
+    "shift-n": [
+      "action::Sequence",
+      ["vim::MoveToPreviousMatch", "editor::ScrollCursorCenter"]
+    ],
+    "ctrl-d": [
+      "action::Sequence",
+      ["vim::ScrollDown", "editor::ScrollCursorCenter"]
+    ],
+    "ctrl-u": [
+      "action::Sequence",
+      ["vim::ScrollUp", "editor::ScrollCursorCenter"]
+    ]
+  }
 }
 ```
 
@@ -83,9 +97,11 @@ git commit -m "feat(zed): add core vim keybindings (n/N zz, C-d/C-u zz, U, H/L, 
 ### Task 2: Wave 2 — LSP, Git, Case Conversion, Diagnostics
 
 **Files:**
+
 - Modify: `zed/.config/zed/keymap.json` — add LSP leader group, Git group, case conversion, diagnostics
 
 **Interfaces:**
+
 - Consumes: existing `vim_mode == normal && !menu` context block
 - Consumes: existing `VimControl && !menu` context block
 
@@ -157,6 +173,7 @@ git commit -m "feat(zed): add lsp, git, case-conversion, and diagnostics binding
 ### Task 3: Wave 3 — Snippets (all languages)
 
 **Files:**
+
 - Create: `zed/.config/zed/snippets/all.json`
 - Create: `zed/.config/zed/snippets/lua.json`
 - Create: `zed/.config/zed/snippets/json.json`
@@ -166,6 +183,7 @@ git commit -m "feat(zed): add lsp, git, case-conversion, and diagnostics binding
 - Create: `zed/.config/zed/snippets/markdown.json`
 
 **Strategy:** Each LuaSnip snippet is evaluated for portability:
+
 - Static body (no functions, no choices) → port to JSON with `$1`, `$2` tabstops
 - Has choices (`c()` nodes) → pick the most common variant, or create multiple snippets
 - Lua functions (`f()`, `d()`), regex triggers, clipboard access → drop
@@ -324,27 +342,15 @@ Port static snippets from `javascript.lua`. Drop: `log` (has choices), `ptd` (ha
   },
   "beforeEach": {
     "prefix": "befo",
-    "body": [
-      "beforeEach(() => {",
-      "  ${1:// TODO: body}",
-      "})"
-    ]
+    "body": ["beforeEach(() => {", "  ${1:// TODO: body}", "})"]
   },
   "beforeAll": {
     "prefix": "bfa",
-    "body": [
-      "beforeAll(() => {",
-      "  ${1:// TODO: body}",
-      "})"
-    ]
+    "body": ["beforeAll(() => {", "  ${1:// TODO: body}", "})"]
   },
   "export const object": {
     "prefix": "cst",
-    "body": [
-      "export const ${1:name} = {",
-      "  ${2:// TODO: body}",
-      "}"
-    ]
+    "body": ["export const ${1:name} = {", "  ${2:// TODO: body}", "}"]
   }
 }
 ```
@@ -430,35 +436,19 @@ Same as javascript.json + TypeScript-specific snippets from `typescript.lua`. Dr
   },
   "beforeEach": {
     "prefix": "befo",
-    "body": [
-      "beforeEach(() => {",
-      "  ${1:// TODO: body}",
-      "})"
-    ]
+    "body": ["beforeEach(() => {", "  ${1:// TODO: body}", "})"]
   },
   "beforeAll": {
     "prefix": "bfa",
-    "body": [
-      "beforeAll(() => {",
-      "  ${1:// TODO: body}",
-      "})"
-    ]
+    "body": ["beforeAll(() => {", "  ${1:// TODO: body}", "})"]
   },
   "export const object": {
     "prefix": "cst",
-    "body": [
-      "export const ${1:name} = {",
-      "  ${2:// TODO: body}",
-      "}"
-    ]
+    "body": ["export const ${1:name} = {", "  ${2:// TODO: body}", "}"]
   },
   "interface": {
     "prefix": "int",
-    "body": [
-      "interface ${1:Component} {",
-      "  ${2:type: string;}",
-      "}"
-    ]
+    "body": ["interface ${1:Component} {", "  ${2:type: string;}", "}"]
   }
 }
 ```
@@ -490,6 +480,7 @@ git commit -m "feat(zed): add snippets ported from luasnip (static only)"
 ### Task 4: Wave 3 — Tasks
 
 **Files:**
+
 - Create: `zed/.config/zed/tasks.json`
 
 **Strategy:** Each overseer template maps to a Zed task entry. Zed tasks support `label`, `command`, `args`, `cwd`, `reveal` (always/sometimes/never), `hide` (when-done/never), `env`, `use_new_terminal`, and `allow_concurrent_runs`. They do NOT support Lua conditions. Where overseer had `condition = { filetype = { "go" } }`, we leave it off — the user runs the task when relevant.
@@ -509,7 +500,10 @@ git commit -m "feat(zed): add snippets ported from luasnip (static only)"
   {
     "label": "g++ build and run",
     "command": "bash",
-    "args": ["-c", "g++ \"$ZED_FILE\" -o \"${ZED_FILE%.*}.out\" && \"${ZED_FILE%.*}.out\""],
+    "args": [
+      "-c",
+      "g++ \"$ZED_FILE\" -o \"${ZED_FILE%.*}.out\" && \"${ZED_FILE%.*}.out\""
+    ],
     "reveal": "always",
     "hide": "never"
   },
@@ -652,6 +646,7 @@ git commit -m "feat(zed): add tasks.json ported from overseer templates"
 ### Task 5: Wave 3 — LSP Server Configs + Language Overrides
 
 **Files:**
+
 - Modify: `zed/.config/zed/settings.json`
 
 **Strategy:** Port server-specific settings from `nvim/.config/nvim/lua/plugins/lsp/servers.lua` to Zed's `settings.json` under `lsp`. Zed uses `lsp.<server_name>.settings` to pass initialization options.
@@ -816,6 +811,7 @@ git commit -m "feat(zed): add lsp server configs and language overrides"
 ### Task 6: Documentation
 
 **Files:**
+
 - Modify: `zed/README.md`
 
 - [ ] **Step 1: Add known gaps section to README**
@@ -824,7 +820,7 @@ Append to `zed/README.md` noting the keybinding groups, droppped snippets by cat
 
 The exact content depends on what's already in the README (307 lines). At minimum, add:
 
-````markdown
+```markdown
 ## Keybinding Groups
 
 All custom bindings are in `keymap.json` organized by context:
@@ -836,14 +832,14 @@ All custom bindings are in `keymap.json` organized by context:
 
 Ported from `nvim/.config/nvim/luasnippets/` to `snippets/*.json`:
 
-| Language | Ported | Dropped (dynamic) |
-|----------|--------|-------------------|
-| all      | —      | td, hr, cbox, fdm |
-| lua      | loc, locr, note, todo, stn, re, no | req (function), use (clipboard) |
-| json     | npmp   | — |
-| sxhkdrc  | com    | — |
+| Language | Ported                                                                          | Dropped (dynamic)                                                                                          |
+| -------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| all      | —                                                                               | td, hr, cbox, fdm                                                                                          |
+| lua      | loc, locr, note, todo, stn, re, no                                              | req (function), use (clipboard)                                                                            |
+| json     | npmp                                                                            | —                                                                                                          |
+| sxhkdrc  | com                                                                             | —                                                                                                          |
 | js/ts    | de, clg, imr, rfc, useE, usest, mocks, imrt, tid, befo, bfa, cst, int (ts only) | log (choices), ptd (choices), befo/bfa choices, ff (regex), useS (dynamic), atom (dynamic), hook (dynamic) |
-| markdown | —      | all (checkmate plugin) |
+| markdown | —                                                                               | all (checkmate plugin)                                                                                     |
 
 ## Tasks
 
@@ -852,11 +848,12 @@ Ported from `nvim/.config/nvim/luasnippets/` to `snippets/*.json`:
 ## Known Gaps
 
 These Neovim features have no Zed equivalent:
+
 - Expression mappings, undo breakpoints, `very magic`, `cgn`/`gV`/counted dot-repeat
 - Lua function-based snippets, regex-trigger snippets, snippet choices
 - Lazygit, Telescope dropdowns, CodeCompanion inline chat, grug-far, oil.nvim
 - Project switcher (covered by existing `space space`/`space p f`)
-````
+```
 
 - [ ] **Step 2: Re-stow zed config (if already stowed)**
 

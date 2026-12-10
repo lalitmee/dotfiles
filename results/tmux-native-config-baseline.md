@@ -7,25 +7,25 @@
 
 ## Effective key tables
 
-| Table | Binding count |
-|---|---:|
-| `ai-tools` | 16 |
-| `ask-tools` | 8 |
-| `copy-mode` | 82 |
-| `copy-mode-vi` | 95 |
-| `dev-mode` | 7 |
-| `file-picker-mode` | 8 |
-| `fingers` | 92 |
-| `git-mode` | 20 |
-| `layout-mode` | 16 |
-| `monitor-mode` | 3 |
-| `move` | 19 |
-| `prefix` | 142 |
-| `quick-ref` | 6 |
-| `root` | 41 |
-| `second-brain` | 24 |
-| `spotify-mode` | 7 |
-| `work-sessions` | 11 |
+| Table              | Binding count |
+| ------------------ | ------------: |
+| `ai-tools`         |            16 |
+| `ask-tools`        |             8 |
+| `copy-mode`        |            82 |
+| `copy-mode-vi`     |            95 |
+| `dev-mode`         |             7 |
+| `file-picker-mode` |             8 |
+| `fingers`          |            92 |
+| `git-mode`         |            20 |
+| `layout-mode`      |            16 |
+| `monitor-mode`     |             3 |
+| `move`             |            19 |
+| `prefix`           |           142 |
+| `quick-ref`        |             6 |
+| `root`             |            41 |
+| `second-brain`     |            24 |
+| `spotify-mode`     |             7 |
+| `work-sessions`    |            11 |
 
 Binding count: 597
 
@@ -1013,6 +1013,7 @@ xterm-keys on
 ### Session 1 options
 
 ```text
+
 ```
 
 ### Session 1 window options
@@ -1024,16 +1025,19 @@ automatic-rename off
 ### Session 2 options
 
 ```text
+
 ```
 
 ### Session 2 window options
 
 ```text
+
 ```
 
 ### Session 3 options
 
 ```text
+
 ```
 
 ### Session 3 window options

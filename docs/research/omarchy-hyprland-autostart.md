@@ -1,4 +1,5 @@
 # Research: Omarchy and Hyprland autostart and workspace routing
+
 Generated: 2026-11-17
 
 ## Executive Summary

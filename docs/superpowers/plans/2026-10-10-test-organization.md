@@ -31,25 +31,25 @@
 
 ## File Structure
 
-| Current path | Planned path | Responsibility |
-|---|---|---|
-| `scripts/test/test_global_worktree_manager.zsh` | `scripts/test/tmux/worktree/manager.zsh` | Global worktree manager discovery/actions/interface modes |
-| `scripts/test/test_worktree_deps.zsh` | `scripts/test/tmux/worktree/dependencies.zsh` | Worktree dependency detection and launch behavior |
-| `scripts/test/test_worktree_js_flows.zsh` | `scripts/test/tmux/worktree/flows.zsh` | Git worktree command flows |
-| `scripts/test/test_worktree_setup_runner.zsh` | `scripts/test/tmux/worktree/setup-runner.zsh` | Worktree setup runner success/failure behavior |
-| `scripts/test/test_workmux_palette.zsh` | `scripts/test/tmux/workmux/palette.zsh` | Workmux palette behavior |
-| `scripts/test/test_file_picker.zsh` | `scripts/test/tmux/file-picker.zsh` | Tmux file-picker argument handling |
-| `scripts/test/test_install_tmux.zsh` | `scripts/test/tmux/install.zsh` | Tmux installer behavior |
-| `scripts/test/test_check_tmux_update.zsh` | `scripts/test/tmux/update-check.zsh` | Tmux update checker behavior |
-| `scripts/test/test-auto-bluetooth-audio.zsh` | `scripts/test/bin/bluetooth/audio-selection.zsh` | Bluetooth audio sink selection |
-| `scripts/test/test_git_email_guard.zsh` | `scripts/test/bin/git/email-guard.zsh` | Git email guard behavior |
-| `scripts/test/verify_settings.sh` | `scripts/test/config/settings.sh` | Settings configuration validation |
-| `scripts/test/verify_linear_mcp.sh` | `scripts/test/config/linear-mcp.sh` | Linear MCP configuration validation |
-| `scripts/test/gitleaks_precommit_test.py` | `scripts/test/security/gitleaks-precommit.py` | Gitleaks/pre-commit fixture checks |
-| `scripts/test/docker-test.sh` | `scripts/test/install/docker.sh` | Docker-based installation test harness |
-| `scripts/test/verify-installation.sh` | `scripts/test/install/verify.sh` | Installed environment validation |
-| `scripts/test/test-home` | `scripts/test/support/home-env.sh` | Small executable probe that logs `$HOME` and tilde expansion; support utility, not a focused test |
-| `scripts/test/README.md` | unchanged | Catalog, classifications, and Docker harness guidance |
+| Current path                                    | Planned path                                     | Responsibility                                                                                    |
+| ----------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| `scripts/test/test_global_worktree_manager.zsh` | `scripts/test/tmux/worktree/manager.zsh`         | Global worktree manager discovery/actions/interface modes                                         |
+| `scripts/test/test_worktree_deps.zsh`           | `scripts/test/tmux/worktree/dependencies.zsh`    | Worktree dependency detection and launch behavior                                                 |
+| `scripts/test/test_worktree_js_flows.zsh`       | `scripts/test/tmux/worktree/flows.zsh`           | Git worktree command flows                                                                        |
+| `scripts/test/test_worktree_setup_runner.zsh`   | `scripts/test/tmux/worktree/setup-runner.zsh`    | Worktree setup runner success/failure behavior                                                    |
+| `scripts/test/test_workmux_palette.zsh`         | `scripts/test/tmux/workmux/palette.zsh`          | Workmux palette behavior                                                                          |
+| `scripts/test/test_file_picker.zsh`             | `scripts/test/tmux/file-picker.zsh`              | Tmux file-picker argument handling                                                                |
+| `scripts/test/test_install_tmux.zsh`            | `scripts/test/tmux/install.zsh`                  | Tmux installer behavior                                                                           |
+| `scripts/test/test_check_tmux_update.zsh`       | `scripts/test/tmux/update-check.zsh`             | Tmux update checker behavior                                                                      |
+| `scripts/test/test-auto-bluetooth-audio.zsh`    | `scripts/test/bin/bluetooth/audio-selection.zsh` | Bluetooth audio sink selection                                                                    |
+| `scripts/test/test_git_email_guard.zsh`         | `scripts/test/bin/git/email-guard.zsh`           | Git email guard behavior                                                                          |
+| `scripts/test/verify_settings.sh`               | `scripts/test/config/settings.sh`                | Settings configuration validation                                                                 |
+| `scripts/test/verify_linear_mcp.sh`             | `scripts/test/config/linear-mcp.sh`              | Linear MCP configuration validation                                                               |
+| `scripts/test/gitleaks_precommit_test.py`       | `scripts/test/security/gitleaks-precommit.py`    | Gitleaks/pre-commit fixture checks                                                                |
+| `scripts/test/docker-test.sh`                   | `scripts/test/install/docker.sh`                 | Docker-based installation test harness                                                            |
+| `scripts/test/verify-installation.sh`           | `scripts/test/install/verify.sh`                 | Installed environment validation                                                                  |
+| `scripts/test/test-home`                        | `scripts/test/support/home-env.sh`               | Small executable probe that logs `$HOME` and tilde expansion; support utility, not a focused test |
+| `scripts/test/README.md`                        | unchanged                                        | Catalog, classifications, and Docker harness guidance                                             |
 
 Do not split the global worktree manager suite or change its behavior. Keep the Docker README guidance and update its command examples to the relocated harness. Preserve helper script executable bits. This plan’s names are explicit; if repository inspection shows a destination collision, stop and revise the plan rather than silently choosing another name.
 
@@ -58,6 +58,7 @@ Do not split the global worktree manager suite or change its behavior. Keep the 
 ### Task 1: Relocate tmux tests
 
 **Files:**
+
 - Move the eight test scripts in the `tmux/` rows of the file map to their planned paths.
 - Modify active references to those paths in `AGENTS.md`, docs, and current plans.
 
@@ -69,6 +70,7 @@ Do not split the global worktree manager suite or change its behavior. Keep the 
 ### Task 2: Relocate bin tests
 
 **Files:**
+
 - Move `test-auto-bluetooth-audio.zsh` and `test_git_email_guard.zsh` to the `bin/` destinations in the file map.
 - Modify active references to those paths, if any.
 
@@ -80,6 +82,7 @@ Do not split the global worktree manager suite or change its behavior. Keep the 
 ### Task 3: Classify support files and complete the index
 
 **Files:**
+
 - Move validators, the security fixture test, Docker harness, and home environment support probe to the planned destinations in the file map.
 - Modify `scripts/test/README.md` and add test-creation guidance to `AGENTS.md`.
 - Modify active references found in Task 1/2 searches and a fresh whole-repository search.
@@ -94,6 +97,7 @@ Do not split the global worktree manager suite or change its behavior. Keep the 
 ### Task 4: Repository-wide migration verification
 
 **Files:**
+
 - No new files. Review all moved paths, `scripts/test/README.md`, active references, and the final diff.
 
 - [ ] **Step 1: Search for stale paths.** Search the repository for every old source path in the file map. Expected: no stale active references; any remaining archive/history occurrences are intentional.

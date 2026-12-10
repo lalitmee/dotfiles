@@ -36,6 +36,7 @@
 ### Task 1: Add canonical global instructions and connect file-based tools
 
 **Files:**
+
 - Create: `agents/instructions/global.md`
 - Create: `agents/.agents/instructions/global.md` (Stow-visible link to the canonical file)
 - Modify: `codex/.codex/AGENTS.md`
@@ -44,6 +45,7 @@
 - Create: `claude/.claude/CLAUDE.md`
 
 **Interfaces:**
+
 - Produces: portable shared instructions and source adapters for Codex, OpenCode, Gemini CLI, and Claude Code; activation remains subject to existing Stow/user-config protections.
 
 - [x] **Step 1: Write the canonical rules.** Copy the complete user-provided `AGENT DIRECTIVE: ADVISOR PERSONA & OPERATIONAL RULES` verbatim. Do not paraphrase, omit sections, or weaken its requirements.
@@ -56,11 +58,13 @@
 ### Task 2: Connect Cursor and verify portability
 
 **Files:**
+
 - Modify: `cursor/.cursor/rules/advisor-baseline.mdc`
 - Possibly modify: the Cursor user-level rule configured in Cursor's Customize → Rules UI; only if required by current supported global behavior.
 - Verify: `agents/instructions/global.md` and the five adapters from Task 1.
 
 **Interfaces:**
+
 - Consumes: `agents/instructions/global.md` from Task 1.
 - Produces: a repository-scoped pointer plus the exact one-line Cursor User Rule needed for global behavior; activation requires that UI-managed rule.
 

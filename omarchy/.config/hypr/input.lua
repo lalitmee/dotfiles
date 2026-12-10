@@ -62,7 +62,7 @@
 -- (/etc/keyd/default.conf) so apps reading physical keys also see Escape.
 -- keyd emits KEY_COMPOSE (xkb Menu), so make Menu act as Compose.
 hl.config({
-  input = {
-    kb_options = "compose:menu",
-  },
+    input = {
+        kb_options = "compose:menu",
+    },
 })

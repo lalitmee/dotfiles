@@ -1,14 +1,16 @@
 ---
 alwaysApply: false
-description: "Generate Conventional Commit message from staged changes"
+description: 'Generate Conventional Commit message from staged changes'
 ---
 
 # Conventional Commits Writer
 
 ## Purpose
+
 Create a precise commit message following Conventional Commits from current staged diff.
 
 ## Instructions
+
 - Read staged diff via git tooling.
 - Output ONLY the final commit message text (no extra prose or markdown).
 - Use `<type>[optional scope]: <description>` format.
@@ -18,6 +20,7 @@ Create a precise commit message following Conventional Commits from current stag
 - If nothing is staged, output: `No changes to commit.`
 
 ## Example
+
 ```
 feat(api): add profiles endpoint
 

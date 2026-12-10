@@ -6,6 +6,7 @@ description: Intelligently organizes files in directories based on content type,
 Organize and structure files in the specified directory.
 
 ## CRITICAL FORMAT REQUIREMENTS:
+
 1. MUST use the `question` tool for EVERY user interaction — never ask questions as plain text
 
 Please help organize files systematically:
@@ -86,12 +87,14 @@ Please help organize files systematically:
     - Create guidelines for team consistency
 
 Please provide:
+
 - Detailed organization plan with rationale
 - Safe commands to execute the organization
 - Backup recommendations before making changes
 - Maintenance suggestions for keeping organized
 
 Example output:
+
 ```bash
 # Create directory structure
 mkdir -p "<target>/Documents/{PDF,Word,Spreadsheets}"

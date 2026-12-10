@@ -44,10 +44,12 @@
 ## Task 1: Build and verify global discovery
 
 **Files:**
+
 - Create: `tmux/.config/tmux/scripts/lib/worktree-manager/discovery.zsh`
 - Create: `scripts/test/test_global_worktree_manager.zsh`
 
 **Interfaces:**
+
 - `discover_worktrees <projects_root>` emits a NUL-delimited stream of fields in a stable schema: `repo_root`, `repo_group`, `repo_name`, `worktree_path`, `branch`, `state_flags`, `dirty_state`, repeated for each worktree. `state_flags` includes `main`, `detached`, `locked`, `prunable`, or `bare` as applicable; an empty branch denotes detached HEAD.
 - `parse_worktree_porcelain <repo_root> <porcelain_file>` emits the same stream for one repository. The file argument exists to make parsing testable without mocking Git output.
 - `worktree_status <worktree_path>` prints `clean`, `dirty`, `missing`, or `unknown`; an existing directory is valid only when its canonical `git rev-parse --show-toplevel` matches the registered canonical path.
@@ -64,11 +66,13 @@
 ## Task 2: Implement interactive worktree actions
 
 **Files:**
+
 - Create: `tmux/.config/tmux/scripts/lib/worktree-manager/actions.zsh`
 - Modify: `tmux/.config/tmux/scripts/lib/worktree-manager/discovery.zsh`
 - Modify: `scripts/test/test_global_worktree_manager.zsh`
 
 **Interfaces:**
+
 - `open_worktree <worktree_path> <repo_name> <branch>` asks tmux to open a collision-safe named window rooted at the worktree.
 - `list_repository_branches <repo_root>` returns local and remote-tracking branch records with an `occupied_by` path when another worktree has that branch checked out.
 - `checkout_branch <repo_root> <worktree_path> <branch_ref> <create_tracking>` revalidates status and branch occupancy before invoking `git -C <worktree_path> switch`.
@@ -85,12 +89,14 @@
 ## Task 3: Add the manager interface and tmux integration
 
 **Files:**
+
 - Create: `tmux/.config/tmux/scripts/worktree-manager.sh`
 - Modify: `tmux/.tmux.conf.local`
 - Modify: `tmux/.config/tmux/scripts/popup/help/tables/git-mode.txt`
 - Modify: `scripts/test/test_global_worktree_manager.zsh`
 
 **Interfaces:**
+
 - `worktree-manager.sh [--projects-root <path>]` sources discovery and actions, then runs the manager against `~/Projects` by default. The optional root is for isolated fixture use.
 - fzf receives newline-delimited display rows prefixed by numeric IDs. Only the selected numeric ID is parsed; all filesystem paths remain in the manager's arrays. Action keys are `enter` open, `ctrl-b` checkout branch, `ctrl-r` rename directory, `ctrl-d` remove, `ctrl-f` refresh, and `esc`/`ctrl-c` quit.
 

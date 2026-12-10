@@ -134,58 +134,105 @@ end
 
 local helpers = {
     toggle_float = toggle_float,
-    capture_scrollback_tab = function(ctx) capture_scrollback(ctx, true) end,
-    split_40_left = function(ctx) split_with_ratio(ctx, "horizontal", "before", 0.4) end,
-    split_40_right = function(ctx) split_with_ratio(ctx, "horizontal", "after", 0.6) end,
-    split_30_down = function(ctx) split_with_ratio(ctx, "vertical", "after", 0.7) end,
-    split_30_up = function(ctx) split_with_ratio(ctx, "vertical", "before", 0.3) end,
+    capture_scrollback_tab = function(ctx)
+        capture_scrollback(ctx, true)
+    end,
+    split_40_left = function(ctx)
+        split_with_ratio(ctx, "horizontal", "before", 0.4)
+    end,
+    split_40_right = function(ctx)
+        split_with_ratio(ctx, "horizontal", "after", 0.6)
+    end,
+    split_30_down = function(ctx)
+        split_with_ratio(ctx, "vertical", "after", 0.7)
+    end,
+    split_30_up = function(ctx)
+        split_with_ratio(ctx, "vertical", "before", 0.3)
+    end,
     new_named_tab = function(ctx)
         session_picker.named_tab(ctx, scratchpad.open_tab)
     end,
 }
 
 rex.action({ name = "toggle_float", title = "Toggle pane float/tiled", run = toggle_float })
-rex.action({ name = "capture_scrollback_float", title = "Edit scrollback in nvim", run = function(ctx) capture_scrollback(ctx, false) end })
+rex.action({
+    name = "capture_scrollback_float",
+    title = "Edit scrollback in nvim",
+    run = function(ctx)
+        capture_scrollback(ctx, false)
+    end,
+})
 
 rex.action({
     name = "toggle_tpad_lazygit",
     title = "Toggle Lazygit",
-    run = function(ctx) scratchpad.toggle(ctx, "lazygit") end,
+    run = function(ctx)
+        scratchpad.toggle(ctx, "lazygit")
+    end,
 })
 rex.action({
     name = "toggle_tpad_lazydocker",
     title = "Toggle Lazydocker",
-    run = function(ctx) scratchpad.toggle(ctx, "lazydocker") end,
+    run = function(ctx)
+        scratchpad.toggle(ctx, "lazydocker")
+    end,
 })
 rex.action({
     name = "toggle_tpad_gh_dash",
     title = "Toggle GitHub Dash",
-    run = function(ctx) scratchpad.toggle(ctx, "gh-dash") end,
+    run = function(ctx)
+        scratchpad.toggle(ctx, "gh-dash")
+    end,
 })
 rex.action({
     name = "toggle_tpad_grimoire",
     title = "Toggle Grimoire Scratchpad",
-    run = function(ctx) scratchpad.toggle(ctx, "grimoire") end,
+    run = function(ctx)
+        scratchpad.toggle(ctx, "grimoire")
+    end,
 })
 rex.action({
     name = "toggle_tpad_tome",
     title = "Toggle Tome Playbook",
-    run = function(ctx) scratchpad.toggle(ctx, "tome-playbook") end,
+    run = function(ctx)
+        scratchpad.toggle(ctx, "tome-playbook")
+    end,
 })
 rex.action({
     name = "toggle_dashboard",
     title = "Toggle Multiplexer Dashboard",
-    run = function(ctx) scratchpad.open_floating(ctx, "dashboard", home .. "/.local/bin/multiplexer-sidebar", { bounds = { 0.1, 0.1, 0.8, 0.8 } }) end,
+    run = function(ctx)
+        scratchpad.open_floating(
+            ctx,
+            "dashboard",
+            home .. "/.local/bin/multiplexer-sidebar",
+            { bounds = { 0.1, 0.1, 0.8, 0.8 } }
+        )
+    end,
 })
 rex.action({
     name = "sesh_fzf",
     title = "Sesh Session Picker (fzf)",
-    run = function(ctx) scratchpad.open_floating(ctx, "sesh-fzf", home .. "/.config/rex/scripts/sesh/fzf.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
+    run = function(ctx)
+        scratchpad.open_floating(
+            ctx,
+            "sesh-fzf",
+            home .. "/.config/rex/scripts/sesh/fzf.sh",
+            { bounds = { 0.15, 0.15, 0.7, 0.7 } }
+        )
+    end,
 })
 rex.action({
     name = "sesh_gum",
     title = "Sesh Session Picker (gum)",
-    run = function(ctx) scratchpad.open_floating(ctx, "sesh-gum", home .. "/.config/rex/scripts/sesh/gum.sh", { bounds = { 0.15, 0.15, 0.7, 0.7 } }) end,
+    run = function(ctx)
+        scratchpad.open_floating(
+            ctx,
+            "sesh-gum",
+            home .. "/.config/rex/scripts/sesh/gum.sh",
+            { bounds = { 0.15, 0.15, 0.7, 0.7 } }
+        )
+    end,
 })
 rex.action({
     name = "sesh_native",
@@ -200,7 +247,14 @@ rex.action({
 rex.action({
     name = "sesh_tabs",
     title = "Tab Picker Across Sessions (fzf)",
-    run = function(ctx) scratchpad.open_floating(ctx, "rex-tabs", home .. "/.config/rex/scripts/sesh/tabs.sh", { bounds = { 0.05, 0.05, 0.9, 0.9 } }) end,
+    run = function(ctx)
+        scratchpad.open_floating(
+            ctx,
+            "rex-tabs",
+            home .. "/.config/rex/scripts/sesh/tabs.sh",
+            { bounds = { 0.05, 0.05, 0.9, 0.9 } }
+        )
+    end,
 })
 
 local cobalt2_theme = {
@@ -208,17 +262,31 @@ local cobalt2_theme = {
     foreground = "#ffffff",
     cursor = "#f0cc09",
     palette = {
-        "#000000", "#ff0000", "#3AD900", "#FFC600",
-        "#00AAFF", "#FF00FF", "#80FCFF", "#bbbbbb",
-        "#555555", "#FF628C", "#88FF88", "#F2ED7F",
-        "#0088FF", "#EE80E1", "#6ae3fa", "#ffffff",
+        "#000000",
+        "#ff0000",
+        "#3AD900",
+        "#FFC600",
+        "#00AAFF",
+        "#FF00FF",
+        "#80FCFF",
+        "#bbbbbb",
+        "#555555",
+        "#FF628C",
+        "#88FF88",
+        "#F2ED7F",
+        "#0088FF",
+        "#EE80E1",
+        "#6ae3fa",
+        "#ffffff",
     },
 }
 
 rex.action({
     name = "apply_cobalt2_theme",
     title = "Apply Cobalt2 Theme",
-    run = function() rex.client.queue("com.superlogical.terminal.set_theme", cobalt2_theme) end,
+    run = function()
+        rex.client.queue("com.superlogical.terminal.set_theme", cobalt2_theme)
+    end,
 })
 pcall(rex.client.queue, "com.superlogical.terminal.set_theme", cobalt2_theme)
 rex.action({

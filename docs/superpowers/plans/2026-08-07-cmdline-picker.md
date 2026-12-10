@@ -21,9 +21,11 @@
 ### Task 1: Item source + runner module
 
 **Files:**
+
 - Create: `nvim/.config/nvim/lua/plugins/snacks/picker/cmdline.lua`
 
 **Interfaces:**
+
 - Produces: `require("plugins.snacks.picker.cmdline")` with `M.run_cmd(str: string)` -> none (notifies on error), `M.get_items()` -> `snacks.picker.Item[]`, `M.cmdline()` -> opens the picker.
 
 - [ ] **Step 1: Write the failing check**
@@ -167,6 +169,7 @@ Run: `stylua --check nvim/.config/nvim/lua/plugins/snacks/picker/cmdline.lua`
 Expected: PASS (no output). Fix any formatting diffs with `stylua nvim/.config/nvim/lua/plugins/snacks/picker/cmdline.lua`.
 
 - [ ] **Step 6: Commit** — SKIPPED unless the user asks (AGENTS.md). When they do:
+
 ```bash
 git add nvim/.config/nvim/lua/plugins/snacks/picker/cmdline.lua nvim/.config/nvim/tests/cmdline_smoke.lua
 git commit -m "feat(nvim): add combined history+commands cmdline picker"
@@ -179,9 +182,11 @@ git commit -m "feat(nvim): add combined history+commands cmdline picker"
 ### Task 2 — Rebind `<leader>:`
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/snacks/picker/keys.lua:5`
 
 **Interfaces:**
+
 - Consumes: `M.cmdline()` from Task 1.
 - Produces: nothing for other tasks.
 
@@ -200,6 +205,7 @@ Replace the `<leader>:` entry so its action is `require("plugins.snacks.picker.c
 - [ ] **Step 3: Verify live**
 
 Open nvim in the running config, run `:lua require("plugins.snacks.picker.cmdline").cmdline()`. Expected: picker opens with history entries first, then commands.
+
 - `<CR>` on a command (e.g. `messages`) runs it.
 - Type a new command like `e ~/.zshrc`, press `<C-CR>` — runs it from raw input.
 - Move to a history line, press `<Tab>` — the prompt now contains that command for editing.

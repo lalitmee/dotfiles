@@ -1,3 +1,6 @@
+# shellcheck shell=bash
+# The sourcing scripts consume the shared palette variables.
+# shellcheck disable=SC2034
 # Source from Bash or Zsh: Cobalt2 defaults, optional validated Omarchy colors.
 gum_background=''
 gum_foreground='#FFFFFF'
@@ -14,16 +17,22 @@ if [[ -r "$gum_theme_file" ]]; then
         case "$gum_name" in
             background) gum_background="$gum_color" ;;
             foreground) gum_foreground="$gum_color" ;;
-            accent) gum_accent="$gum_color"; gum_border="$gum_color" ;;
+            accent)
+                gum_accent="$gum_color"
+                gum_border="$gum_color"
+                ;;
             magenta) gum_label="$gum_color" ;;
-            yellow) gum_value="$gum_color"; gum_quote="$gum_color" ;;
+            yellow)
+                gum_value="$gum_color"
+                gum_quote="$gum_color"
+                ;;
             muted) gum_muted="$gum_color" ;;
             selection_background) gum_selection="$gum_color" ;;
         esac
     done < <(sed -n 's/^[[:space:]]*\([a-z_]*\)[[:space:]]*=[[:space:]]*"\(#[[:xdigit:]]\{6\}\)"[[:space:]]*\(#.*\)\{0,1\}$/\1 \2/p' "$gum_theme_file")
 fi
-if [[ -r "${gum_theme_file%/theme/colors.toml}/theme.name" ]] &&
-    [[ "$(< "${gum_theme_file%/theme/colors.toml}/theme.name")" == 'cobalt2' ]]; then
+if [[ -r "${gum_theme_file%/theme/colors.toml}/theme.name" ]] \
+    && [[ "$(< "${gum_theme_file%/theme/colors.toml}/theme.name")" == 'cobalt2' ]]; then
     gum_quote='#00AAFF'
 fi
 unset gum_theme_file gum_name gum_color

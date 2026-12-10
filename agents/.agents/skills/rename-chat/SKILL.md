@@ -7,6 +7,7 @@ disable-model-invocation: true
 environments:
   - local
 ---
+
 # Rename Chat
 
 Slash-only. Text after `/rename-chat` is an optional naming hint, not a verbatim title.

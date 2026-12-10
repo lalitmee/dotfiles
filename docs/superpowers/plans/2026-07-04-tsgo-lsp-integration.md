@@ -18,9 +18,11 @@
 ### Task 1: Register Custom LSP Config for `tsgo` in `init.lua`
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/lsp/init.lua:207-210`
 
 **Interfaces:**
+
 - Consumes: None
 - Produces: Registration of `tsgo` server config in `vim.lsp.config`
 
@@ -62,9 +64,11 @@ Expected: Exits with 0 (no syntax errors)
 ### Task 2: Configure Server Toggle in `servers.lua` and Validate Start-up
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/lsp/servers.lua:121-122`
 
 **Interfaces:**
+
 - Consumes: `tsgo` definition registered in `init.lua`
 - Produces: Enabled `tsgo` config and disabled `ts_ls` config in `servers.lua`
 

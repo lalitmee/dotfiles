@@ -20,6 +20,7 @@
 ### Task 1: Add snacks.input config and enable dashboard/indent/zen/animate/scroll
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/snacks.lua:196-254`
 
 **This task touches opt-in changes only.** Nothing removed yet.
@@ -93,6 +94,7 @@ git commit -m "feat(nvim): enable snacks dashboard, indent, input, zen, animate,
 ### Task 2: Update blink.cmp filetype exclusion for snacks.input
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/editor.lua:71`
 
 - [ ] **Step 1: Replace DressingInput with snacks_input**
@@ -126,6 +128,7 @@ git commit -m "fix(nvim): update blink.cmp filetype exclusion for snacks.input"
 ### Task 3: Remove dressing.nvim
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/ui.lua:5-39`
 
 - [ ] **Step 1: Remove dressing plugin spec**
@@ -195,6 +198,7 @@ nvim --headless -c "lua vim.ui.input({prompt='test:'}, function(v) print(v) end)
 Expected: snacks.input opens (no error about missing dressing module)
 
 Then open Neovim interactively and test:
+
 - `:lua vim.ui.input({prompt="rename:"}, function(v) print(v) end)` — should open snacks.input
 - `:lua vim.ui.select({1,2,3}, {prompt="pick"}, function(v) end)` — should open snacks picker
 

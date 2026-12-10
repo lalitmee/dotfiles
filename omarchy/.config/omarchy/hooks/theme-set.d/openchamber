@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"exec" "python3" "$0" "$@"
+"exec" "python3" "$0" "$@"  # fmt: skip
+# ruff: noqa: E402
+
 """Omarchy theme-set hook: generate OpenChamber theme JSONs from colors.toml."""
 
 import json
@@ -71,7 +73,9 @@ def build_theme(colors: dict, variant: str, is_dark: bool) -> dict:
     selection = normalize_hex(colors.get("selection"), blend(bg, accent, 0.25))
 
     dark_bg = normalize_hex(colors.get("dark_background"), blend(bg, "#000000", 0.15))
-    darker_bg = normalize_hex(colors.get("darker_background"), blend(dark_bg, "#000000", 0.20))
+    darker_bg = normalize_hex(
+        colors.get("darker_background"), blend(dark_bg, "#000000", 0.20)
+    )
     lighter_bg = normalize_hex(colors.get("lighter_background"), blend(bg, fg, 0.08))
 
     dark_fg = normalize_hex(colors.get("dark_foreground"), default_dark_fg)
@@ -261,11 +265,21 @@ def main() -> int:
     dark_theme = build_theme(colors, "dark", is_dark)
     light_theme = build_theme(colors, "light", is_dark)
 
-    atomic_write_text(themes_dir / "omarchy-dark.json", json.dumps(dark_theme, indent=2) + "\n", mode=0o644)
-    atomic_write_text(themes_dir / "omarchy-light.json", json.dumps(light_theme, indent=2) + "\n", mode=0o644)
+    atomic_write_text(
+        themes_dir / "omarchy-dark.json",
+        json.dumps(dark_theme, indent=2) + "\n",
+        mode=0o644,
+    )
+    atomic_write_text(
+        themes_dir / "omarchy-light.json",
+        json.dumps(light_theme, indent=2) + "\n",
+        mode=0o644,
+    )
 
     surface = dark_theme["colors"]["surface"]
-    update_splash_colors(openchamber_dir / "settings.json", surface["background"], surface["foreground"])
+    update_splash_colors(
+        openchamber_dir / "settings.json", surface["background"], surface["foreground"]
+    )
     return 0
 
 

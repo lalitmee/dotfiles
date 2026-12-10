@@ -27,10 +27,12 @@
 ### Task 1: Pass the history and local-config safety gate
 
 **Files:**
+
 - Read only: `codex/.codex/config.toml`, `opencode/.config/opencode/opencode.json`, `vscode/mcp.json` in the original checkout `~/dotfiles`
 - Read only: `.gitignore`, `.gitleaks.toml`, and tracked AI configs in this worktree
 
 **Interfaces:**
+
 - Consumes: local-only config copies in the original checkout and the fetched `origin/*` refs/tags.
 - Produces: a redacted inventory of remaining exact-value and config-path history matches, plus a reviewed list of credential/session/identity fields; no tracked changes.
 
@@ -68,10 +70,12 @@ Expected: zero exact-value matches and no target MCP config paths in fetched bra
 ### Task 2: Add a failing staged-hook fixture test
 
 **Files:**
+
 - Create: `scripts/test/gitleaks_precommit_test.py`
 - Read: `.gitleaks.toml`, `.pre-commit-config.yaml`
 
 **Interfaces:**
+
 - Consumes: the repository Gitleaks config and the existing pre-commit hook revision `v8.18.2`.
 - Produces: executable `python3 scripts/test/gitleaks_precommit_test.py`, returning zero only when synthetic staged-secret cases fail safely and external-reference cases pass.
 
@@ -116,10 +120,12 @@ Expected: the test exits nonzero because the current config does not extend defa
 ### Task 3: Enable built-in and generic credential detection
 
 **Files:**
+
 - Modify: `.gitleaks.toml`
 - Test: `scripts/test/gitleaks_precommit_test.py`
 
 **Interfaces:**
+
 - Consumes: failing acceptance cases from Task 2.
 - Produces: Gitleaks default rules plus a path-agnostic generic credential rule; Task 2's fixture harness passes.
 
@@ -177,12 +183,14 @@ Expected: successful fixture results, valid pinned-version configuration, and no
 ### Task 4: Sanitize and restore shareable assistant configs
 
 **Files:**
+
 - Modify: `.gitignore`
 - Restore and modify only after Task 1 passes: `codex/.codex/config.toml`, `opencode/.config/opencode/opencode.json`, `vscode/mcp.json`
 - Review, modify only if a real credential is confirmed: `tmuxai/.config/tmuxai/config.yaml` and other tracked AI configs
 - Preserve: `scripts/hooks/check-cursor-cli-config.zsh`, `.pre-commit-config.yaml`
 
 **Interfaces:**
+
 - Consumes: Task 1's clean history gate and Task 3's passing staged-secret detector.
 - Produces: useful, sanitized assistant/MCP configs tracked in Git; non-shareable auth/session/cache state omitted or externally supplied.
 
@@ -228,10 +236,12 @@ Expected: `git check-ignore` reports no matching ignore rule (its nonzero result
 ### Task 5: Verify the guard and prepare main-hook installation
 
 **Files:**
+
 - No additional production files expected; `.pre-commit-config.yaml` stays on the existing Gitleaks and Cursor hooks.
 - Validate: `.gitleaks.toml`, `.gitignore`, assistant configs, `scripts/test/gitleaks_precommit_test.py`
 
 **Interfaces:**
+
 - Consumes: sanitized staged configs and the passing Task 2 fixture harness.
 - Produces: passing feature-worktree hook/full-scan results and a final redacted history/ref report; installation of the shared main hook is deferred until integration is authorized.
 

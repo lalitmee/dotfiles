@@ -3,7 +3,7 @@ set -euo pipefail
 
 theme="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current/theme"
 bat_config="${XDG_CONFIG_HOME:-$HOME/.config}/bat"
-if command -v bat >/dev/null && [[ -f "$theme/Omarchy.tmTheme" ]]; then
+if command -v bat > /dev/null && [[ -f "$theme/Omarchy.tmTheme" ]]; then
     mkdir -p "$bat_config/themes"
     target="$bat_config/themes/Omarchy.tmTheme"
     if [[ -e "$target" && ! -L "$target" ]]; then
@@ -11,20 +11,20 @@ if command -v bat >/dev/null && [[ -f "$theme/Omarchy.tmTheme" ]]; then
         exit 1
     fi
     ln -sfn "$theme/Omarchy.tmTheme" "$target"
-    bat cache --build >/dev/null
+    bat cache --build > /dev/null
 fi
 
 # Do not start a server just to apply colors. The config loads it on next start.
-if command -v tmux >/dev/null && tmux list-sessions >/dev/null 2>&1 && [[ -f "$theme/tmux.conf" ]]; then
+if command -v tmux > /dev/null && tmux list-sessions > /dev/null 2>&1 && [[ -f "$theme/tmux.conf" ]]; then
     tmux source-file "$theme/tmux.conf"
-    if tmux show-option -gqv @dotfiles-tmux | grep -qx on && [[ -f "$theme/tmux-personal.conf" ]]; then
+    if [[ "$(tmux show-option -gqv @dotfiles-tmux)" == on ]] && [[ -f "$theme/tmux-personal.conf" ]]; then
         tmux source-file "$theme/tmux-personal.conf"
     fi
 fi
 
 # Sync active theme colors to Antigravity CLI / UI
 agy_state="${HOME}/.gemini/antigravity-cli/jetski_state.pbtxt"
-if [[ -f "$agy_state" && -f "$theme/pi.json" ]] && command -v python3 >/dev/null; then
+if [[ -f "$agy_state" && -f "$theme/pi.json" ]] && command -v python3 > /dev/null; then
     python3 -c "
 import json, re, os
 state_file = os.path.expanduser('$agy_state')
@@ -53,5 +53,5 @@ custom_theme_seeds_dark: {{
     content = content.rstrip() + '\n' + new_block
     with open(state_file, 'w') as f:
         f.write(content)
-" 2>/dev/null || true
+" 2> /dev/null || true
 fi

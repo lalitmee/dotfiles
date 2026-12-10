@@ -4,7 +4,7 @@
 EXPECTED_EMAIL="lalitkumar.meena.lk@gmail.com"
 
 for role in AUTHOR COMMITTER; do
-    if ! identity="$(git var "GIT_${role}_IDENT" 2>/dev/null)"; then
+    if ! identity="$(git var "GIT_${role}_IDENT" 2> /dev/null)"; then
         printf 'Commit blocked: cannot determine %s identity.\n' "$role" >&2
         exit 1
     fi

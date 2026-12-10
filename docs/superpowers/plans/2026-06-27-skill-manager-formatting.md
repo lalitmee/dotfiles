@@ -22,10 +22,12 @@
 ### Task 1: Add ANSI Color Constants and Colorize Status List
 
 **Files:**
+
 - Modify: `bin/.config/bin/skill-manager:5-26` (Define color constants)
 - Modify: `bin/.config/bin/skill-manager:114-130` (Colorize Enabled/Disabled status and update fzf with `--ansi`)
 
 **Interfaces:**
+
 - Consumes: Existing `ensure_dirs()`, `manage_local()`
 - Produces: Colorized local management list options rendered in `fzf`
 
@@ -77,16 +79,17 @@ Update `manage_local()` to format `[Enabled]` and `[Disabled]` status text using
 Run: `bash -n bin/.config/bin/skill-manager`
 Expected: Passes without syntax errors.
 
-
 ### Task 2: Colorize Success Messages and Icons
 
 **Files:**
+
 - Modify: `bin/.config/bin/skill-manager:34-40` (Colorize fetch information)
 - Modify: `bin/.config/bin/skill-manager:65-95` (Colorize download/install messages)
 - Modify: `bin/.config/bin/skill-manager:130-145` (Colorize enable/disable status outcomes)
 - Modify: `bin/.config/bin/skill-manager:147-162` (Colorize cleanup messages)
 
 **Interfaces:**
+
 - Consumes: Task 1 ANSI Color constants
 - Produces: Colorized terminal status output for all management operations
 
@@ -117,14 +120,14 @@ Update `search_install()` outputs to use color:
      git config core.sparseCheckout true
      echo "skills/$skill_id/*" >> .git/info/sparse-checkout
      git pull -q --depth=1 origin main
- 
+
      local dest_dir="$SKILLS_LIB_DIR/$skill_id"
      if [[ -d "skills/$skill_id" ]]; then
          mkdir -p "$dest_dir"
          cp -r "skills/$skill_id/"* "$dest_dir/"
 -        echo "✓ Saved skill to $dest_dir"
 +        echo -e "${COLOR_SUCCESS}✓${COLOR_RESET} ${COLOR_PRIMARY}Saved skill to $dest_dir${COLOR_RESET}"
- 
+
          # Create symlinks
          while IFS= read -r cli; do
              if [[ -n "$cli" ]]; then
@@ -189,10 +192,10 @@ Update `cleanup_global()` outputs:
  }
 ```
 
-
 ### Task 3: Verification and Checks
 
 **Files:**
+
 - Test: Manual execution of `skill-manager`
 
 - [ ] **Step 1: Validate file syntax**
@@ -208,10 +211,13 @@ Expected: Passes.
 - [ ] **Step 3: Manually test the manager**
 
 Run the skill manager interactively:
+
 ```bash
 ./bin/.config/bin/skill-manager
 ```
+
 Go to `Manage Local Skills`, select `commit`, and verify:
+
 - The menu lists `[Enabled]` in bold bright green.
 - The menu lists `[Disabled]` in bold bright red.
 - Confirming selection prints colorized success output with cobalt2 checkmark icons.

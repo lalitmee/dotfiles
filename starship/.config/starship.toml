@@ -22,16 +22,16 @@ add_newline = true
 
 # make things go to the right side
 [fill]
-symbol = "- - "
 style = "#666666"
+symbol = "- - "
 
 #-------------------------------------------------------------------------------
 #  NOTE: propmpt char {{{
 #-------------------------------------------------------------------------------
 [character]
-success_symbol = "[>](bold green)"
 error_symbol = "[>](bold red)"
-vicmd_symbol = "[<](bold yellow)"
+success_symbol = "[>](bold green)"
+vimcmd_symbol = "[<](bold yellow)"
 # }}}
 #-------------------------------------------------------------------------------
 
@@ -39,12 +39,12 @@ vicmd_symbol = "[<](bold yellow)"
 #  NOTE: dir {{{
 #-------------------------------------------------------------------------------
 [directory]
-style = "bold 31"
-read_only = " "
-truncation_length = 2
-truncate_to_repo = false
-truncation_symbol = "…/"
 fish_style_pwd_dir_length = 1
+read_only = " "
+style = "bold 31"
+truncate_to_repo = false
+truncation_length = 2
+truncation_symbol = "…/"
 # }}}
 #-------------------------------------------------------------------------------
 
@@ -52,10 +52,10 @@ fish_style_pwd_dir_length = 1
 #  NOTE: jobs {{{
 #-------------------------------------------------------------------------------
 [jobs]
-symbol = ""
-style = "bold red"
-number_threshold = 1
 format = "[$symbol]($style)"
+number_threshold = 1
+style = "bold red"
+symbol = ""
 # }}}
 #-------------------------------------------------------------------------------
 
@@ -72,13 +72,13 @@ symbol = " "
 #-------------------------------------------------------------------------------
 [time]
 disabled = false
-style = "bold white"
 format = ' [ $time]($style) '
+style = "bold white"
 use_12hr = true
 
 [cmd_duration]
-min_time = 1
 format = " [ $duration]($style)"
+min_time = 1
 style = "yellow"
 # }}}
 #-------------------------------------------------------------------------------
@@ -90,14 +90,14 @@ style = "yellow"
 disabled = false
 
 [git_branch]
-symbol = " "
 format = "[$symbol$branch]($style) "
 style = "bold green"
+symbol = " "
 
 [git_status]
 ahead = "↑${count}"
-diverged = "↕↑${ahead_count}↓${behind_count}"
 behind = "↓${count}"
+diverged = "↕↑${ahead_count}↓${behind_count}"
 style = "cyan"
 
 [git_state]

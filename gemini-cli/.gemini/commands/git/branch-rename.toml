@@ -1,6 +1,6 @@
 # Command to rename a git branch
-name = "/git:branch-rename"
 description = "Rename a git branch locally and remotely"
+name = "/git:branch-rename"
 prompt = """
 You are a git expert AI assistant. A user wants to rename a git branch.
 

@@ -35,12 +35,14 @@
 ### Task 1: Configurable multi-root discovery
 
 **Files:**
+
 - Create: `tmux/.config/tmux/scripts/lib/worktree-manager/config.zsh`
 - Modify: `tmux/.config/tmux/scripts/lib/worktree-manager/discovery.zsh`
 - Modify: `tmux/.config/tmux/scripts/worktree-manager.sh`
 - Test: `scripts/test/tmux/worktree/manager.zsh`
 
 **Interfaces:**
+
 - Produces: `worktree_manager_config_path() -> path` returns `$XDG_CONFIG_HOME/worktree-manager/roots`, or `$HOME/.config/worktree-manager/roots` when `XDG_CONFIG_HOME` is unset/empty.
 - Produces: `load_worktree_roots [config_path]` writes canonical root paths as NUL-delimited records to stdout and diagnostics to stderr. Missing config emits canonical `$HOME/Projects`; an existing empty config emits no roots. Ignore blank/comment lines, expand `~` and resolve relative paths from `$HOME`, discard duplicate canonical roots, and warn/skip missing or unreadable roots.
 - Produces: `discover_worktrees <root>...` accepts multiple roots and emits each repository's records once across the combined scan, keyed by canonical Git common-directory identity.
@@ -80,12 +82,14 @@ Expected: both report PASS.
 ### Task 2: Main-worktree create picker
 
 **Files:**
+
 - Create: `tmux/.config/tmux/scripts/lib/worktree-manager/creation.zsh`
 - Modify: `tmux/.config/tmux/scripts/worktree-manager.sh`
 - Modify: `scripts/test/tmux/worktree/manager.zsh`
 - Modify: `scripts/test/README.md`
 
 **Interfaces:**
+
 - Consumes: `load_worktree_roots` and `discover_worktrees <root>...` from Task 1.
 - Produces: `worktree_create_picker <roots...>` lists only valid main-worktree records in fzf. On selection, it changes the dedicated picker window's directory to the selected repository and execs `tmux/.config/tmux/scripts/git/git-worktree.sh create`.
 - Produces: `manager_launch_create` opens a dedicated tmux window running the picker while leaving the global manager window available.

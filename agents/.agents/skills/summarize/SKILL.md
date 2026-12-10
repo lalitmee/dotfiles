@@ -71,14 +71,18 @@ Please create a comprehensive meeting summary:
 Please provide a comprehensive meeting summary that serves as a reliable record and enables effective follow-through on all discussed items.
 
 Example output format:
+
 ## Meeting Summary: Project Planning Session
+
 **Date:** July 31, 2024
 **Attendees:** John (PM), Sarah (Dev), Mike (Design)
 
 ### Key Decisions:
+
 - Approved new feature timeline for Q4 release
 
 ### Action Items:
+
 - [ ] Sarah: Complete API design by Aug 5
 - [ ] Mike: Create wireframes by Aug 3
 

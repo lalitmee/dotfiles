@@ -15,7 +15,13 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
     system_skill.mkdir()
     (system_skill / "SKILL.md").write_text("System-owned skill\n")
     protected_links = []
-    for directory in [".agents/skills", ".claude/skills", ".codex/skills", ".pi/agent/skills", ".gemini/config/skills"]:
+    for directory in [
+        ".agents/skills",
+        ".claude/skills",
+        ".codex/skills",
+        ".pi/agent/skills",
+        ".gemini/config/skills",
+    ]:
         root = home / directory
         root.mkdir(parents=True)
         for name in ["omarchy", "omarchy-app", "diagnose-crash", "superwhisper"]:
@@ -34,8 +40,17 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
         path.write_text(content)
 
     command = [
-        "stow", "--no-folding", "--ignore=terminal-browser", f"--dir={repo}", f"--target={home}",
-        "agents", "claude", "codex", "pi", "gemini-cli", "opencode",
+        "stow",
+        "--no-folding",
+        "--ignore=terminal-browser",
+        f"--dir={repo}",
+        f"--target={home}",
+        "agents",
+        "claude",
+        "codex",
+        "pi",
+        "gemini-cli",
+        "opencode",
     ]
     for _ in range(2):
         subprocess.run(command, check=True)
@@ -44,7 +59,12 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
         assert link.is_symlink() and link.readlink() == system_skill, link
     for name, content in protected_files.items():
         assert (home / name).read_text() == content, name
-    for name in [".claude/CLAUDE.md", ".pi/agent/AGENTS.md", ".gemini/GEMINI.md", ".gemini/antigravity-cli/settings.json"]:
+    for name in [
+        ".claude/CLAUDE.md",
+        ".pi/agent/AGENTS.md",
+        ".gemini/GEMINI.md",
+        ".gemini/antigravity-cli/settings.json",
+    ]:
         assert (home / name).is_file(), name
     assert not (home / ".claude/settings.json.bak").exists()
     assert not (home / ".gemini/settings.json").exists()
@@ -63,7 +83,10 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
             assert deployed.resolve() == source.resolve(), skill.name
             for directory in [".gemini/skills", ".gemini/config/skills"]:
                 antigravity_skill = home / directory / skill.name / "SKILL.md"
-                assert antigravity_skill.resolve() == source.resolve(), (directory, skill.name)
+                assert antigravity_skill.resolve() == source.resolve(), (
+                    directory,
+                    skill.name,
+                )
 
     claude = json.loads((home / ".claude/settings.json").read_text())
     pi = json.loads((home / ".pi/agent/settings.json").read_text())
@@ -89,9 +112,16 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
     assert "./integrations/workmux-status" not in opencode["plugins"]
     assert not (home / ".config/opencode/integrations/workmux-status").exists()
     assert not (home / ".config/opencode/plugins/herdr-agent-state.js").exists()
-    assert all(server.get("disabled", False) is False for server in opencode["mcp"]["servers"].values())
-    antigravity = json.loads((home / ".gemini/antigravity-cli/settings.json").read_text())
-    antigravity_mcp = json.loads((home / ".gemini/config/mcp_config.json").read_text())["mcpServers"]
+    assert all(
+        server.get("disabled", False) is False
+        for server in opencode["mcp"]["servers"].values()
+    )
+    antigravity = json.loads(
+        (home / ".gemini/antigravity-cli/settings.json").read_text()
+    )
+    antigravity_mcp = json.loads((home / ".gemini/config/mcp_config.json").read_text())[
+        "mcpServers"
+    ]
     json.loads((home / ".gemini/config/config.json").read_text())
     json.loads((home / ".gemini/config/hooks.json").read_text())
     json.loads((home / ".gemini/antigravity-cli/keybindings.json").read_text())
@@ -99,15 +129,36 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
     assert antigravity["allowNonWorkspaceAccess"] is True
     assert antigravity["trustedWorkspaces"]
     assert set(antigravity_mcp) == {
-        "browse", "chrome-devtools", "context7", "crash", "excalidraw", "fetch",
-        "linear", "next-devtools", "playwright",
+        "browse",
+        "chrome-devtools",
+        "context7",
+        "crash",
+        "excalidraw",
+        "fetch",
+        "linear",
+        "next-devtools",
+        "playwright",
     }
     assert antigravity_mcp["linear"]["serverUrl"] == "https://mcp.linear.app/mcp"
-    assert {name for name, server in antigravity_mcp.items() if not server.get("disabled", False)} == {
-        "browse", "chrome-devtools", "context7", "crash", "excalidraw", "fetch",
-        "linear", "next-devtools", "playwright",
+    assert {
+        name
+        for name, server in antigravity_mcp.items()
+        if not server.get("disabled", False)
+    } == {
+        "browse",
+        "chrome-devtools",
+        "context7",
+        "crash",
+        "excalidraw",
+        "fetch",
+        "linear",
+        "next-devtools",
+        "playwright",
     }
-    assert all(link.is_symlink() and link.readlink() == system_skill for link in protected_links)
+    assert all(
+        link.is_symlink() and link.readlink() == system_skill
+        for link in protected_links
+    )
 
     bin_dir = home / "bin"
     bin_dir.mkdir()
@@ -115,7 +166,8 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
     workmux.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$HOOK_LOG"\n')
     workmux.chmod(0o755)
     env = os.environ | {
-        "HOME": str(home), "PATH": f"{bin_dir}:/usr/bin:/bin",
+        "HOME": str(home),
+        "PATH": f"{bin_dir}:/usr/bin:/bin",
         "HOOK_LOG": str(home / "hook.log"),
     }
     codex = json.loads((repo / "codex/.codex/hooks.json").read_text())
@@ -124,7 +176,9 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
         for event, groups in definition.items():
             for group in groups:
                 for hook in group.get("hooks", [group]):
-                    subprocess.run(["/bin/bash", "-n", "-c", hook["command"]], check=True)
+                    subprocess.run(
+                        ["/bin/bash", "-n", "-c", hook["command"]], check=True
+                    )
     for config in [claude, codex]:
         for groups in config["hooks"].values():
             commands = [hook["command"] for group in groups for hook in group["hooks"]]
@@ -135,4 +189,6 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
                 subprocess.run(["/bin/bash", "-c", hook], env=env, check=True)
     assert "register-agent" in (home / "hook.log").read_text()
 
-print("PASS: idempotent Stow, system links/themes, local Codex state, shared skills, safe hooks, and enabled integrations")
+print(
+    "PASS: idempotent Stow, system links/themes, local Codex state, shared skills, safe hooks, and enabled integrations"
+)

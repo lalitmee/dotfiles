@@ -32,10 +32,12 @@
 ### Task 1: Create and baseline the Workmux fork
 
 **Files:**
+
 - Clone repository: `~/Projects/Personal/Github/workmux`
 - Inspect: `resources/opencode/plugins/workmux-status.ts`, package/build/test configuration, and contributor instructions
 
 **Interfaces:**
+
 - Consumes: upstream Workmux repository and `lalitmee` GitHub access.
 - Produces: a clean dedicated working branch named `opencode-v2` in the personal fork, with upstream as a comparison base.
 
@@ -60,10 +62,12 @@ Expected: baseline results and current event-to-status behavior are recorded; pr
 ### Task 2: Port Workmux status tracking to V2
 
 **Files:**
+
 - Modify: `resources/opencode/plugins/workmux-status.ts`
 - Modify/create tests: in the repository's existing test structure for this integration
 
 **Interfaces:**
+
 - Consumes: Task 1's upstream source map, test commands, and baseline.
 - Produces: a V2-loadable status plugin retaining its existing Workmux CLI and aggregate-status semantics.
 
@@ -90,10 +94,12 @@ Expected: migration tests and applicable checks pass; unchanged baseline failure
 ### Task 3: Validate the personal Workmux port
 
 **Files:**
+
 - Modify: Workmux OpenCode plugin and tests only
 - Inspect: full branch diff against upstream
 
 **Interfaces:**
+
 - Consumes: validated Task 2 branch.
 - Produces: a validated, focused personal-fork branch; no upstream PR materials are prepared.
 

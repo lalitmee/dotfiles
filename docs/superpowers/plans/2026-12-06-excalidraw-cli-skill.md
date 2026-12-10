@@ -28,6 +28,7 @@
 ### Task 1: Install `@excalidraw/cli` globally and verify account-free commands
 
 **Files:**
+
 - None (global npm package installation)
 
 - [ ] **Step 1: Install `@excalidraw/cli` globally**
@@ -43,12 +44,14 @@ Expected: Prints `/home/lalitmee/.local/share/mise/installs/node/latest/bin/exca
 - [ ] **Step 3: Smoke-test account-free Mermaid conversion and layout check in `/tmp`**
 
 Run:
+
 ```bash
 printf 'flowchart LR\n  A[Start] --> B[Done]\n' > /tmp/test-excalidraw-cli.mmd && \
 excalidraw mermaid /tmp/test-excalidraw-cli.mmd --out /tmp/test-excalidraw-cli.excalidraw && \
 excalidraw check /tmp/test-excalidraw-cli.excalidraw && \
 rm -f /tmp/test-excalidraw-cli.mmd /tmp/test-excalidraw-cli.excalidraw
 ```
+
 Expected: Exit 0, `.excalidraw` file generated and checked without requiring `excalidraw login`.
 
 ---
@@ -56,11 +59,13 @@ Expected: Exit 0, `.excalidraw` file generated and checked without requiring `ex
 ### Task 2: Author shared `excalidraw-cli` skill
 
 **Files:**
+
 - Create: `agents/.agents/skills/excalidraw-cli/SKILL.md`
 
 - [ ] **Step 1: Create `agents/.agents/skills/excalidraw-cli/SKILL.md`**
 
 Include:
+
 - YAML frontmatter with `name: excalidraw-cli` and concise `description` covering local `.excalidraw` rendering, Mermaid/JSON conversion, and layout checking.
 - Clear boundary note: `excalidraw mcp` and `excalidraw scenes` require an Excalidraw+ account; for live interactive Excalidraw MCP tools without Excalidraw+, use the configured `excalidraw` MCP server (`https://mcp.excalidraw.com/mcp`) instead.
 - Concrete command reference for the free local commands:
@@ -79,34 +84,41 @@ Expected: Valid YAML frontmatter with `name: excalidraw-cli` and `description:`.
 ### Task 3: Wire skill aliases and stow across Antigravity, OpenCode, Codex, and Pi
 
 **Files:**
+
 - Create symlink: `agents/.codex/skills/excalidraw-cli` -> `../../.agents/skills/excalidraw-cli`
 - Create symlink: `gemini-cli/.gemini/config/skills/excalidraw-cli` -> `../../../../agents/.agents/skills/excalidraw-cli`
 
 - [ ] **Step 1: Create Codex and Antigravity skill directory aliases**
 
 Run:
+
 ```bash
 ln -s ../../.agents/skills/excalidraw-cli agents/.codex/skills/excalidraw-cli
 ln -s ../../../../agents/.agents/skills/excalidraw-cli gemini-cli/.gemini/config/skills/excalidraw-cli
 ```
+
 Expected: Both symlinks created cleanly.
 
 - [ ] **Step 2: Restow `agents` and `gemini-cli` with `--no-folding`**
 
 Run:
+
 ```bash
 stow --no-folding -R agents
 stow --no-folding -R gemini-cli
 ```
+
 Expected: Exit 0 with no stow conflicts.
 
 - [ ] **Step 3: Verify skill resolution for all four agents**
 
 Run:
+
 ```bash
 readlink -f ~/.agents/skills/excalidraw-cli/SKILL.md && \
 readlink -f ~/.codex/skills/excalidraw-cli/SKILL.md && \
 readlink -f ~/.gemini/config/skills/excalidraw-cli/SKILL.md && \
 jq -r '.skills[]' ~/.pi/agent/settings.json
 ```
+
 Expected: All three `readlink -f` commands print `/home/lalitmee/dotfiles/agents/.agents/skills/excalidraw-cli/SKILL.md`, and Pi's `settings.json` includes `~/.agents/skills`.

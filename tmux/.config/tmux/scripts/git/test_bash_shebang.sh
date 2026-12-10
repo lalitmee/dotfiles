@@ -30,7 +30,8 @@ generate_window_name() {
 
     if [[ "$branch_name" == feature/* ]]; then
         local feature_part="${branch_name#feature/}"
-        local feature_name=$(clean_jira "$feature_part")
+        local feature_name
+        feature_name=$(clean_jira "$feature_part")
         if [[ ${#feature_name} -gt 12 ]]; then
             feature_name="${feature_name%%-*}"
             if [[ ${#feature_name} -gt 12 ]]; then
@@ -40,7 +41,8 @@ generate_window_name() {
         echo "$feature_name"
     elif [[ "$branch_name" == bugfix/* ]]; then
         local bug_part="${branch_name#bugfix/}"
-        local bug_name=$(clean_jira "$bug_part")
+        local bug_name
+        bug_name=$(clean_jira "$bug_part")
         if [[ ${#bug_name} -gt 12 ]]; then
             bug_name="${bug_name%%-*}"
             if [[ ${#bug_name} -gt 12 ]]; then
@@ -50,7 +52,8 @@ generate_window_name() {
         echo "$bug_name"
     elif [[ "$branch_name" == hotfix/* ]]; then
         local hotfix_part="${branch_name#hotfix/}"
-        local hotfix_name=$(clean_jira "$hotfix_part")
+        local hotfix_name
+        hotfix_name=$(clean_jira "$hotfix_part")
         if [[ ${#hotfix_name} -gt 12 ]]; then
             hotfix_name="${hotfix_name%%-*}"
             if [[ ${#hotfix_name} -gt 12 ]]; then
@@ -60,7 +63,8 @@ generate_window_name() {
         echo "$hotfix_name"
     elif [[ "$branch_name" == release/* ]]; then
         local release_part="${branch_name#release/}"
-        local release_name=$(clean_jira "$release_part")
+        local release_name
+        release_name=$(clean_jira "$release_part")
         if [[ ${#release_name} -gt 12 ]]; then
             release_name="${release_name%%-*}"
             if [[ ${#release_name} -gt 12 ]]; then
@@ -70,7 +74,8 @@ generate_window_name() {
         echo "$release_name"
     else
         # For other branches, clean JIRA codes and truncate if needed
-        local fallback_name=$(clean_jira "$branch_name")
+        local fallback_name
+        fallback_name=$(clean_jira "$branch_name")
         if [[ ${#fallback_name} -gt 15 ]]; then
             fallback_name="${fallback_name:0:15}"
         fi

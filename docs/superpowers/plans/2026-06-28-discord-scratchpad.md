@@ -21,10 +21,12 @@
 ### Task 1: Confirm Discord PWA Identification (instance/class)
 
 **Files:**
+
 - Read: `i3/.config/i3/scratchpads.conf`
 - Read: `sxhkd/.config/sxhkd/sxhkdrc`
 
 **Interfaces:**
+
 - Consumes: `xprop` attributes for Discord window (provided in spec).
 - Produces: Confirmed `instance`/`class` values to be used in i3 `for_window` and `i3run` `--instance`.
 
@@ -56,9 +58,11 @@ Document this choice directly in the plan and refer to it in later tasks.
 ### Task 2: Add Discord Scratchpad Window Rules in `scratchpads.conf`
 
 **Files:**
+
 - Modify: `i3/.config/i3/scratchpads.conf:35-52` (Brave PWA scratchpads section)
 
 **Interfaces:**
+
 - Consumes: Instance value `crx_pliiebkcmokkgndfalahlmimanmbjlab`.
 - Produces: i3 `for_window` rule that floats and centers Discord PWA.
 
@@ -108,9 +112,11 @@ Expected: Discord window appears as a floating window, sized approximately 1800x
 ### Task 3: Add Discord Scratchpad Keybinding in `sxhkdrc`
 
 **Files:**
+
 - Modify: `sxhkd/.config/sxhkd/sxhkdrc:274-393` (scratchpads section)
 
 **Interfaces:**
+
 - Consumes: Existing scratchpad keybinding patterns using `i3run`.
 - Produces: New keybinding that toggles Discord PWA scratchpad via `i3run` with `--summon --instance`.
 
@@ -169,11 +175,13 @@ Expected:
 ### Task 4: Verify Integration and Edge Cases
 
 **Files:**
+
 - Read: `i3/.config/i3/config`
 - Read: `i3/.config/i3/scratchpads.conf`
 - Read: `sxhkd/.config/sxhkd/sxhkdrc`
 
 **Interfaces:**
+
 - Consumes: i3 includes and keybindings semantics.
 - Produces: Confidence that Discord scratchpad integrates cleanly and behaves like other scratchpads.
 
@@ -214,9 +222,11 @@ Expected: Discord window appears on the current workspace as a floating scratchp
 ### Task 5: Document Keybinding and Behavior (Optional)
 
 **Files:**
+
 - Optional docs location: this plan file or your personal keybinding cheatsheet referenced by `super + alt + s`.
 
 **Interfaces:**
+
 - Consumes: Finalized keybinding choice and behavior.
 - Produces: Human-readable note for future reference.
 
@@ -234,17 +244,17 @@ If your `~/.config/bin/sxhkd-cheatsheet` uses a static markdown or JSON list of 
 
 ## Self-Review
 
-1. **Spec coverage:**  
-   - Discord instance/class from `xprop` used for matching.  
-   - i3 scratchpad behavior configured via `for_window`.  
-   - sxhkd keybinding added using `i3run` pattern.  
+1. **Spec coverage:**
+   - Discord instance/class from `xprop` used for matching.
+   - i3 scratchpad behavior configured via `for_window`.
+   - sxhkd keybinding added using `i3run` pattern.
    - Integration and behavior verified.
 
-2. **Placeholder scan:**  
+2. **Placeholder scan:**
    - All steps specify concrete file paths, code/config snippets, and commands. No "TBD"/"appropriate"/"similar to" placeholders.
 
-3. **Type/name consistency:**  
-   - Instance string `crx_pliiebkcmokkgndfalahlmimanmbjlab` is used identically in i3 `for_window` and `i3run` `--instance`.  
+3. **Type/name consistency:**
+   - Instance string `crx_pliiebkcmokkgndfalahlmimanmbjlab` is used identically in i3 `for_window` and `i3run` `--instance`.
    - App-id `pliiebkcmokkgndfalahlmimanmbjlab` matches the `WM_CLASS` first component and Brave PWA convention, consistent across steps.
 
 ---

@@ -100,7 +100,7 @@ run_script() {
     ( source "$SCRIPT" '%1' ) >"$tmp/out" 2>"$tmp/err"
 }
 
-export ADAPTER_FAIL=1
+export TMUX=fixture ADAPTER_FAIL=1
 ( source "$SCRIPT" '%1' --window ) >"$tmp/window.out" 2>"$tmp/window.err" || true
 grep -F 'session access unavailable for opencode' "$tmp/window.out" >/dev/null \
     || { print -u2 'new-window flow did not print the provider failure'; exit 1; }
@@ -187,6 +187,7 @@ grep -F 'Chat'\''s first user prompt: implement auth' "$CALL_LOG" >/dev/null \
     || { print -u2 'AGY description was not sent to the namer'; exit 1; }
 unset PANE_COMMAND
 
+unset TMUX
 socket="chat-name-$$"
 binding_file="$tmp/ai-tools.conf"
 awk '/^bind-key -T ai-tools n /' "$ROOT/tmux/.config/tmux/tmux.conf.local" > "$binding_file"

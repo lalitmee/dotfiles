@@ -14,7 +14,7 @@ BAR_CONFIG="$HOME/.config/polybar/config.ini"
 LOG_FILE="/tmp/polybar.log"
 
 # Clear previous log
-> "$LOG_FILE"
+: > "$LOG_FILE"
 
 # Get monitor information
 # List all monitors with valid modes

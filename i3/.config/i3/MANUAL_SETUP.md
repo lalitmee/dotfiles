@@ -27,13 +27,13 @@ xdg-mime query default inode/directory
 
 ### 2. General Default Applications Reference
 
-| Category | Recommended Application | Desktop Entry | Command to Set Default |
-| :--- | :--- | :--- | :--- |
-| **File Manager** | Thunar | `thunar.desktop` | `xdg-mime default thunar.desktop inode/directory` |
-| **Web Browser** | Vivaldi / Brave / Firefox | `vivaldi-stable.desktop` | `xdg-mime default vivaldi-stable.desktop x-scheme-handler/https` |
-| **PDF Viewer** | Evince | `org.gnome.Evince.desktop` | `xdg-mime default org.gnome.Evince.desktop application/pdf` |
-| **Image Viewer** | Eye of GNOME (eog) / feh | `org.gnome.eog.desktop` | `xdg-mime default org.gnome.eog.desktop image/png image/jpeg` |
-| **Media Player** | mpv / VLC | `mpv.desktop` | `xdg-mime default mpv.desktop video/mp4 video/mkv` |
+| Category         | Recommended Application   | Desktop Entry              | Command to Set Default                                           |
+| :--------------- | :------------------------ | :------------------------- | :--------------------------------------------------------------- |
+| **File Manager** | Thunar                    | `thunar.desktop`           | `xdg-mime default thunar.desktop inode/directory`                |
+| **Web Browser**  | Vivaldi / Brave / Firefox | `vivaldi-stable.desktop`   | `xdg-mime default vivaldi-stable.desktop x-scheme-handler/https` |
+| **PDF Viewer**   | Evince                    | `org.gnome.Evince.desktop` | `xdg-mime default org.gnome.Evince.desktop application/pdf`      |
+| **Image Viewer** | Eye of GNOME (eog) / feh  | `org.gnome.eog.desktop`    | `xdg-mime default org.gnome.eog.desktop image/png image/jpeg`    |
+| **Media Player** | mpv / VLC                 | `mpv.desktop`              | `xdg-mime default mpv.desktop video/mp4 video/mkv`               |
 
 ---
 

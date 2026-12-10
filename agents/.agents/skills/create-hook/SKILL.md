@@ -4,6 +4,7 @@ description: >-
   Create Codex hooks. Use when you want to create a hook, write hooks.json, add
   hook scripts, or automate behavior around agent events.
 ---
+
 # Creating Codex Hooks
 
 Create hooks when you want Codex to run custom logic before or after agent events. Hooks are scripts or prompt-based checks that exchange JSON over stdin/stdout and can observe, block, modify, or follow up on behavior.

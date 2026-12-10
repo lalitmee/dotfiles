@@ -16,6 +16,7 @@ metadata:
   surfaces:
     - ide
 ---
+
 A canvas is a single `.canvas.tsx` file the IDE compiles so the user can open it beside the chat. Follow the workflow below in order.
 
 ## Workflow
@@ -25,6 +26,7 @@ A canvas is a single `.canvas.tsx` file the IDE compiles so the user can open it
 The trigger is **user intent**, not response shape. Ask: would the user benefit from viewing this output as its **own standalone artifact**, separate from the chat? If the output is a means to an end (a drafted message, a code fix, a dashboard in another tool), skip the canvas.
 
 **Use a canvas when the agent produces new standalone analytical output:**
+
 - Quantitative analyses and metrics breakdowns (e.g. "send 500 requests and tell me how many fail")
 - Billing or account investigations that surface structured findings from database queries
 - Security audits or architecture reviews with categorized findings
@@ -34,6 +36,7 @@ The trigger is **user intent**, not response shape. Ask: would the user benefit 
 - Tables with more than a handful of rows that the user asked to see
 
 **Do NOT use a canvas when:**
+
 - The user asks for work in a **specific tool** — "create a Datadog dashboard" means give them a Datadog dashboard, not a canvas
 - The user has a **specific deliverable** — "draft a support response", "fix this code", "make this PR"
 - The user is **working within an existing artifact** — improving an HTML dashboard, editing an existing file
@@ -46,6 +49,7 @@ The trigger is **user intent**, not response shape. Ask: would the user benefit 
 **Location.** Canvases live at `/Users/<user>/.cursor/projects/<workspace>/canvases/<name>.canvas.tsx`. The IDE only detects canvases written directly inside that exact directory — subfolders, alternate extensions, and other locations are not picked up. For a new canvas, always use the write file tool to create the `.canvas.tsx` file at that exact path; do not stop after telling the user the path or showing code in chat. Treat that managed `canvases/` directory as pre-provisioned by Codex itself: write the canvas file directly there and do **not** spend turns creating the directory with `mkdir` or checking whether it exists before writing. Listing its contents for other purposes (e.g. checking for existing canvases) is fine. If you can't determine the workspace directory from absolute paths already in your environment (terminals, transcripts, recently-viewed files), list `~/.cursor/projects/` rather than guessing. Use a descriptive kebab-case filename ending in `.canvas.tsx`; preserve acronym capitalization and lowercase the rest.
 
 **File rules:**
+
 - Exactly one `.canvas.tsx` file per canvas. Never create helper files, style files, or supporting modules.
 - Import **only** from `cursor/canvas`. No relative imports, no npm packages, no Node built-ins.
 - Default-export the top-level component.
@@ -54,6 +58,7 @@ The trigger is **user intent**, not response shape. Ask: would the user benefit 
 **Never render empty states.** A canvas exists to show real content. If a section, chart, table, or component has no data to display, **omit it** — do not render it with placeholder text ("Add header here", "TODO", "Example"), a "No data" message, an empty array, zeroed rows, or an empty chart frame. If the entire canvas would be empty because you don't have the underlying data, do not produce a canvas — tell the user what's missing and ask for it instead.
 
 **Label every plot.** Charts and tables must be self-describing — a reader looking at the canvas alone should know exactly what they're seeing. For every plot include:
+
 - A title naming the **specific metric** (not "Metrics" — "API error rate by service").
 - **Axis labels with units** on both axes (e.g. "Date", "Latency (ms)").
 - A **legend** when more than one series is shown, with the exact series names from the source data.
@@ -88,6 +93,7 @@ These specific patterns produce low-quality output. If 2+ are present, redesign.
 ### Pre-delivery self-check
 
 Before returning canvas code, verify:
+
 1. Does the layout have visual hierarchy? One thing should stand out.
 2. Is there variety in the composition? Not just a single column of uniform blocks.
 3. Slop check: scan for the forbidden patterns above.

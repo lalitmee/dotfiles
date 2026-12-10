@@ -7,18 +7,15 @@ description: Use when staging, formatting, or creating git commits for code chan
 
 Guidelines for crafting structured, conventional git commit messages and obtaining user confirmation before committing.
 
-
 ## Overview
 
 All commits in this repository must follow the Conventional Commits specification and adhere to character length limits. Changes should never be committed automatically.
-
 
 ## Triggering Conditions
 
 - When staging modifications, untracked files, or deletions.
 - When preparing to commit changes.
 - When generating a commit message for git.
-
 
 ## Rules & Constraints
 
@@ -29,6 +26,7 @@ All commits in this repository must follow the Conventional Commits specificatio
 ### 2. Commit Message Structure
 
 Conventional commit format:
+
 ```gitcommit
 <type>(<scope>): <subject>
 
@@ -37,6 +35,7 @@ Conventional commit format:
 ```
 
 #### Subject Line
+
 - **Type**: Must be one of: `feat`, `fix`, `docs`, `refactor`, `style`, `test`, `chore`.
 - **Scope**: (Optional) Parenthesized context for the change (e.g., `feat(tmux):`).
 - **Subject**:
@@ -47,6 +46,7 @@ Conventional commit format:
   - Do not end with a period.
 
 #### Body
+
 - Separate the subject from the body with exactly one blank line.
 - Present details as concise bullet points starting with `-`.
 - Start each bullet point with a lowercase letter, and do not use capital letters unless they are part of an abbreviation or a proper noun / person's name.
@@ -57,7 +57,6 @@ Conventional commit format:
 - Present the proposed commit message in a code block.
 - Ask the user explicitly: "Would you like me to commit these changes with this message?"
 - **NEVER** execute `git commit` or apply changes automatically without explicit user approval.
-
 
 ## Common Mistakes
 

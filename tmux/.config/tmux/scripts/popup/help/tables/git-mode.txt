@@ -15,3 +15,7 @@ l	View worktree logs
 x	Workmux command palette (lifecycle actions)
 q	Quit git mode
 ?	Show help
+.	Jump to the last completed Workmux task
+P	Check out a pull request
+R	Restore Workmux sessions
+t	Jump to the last Workmux agent

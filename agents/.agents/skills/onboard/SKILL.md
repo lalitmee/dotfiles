@@ -5,6 +5,7 @@ description: >-
   preferences, picks a first goal, and routes the user to the right next action.
 disable-model-invocation: true
 ---
+
 # Onboard
 
 Use this skill only when the user explicitly invokes `/onboard`.
@@ -131,11 +132,13 @@ Automate my job:
 Ask what repetitive daily or weekly task involves copying, checking, summarizing, reporting, triaging, or following up. If they are unsure, ask which tools they live in. Then propose 2-3 automation candidates as fixed options. For each candidate, keep the label short and put details in one sentence before the options, not a long list. After they pick one, ask whether to turn it into a plan or keep brainstorming. Do not open Automations.
 
 Something else (custom goal):
+
 1. Ask the user to describe their goal in one or two sentences.
 2. Ask one clarifying fixed-choice question about where it happens or what output they want.
 3. Once the goal is clear, produce a Handoff when that is the smallest useful next step. Otherwise offer one next-action choice. Do not add a separate "what should we do next?" step unless the goal is still ambiguous.
 
 Existing project:
+
 1. Ask project location with fixed options.
 2. Ask task type with fixed options.
 3. After task type is chosen, produce a Handoff when the task is concrete enough to write a useful prompt, such as debug CI/deploy, review a diff/PR, or fix drift. Ask "Suggest a prompt for me" only when the task is still vague or the user seems to want confirmation.

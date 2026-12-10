@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Catch lost fallback, theme overrides, argument boundaries and exit status."""
+
 import os
 from pathlib import Path
 import subprocess
@@ -17,13 +18,20 @@ with tempfile.TemporaryDirectory(prefix="tuicr-theme-") as tmp:
     binary.parent.mkdir()
     binary.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\nexit 7\n')
     binary.chmod(0o755)
-    env = dict(os.environ, HOME=tmp, XDG_CONFIG_HOME=f"{tmp}/config",
-               XDG_STATE_HOME=f"{tmp}/state", PATH=f"{binary.parent}:{os.environ['PATH']}")
+    env = dict(
+        os.environ,
+        HOME=tmp,
+        XDG_CONFIG_HOME=f"{tmp}/config",
+        XDG_STATE_HOME=f"{tmp}/state",
+        PATH=f"{binary.parent}:{os.environ['PATH']}",
+    )
 
     def run(args):
         result = subprocess.run(
             ["zsh", "-fc", 'source "$1"; shift; tuicr "$@"', "zsh", str(plugin), *args],
-            env=env, text=True, capture_output=True,
+            env=env,
+            text=True,
+            capture_output=True,
         )
         assert result.returncode == 7, result.stderr
         return result.stdout.splitlines()
@@ -34,7 +42,9 @@ with tempfile.TemporaryDirectory(prefix="tuicr-theme-") as tmp:
     theme.write_text('panel_bg = "#123456"\n')
     assert run(["--file", "a b.py"]) == ["--theme", "omarchy", "--file", "a b.py"]
     for args in [["--theme", "light"], ["--theme=light"], ["--file", "--", "--theme"]]:
-        expected = args if args[0].startswith("--theme") else ["--theme", "omarchy", *args]
+        expected = (
+            args if args[0].startswith("--theme") else ["--theme", "omarchy", *args]
+        )
         assert run(args) == expected
     theme.unlink()
     theme.symlink_to(home / "missing")
@@ -65,7 +75,7 @@ with tempfile.TemporaryDirectory(prefix="tuicr-theme-") as tmp:
             shutil.copy(repo / "omarchy/.config/omarchy/themed" / name, templates)
         next_theme = home / ".local/state/omarchy/current/next-theme"
         next_theme.mkdir(parents=True)
-        (next_theme / "colors.toml").write_text('''background = "#102030"
+        (next_theme / "colors.toml").write_text("""background = "#102030"
 foreground = "#eeeeee"
 accent = "#aabbcc"
 selection = "#304050"
@@ -77,12 +87,25 @@ yellow = "#ffcc00"
 magenta = "#cc66ff"
 cyan = "#33dddd"
 orange = "#ff9900"
-''')
-        subprocess.run(["bash", str(renderer)], env=dict(env, OMARCHY_PATH="/usr/share/omarchy"), check=True, capture_output=True)
+""")
+        subprocess.run(
+            ["bash", str(renderer)],
+            env=dict(env, OMARCHY_PATH="/usr/share/omarchy"),
+            check=True,
+            capture_output=True,
+        )
         generated = tomllib.loads((next_theme / "tuicr.toml").read_text())
-        fallback = tomllib.loads((repo / "tuicr/.config/tuicr/themes/cobalt2.toml").read_text())
+        fallback = tomllib.loads(
+            (repo / "tuicr/.config/tuicr/themes/cobalt2.toml").read_text()
+        )
         assert generated.keys() == fallback.keys()
-        assert all(v.startswith("#") and len(v) == 7 for k, v in generated.items() if k != "syntax_theme")
+        assert all(
+            v.startswith("#") and len(v) == 7
+            for k, v in generated.items()
+            if k != "syntax_theme"
+        )
         with (next_theme / generated["syntax_theme"]).open("rb") as f:
             assert plistlib.load(f)["settings"]
-print("PASS: tuicr fallback, Omarchy selection, explicit overrides, arguments and exit status")
+print(
+    "PASS: tuicr fallback, Omarchy selection, explicit overrides, arguments and exit status"
+)

@@ -1,4 +1,3 @@
-const assert = require('assert');
 const { getCategory } = require('../categorize-skills.cjs');
 
 const tests = [
@@ -13,7 +12,7 @@ const tests = [
   ['google-docs-automation', 'Office & Productivity Automation'],
   ['figma-automation', 'Design & UI'],
   ['odoo-accounting-setup', 'Specialized Frameworks'],
-  ['using-superpowers', 'Agentic Workflows & CLI Core']
+  ['using-superpowers', 'Agentic Workflows & CLI Core'],
 ];
 
 let failed = false;
@@ -30,4 +29,3 @@ if (failed) {
 } else {
   console.log('All 12 category tests PASS');
 }
-

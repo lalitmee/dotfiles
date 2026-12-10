@@ -27,7 +27,11 @@ local function copy_file_if_needed(src, dest)
         assert(uv.fs_write(out_fd, data, 0))
         uv.fs_close(out_fd)
 
-        vim.notify("📋 Copied " .. vim.fn.fnamemodify(src, ":t") .. " to " .. dest, vim.log.levels.INFO, { title = "Git Worktree" })
+        vim.notify(
+            "📋 Copied " .. vim.fn.fnamemodify(src, ":t") .. " to " .. dest,
+            vim.log.levels.INFO,
+            { title = "Git Worktree" }
+        )
     end
 end
 
@@ -70,7 +74,11 @@ local function ensure_node_modules(path)
     if running_installs[path] then
         local task = running_installs[path]
         if task:is_running() then
-            vim.notify("🛑 Cancelling previous yarn install in " .. path, vim.log.levels.WARN, { title = "Git Worktree" })
+            vim.notify(
+                "🛑 Cancelling previous yarn install in " .. path,
+                vim.log.levels.WARN,
+                { title = "Git Worktree" }
+            )
             task:dispose()
         end
     end

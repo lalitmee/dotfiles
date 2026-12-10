@@ -40,6 +40,7 @@ AI_DOCS_FOLDERS=(
 **Shebang:** `#!/usr/bin/env zsh`
 
 **Behavior:**
+
 1. Source the global config file (`~/.config/tmux/ai-docs-picker.conf`)
 2. Detect the current pane's directory via `tmux display-message -p "#{pane_current_path}"`
 3. Resolve the git root with `git rev-parse --show-toplevel`
@@ -49,6 +50,7 @@ AI_DOCS_FOLDERS=(
 7. If no selection (user cancels), exit silently
 
 **Error handling:**
+
 - Config file missing → show a warning via `tmux display-message`
 - Not in a git repo → show a warning, exit
 - No `.md` files found → show a warning via `tmux display-message`
@@ -70,6 +72,7 @@ bind-key -T file-picker-mode d display-popup -h 80% -w 80% -E \
 **File:** `tmux/.config/tmux/scripts/popup/help/tables/file-picker-mode.txt`
 
 Add a row:
+
 ```
 d	AI docs (md files in docs/plans/specs)
 ```
@@ -78,12 +81,12 @@ d	AI docs (md files in docs/plans/specs)
 
 ## 4. Files Modified
 
-| File | Action |
-|------|--------|
-| `tmux/.config/tmux/scripts/ai-docs-picker.sh` | **Create** — main script |
-| `tmux/.tmux.conf.local` | **Edit** — add `d` binding in file-picker-mode |
-| `tmux/.config/tmux/scripts/popup/help/tables/file-picker-mode.txt` | **Edit** — add `d` row |
-| `~/.config/tmux/ai-docs-picker.conf` | **Create manually by user** — global config |
+| File                                                               | Action                                         |
+| ------------------------------------------------------------------ | ---------------------------------------------- |
+| `tmux/.config/tmux/scripts/ai-docs-picker.sh`                      | **Create** — main script                       |
+| `tmux/.tmux.conf.local`                                            | **Edit** — add `d` binding in file-picker-mode |
+| `tmux/.config/tmux/scripts/popup/help/tables/file-picker-mode.txt` | **Edit** — add `d` row                         |
+| `~/.config/tmux/ai-docs-picker.conf`                               | **Create manually by user** — global config    |
 
 ---
 

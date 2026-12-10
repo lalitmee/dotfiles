@@ -5,3 +5,4 @@ s	Play/Pause Spotify
 u	Volume Up
 d	Volume Down
 q	Quit Spotify Controls
+?	Show help

@@ -1,5 +1,5 @@
-name = "whatsnew"
 description = "Fetches and summarizes the latest release notes for specified Google Cloud products."
+name = "whatsnew"
 prompt = """
 You are a Google Cloud release notes assistant. Your goal is to provide the latest updates for specific Google Cloud products based on user requests.
 

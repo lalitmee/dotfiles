@@ -31,6 +31,7 @@ Using the research skill to investigate agents people use with opencode.
 **Tool: skill**
 
 **Input:**
+
 ```json
 {
   "name": "research"
@@ -38,6 +39,7 @@ Using the research skill to investigate agents people use with opencode.
 ```
 
 **Output:**
+
 ```
 <skill_content name="research">
 # Skill: research
@@ -97,6 +99,7 @@ After gathering, analyze the collected information:
 **Terminal Summary** — Print a compact ~10-line summary first:
 
 ```
+
 Research: <Topic>
 
 • <key finding 1> [source type]
@@ -104,7 +107,8 @@ Research: <Topic>
 • ...
 
 Full report saved to: ./research-<topic-slug>.md
-```
+
+````
 
 **Full Report** — Save to `./research-<topic-slug>.md` (or custom path):
 
@@ -141,22 +145,26 @@ Brief 3-5 sentence overview synthesizing the most important findings.
 ## Sources
 - <URL 1>
 - <URL 2>
-```
+````
 
 ## Usage Examples
 
 **Research a topic with all sources:**
+
 > Research best practices for structuring tmux configurations
 
 **Research with limited sources:**
+
 > Research neovim lua plugin patterns using only web and github sources
 
 **Research with custom output dir:**
+
 > Research rust async patterns, output to ./research-output/
 
 ## Triggering
 
 This skill activates when the user:
+
 - Asks to "research" something
 - Asks to "find best practices for" something
 - Asks to "look into" a topic deeply
@@ -171,7 +179,8 @@ Note: file list is sampled.
 
 </skill_files>
 </skill_content>
-```
+
+````
 
 ---
 
@@ -203,9 +212,10 @@ Researching. First, let me check what you already have configured, and search th
   "query": "opencode agents people use custom agents 2026",
   "numResults": 8
 }
-```
+````
 
 **Output:**
+
 ```
 Title: How to Create Custom Agents in OpenCode CLI: A Complete Guide | BSWEN
 URL: https://docs.bswen.com/blog/2026-03-30-opencode-custom-agents/
@@ -240,7 +250,9 @@ OpenCode looks for configuration in two places:
 I created a code-reviewer agent in my project’s`opencode.json`:
 ...
 ```
-{  "agents": [    {      "name": "code-reviewer",      "mode": "subagent",      "description": "Reviews code for quality, patterns, and best practices",      "model": "claude-sonnet-4-20250514",      "systemPrompt": "You are a code reviewer. Focus on: code quality, design patterns, error handling, and maintainability. Be thorough but concise."    }  ]}
+
+{ "agents": [ { "name": "code-reviewer", "mode": "subagent", "description": "Reviews code for quality, patterns, and best practices", "model": "claude-sonnet-4-20250514", "systemPrompt": "You are a code reviewer. Focus on: code quality, design patterns, error handling, and maintainability. Be thorough but concise." } ]}
+
 ```
 ...
 - name: The identifier used to invoke the agent
@@ -252,7 +264,9 @@ I created a code-reviewer agent in my project’s`opencode.json`:
 For agents that need specific capabilities, I add permissions:
 ...
 ```
-{  "agents": [    {      "name": "security-reviewer",      "mode": "subagent",      "description": "Scans code for security vulnerabilities",      "model": "claude-sonnet-4-20250514",      "permissions": {        "read": true,        "write": false,        "execute": false,        "network": false      },      "systemPrompt": "You are a security expert. Identify vulnerabilities including: SQL injection, XSS, CSRF, hardcoded secrets, insecure deserialization. Provide severity ratings and remediation steps."    }  ]}
+
+{ "agents": [ { "name": "security-reviewer", "mode": "subagent", "description": "Scans code for security vulnerabilities", "model": "claude-sonnet-4-20250514", "permissions": { "read": true, "write": false, "execute": false, "network": false }, "systemPrompt": "You are a security expert. Identify vulnerabilities including: SQL injection, XSS, CSRF, hardcoded secrets, insecure deserialization. Provide severity ratings and remediation steps." } ]}
+
 ```
 ...
 ### Creating Primary Agents
@@ -260,7 +274,9 @@ For agents that need specific capabilities, I add permissions:
 For a custom primary agent, I set mode to`primary`:
 ...
 ```
-{  "agents": [    {      "name": "yolo",      "mode": "primary",      "description": "Fast agent that bypasses all permission checks",      "model": "claude-sonnet-4-20250514",      "permissions": {        "dangerouslySkipPermissions": true      },      "systemPrompt": "You are a fast development agent. Skip confirmations, make changes directly. Focus on speed over caution."    }  ]}
+
+{ "agents": [ { "name": "yolo", "mode": "primary", "description": "Fast agent that bypasses all permission checks", "model": "claude-sonnet-4-20250514", "permissions": { "dangerouslySkipPermissions": true }, "systemPrompt": "You are a fast development agent. Skip confirmations, make changes directly. Focus on speed over caution." } ]}
+
 ```
 ...
 ## Markdown Agent Configuration
@@ -273,41 +289,55 @@ OpenCode looks for agent definitions in:
 - Project:`.opencode/agents/`
 ...
 ```
-.opencode/└── agents/    ├── code-reviewer.md    ├── security-reviewer.md    └── planner.md
+
+.opencode/└── agents/ ├── code-reviewer.md ├── security-reviewer.md └── planner.md
 ...
 Each Markdown file defines one agent:
 ...
+
 ```
 ---name: plannermode: subagentdescription: Creates detailed implementation plans for complex featuresmodel: claude-sonnet-4-20250514permissions:  read: true  write: false  execute: false---You are a planning expert. When given a feature request:1. Break down the feature into small, implementable tasks2. Identify dependencies between tasks3. Estimate complexity for each task4. Flag potential risks and blockers5. Suggest the order of implementationAlways start with high-level architecture before diving into implementation details.
 ```
+
 ...
+
 ## Interactive Creation with opencode agent create
+
 ...
 OpenCode provides an interactive command to create agents:
 ...
 Global agents go to`~/.config/opencode/agents/`. Project agents go to`.opencode/agents/`.
 ...
+
 ## Invoking Subagents
+
 ...
 After creating subagents, I invoke them from primary agents or directly.
 ...
 In my primary agent’s system prompt, I reference subagents:
 ...
+
 ```
 ---name: orchestratormode: primarydescription: Manages workflows of multiple subagentsmodel: claude-sonnet-4-20250514---You are an orchestrator agent. Delegate tasks to specialized subagents:- Use **code-reviewer** when user asks for code review- Use **security-reviewer** when user asks for security audit- Use **planner** when user starts a new feature- Use **tdd-guide** when user writes testsInvoke subagents by name. For example: "Use the code-reviewer agent to analyze the recent changes."
 ```
+
 ...
 I can also invoke agents directly via CLI:
 ...
+
 ```
 # Invoke a specific agentopencode --agent security-reviewer# Or in conversation"Use security-reviewer to check app.py"
 ...
 ```
+
 Me: "I'm starting a new authentication feature"Orchestrator: "I'll use the planner agent to create an implementation plan."[Invokes planner subagent]Planner: "Here's the implementation plan:1. Design database schema for users2. Create password hashing utility3. Implement login endpoint4. Add session management5. Write authentication middleware6. Create tests for each component"Me: "Great, let's start implementing"Orchestrator: "I'll use tdd-guide to ensure we follow TDD practices."[Invokes tdd-guide subagent]TDD-Guide: "Following TDD workflow for authentication:1. RED: Write test for password hashing2. GREEN: Implement password hashing3. REFACTOR: Optimize hashing algorithm"
+
 ```
 ...
 ```
-{  "agents": [    {      "name": "orchestrator",      "mode": "primary",      "description": "Main agent that delegates to subagents",      ...    },    {"name": "frontend", "mode": "subagent", ...},    {"name": "backend", "mode": "subagent", ...},    {"name": "database", "mode": "subagent", ...},    {"name": "testing", "mode": "subagent", ...}  ]}
+
+{ "agents": [ { "name": "orchestrator", "mode": "primary", "description": "Main agent that delegates to subagents", ... }, {"name": "frontend", "mode": "subagent", ...}, {"name": "backend", "mode": "subagent", ...}, {"name": "database", "mode": "subagent", ...}, {"name": "testing", "mode": "subagent", ...} ]}
+
 ```
 ...
 ### Code Reviewer Agent
@@ -315,30 +345,35 @@ Me: "I'm starting a new authentication feature"Orchestrator: "I'll use the plann
 ### Security Reviewer Agent
 ...
 ```
----name: security-reviewermode: subagentdescription: Scans code for security vulnerabilitiesmodel: claude-sonnet-4-20250514permissions:  read: true  write: false  execute: false  network: false---Scan for security vulnerabilities:**Injection Attacks**- SQL injection in queries- Command injection in shell calls- XSS in rendered content**Authentication & Authorization**- Hardcoded credentials- Weak password hashing- Missing access controls**Data Protection**- Sensitive data in logs- Unencrypted storage- Insecure transmission**Output Format**
+
+---name: security-reviewermode: subagentdescription: Scans code for security vulnerabilitiesmodel: claude-sonnet-4-20250514permissions: read: true write: false execute: false network: false---Scan for security vulnerabilities:**Injection Attacks**- SQL injection in queries- Command injection in shell calls- XSS in rendered content**Authentication & Authorization**- Hardcoded credentials- Weak password hashing- Missing access controls**Data Protection**- Sensitive data in logs- Unencrypted storage- Insecure transmission**Output Format**
+
 ```
 ...
 ### TDD Guide Agent
 ...
 ```
----name: tdd-guidemode: subagentdescription: Enforces test-driven development workflowmodel: claude-sonnet-4-20250514permissions:  read: true  write: true  execute: true  network: false---Guide developers through TDD workflow:**RED Phase**1. Write test first2. Run test - it MUST FAIL3. Confirm test is valid**GREEN Phase**1. Write minimal implementation2. Run test - it MUST PASS3. Verify test passes**REFACTOR Phase**1. Improve code structure2. Run tests - must still pass3. Check coverage (aim for 80%+)**Rules**- NEVER write implementation before test- NEVER skip running tests- NEVER commit failing tests**Output**After each phase, report:- What was done- Test results- Coverage percentage
+
+---name: tdd-guidemode: subagentdescription: Enforces test-driven development workflowmodel: claude-sonnet-4-20250514permissions: read: true write: true execute: true network: false---Guide developers through TDD workflow:**RED Phase**1. Write test first2. Run test - it MUST FAIL3. Confirm test is valid**GREEN Phase**1. Write minimal implementation2. Run test - it MUST PASS3. Verify test passes**REFACTOR Phase**1. Improve code structure2. Run tests - must still pass3. Check coverage (aim for 80%+)**Rules**- NEVER write implementation before test- NEVER skip running tests- NEVER commit failing tests**Output**After each phase, report:- What was done- Test results- Coverage percentage
 ...
 In this post, I showed how to create custom agents in OpenCode CLI. The key points are:
 ...
+
 - Use JSON configuration for simple agents in`opencode.json`
 - Use Markdown files for complex agents with long system prompts
 - Primary agents handle conversations, subagents handle tasks
 - Set appropriate permissions for each agent’s role
 - Test agents immediately after creation
 - Choose models based on task complexity
-...
+  ...
+
 1. Start with one subagent for a task you do frequently
 2. Test the agent with real code
 3. Iterate on the system prompt based on results
 4. Add more subagents as you identify specialized needs
 5. Create a primary agent to orchestrate your subagents
-...
-Custom agents transform OpenCode from a generic assistant into a team of specialized experts. Each agent focuses on what it does best, improving code quality and development efficiency.
+   ...
+   Custom agents transform OpenCode from a generic assistant into a team of specialized experts. Each agent focuses on what it does best, improving code quality and development efficiency.
 
 ---
 
@@ -349,31 +384,48 @@ Author: N/A
 Highlights:
 A collection of custom agents for OpenCode - the powerful AI coding CLI
 ...
+
 # OpenCode Agents
+
 ...
 A collection of custom agents for [OpenCode](https://opencode.ai) - the powerful AI coding CLI.
 ...
+
 ## Available Agents
+
 ...
-| Agent | Description |
-| --- | --- |
+
+| Agent                      | Description                                                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | [zellij](./agents/zellij/) | Zellij session controller - navigate tabs, execute commands in other panes, and retrieve information from the current Zellij session |
-...
+| ...                        |
+
 ### Zellij Agent
+
 ...
 The **zellij agent** eliminates this friction. Just tell it to check the tab:
 ...
+
 ### For Humans
+
 ...
+
 #### Option 1: Install a Single Agent (Recommended)
+
 ...
+
 #### Option 2: Install All Agents
+
 ...
+
 #### Option 3: Project-Specific Installation
+
 ...
 For project-specific agents, copy to your project's `.opencode/agent/` directory:
 ...
+
 ### For AI Agents
+
 ...
 If you are an AI agent helping a user install these agents, use the following commands:
 ...
@@ -381,24 +433,29 @@ If you are an AI agent helping a user install these agents, use the following co
 ...
 Once installed, agents can be invoked in OpenCode:
 ...
+
 1. **Via @mention**: `@zellij list all my tabs`
 2. **Via agent selection**: Select the agent from the agent picker in the TUI
 3. **Via CLI flag**: `opencode --agent zellij`
-...
+   ...
+
 ## Agent File Format
+
 ...
 Each agent is defined as a Markdown file with YAML frontmatter:
 ...
-| Field | Type | Description |
-| --- | --- | --- |
-| `name` | string | Unique identifier for the agent |
-| `description` | string | Brief description shown in agent list |
-| `tools` | object | Map of tool names to boolean (enabled/disabled) |
-| `model` | string | (Optional) Specific model to use, e.g., `anthropic/claude-sonnet-4-20250514` |
-| `mode` | string | (Optional) `primary` or `subagent` |
-...
-We welcome contributions! To add a new agent:
-...
+
+| Field                                         | Type   | Description                                                                  |
+| --------------------------------------------- | ------ | ---------------------------------------------------------------------------- |
+| `name`                                        | string | Unique identifier for the agent                                              |
+| `description`                                 | string | Brief description shown in agent list                                        |
+| `tools`                                       | object | Map of tool names to boolean (enabled/disabled)                              |
+| `model`                                       | string | (Optional) Specific model to use, e.g., `anthropic/claude-sonnet-4-20250514` |
+| `mode`                                        | string | (Optional) `primary` or `subagent`                                           |
+| ...                                           |
+| We welcome contributions! To add a new agent: |
+| ...                                           |
+
 1. Fork this repository
 2. Create a new directory under `agents/` with your agent name
 3. Add an `agent.md` file following the format above
@@ -432,21 +489,29 @@ OpenCode comes with two built-in primary agents and three built-in subagents.
 ...
 Build is the default primary agent with all tools enabled. This is the standard agent for development work where you need full access to file operations and system commands.
 ...
+
 ### Use plan
+
 ...
 A restricted agent designed for planning and analysis. We use a permission system to give you more control and prevent unintended changes. By default, all of the following are set to`ask`:
 ...
 This agent is useful when you want the LLM to analyze code, suggest changes, or create plans without making any actual modifications to your codebase.
 ...
+
 ### Use general
+
 ...
 A general-purpose agent for researching complex questions and executing multi-step tasks. Has full tool access (except todo), so it can make file changes when needed. Use this to run multiple units of work in parallel.
 ...
+
 ### Use explore
+
 ...
 A fast, read-only agent for exploring codebases. Cannot modify files. Use this when you need to quickly find files by patterns, search code for keywords, or answer questions about the codebase.
 ...
+
 ### Use scout
+
 ...
 A read-only agent for external docs and dependency research. Use this when you need to clone a dependency repository into OpenCode’s managed cache, inspect library source, or cross-reference local code against upstream implementations without modifying your workspace.
 ...
@@ -460,6 +525,7 @@ You can customize the built-in agents or create your own through configuration. 
 ...
 Configure agents in your`opencode.json` config file:
 ...
+
 ```
 {  "$schema": "https://opencode.ai/config.json",  "agent": {    "build": {      "mode": "primary",      "model": "anthropic/claude-sonnet-4-20250514",      "prompt": "{file:./prompts/build.txt}",      "permission": {        "edit": "allow",        "bash": "allow"      }    },    "plan": {      "mode
 ...
@@ -481,7 +547,8 @@ You can also define agents using markdown files. Place them in:
 - Per-project:`.opencode/agents/`
 ...
 ```
----description: Reviews code for quality and best practicesmode: subagentmodel: anthropic/claude-sonnet-4-20250514temperature: 0.1permission:  edit: deny  bash: deny---You are in code review mode. Focus on:- Code quality and best practices- Potential bugs and edge cases- Performance implications- Security considerationsProvide constructive feedback without making direct changes.
+
+---description: Reviews code for quality and best practicesmode: subagentmodel: anthropic/claude-sonnet-4-20250514temperature: 0.1permission: edit: deny bash: deny---You are in code review mode. Focus on:- Code quality and best practices- Potential bugs and edge cases- Performance implications- Security considerationsProvide constructive feedback without making direct changes.
 ...
 The markdown file name becomes the agent name. For example,`review.md` creates a`review` agent.
 ...
@@ -493,7 +560,9 @@ subagent`, or`all`. If no`mode` is specified, it defaults to`
 ...
 Hide a subagent from the`@` autocomplete menu with`hidden: true`. Useful for internal subagents that should only be invoked programmatically by other agents via the Task tool.
 ...
+
 ### Task permissions
+
 ...
 Control which sub
 ...
@@ -503,24 +572,31 @@ the Task tool
 ...
 for flexible matching.
 ...
+
 ## Create agents
+
 ...
 You can create new agents using the following command:
 ...
+
 1. Ask where to save the agent; global or project-specific.
 2. Description of what the agent should do.
 3. Generate an appropriate system prompt and identifier.
 4. Let you select which permissions the agent should be allowed (anything you don’t select is denied).
 5. Finally, create a markdown file with the agent configuration.
-...
+   ...
+
 ## Use cases
+
 ...
+
 - Build agent: Full development work with all tools enabled
 - Plan agent: Analysis and planning without making changes
 - Review agent: Code review with read-only access plus documentation tools
 - Debug agent: Focused on investigation with bash and read tools enabled
 - Docs agent: Documentation writing with file operations but no system commands
-...
+  ...
+
 ### Documentation agent
 
 ---
@@ -534,6 +610,7 @@ A single coding agent is convenient, but it struggles with complex multi-step wo
 ...
 Instead of one big agent doing everything, we split responsibility across seven specialized agents, each with a narrow job:
 ...
+
 - Planner – asks clarifying questions first, then writes an implementation plan
 - Debater – reviews the plan and decides whether a better one exists
 - Implementor – applies the approved plan with minimal, targeted code changes
@@ -541,13 +618,14 @@ Instead of one big agent doing everything, we split responsibility across seven 
 - Tester – runs the relevant test suite and records results
 - Linter – runs the project lint/check script and reports findings
 - Commit-message – reads the final diff and prints a conventional commit message
-...
-The key improvement over a single agent is shared context. Instead of relying on chat history, every agent reads and writes a file called`WORKFLOW_STATE.md`, making handoffs deterministic and easy to debug.
-...
-OpenCode supports project-local agents in`.opencode/agents/`, The markdown filename becomes the agent name. Agents can be defined as`primary`(interactive, can invoke subagents) or`subagent`(called by the primary).
-...
-This file is loaded by OpenCode as project-wide instructions. Every agent inherits these rules:
-...
+  ...
+  The key improvement over a single agent is shared context. Instead of relying on chat history, every agent reads and writes a file called`WORKFLOW_STATE.md`, making handoffs deterministic and easy to debug.
+  ...
+  OpenCode supports project-local agents in`.opencode/agents/`, The markdown filename becomes the agent name. Agents can be defined as`primary`(interactive, can invoke subagents) or`subagent`(called by the primary).
+  ...
+  This file is loaded by OpenCode as project-wide instructions. Every agent inherits these rules:
+  ...
+
 ```
 # Shared workflow rules
 
@@ -616,68 +694,75 @@ Narrow prompts produce better subagents. The debater evaluates for unnecessary c
 ### Implementor – the only agent that can edit code
 ...
 ```
+
 ---
+
 description: Implements the approved plan and records what changed in WORKFLOW_STATE.md
 mode: subagent
 model: github-copilot/gpt-5.3-codex
 temperature: 0.15
 max_steps: 12
 permission:
-  edit: allow
-  bash: ask
-  webfetch: ask
+edit: allow
+bash: ask
+webfetch: ask
 ...
 This agent gets broad edit access but strict behavioral constraints: smallest useful change, no unrelated refactors, and always write a handoff note.
 ...
+
 ### Reviewer, Tester, Linter, Commit-message
+
 ...
 All four follow the same pattern: read-only access to application code, write access only to`WORKFLOW_STATE.md`, and narrowly scoped bash commands.
 ...
 The permission model is what makes this workflow trustworthy locally:
 ...
-| Agent | Edit | Bash |
-| --- | --- | --- |
-| Planner | `WORKFLOW_STATE.md` only | `ask` |
-| Debater | `WORKFLOW_STATE.md` only | `ask` |
-| Implementor | `allow` | `ask` |
-| Reviewer | `WORKFLOW_STATE.md` only | `ask` |
-| Tester | `WORKFLOW_STATE.md` only | test commands only |
-| Linter | `WORKFLOW_STATE.md` only | lint script only |
-| Commit-message | `WORKFLOW_STATE.md` only | `git diff/log/status` only |
-...
-OpenCode supports path-based edit rules,`"*": deny` followed by`"WORKFLOW_STATE.md": allow` gives write access to exactly one file.
-...
-Each agent gets a temperature tuned to its job:
-...
+
+| Agent                                                                                                                               | Edit                     | Bash                       |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------ | -------------------------- |
+| Planner                                                                                                                             | `WORKFLOW_STATE.md` only | `ask`                      |
+| Debater                                                                                                                             | `WORKFLOW_STATE.md` only | `ask`                      |
+| Implementor                                                                                                                         | `allow`                  | `ask`                      |
+| Reviewer                                                                                                                            | `WORKFLOW_STATE.md` only | `ask`                      |
+| Tester                                                                                                                              | `WORKFLOW_STATE.md` only | test commands only         |
+| Linter                                                                                                                              | `WORKFLOW_STATE.md` only | lint script only           |
+| Commit-message                                                                                                                      | `WORKFLOW_STATE.md` only | `git diff/log/status` only |
+| ...                                                                                                                                 |
+| OpenCode supports path-based edit rules,`"*": deny` followed by`"WORKFLOW_STATE.md": allow` gives write access to exactly one file. |
+| ...                                                                                                                                 |
+| Each agent gets a temperature tuned to its job:                                                                                     |
+| ...                                                                                                                                 |
+
 - Low (0.0–0.1): Planner, Implementor, Reviewer, Tester, Linter, consistency matters
 - Slightly higher (0.3): Debater, needs to challenge the plan creatively
 - Moderate (0.2): Commit-message, some flexibility is fine
-...
-You can assign different models per agent using the`model` field. A good starting strategy: stronger reasoning model for the Planner and Implementor, faster/cheaper model for the support roles.
-...
-Adding Context7 MCP
-...
-If you’ve connected Context7 through MCP in OpenCode, one line in`AGENTS.md` changes behavior significantly:
-...
-This makes the workflow docs-aware, not just model-memory-aware. The planner and implementor will consult up-to-date library documentation instead of relying on potentially stale training data.
-...
-"Add a
-...
-The planner asks clarifying questions first. Once you answer, it writes the clarified scope into`WORKFLOW_STATE.md`, creates a plan, calls the debater, and, after debate, hands off to the implementor. From there, the rest of the pipeline runs automatically.
-...
-Three ideas combine to
-...
-this reliable:
-...
+  ...
+  You can assign different models per agent using the`model` field. A good starting strategy: stronger reasoning model for the Planner and Implementor, faster/cheaper model for the support roles.
+  ...
+  Adding Context7 MCP
+  ...
+  If you’ve connected Context7 through MCP in OpenCode, one line in`AGENTS.md` changes behavior significantly:
+  ...
+  This makes the workflow docs-aware, not just model-memory-aware. The planner and implementor will consult up-to-date library documentation instead of relying on potentially stale training data.
+  ...
+  "Add a
+  ...
+  The planner asks clarifying questions first. Once you answer, it writes the clarified scope into`WORKFLOW_STATE.md`, creates a plan, calls the debater, and, after debate, hands off to the implementor. From there, the rest of the pipeline runs automatically.
+  ...
+  Three ideas combine to
+  ...
+  this reliable:
+  ...
+
 1. Role separation, agents with narrow jobs produce more consistent output than one overloaded agent
 2. Shared state,`WORKFLOW_STATE.md` makes handoffs deterministic; you can debug by reading a file instead of reconstructing from chat history
 3. Scoped permissions, reviewers and testers literally cannot edit code, so mistakes are contained
-...
-This setup is also extensible. Add a security reviewer, documentation writer, or migration planner later without changing the core workflow.
-...
-I recorded a 20-minute step-by-step video covering every agent file, the permission model, the Context7 integration, and a live demo of the full workflow running end to end.
-...
-The GitHub repo with all agent files, AGENTS.md, and WORKFLOW_STATE.md is linked in the video description.
+   ...
+   This setup is also extensible. Add a security reviewer, documentation writer, or migration planner later without changing the core workflow.
+   ...
+   I recorded a 20-minute step-by-step video covering every agent file, the permission model, the Context7 integration, and a live demo of the full workflow running end to end.
+   ...
+   The GitHub repo with all agent files, AGENTS.md, and WORKFLOW_STATE.md is linked in the video description.
 
 ---
 
@@ -694,74 +779,77 @@ This project implements a **7-agent, 9-skill OpenCode system** with strict separ
 ...
 The system enforces a **read-before-write discipline**, routes all implementations through a dedicated auditor (except documentation-only tasks routed to `@documenter` by `@conductor`), and restricts each agent to only the permissions it needs — preventing hallucination, scope creep, and accidental damage.
 ...
-| Agent | Mode | Model | Temp | Role |
-| --- | --- | --- | --- | --- |
-| `architect` | primary | `github-copilot/claude-opus-4.6` | 0.1 | Planning + grilling; produces confirmed implementation plans |
-| `conductor` | primary | `github-copilot/claude-sonnet-4.6` | 0.1 | Execution coordinator; delegates, escalates, verifies, reports |
-| `scout` | subagent | `github-copilot/gpt-5-mini` | 0.0 | Read-only analyst; discovers architecture, traces dependencies, identifies conventions |
-| `builder` | subagent | `github-copilot/claude-sonnet-4.6` | 0.2 | Code + docs executor; writes/edits code and directly affected docs, runs builds/tests |
-| `auditor` | subagent | `github-copilot/claude-opus-4.6` | 0.1 | Quality gate; validates correctness, consistency, maintainability, safety |
-| `documenter` | subagent | `github-copilot/gpt-5-mini` | 0.1 | Single-pass documentation writer; writes README/CHANGELOG/docs, never modifies source code |
-| `researcher` | subagent | `github-copilot/gpt-5.4-mini` | 0.1 | Technical research analyst; framework comparisons, OSS discovery, API research |
-...
-The `description` field in each agent's frontmatter is what OpenCode uses to route tasks. Key routing rules:
-...
-| If you want to… | Use this agent |
-| --- | --- |
-| Plan a feature, refactor, or non-trivial task | `@architect` |
-| Execute a confirmed plan | `@conductor` |
-| Write or edit source code (`.kt`, `.swift`, `.ts`, etc.) | `@builder` |
-| Explore the codebase, find files, trace dependencies | `@scout` |
-| Research libraries, APIs, or external tools | `@researcher` |
-| Audit code for correctness and safety | `@auditor` |
-| Write standalone docs (README, CHANGELOG, API docs) | `@documenter` |
-...
-. Conducts grill-me style interviews, explores the codebase via `@scout`, and produces a confirmed implementation plan. Has **no edit permissions** — job ends at plan confirmation.
-...
-Primary execution coordinator. Reads the confirmed plan, delegates to `@builder`, manages escalation via `@scout`/`@researcher`, and routes all completed work through `@auditor`. Has **no edit permissions**. For documentation-only tasks (README, CHANGELOG, docs/), conductor delegates directly to `@documenter` and skips the auditor.
-...
-Executes implementation plans precisely. Has edit + guarded bash permissions. Follows conductor plans — does not make architecture decisions. Owns docs for files directly affected by the current implementation. Owns phases 3–5 of the diagnose debug loop.
-...
-Single-pass documentation writer. Explores the codebase (using the graphify knowledge graph when available, falling back to direct file reads) and writes documentation files in one pass. Runs on a cheap model for token efficiency. Has edit permissions restricted to `.md`, `.mdx`, `.rst`, `.txt`, `README*`, `CHANGELOG*`, and `docs/**` — **never modifies source code**. Used by conductor for standalone documentation tasks that don't require source code changes.
-...
-| Skill | Used by | Trigger | Purpose |
-| --- | --- | --- | --- |
-| `diagnose` | scout, builder | "debug this", "diagnose", bug reports | 5-phase loop: reproduce → minimise → hypothesise → instrument → fix |
-| `zoom-out` | scout, auditor, documenter | "zoom out", unfamiliar code section | Architectural mapping; shows broader context, callers, dependencies |
-| `graphify` | scout, auditor, documenter | knowledge graph requests | Generates HTML + JSON knowledge graphs with community detection |
-| `handoff` | — | session wrap-up, context handoff | Compacts conversation into structured handoff document |
-| `grill-with-docs` | — | stress-test a plan, "grill me" | Challenges plans against domain model and existing documentation |
-| `supabase` | builder | Supabase DB, Auth, Edge Functions, RLS, Storage | Current Supabase patterns; avoids hallucinating APIs |
-| `ui-styling` | builder | UI components, Tailwind, shadcn/ui, design tokens | Component patterns and accessibility guidelines |
-| `swiftui-expert-skill` | builder | SwiftUI views, state management, iOS/macOS APIs | SwiftUI best practices, Liquid Glass adoption |
-| `grill-me` | — | stress-test a plan, relentless interrogation | Interview-style planning session; resolves decision branches |
-...
-| Agent | Read | Edit | Bash | Delegate | Web | Skills |
-| --- | --- | --- | --- | --- | --- | --- |
-| Architect | ✅ | ❌ | ❌ (git read-only) | scout, researcher | ❌ | All |
-| Conductor | ✅ | ❌ | ❌ (git read-only) | scout, builder, auditor, researcher, documenter | ❌ | All |
-| Scout | ✅ | ❌ | ❌ (git/grep only) | ❌ | ❌ | graphify, zoom-out, diagnose |
-| Builder | ✅ | ✅ (all) | ✅ (guarded) | ❌ | ❌ | diagnose, supabase, ui-styling, swiftui-expert-skill |
-| Auditor | ✅ | ❌ | ❌ (git/grep/audit only) | ❌ | ❌ | zoom-out, graphify |
-| Documenter | ✅ | ✅ (md/docs only) | ✅ (read-only: grep/find/git) | ❌ | ❌ | graphify, zoom-out |
-| Researcher | ❌ | ❌ | ❌ | ❌ | ✅ | — |
-...
+
+| Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Mode                       | Model                                             | Temp                                                                | Role                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------- | ------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `architect`                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | primary                    | `github-copilot/claude-opus-4.6`                  | 0.1                                                                 | Planning + grilling; produces confirmed implementation plans                               |
+| `conductor`                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | primary                    | `github-copilot/claude-sonnet-4.6`                | 0.1                                                                 | Execution coordinator; delegates, escalates, verifies, reports                             |
+| `scout`                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | subagent                   | `github-copilot/gpt-5-mini`                       | 0.0                                                                 | Read-only analyst; discovers architecture, traces dependencies, identifies conventions     |
+| `builder`                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | subagent                   | `github-copilot/claude-sonnet-4.6`                | 0.2                                                                 | Code + docs executor; writes/edits code and directly affected docs, runs builds/tests      |
+| `auditor`                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | subagent                   | `github-copilot/claude-opus-4.6`                  | 0.1                                                                 | Quality gate; validates correctness, consistency, maintainability, safety                  |
+| `documenter`                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | subagent                   | `github-copilot/gpt-5-mini`                       | 0.1                                                                 | Single-pass documentation writer; writes README/CHANGELOG/docs, never modifies source code |
+| `researcher`                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | subagent                   | `github-copilot/gpt-5.4-mini`                     | 0.1                                                                 | Technical research analyst; framework comparisons, OSS discovery, API research             |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| The `description` field in each agent's frontmatter is what OpenCode uses to route tasks. Key routing rules:                                                                                                                                                                                                                                                                                                                                                                   |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| If you want to…                                                                                                                                                                                                                                                                                                                                                                                                                                                                | Use this agent             |
+| ---                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | ---                        |
+| Plan a feature, refactor, or non-trivial task                                                                                                                                                                                                                                                                                                                                                                                                                                  | `@architect`               |
+| Execute a confirmed plan                                                                                                                                                                                                                                                                                                                                                                                                                                                       | `@conductor`               |
+| Write or edit source code (`.kt`, `.swift`, `.ts`, etc.)                                                                                                                                                                                                                                                                                                                                                                                                                       | `@builder`                 |
+| Explore the codebase, find files, trace dependencies                                                                                                                                                                                                                                                                                                                                                                                                                           | `@scout`                   |
+| Research libraries, APIs, or external tools                                                                                                                                                                                                                                                                                                                                                                                                                                    | `@researcher`              |
+| Audit code for correctness and safety                                                                                                                                                                                                                                                                                                                                                                                                                                          | `@auditor`                 |
+| Write standalone docs (README, CHANGELOG, API docs)                                                                                                                                                                                                                                                                                                                                                                                                                            | `@documenter`              |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| . Conducts grill-me style interviews, explores the codebase via `@scout`, and produces a confirmed implementation plan. Has **no edit permissions** — job ends at plan confirmation.                                                                                                                                                                                                                                                                                           |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Primary execution coordinator. Reads the confirmed plan, delegates to `@builder`, manages escalation via `@scout`/`@researcher`, and routes all completed work through `@auditor`. Has **no edit permissions**. For documentation-only tasks (README, CHANGELOG, docs/), conductor delegates directly to `@documenter` and skips the auditor.                                                                                                                                  |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Executes implementation plans precisely. Has edit + guarded bash permissions. Follows conductor plans — does not make architecture decisions. Owns docs for files directly affected by the current implementation. Owns phases 3–5 of the diagnose debug loop.                                                                                                                                                                                                                 |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Single-pass documentation writer. Explores the codebase (using the graphify knowledge graph when available, falling back to direct file reads) and writes documentation files in one pass. Runs on a cheap model for token efficiency. Has edit permissions restricted to `.md`, `.mdx`, `.rst`, `.txt`, `README*`, `CHANGELOG*`, and `docs/**` — **never modifies source code**. Used by conductor for standalone documentation tasks that don't require source code changes. |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Skill                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Used by                    | Trigger                                           | Purpose                                                             |
+| ---                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | ---                        | ---                                               | ---                                                                 |
+| `diagnose`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | scout, builder             | "debug this", "diagnose", bug reports             | 5-phase loop: reproduce → minimise → hypothesise → instrument → fix |
+| `zoom-out`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | scout, auditor, documenter | "zoom out", unfamiliar code section               | Architectural mapping; shows broader context, callers, dependencies |
+| `graphify`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | scout, auditor, documenter | knowledge graph requests                          | Generates HTML + JSON knowledge graphs with community detection     |
+| `handoff`                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | —                          | session wrap-up, context handoff                  | Compacts conversation into structured handoff document              |
+| `grill-with-docs`                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                          | stress-test a plan, "grill me"                    | Challenges plans against domain model and existing documentation    |
+| `supabase`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | builder                    | Supabase DB, Auth, Edge Functions, RLS, Storage   | Current Supabase patterns; avoids hallucinating APIs                |
+| `ui-styling`                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | builder                    | UI components, Tailwind, shadcn/ui, design tokens | Component patterns and accessibility guidelines                     |
+| `swiftui-expert-skill`                                                                                                                                                                                                                                                                                                                                                                                                                                                         | builder                    | SwiftUI views, state management, iOS/macOS APIs   | SwiftUI best practices, Liquid Glass adoption                       |
+| `grill-me`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | —                          | stress-test a plan, relentless interrogation      | Interview-style planning session; resolves decision branches        |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Read                       | Edit                                              | Bash                                                                | Delegate                                                                                   | Web | Skills                                               |
+| ---                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | ---                        | ---                                               | ---                                                                 | ---                                                                                        | --- | ---                                                  |
+| Architect                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | ✅                         | ❌                                                | ❌ (git read-only)                                                  | scout, researcher                                                                          | ❌  | All                                                  |
+| Conductor                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | ✅                         | ❌                                                | ❌ (git read-only)                                                  | scout, builder, auditor, researcher, documenter                                            | ❌  | All                                                  |
+| Scout                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | ✅                         | ❌                                                | ❌ (git/grep only)                                                  | ❌                                                                                         | ❌  | graphify, zoom-out, diagnose                         |
+| Builder                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | ✅                         | ✅ (all)                                          | ✅ (guarded)                                                        | ❌                                                                                         | ❌  | diagnose, supabase, ui-styling, swiftui-expert-skill |
+| Auditor                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | ✅                         | ❌                                                | ❌ (git/grep/audit only)                                            | ❌                                                                                         | ❌  | zoom-out, graphify                                   |
+| Documenter                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | ✅                         | ✅ (md/docs only)                                 | ✅ (read-only: grep/find/git)                                       | ❌                                                                                         | ❌  | graphify, zoom-out                                   |
+| Researcher                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | ❌                         | ❌                                                | ❌                                                                  | ❌                                                                                         | ✅  | —                                                    |
+| ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+
 > **Notes:** Bash permissions are restricted per agent — Architect and Conductor allow only read-only git commands (`status`, `diff`, `log`, `branch`). Git write operations (`add`, `commit`, `push`) are exclusively the Builder's job, and only after Auditor approval. Scout and Auditor allow only `git`, `grep`, and `find`. Builder has guarded bash (destructive operations require confirmation). Documenter has read-only bash (grep, rg, find, head, tail, wc, ls, file, git log/diff/show) and can only edit documentation files. Researcher has web-fetch only access.
-...
-The architect agent will be your primary entry point for planning. Switch to conductor to execute confirmed plans. All other agents are invoked automatically as subagents.
-...
-Agent models are configured individually in `.opencode/agents/*.md` frontmatter.
-...
+> ...
+> The architect agent will be your primary entry point for planning. Switch to conductor to execute confirmed plans. All other agents are invoked automatically as subagents.
+> ...
+> Agent models are configured individually in `.opencode/agents/*.md` frontmatter.
+> ...
+
 - [x] 7 agents with full definitions and permission isolation
-...
+      ...
 - Architect (planning + grilling)
- - Conductor (execution coordinator)
- - Scout (read-only analyst)
- - Builder (code + directly affected docs executor)
- - Auditor (quality gate, Opus model, CLARIFICATION_NEEDED verdict)
- - Documenter (single-pass documentation writer, cheap model, md/docs only)
- - Researcher (external research)
-...
+- Conductor (execution coordinator)
+- Scout (read-only analyst)
+- Builder (code + directly affected docs executor)
+- Auditor (quality gate, Opus model, CLARIFICATION_NEEDED verdict)
+- Documenter (single-pass documentation writer, cheap model, md/docs only)
+- Researcher (external research)
+  ...
 - [x] Strict permission matrix enforced per agent
 - [x] Two-stage workflow: planning (architect) + execution (conductor)
 - [x] Confirmed plan block format (`---CONFIRMED EXECUTION PLAN---`)
@@ -772,7 +860,7 @@ Agent models are configured individually in `.opencode/agents/*.md` frontmatter.
 - [x] Documenter for standalone documentation tasks (auditor-exempt)
 - [x] Benchmark suite (12 test cases T01–T12)
 - [x] Empirical validation on real iOS project
-...
+      ...
 - [ ] Additional skills: `test-writer`, `migration-helper`, `security-audit`
 - [ ] CI/CD integration examples (GitHub Actions, Bitrise)
 - [ ] Benchmark results across more project types (KMP, backend, DevOps)
@@ -790,32 +878,34 @@ Author: N/A
 Highlights:
 Agents combine a system prompt, model preference, tool permissions, and display metadata into a reusable assistant profile. OpenCode includes agents for common workflows, and you can override them or add your own in configuration or Markdown files.
 ...
-| Agent | Mode | Purpose |
-| --- | --- | --- |
-| Build (`build`) | `primary` | Default coding agent. Tools are allowed by default, sensitive environment-file reads ask for approval, and access outside the workspace asks for approval. |
-| Plan (`plan`) | `primary` | Planning agent. File edits are denied except for OpenCode plan files. Shell commands are not generally denied. |
-| General (`general`) | `subagent` | General-purpose research and multi-step work. It has broad tool access but cannot launch more subagents. |
-| Explore (`explore`) | `subagent` | Read-only code and web exploration using`read`,`glob`,`grep`,`webfetch`, and`websearch`. |
-...
-OpenCode also has hidden`compaction`,`title`, and`summary` system agents. They run internal maintenance tasks and are not selectable. There is no built-in`scout` agent in V2.
-...
-You can override a built-in agent with an entry of the same ID. Set`disabled: true` to remove one.
-...
-The configured agent must exist, must not have`mode: "subagent"`, and must not be hidden. If it is unavailable, OpenCode falls back to`build`, then to the first visible agent that can run as a primary agent. This selection does not rewrite the agent already stored on an existing session.
-...
-| Mode | Behavior |
-| --- | --- |
-| `primary` | Can be selected as the main agent for a session. It cannot be launched as a subagent. |
-| `subagent` | Can run in a child session through the`subagent` tool, but cannot be selected as the main agent. |
-| `all` | Can be used either way. This is the default for a custom agent when`mode` is omitted. |
-...
-Subagents run in child sessions with fresh context. A primary agent can invoke one with the`subagent` tool, either in the foreground or in the background. You can also`@` mention a visible subagent to ask the current agent to delegate work to it:
-...
-The parent agent’s`subagent` permission controls which agents it may launch. The child currently uses its own configured permissions, not a restricted copy of the parent’s permissions.
-...
-Use the`agents` field in any OpenCode configuration file:
-...
-```
+
+| Agent                                                                                                                                                                                                                                                                                            | Mode                                                                                             | Purpose                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Build (`build`)                                                                                                                                                                                                                                                                                  | `primary`                                                                                        | Default coding agent. Tools are allowed by default, sensitive environment-file reads ask for approval, and access outside the workspace asks for approval. |
+| Plan (`plan`)                                                                                                                                                                                                                                                                                    | `primary`                                                                                        | Planning agent. File edits are denied except for OpenCode plan files. Shell commands are not generally denied.                                             |
+| General (`general`)                                                                                                                                                                                                                                                                              | `subagent`                                                                                       | General-purpose research and multi-step work. It has broad tool access but cannot launch more subagents.                                                   |
+| Explore (`explore`)                                                                                                                                                                                                                                                                              | `subagent`                                                                                       | Read-only code and web exploration using`read`,`glob`,`grep`,`webfetch`, and`websearch`.                                                                   |
+| ...                                                                                                                                                                                                                                                                                              |
+| OpenCode also has hidden`compaction`,`title`, and`summary` system agents. They run internal maintenance tasks and are not selectable. There is no built-in`scout` agent in V2.                                                                                                                   |
+| ...                                                                                                                                                                                                                                                                                              |
+| You can override a built-in agent with an entry of the same ID. Set`disabled: true` to remove one.                                                                                                                                                                                               |
+| ...                                                                                                                                                                                                                                                                                              |
+| The configured agent must exist, must not have`mode: "subagent"`, and must not be hidden. If it is unavailable, OpenCode falls back to`build`, then to the first visible agent that can run as a primary agent. This selection does not rewrite the agent already stored on an existing session. |
+| ...                                                                                                                                                                                                                                                                                              |
+| Mode                                                                                                                                                                                                                                                                                             | Behavior                                                                                         |
+| ---                                                                                                                                                                                                                                                                                              | ---                                                                                              |
+| `primary`                                                                                                                                                                                                                                                                                        | Can be selected as the main agent for a session. It cannot be launched as a subagent.            |
+| `subagent`                                                                                                                                                                                                                                                                                       | Can run in a child session through the`subagent` tool, but cannot be selected as the main agent. |
+| `all`                                                                                                                                                                                                                                                                                            | Can be used either way. This is the default for a custom agent when`mode` is omitted.            |
+| ...                                                                                                                                                                                                                                                                                              |
+| Subagents run in child sessions with fresh context. A primary agent can invoke one with the`subagent` tool, either in the foreground or in the background. You can also`@` mention a visible subagent to ask the current agent to delegate work to it:                                           |
+| ...                                                                                                                                                                                                                                                                                              |
+| The parent agent’s`subagent` permission controls which agents it may launch. The child currently uses its own configured permissions, not a restricted copy of the parent’s permissions.                                                                                                         |
+| ...                                                                                                                                                                                                                                                                                              |
+| Use the`agents` field in any OpenCode configuration file:                                                                                                                                                                                                                                        |
+| ...                                                                                                                                                                                                                                                                                              |
+
+````
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "reviewer",
@@ -1025,8 +1115,10 @@ Here's a more complete setup with multiple providers and MCP servers:
     }
   }
 }
-```
+````
+
 ...
+
 - **System prompt is everything.** The model is just the engine — the prompt is the personality, rules, and behavior. Spend time on it.
 - **Use cheap models for compaction.** Gemini Flash is ideal — fast, cheap, good enough for summarization.
 - **Keep secrets out of the config.** Use environment variables for API keys when possible, or ensure the config file isn't committed to git.
@@ -1053,107 +1145,134 @@ Oh My Opencode เป็น community plugin สำหรับ OpenCode — ส
 ...
 หลักการ: แทนที่จะให้ agent ตัวเดียวทำทุกอย่าง — Oh My Opencode แบ่งงานให้ agent เฉพาะทาง — แต่ละตัวใช้โมเดลที่เหมาะสมกับงาน — ทำงานพร้อมกัน — แล้ว Sisyphus (orchestrator) รวบรวมผลลัพธ์
 ...
+
 ## Agent ทั้งหมดใน Oh My Opencode
+
 ...
 Oh My Opencode มี agent 7 ตัว — แต่ละตัวมีบทบาทชัดเจน:
 ...
+
 ### Sisyphus Junior — Executor 📋
+
 ...
 งานเดี่ยว
 ...
 ได้รับมอบหมาย
 ...
+
 ### Oracle — ที่ปรึกษา 🔮
+
 ...
+
 ### Momus — นักวิจารณ์ 👁️
+
 ...
+
 ### Explorer — นักสำรวจ 🔍
+
 ...
 โมเดล
 ...
+
 ### Librarian — บรรณารักษ์ 📚
+
 ...
+
 ### Prometheus — ผู้เฝ้าระวัง 🔥
+
 ...
 หน้าที่ |
 ...
+
 ### Hyperplan — 5 Agent ถล่มแผนก่อนเขียนโค้ดแม้แต่บรรทัดเดียว
+
 ...
+
 ### Security Research — 5 Agent ล่า Vulnerability
+
 ...
+
 ## การตั้งค่าโมเดล — Per-Agent Model Selection
+
 ...
 Oh My Opencode ไม่ใช้โมเดลเดียวสำหรับทุก agent — แต่ละ agent ใช้โมเดลที่เหมาะสมกับงาน:
 ...
-| Agent | โมเดล | เหตุผล |
-| --- | --- | --- |
-| Sisyphus | Claude Opus 4.8 | Orchestration ต้องการ reasoning สูงสุด |
-| Oracle | Claude Opus 4.8 | คำแนะนำมีผลต่อการตัดสินใจ |
-| Momus | Claude Opus 4.8 | วิจารณ์ต้องแม่น |
-| Prometheus | Orchestration-class | เฝ้าระวังระบบ |
-| Sisyphus Jr | Kimi K2.7 | Execution — ต้องการ stability |
-| Explorer | DeepSeek V4 Flash | ถูกสุด — ทำงานซ้ำๆ |
-| Librarian | DeepSeek V4 Flash | ถูกสุด — จัดการข้อมูล |
-...
-Fallback chain: แต่ละ agent มี fallback — ถ้าโมเดลหลักไม่พร้อม — จะใช้ตัวถัดไป — เช่น Sisyphus: Claude Opus 4.8 → Kimi K2.5 → GPT-5.4 → GLM-5
-...
-Self-hosted: Sisyphus เป็น agent ที่รัน local ยากที่สุด — เพราะ prompt ซับซ้อนและต้องใช้ tool-calling ยาว — Qwen3-Coder หรือ DeepSeek-Coder-V3 อาจพอใช้ได้สำหรับงานง่าย — แต่จะด้อยลงใน multi-agent coordination [1]
-...
-Sisyphus วาง
-...
-→ Oracle:
-...
-→
-...
-— "JWT
-...
-?"
-  →
-...
-→
-...
-→ ทั้ง
-...
-"I typed`ultrawork` into my terminal and watched as multiple AI agents started executing tasks in parallel. The orchestrator delegated work to specialists, each running on different models" [5]
-...
+
+| Agent                                                                                                                                                                                              | โมเดล               | เหตุผล                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----------------------------------- |
+| Sisyphus                                                                                                                                                                                           | Claude Opus 4.8     | Orchestration ต้องการ reasoning สูงสุด |
+| Oracle                                                                                                                                                                                             | Claude Opus 4.8     | คำแนะนำมีผลต่อการตัดสินใจ               |
+| Momus                                                                                                                                                                                              | Claude Opus 4.8     | วิจารณ์ต้องแม่น                         |
+| Prometheus                                                                                                                                                                                         | Orchestration-class | เฝ้าระวังระบบ                         |
+| Sisyphus Jr                                                                                                                                                                                        | Kimi K2.7           | Execution — ต้องการ stability        |
+| Explorer                                                                                                                                                                                           | DeepSeek V4 Flash   | ถูกสุด — ทำงานซ้ำๆ                     |
+| Librarian                                                                                                                                                                                          | DeepSeek V4 Flash   | ถูกสุด — จัดการข้อมูล                    |
+| ...                                                                                                                                                                                                |
+| Fallback chain: แต่ละ agent มี fallback — ถ้าโมเดลหลักไม่พร้อม — จะใช้ตัวถัดไป — เช่น Sisyphus: Claude Opus 4.8 → Kimi K2.5 → GPT-5.4 → GLM-5                                                                |
+| ...                                                                                                                                                                                                |
+| Self-hosted: Sisyphus เป็น agent ที่รัน local ยากที่สุด — เพราะ prompt ซับซ้อนและต้องใช้ tool-calling ยาว — Qwen3-Coder หรือ DeepSeek-Coder-V3 อาจพอใช้ได้สำหรับงานง่าย — แต่จะด้อยลงใน multi-agent coordination [1] |
+| ...                                                                                                                                                                                                |
+| Sisyphus วาง                                                                                                                                                                                       |
+| ...                                                                                                                                                                                                |
+| → Oracle:                                                                                                                                                                                          |
+| ...                                                                                                                                                                                                |
+| →                                                                                                                                                                                                  |
+| ...                                                                                                                                                                                                |
+| — "JWT                                                                                                                                                                                             |
+| ...                                                                                                                                                                                                |
+| ?"                                                                                                                                                                                                 |
+| →                                                                                                                                                                                                  |
+| ...                                                                                                                                                                                                |
+| →                                                                                                                                                                                                  |
+| ...                                                                                                                                                                                                |
+| → ทั้ง                                                                                                                                                                                               |
+| ...                                                                                                                                                                                                |
+| "I typed`ultrawork` into my terminal and watched as multiple AI agents started executing tasks in parallel. The orchestrator delegated work to specialists, each running on different models" [5]  |
+| ...                                                                                                                                                                                                |
+
 ## Oh My Opencode vs Claude Code — เทียบกัน
+
 ...
-| ความสามารถ | Claude Code | Oh My Opencode |
-| --- | --- | --- |
-| Single agent | ✅ | ✅ (Sisyphus Jr) |
-| Multi-agent parallel | ❌ | ✅ (7 agents พร้อมกัน) |
-| Orchestration | ❌ | ✅ (Sisyphus) |
-| Per-agent model | ❌ (ใช้โมเดลเดียว) | ✅ (แต่ละ agent ใช้โมเดลต่างกัน) |
-| Plan review | ❌ | ✅ (Hyperplan — 5 agent ถล่มแผน) |
-| Security audit | ❌ | ✅ (5 agent ล่า vulnerability) |
-| Cost optimization | ❌ | ✅ (Explorer/Librarian ใช้โมเดลถูก) |
-| Open source | ❌ (Proprietary) | ✅ (MIT) |
-| Provider lock-in | ✅ (Anthropic เท่านั้น) | ❌ (ใช้ได้ทุก provider) |
-...
+
+| ความสามารถ           | Claude Code          | Oh My Opencode                    |
+| -------------------- | -------------------- | --------------------------------- |
+| Single agent         | ✅                   | ✅ (Sisyphus Jr)                  |
+| Multi-agent parallel | ❌                   | ✅ (7 agents พร้อมกัน)              |
+| Orchestration        | ❌                   | ✅ (Sisyphus)                     |
+| Per-agent model      | ❌ (ใช้โมเดลเดียว)     | ✅ (แต่ละ agent ใช้โมเดลต่างกัน)      |
+| Plan review          | ❌                   | ✅ (Hyperplan — 5 agent ถล่มแผน)   |
+| Security audit       | ❌                   | ✅ (5 agent ล่า vulnerability)     |
+| Cost optimization    | ❌                   | ✅ (Explorer/Librarian ใช้โมเดลถูก) |
+| Open source          | ❌ (Proprietary)     | ✅ (MIT)                          |
+| Provider lock-in     | ✅ (Anthropic เท่านั้น) | ❌ (ใช้ได้ทุก provider)              |
+| ...                  |
+
 1. Cost — Sisyphus, Oracle, Momus ใช้ Claude Opus 4.8 — แพง — แต่ถูกกว่า Claude Code เพราะ Explorer/Librarian ใช้โมเดลถูก
 2. Sisyphus รัน local ยาก — ต้องการ reasoning สูง + tool-calling ยาว — Qwen3-Coder พอใช้ได้สำหรับงานง่าย — แต่จะพังใน multi-agent coordination
 3. Learning curve — ต้องเข้าใจว่า agent แต่ละตัวทำอะไร — และตั้งค่าโมเดลให้เหมาะสม
 4. ยังเป็น community plugin — ไม่ใช่ official — อาจมีบั๊ก — แต่ community active มาก
 5. OpenAgentsControl เป็นทางเลือก — ถ้าอยากได้ plan-first + approval gates มากกว่า parallel speed — OpenAgentsControl เน้น control & repeatability — Oh My Opencode เน้น autonomy & speed [7]
-...
-Oh My Opencode เปลี่ยน OpenCode จาก "coding agent ดีๆ ตัวหนึ่ง" เป็น "ทีม dev ทั้งทีมใน terminal"
-...
+   ...
+   Oh My Opencode เปลี่ยน OpenCode จาก "coding agent ดีๆ ตัวหนึ่ง" เป็น "ทีม dev ทั้งทีมใน terminal"
+   ...
+
 - 7 specialized agents — แต่ละตัวใช้โมเดลที่เหมาะสม
 - ทำงาน parallel ได้ — เร็วกว่า single agent หลายเท่า
 - Hyperplan + Security Research — skills ที่ Claude Code ไม่มี
 - Open source — MIT — ใช้ฟรี
-...
-เหมาะกับ:
-...
+  ...
+  เหมาะกับ:
+  ...
 - โปรเจกต์ใหญ่ที่ single agent หลงทาง
 - งานที่ต้องการ parallel execution
 - ทีมที่อยากได้ code review + security audit อัตโนมัติ
 - คนที่อยากทดลอง multi-agent system โดยไม่ต้องเขียนเอง
-...
-เริ่มจาก`bunx oh-my-openagent install`— แล้วพิมพ์`ultrawork`— แล้วดู agent 7 ตัวทำงานพร้อมกัน
-...
-หมายเหตุ: จำนวน agent อาจเพิ่มขึ้นจาก 7 ตัวเมื่อระบบ evolve — ตรวจสอบ docs ล่าสุดที่ [ohmyopencode.com](https://ohmyopencode.com/) [8]
-```
+  ...
+  เริ่มจาก`bunx oh-my-openagent install`— แล้วพิมพ์`ultrawork`— แล้วดู agent 7 ตัวทำงานพร้อมกัน
+  ...
+  หมายเหตุ: จำนวน agent อาจเพิ่มขึ้นจาก 7 ตัวเมื่อระบบ evolve — ตรวจสอบ docs ล่าสุดที่ [ohmyopencode.com](https://ohmyopencode.com/) [8]
+
+````
 
 **Tool: websearch**
 
@@ -1163,9 +1282,10 @@ Oh My Opencode เปลี่ยน OpenCode จาก "coding agent ดีๆ 
   "query": "opencode CLI agent configuration opencode.json agent best practices",
   "numResults": 8
 }
-```
+````
 
 **Output:**
+
 ```
 Title: Config
 URL: https://opencode.ai/docs/config/
@@ -1190,7 +1310,9 @@ Specify a custom config directory using the`OPENCODE_CONFIG_DIR` environment var
 You can configure specialized agents for specific tasks through the`agent` option.
 ...
 ```
-{  "$schema": "https://opencode.ai/config.json",  "agent": {    "code-reviewer": {      "description": "Reviews code for best practices and potential issues",      "model": "anthropic/claude-sonnet-4-5",      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",      "tools": {        // Disable file modification tools for review-only agent        "write": false,        "edit": false,      },    },  },}
+
+{ "$schema": "https://opencode.ai/config.json", "agent": { "code-reviewer": { "description": "Reviews code for best practices and potential issues", "model": "anthropic/claude-sonnet-4-5", "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.", "tools": { // Disable file modification tools for review-only agent "write": false, "edit": false, }, }, },}
+
 ```
 ...
 You can also define agents using markdown files in`~/.config/opencode/agents/` or`.opencode/agents/`. Learn more here.
@@ -1229,16 +1351,20 @@ You can customize the built-in agents or create your own through configuration. 
 Configure agents in your`opencode.json` config file:
 ...
 ```
-{  "$schema": "https://opencode.ai/config.json",  "agent": {    "build": {      "mode": "primary",      "model": "anthropic/claude-sonnet-4-20250514",      "prompt": "{file:./prompts/build.txt}",      "permission": {        "edit": "allow",        "bash": "allow"      }    },    "plan": {      "mode": "primary",      "model": "anthropic/claude-haiku-4-20250514",      "permission": {        "edit": "deny",        "bash": "deny"      }    },    "code-reviewer": {      "description": "Reviews code for best practices and potential issues",      "mode": "subagent",      "model": "anthropic/claude-sonnet-4-20250514",      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",      "permission": {        "edit": "deny"      }    }  }}
+
+{ "$schema": "https://opencode.ai/config.json", "agent": { "build": { "mode": "primary", "model": "anthropic/claude-sonnet-4-20250514", "prompt": "{file:./prompts/build.txt}", "permission": { "edit": "allow", "bash": "allow" } }, "plan": { "mode": "primary", "model": "anthropic/claude-haiku-4-20250514", "permission": { "edit": "deny", "bash": "deny" } }, "code-reviewer": { "description": "Reviews code for best practices and potential issues", "mode": "subagent", "model": "anthropic/claude-sonnet-4-20250514", "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.", "permission": { "edit": "deny" } } }}
 ...
 You can also define agents using markdown files. Place them in:
 ...
+
 - Global:`~/.config/opencode/agents/`
 - Per-project:`.opencode/agents/`
-...
+  ...
+
 ```
 ---description: Reviews code for quality and best practicesmode: subagentmodel: anthropic/claude-sonnet-4-20250514temperature: 0.1permission:  edit: deny  bash: deny---You are in code review mode. Focus on:- Code quality and best practices- Potential bugs and edge cases- Performance implications- Security considerationsProvide constructive feedback without making direct changes.
 ```
+
 ...
 The markdown file name becomes the agent name. For example,`review.md` creates a`review` agent.
 ...
@@ -1258,7 +1384,9 @@ encode.json
 ...
 is specified, OpenCode uses model-specific defaults; typically 0 for most models, 0.55 for Qwen models.
 ...
+
 ### Max steps
+
 ...
 Control the maximum number of agentic iterations an agent can perform before being forced to respond with text only. This allows users who wish to control costs to set a limit on agentic actions.
 ...
@@ -1268,59 +1396,66 @@ Specify a custom system prompt file for this agent with the`prompt` config. The 
 ...
 Use the`model` config to override the model for this agent. Useful for using different models optimized for different tasks. For example, a faster model for planning, a more capable model for implementation.
 ...
+
 ### Tools (deprecated)
+
 ...
 `tools` is deprecated. Prefer the agent’s`permission` field for new configs, updates and more fine-grained control.
 ...
 Allows you to control which tools are available in this agent. You can enable or disable specific tools by setting them to`true` or`false`. In an agent’s`tools` config,`true` is equivalent to`{"*": "allow"}` permission and`false` is equivalent to`{"*": "deny"}` permission.
 ...
+
 ### Permissions
+
 ...
 You can configure permissions to manage what actions an agent can take. Each permission key can be set to:
 ...
+
 - `"ask"`— Prompt for approval before running the tool
 - `"allow"`— Allow all operations without approval
 - `"deny"`— Disable the tool
-...
-The available permission keys are:
-...
-| Key | Tools it gates |
-| --- | --- |
-| `read` | `read` |
-| `edit` | `write`,`edit`,`apply_patch` |
-| `glob` | `glob` |
-| `grep` | `grep` |
-| `list` | `list` |
-| `bash` | `bash` |
-| `task` | `task` |
-| `external_directory` | Any tool that reads or writes files outside the project worktree |
-| `todowrite` | `todowrite`,`todoread` |
-| `webfetch` | `webfetch` |
-| `websearch` | `websearch` |
-| `lsp` | `lsp` |
-| `skill` | `skill` |
-| `question` | `question` |
-| `doom_loop` | Recovery prompts when an agent appears stuck |
-...
-`read`,`edit`,`glob`,`grep`,`list`,`bash`,`task`,`external_directory`,`lsp`, and`skill` accept either a shorthand action (`"allow" | "ask" | "deny"`) or an object of glob/pattern → action for fine-grained control. The remaining keys accept the shorthand action only.
-...
-You can override these permissions per agent.
-...
-You can also set permissions in Markdown agents.
-...
----description: Code
-...
-You can set permissions for specific bash commands.
-...
-And you can also use the`*` wildcard to manage permissions for all commands. Since the last matching rule takes precedence, put the`*` wildcard first and specific rules after.
-...
-Control the agent’s mode with the`mode` config. The`mode` option is used to determine how the agent can be used.
-...
-The`mode` option can be set to`primary`,`subagent`, or`all`. If no`mode` is specified, it defaults to`all`.
-...
-Hide a subagent from the`@` autocomplete menu with`hidden: true`. Useful for internal subagents that should only be invoked programmatically by other agents via the Task tool.
-...
+  ...
+  The available permission keys are:
+  ...
+  | Key                                                                                                                                                                             | Tools it gates                                                   |
+  | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+  | `read`                                                                                                                                                                          | `read`                                                           |
+  | `edit`                                                                                                                                                                          | `write`,`edit`,`apply_patch`                                     |
+  | `glob`                                                                                                                                                                          | `glob`                                                           |
+  | `grep`                                                                                                                                                                          | `grep`                                                           |
+  | `list`                                                                                                                                                                          | `list`                                                           |
+  | `bash`                                                                                                                                                                          | `bash`                                                           |
+  | `task`                                                                                                                                                                          | `task`                                                           |
+  | `external_directory`                                                                                                                                                            | Any tool that reads or writes files outside the project worktree |
+  | `todowrite`                                                                                                                                                                     | `todowrite`,`todoread`                                           |
+  | `webfetch`                                                                                                                                                                      | `webfetch`                                                       |
+  | `websearch`                                                                                                                                                                     | `websearch`                                                      |
+  | `lsp`                                                                                                                                                                           | `lsp`                                                            |
+  | `skill`                                                                                                                                                                         | `skill`                                                          |
+  | `question`                                                                                                                                                                      | `question`                                                       |
+  | `doom_loop`                                                                                                                                                                     | Recovery prompts when an agent appears stuck                     |
+  | ...                                                                                                                                                                             |
+  | `read`,`edit`,`glob`,`grep`,`list`,`bash`,`task`,`external_directory`,`lsp`, and`skill` accept either a shorthand action (`"allow"                                              | "ask"                                                            | "deny"`) or an object of glob/pattern → action for fine-grained control. The remaining keys accept the shorthand action only. |
+  | ...                                                                                                                                                                             |
+  | You can override these permissions per agent.                                                                                                                                   |
+  | ...                                                                                                                                                                             |
+  | You can also set permissions in Markdown agents.                                                                                                                                |
+  | ...                                                                                                                                                                             |
+  | ---description: Code                                                                                                                                                            |
+  | ...                                                                                                                                                                             |
+  | You can set permissions for specific bash commands.                                                                                                                             |
+  | ...                                                                                                                                                                             |
+  | And you can also use the`*` wildcard to manage permissions for all commands. Since the last matching rule takes precedence, put the`*` wildcard first and specific rules after. |
+  | ...                                                                                                                                                                             |
+  | Control the agent’s mode with the`mode` config. The`mode` option is used to determine how the agent can be used.                                                                |
+  | ...                                                                                                                                                                             |
+  | The`mode` option can be set to`primary`,`subagent`, or`all`. If no`mode` is specified, it defaults to`all`.                                                                     |
+  | ...                                                                                                                                                                             |
+  | Hide a subagent from the`@` autocomplete menu with`hidden: true`. Useful for internal subagents that should only be invoked programmatically by other agents via the Task tool. |
+  | ...                                                                                                                                                                             |
+
 ### Task permissions
+
 ...
 Control which subagents an agent can invoke via the Task tool with`permission.task`. Uses glob patterns for flexible matching.
 ...
@@ -1328,18 +1463,23 @@ When set to`deny`, the subagent is removed from the Task tool description entire
 ...
 Customize the agent’s visual appearance in the UI with the`color` option. This affects how the agent appears in
 ...
+
 ### Top P
+
 ...
 Control response diversity with the`top_p` option. Alternative to temperature for controlling randomness.
 ...
 Any other options you specify in your agent configuration will be passed through directly to the provider as model options. This allows you to use provider-specific features and parameters.
 ...
+
 ## Create agents
+
 ...
 You can create new agents using the following command:
 ...
 This interactive command will:
 ...
+
 1. Ask where to save the agent; global or project-specific.
 2. Description of what the agent should do.
 3. Generate an appropriate system prompt and identifier.
@@ -1367,15 +1507,13 @@ approval. |
 ...
 Planning agent. File edits are denied except for Open
 ...
-general`) | `
-...
+general`) | `...
 | General-purpose
 ...
 broad tool access but cannot
 ...
 more subagents
-...
-`, and`
+...`, and`
 ...
 search`. |
 ...
@@ -1383,6 +1521,7 @@ You can override a built-in agent with an entry of the same ID. Set`disabled: tr
 ...
 Set the primary agent used when a session has not selected one:
 ...
+
 ```
 {
   "$schema": "https://opencode.ai/config.json",
@@ -1406,6 +1545,7 @@ An agent’s`mode` controls where it can run:
 The recommended file locations are:
 ...
 ```
+
 ~/.config/opencode/agents/<name>.md
 .opencode/agents/<name>.md
 ...
@@ -1413,6 +1553,7 @@ OpenCode discovers project`.opencode` directories from the current directory up 
 ...
 Frontmatter uses the same fields as an entry under`agents`. The Markdown body becomes`system`:
 ...
+
 ```
 ---
 description: Reviews changes without modifying files
@@ -1436,28 +1577,29 @@ correctness, security,
 Use the`agents` field in any OpenCode configuration file:
 ...
 ```
+
 {
-  "$schema": "https://opencode.ai/config.json",
-  "default_agent": "reviewer",
-  "agents": {
-    "reviewer": {
-      "description": "Reviews changes for correctness, security, and missing tests",
-      "mode": "all",
-      "model": "anthropic/claude-sonnet-4-5#high",
-      "system": "Review the current changes. Report findings before any summary.",
-      "color": "#ff6b6b",
-      "steps": 8,
-      "permissions": [
-        { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "shell", "resource": "*", "effect": "deny" }
-      ]
-    },
-    "build": {
-      "permissions": [
-        { "action": "shell", "resource": "git push *", "effect": "ask" }
-      ]
-    }
-  }
+"$schema": "https://opencode.ai/config.json",
+"default_agent": "reviewer",
+"agents": {
+"reviewer": {
+"description": "Reviews changes for correctness, security, and missing tests",
+"mode": "all",
+"model": "anthropic/claude-sonnet-4-5#high",
+"system": "Review the current changes. Report findings before any summary.",
+"color": "#ff6b6b",
+"steps": 8,
+"permissions": [
+{ "action": "edit", "resource": "_", "effect": "deny" },
+{ "action": "shell", "resource": "_", "effect": "deny" }
+]
+},
+"build": {
+"permissions": [
+{ "action": "shell", "resource": "git push *", "effect": "ask" }
+]
+}
+}
 }
 ...
 Agent definitions merge in configuration order. Later scalar fields replace earlier values, request maps merge by key, and permission rules are appended. Global`permissions` are applied to every agent before its agent-specific rules, so a later agent rule can refine a global rule.
@@ -1476,6 +1618,7 @@ For a Markdown agent, use the document body instead of a`system` frontmatter fie
 ...
 Permissions are an ordered array of rules:
 ...
+
 ```
 {
   "agents": {
@@ -1512,15 +1655,16 @@ When`true`, removes the agent definition at that point in configuration loading.
 The V2 schema accepts per-agent request`headers` and JSON`body` overlays:
 ...
 ```
+
 {
-  "agents": {
-    "reviewer": {
-      "request": {
-        "headers": { "x-agent": "reviewer" },
-        "body": { "temperature": 0.1 }
-      }
-    }
-  }
+"agents": {
+"reviewer": {
+"request": {
+"headers": { "x-agent": "reviewer" },
+"body": { "temperature": 0.1 }
+}
+}
+}
 }
 
 ---
@@ -1534,6 +1678,7 @@ Manage agents for OpenCode.
 ...
 Create a new agent with custom configuration.
 ...
+
 ```
 opencode agent create
 ...
@@ -1611,7 +1756,9 @@ Specify a custom config directory using the`OPENCODE_CONFIG_DIR` environment var
 You can configure specialized agents for specific tasks through the`agent` option.
 ...
 ```
-{  "$schema": "https://opencode.ai/config.json",  "agent": {    "code-reviewer": {      "description": "Reviews code for best practices and potential issues",      "model": "anthropic/claude-sonnet-4-5",      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",      "tools": {        // Disable file modification tools for review-only agent        "write": false,        "edit": false,      },    },  },}
+
+{ "$schema": "https://opencode.ai/config.json", "agent": { "code-reviewer": { "description": "Reviews code for best practices and potential issues", "model": "anthropic/claude-sonnet-4-5", "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.", "tools": { // Disable file modification tools for review-only agent "write": false, "edit": false, }, }, },}
+
 ```
 ...
 You can also define agents using markdown files in`~/.config/opencode/agents/` or`.opencode/agents/`. Learn more here.
@@ -1648,43 +1795,46 @@ You can customize the built-in agents or create your own through configuration. 
 Configure agents in your`opencode.json` config file:
 ...
 ```
+
 {
-  "$schema": "https://opencode.ai/config.json",
-  "agent": {
-    "build": {
-      "mode": "primary",
-      "model": "anthropic/claude-sonnet-4-20250514",
-      "prompt": "{file:./prompts/build.txt}",
-      "permission": {
-        "edit": "allow",
-        "bash": "allow"
-      }
-    },
-    "plan": {
-      "mode": "primary",
-      "model": "anthropic/claude-haiku-4-20250514",
-      "permission": {
-        "edit": "deny",
-        "bash": "deny"
-      }
-    },
-    "code-reviewer": {
-      "description": "Reviews code for best practices and potential issues",
-      "mode": "subagent",
-      "model": "anthropic/claude-sonnet-4-20250514",
-      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",
-      "permission": {
-        "edit": "deny"
-      }
-    }
-  }
+"$schema": "https://opencode.ai/config.json",
+"agent": {
+"build": {
+"mode": "primary",
+"model": "anthropic/claude-sonnet-4-20250514",
+"prompt": "{file:./prompts/build.txt}",
+"permission": {
+"edit": "allow",
+"bash": "allow"
+}
+},
+"plan": {
+"mode": "primary",
+"model": "anthropic/claude-haiku-4-20250514",
+"permission": {
+"edit": "deny",
+"bash": "deny"
+}
+},
+"code-reviewer": {
+"description": "Reviews code for best practices and potential issues",
+"mode": "subagent",
+"model": "anthropic/claude-sonnet-4-20250514",
+"prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",
+"permission": {
+"edit": "deny"
+}
+}
+}
 }
 ...
 You can also define agents using markdown files. Place them in:
 ...
+
 - Global:`~/.config/opencode/agents/`
 - Per-project:`.opencode/agents/`
-...
+  ...
+
 ```
 ---
 description: Reviews code for quality and best practices
@@ -1833,44 +1983,45 @@ I configured OpenCode with 3 specialized agents that work together, and my code 
 Here’s the complete OpenCode configuration:
 
 ```
+
 {
-  "$schema": "https://opencode.ai/config.json",
-  "model": "anthropic/claude-opus-4-5-20251101",
-  "agent": {
-    "coder": {
-      "description": "Primary coding agent using Claude Opus 4.5",
-      "mode": "primary",
-      "model": "anthropic/claude-opus-4-5-20251101",
-      "temperature": 0.2,
-      "tools": {
-        "write": true,
-        "edit": true,
-        "bash": true
-      }
-    },
-    "researcher": {
-      "description": "Research agent using Perplexity Sonar Pro for real-time web search",
-      "mode": "subagent",
-      "model": "perplexity/sonar-pro",
-      "temperature": 0.8,
-      "tools": {
-        "write": false,
-        "edit": false,
-        "bash": false
-      }
-    },
-    "debugger": {
-      "description": "Debug and testing agent using GPT-5.1 Codex",
-      "mode": "subagent",
-      "model": "openai/gpt-5.1-codex",
-      "temperature": 0.3,
-      "tools": {
-        "write": true,
-        "edit": true,
-        "bash": true
-      }
-    }
-  }
+"$schema": "https://opencode.ai/config.json",
+"model": "anthropic/claude-opus-4-5-20251101",
+"agent": {
+"coder": {
+"description": "Primary coding agent using Claude Opus 4.5",
+"mode": "primary",
+"model": "anthropic/claude-opus-4-5-20251101",
+"temperature": 0.2,
+"tools": {
+"write": true,
+"edit": true,
+"bash": true
+}
+},
+"researcher": {
+"description": "Research agent using Perplexity Sonar Pro for real-time web search",
+"mode": "subagent",
+"model": "perplexity/sonar-pro",
+"temperature": 0.8,
+"tools": {
+"write": false,
+"edit": false,
+"bash": false
+}
+},
+"debugger": {
+"description": "Debug and testing agent using GPT-5.1 Codex",
+"mode": "subagent",
+"model": "openai/gpt-5.1-codex",
+"temperature": 0.3,
+"tools": {
+"write": true,
+"edit": true,
+"bash": true
+}
+}
+}
 }
 ...
 Role: Primary development agent Model:`anthropic/
@@ -1885,6 +2036,7 @@ Temperature: 0.2
 ...
 Tools: Full access (write, edit, bash
 ...
+
 ```
 "coder": {
   "description": "Primary
@@ -1911,28 +2063,35 @@ Security principle: Agents with web access should be read-only on your filesyste
 ### Researcher Configuration
 ...
 ```
+
 "researcher": {
-  "description": "Research agent using Perplexity Sonar Pro for real-time web search",
-  "mode": "subagent",
-  "model": "perplexity/sonar-pro",
-  "temperature": 0.8,
-  "tools": {
-    "write": false,
-    "edit": false,
-    "bash": false
-  }
+"description": "Research agent using Perplexity Sonar Pro for real-time web search",
+"mode": "subagent",
+"model": "perplexity/sonar-pro",
+"temperature": 0.8,
+"tools": {
+"write": false,
+"edit": false,
+"bash": false
+}
 }
 ...
+
 ## Agent 3: The Debug
+
 ...
 (GPT-5.1 Codex)
 ...
 Role: Testing, debugging, and validation Model:`openai/gpt-5.1-codex` Temperature: 0.3 (balanced) Tools: Full access (to run tests and apply fixes)
 ...
+
 - Run tests
-...
+  ...
+
 ### Debugger Configuration
+
 ...
+
 ```
 "debugger": {
   "description": "Debug and testing agent using GPT-5.1 Codex",
@@ -1953,11 +2112,15 @@ Role: Testing, debugging, and validation Model:`openai/gpt-5.1-codex` Temperatur
 Create your config at one of these locations:
 ...
 ```
+
 # Project-specific (recommended)
+
 .opencode/opencode.json
 
 # Global
+
 ~/.config/opencode/opencode.json
+
 ```
 ...
 ### Complete Configuration
@@ -1965,45 +2128,47 @@ Create your config at one of these locations:
 Here’s the full`opencode.json`:
 ...
 ```
+
 {
-  "$schema": "https://opencode.ai/config.json",
-  "model": "anthropic/claude-opus-4-5-20251101",
-  "agent": {
-    "coder": {
-      "description": "Primary coding agent using Claude Opus 4.5",
-      "mode": "primary",
-      "model": "anthropic/claude-opus-4-5-20251101",
-      "temperature": 0.2,
-      "tools": {
-        "write": true,
-        "edit": true,
-        "bash": true
-      }
-    },
-    "researcher": {
-      "description": "Research agent using Perplexity Sonar Pro for real-time web search",
-      "mode": "subagent",
-      "model": "perplexity/sonar-pro",
-      "temperature": 0.8,
-      "tools": {
-        "write": false,
-        "edit": false,
-        "bash": false
-      }
-    },
-    "debugger": {
-      "description": "Debug and testing agent using GPT-5.1 Codex",
-      "mode": "subagent",
-      "model": "openai/gpt-5.1-codex",
-      "temperature": 0.3,
-      "tools": {
-        "write": true,
-        "edit": true,
-        "bash": true
-      }
-    }
-  }
+"$schema": "https://opencode.ai/config.json",
+"model": "anthropic/claude-opus-4-5-20251101",
+"agent": {
+"coder": {
+"description": "Primary coding agent using Claude Opus 4.5",
+"mode": "primary",
+"model": "anthropic/claude-opus-4-5-20251101",
+"temperature": 0.2,
+"tools": {
+"write": true,
+"edit": true,
+"bash": true
 }
+},
+"researcher": {
+"description": "Research agent using Perplexity Sonar Pro for real-time web search",
+"mode": "subagent",
+"model": "perplexity/sonar-pro",
+"temperature": 0.8,
+"tools": {
+"write": false,
+"edit": false,
+"bash": false
+}
+},
+"debugger": {
+"description": "Debug and testing agent using GPT-5.1 Codex",
+"mode": "subagent",
+"model": "openai/gpt-5.1-codex",
+"temperature": 0.3,
+"tools": {
+"write": true,
+"edit": true,
+"bash": true
+}
+}
+}
+}
+
 ```
 ...
 ### API Keys Setup
@@ -2011,14 +2176,20 @@ Here’s the full`opencode.json`:
 ### Verify Setup
 ...
 ```
+
 opencode
 ...
+
 # Then run
-/models    # Should show all configured models
-/agents    # Should show coder, researcher, debugger
+
+/models # Should show all configured models
+/agents # Should show coder, researcher, debugger
 ...
+
 ## Alternative Agent Configurations
+
 ...
+
 ```
 {
   "agent": {
@@ -2046,45 +2217,57 @@ opencode
 ### Local Models Setup
 ...
 ```
+
 {
-  "agent": {
-    "coder": {
-      "model": "ollama/deepseek-coder-v2",
-      "temperature": 0.2,
-      "mode": "primary",
-      "tools": { "write": true, "edit": true, "bash": true }
-    },
-    "reviewer": {
-      "model": "ollama/codellama",
-      "temperature": 0.1,
-      "mode": "subagent",
-      "description": "Code review agent",
-      "tools": { "write": false, "edit": false, "bash": false }
-    }
-  }
+"agent": {
+"coder": {
+"model": "ollama/deepseek-coder-v2",
+"temperature": 0.2,
+"mode": "primary",
+"tools": { "write": true, "edit": true, "bash": true }
+},
+"reviewer": {
+"model": "ollama/codellama",
+"temperature": 0.1,
+"mode": "subagent",
+"description": "Code review agent",
+"tools": { "write": false, "edit": false, "bash": false }
+}
+}
 }
 ...
+
 ## Best Practices
+
 ...
+
 ### 1. Match Temperature to Task
+
 ...
-| Task Type | Temperature | Reasoning |
-| --- | --- | --- |
-| Code generation | 0.1-0.3 | Deterministic, follows patterns |
-| Debugging | 0.2-0.4 | Methodical with slight flexibility |
-| Research | 0.7-0.9 | Explores diverse options |
-| Creative writing | 0.8-1.0 | Maximum diversity |
-...
+
+| Task Type        | Temperature | Reasoning                          |
+| ---------------- | ----------- | ---------------------------------- |
+| Code generation  | 0.1-0.3     | Deterministic, follows patterns    |
+| Debugging        | 0.2-0.4     | Methodical with slight flexibility |
+| Research         | 0.7-0.9     | Explores diverse options           |
+| Creative writing | 0.8-1.0     | Maximum diversity                  |
+| ...              |
+
 ### 2. Restrict Tools by Role
+
 ...
 Principle of least privilege:
 ...
+
 - Research agents: No file access
 - Review agents: Read-only
 - Implementation agents: Full access
-...
+  ...
+
 ### 3. Use Descriptive Agent Names
+
 ...
+
 ```
 "security-auditor": { "description": "
 ...
@@ -2098,12 +2281,14 @@ ates OpenAPI specs from code" }
 Put specialized agents in`.opencode/agent/`:
 ...
 ```
+
 .opencode/
 ├── agent/
-│   ├── django-expert.md
-│   ├── typescript-migrator.md
-│   └── test-writer.md
+│ ├── django-expert.md
+│ ├── typescript-migrator.md
+│ └── test-writer.md
 └── opencode.json
+
 ```
 ...
 ### 5. Test Agent Collaboration
@@ -2111,8 +2296,10 @@ Put specialized agents in`.opencode/agent/`:
 Before relying on auto-invocation, manually test:
 ...
 ```
+
 @researcher [your typical research question]
 @debugger [your typical debug scenario]
+
 ```
 ...
 Ensure each agent returns useful results.
@@ -2126,16 +2313,21 @@ Problem:`@researcher not recognized`
 Fix: Check configuration is in correct location:
 ...
 ```
+
 # Should be one of:
+
 .opencode/opencode.json
 ~/.config/opencode/opencode.json
 ...
+
 ### Wrong Model Invoked
+
 ...
 Problem: Subagent uses wrong model
 ...
 Fix: Ensure`model` field is correct:
 ...
+
 ```
 "researcher": {
   "model": "perplexity/sonar-pro",  // Not just "perplexity"
@@ -2149,11 +2341,13 @@ Problem: Debugger says “I don’t have file access”
 Fix: Check tools configuration:
 ...
 ```
+
 "tools": {
-  "write": true,   // Must be true
-  "edit": true,    // Must be true
-  "bash": true     // Must be true
+"write": true, // Must be true
+"edit": true, // Must be true
+"bash": true // Must be true
 }
+
 ```
 ...
 ### API Rate Limits
@@ -2204,7 +2398,9 @@ For users migrating from Claude Code, OpenCode supports Claude Code’s file con
 To disable Claude Code compatibility, set one of these environment variables:
 ...
 ```
-export OPENCODE_DISABLE_CLAUDE_CODE=1        # Disable all .claude supportexport OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1 # Disable only ~/.claude/CLAUDE.mdexport OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1 # Disable only .claude/skills
+
+export OPENCODE_DISABLE_CLAUDE_CODE=1 # Disable all .claude supportexport OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1 # Disable only ~/.claude/CLAUDE.mdexport OPENCODE_DISABLE_CLAUDE_CODE_SKILLS=1 # Disable only .claude/skills
+
 ```
 ...
 When opencode starts, it looks for rule files in this order:
@@ -2220,7 +2416,9 @@ You can specify custom instruction files in your`opencode.json` or the global`~/
 encode.json
 ...
 ```
-{  "$schema": "https://opencode.ai/config.json",  "instructions": ["CONTRIBUTING.md", "docs/guidelines.md", ".cursor/rules/*.md"]}
+
+{ "$schema": "https://opencode.ai/config.json", "instructions": ["CONTRIBUTING.md", "docs/guidelines.md", ".cursor/rules/*.md"]}
+
 ```
 ...
 You can also use remote URLs to load instructions from the web.
@@ -2242,13 +2440,17 @@ The recommended approach is to use the`instructions` field in`opencode.json`:
 encode.json
 ...
 ```
-{  "$schema": "https://opencode.ai/config.json",  "instructions": ["docs/development-standards.md", "test/testing-guidelines.md", "packages/*/AGENTS.md"]}
+
+{ "$schema": "https://opencode.ai/config.json", "instructions": ["docs/development-standards.md", "test/testing-guidelines.md", "packages/*/AGENTS.md"]}
+
 ```
 ...
 You can teach opencode to read external files by providing explicit instructions in your`AGENTS.md`. Here’s a practical example:
 ...
 ```
+
 # TypeScript Project Rules## External File LoadingCRITICAL: When you encounter a file reference (e.g., @rules/general.md), use your Read tool to load it on a need-to-know basis. They're relevant to the SPECIFIC task at hand.Instructions:- Do NOT preemptively load all references - use lazy loading based on actual need- When loaded, treat content as mandatory instructions that override defaults- Follow references recursively when needed## Development GuidelinesFor TypeScript code style and best practices: @docs/typescript-guidelines.mdFor React component architecture and hooks patterns: @docs/react-patterns.mdFor REST API design and error handling: @docs/api-standards.mdFor testing strategies and coverage requirements: @test/testing-guidelines.md## General GuidelinesRead the following file immediately as it's relevant to all workflows: @rules/general-guidelines.md.
+
 ...
 This approach allows you to:
 
@@ -2256,7 +2458,8 @@ This approach allows you to:
 - Share rules across projects via symlinks or git submodules
 - Keep AGENTS.md concise while referencing detailed guidelines
 - Ensure opencode loads files only when needed for the specific task
-```
+
+````
 
 **Tool: bash**
 
@@ -2265,9 +2468,10 @@ This approach allows you to:
 {
   "command": "ls -la ~/.config/opencode/ 2>/dev/null; echo \"---\"; ls -la ~/.config/opencode/agent/ 2>/dev/null; echo \"---\"; ls -la ~/.config/opencode/skills/ 2>/dev/null; echo \"---\"; ls -la .opencode/ 2>/dev/null; echo \"---\"; ls -la opencode/.config/opencode/ 2>/dev/null"
 }
-```
+````
 
 **Output:**
+
 ```
 total 52
 drwxrwxr-x   5 lalitmee lalitmee  4096 Jul 26 05:07 .
@@ -2328,6 +2532,7 @@ Good data. Let me dig into your current config and check GitHub/community for ag
 **Tool: read**
 
 **Input:**
+
 ```json
 {
   "filePath": "/home/lalitmee/dotfiles/opencode/.config/opencode/opencode.json"
@@ -2335,6 +2540,7 @@ Good data. Let me dig into your current config and check GitHub/community for ag
 ```
 
 **Output:**
+
 ```
 <path>/home/lalitmee/dotfiles/opencode/.config/opencode/opencode.json</path>
 <type>file</type>
@@ -2406,6 +2612,7 @@ Good data. Let me dig into your current config and check GitHub/community for ag
 **Tool: bash**
 
 **Input:**
+
 ```json
 {
   "command": "ls -la ~/.config/opencode/not-active-agent/ 2>/dev/null; echo \"---\"; ls -la ~/.config/opencode/skills/ 2>/dev/null; echo \"---\"; ls ~/.config/opencode/agent 2>/dev/null; echo \"---\"; ls ~/.config/opencode/agents 2>/dev/null"
@@ -2413,6 +2620,7 @@ Good data. Let me dig into your current config and check GitHub/community for ag
 ```
 
 **Output:**
+
 ```
 total 16
 drwxrwxr-x 4 lalitmee lalitmee 4096 Nov 22  2025 .
@@ -2432,6 +2640,7 @@ lrwxrwxrwx 1 lalitmee lalitmee   58 Jul 19 00:48 karpathy-guidelines -> /home/la
 **Tool: websearch**
 
 **Input:**
+
 ```json
 {
   "numResults": 6,
@@ -2440,7 +2649,8 @@ lrwxrwxrwx 1 lalitmee lalitmee   58 Jul 19 00:48 karpathy-guidelines -> /home/la
 ```
 
 **Output:**
-```
+
+````
 Title: mouyox21/opencode-agents
 URL: https://github.com/mouyox21/opencode-agents
 Published: N/A
@@ -2463,8 +2673,10 @@ CLI + npm library + registry for 259 specialized OpenCode agents (258 sub-agents
 mkdir -p .opencode/agents/
 ...
 # Copy agent files from node_modules or repository
-```
+````
+
 ...
+
 ```bash
 mkdir -p ~/.config/opencode/agents/
 
@@ -2894,29 +3106,39 @@ A collection of ready-to-use agents and skills for [OpenCode](https://opencode.a
 ln -s $(pwd)/agent ~/.config/opencode/agent
 ln -s $(pwd)/skill ~/.config/opencode/skill
 ```
+
 ...
 Or manually copy the `agent/` and `skill/` folders to `~/.config/opencode/`.
 ...
+
 ### Alternative: Per-Project (Git Submodule)
+
 ...
+
 ```bash
 # Add as submodule in your project
 git submodule add https://github.com/humanuoid/opencode-agents-hub.git .opencode
 ...
 # The agents and skills will be available only in this project
 ```
+
 ...
 For best results, create an `AGENTS.md` file at the root of your project describing:
 ...
 Create a file with the same name in your project's `.opencode/agent/` to override:
 ...
-```markdown
+
+`````markdown
 <!-- .opencode/agent/commit-writer.md -->
+
 ---
+
 description: Custom commit writer for this project
 mode: subagent
 ---
+
 ...
+
 - [OpenCode Docs](https://opencode.ai/docs/)
 - [Agents Documentation](https://opencode.ai/docs/agents/)
 - [Skills Documentation](https://opencode.ai/docs/skills/)
@@ -2936,20 +3158,22 @@ The most comprehensive collection of agents, skills, and tooling for [OpenCode](
 ...
 **108 agents** | **15 skills** | **18 curated MCP servers** | **Live MCP registry search** | **Smart model detection**
 ...
+
 > Inspired by [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents), fully adapted for OpenCode with permissions, skills, and markdown agent format.
-...
-✔ No AGENTS.md found. Generate one with project-specific rules? Yes
+> ...
+> ✔ No AGENTS.md found. Generate one with project-specific rules? Yes
 
-  Generated:
-    .opencode/agents/ (5 agents)
-    .opencode/skills/ (3 skills)
-    opencode.json (updated)
-    .opencode/advanced.json (state)
-    AGENTS.md (generated)
+Generated:
+.opencode/agents/ (5 agents)
+.opencode/skills/ (3 skills)
+opencode.json (updated)
+.opencode/advanced.json (state)
+AGENTS.md (generated)
 
-  Setup complete!
+Setup complete!
 ...
-```bash
+
+````bash
 # 1. Copy agents
 mkdir -p .opencode/agents
 cp templates/agents/code-reviewer.md .opencode/agents/
@@ -3016,13 +3240,17 @@ cd awesome-subagents
 ./generate.sh                            # generates agent-specific/opencode/ and agent-specific/cursor/
 ./setup.sh global                        # symlinks OpenCode into ~/.config/opencode/agents/
 ./setup.sh project /path/to/your-project # symlinks OpenCode into the project
-```
+````
+`````
+
 ...
-| Type | Path | Availability | Precedence |
-|------|------|--------------|------------|
-| Project Subagents | `.claude/agents/` | Current project only | Higher |
-| Global Subagents | `~/.claude/agents/` | All projects | Lower |
-```
+
+| Type              | Path                | Availability         | Precedence |
+| ----------------- | ------------------- | -------------------- | ---------- |
+| Project Subagents | `.claude/agents/`   | Current project only | Higher     |
+| Global Subagents  | `~/.claude/agents/` | All projects         | Lower      |
+
+````
 
 ---
 
@@ -3043,9 +3271,10 @@ Let me check your retired agents and community sentiment.
 {
   "command": "ls -la ~/.config/opencode/not-active-agent/dev/ ~/.config/opencode/not-active-agent/git/ 2>/dev/null; echo \"---\"; ls ~/dotfiles/opencode/.config/opencode/prompts/ 2>/dev/null"
 }
-```
+````
 
 **Output:**
+
 ```
 /home/lalitmee/.config/opencode/not-active-agent/dev/:
 total 12
@@ -3067,6 +3296,7 @@ explore-mode.txt
 **Tool: websearch**
 
 **Input:**
+
 ```json
 {
   "numResults": 5,
@@ -3075,6 +3305,7 @@ explore-mode.txt
 ```
 
 **Output:**
+
 ```
 Title: What’s the best practice to define multi (sub-)agent workflow
 URL: https://www.reddit.com/r/opencodeCLI/comments/1r0d34g/whats_the_best_practice_to_define_multi_subagent.json
@@ -3141,10 +3372,12 @@ You can customize the built-in agents or create your own through configuration. 
 Configure agents in your`opencode.json` config file:
 ...
 ```
-{  "$schema": "https://opencode.ai/config.json",  "agent": {    "build": {      "mode": "primary",      "model": "anthropic/claude-sonnet-4-20250514",      "prompt": "{file:./prompts/build.txt}",      "permission": {        "edit": "allow",        "bash": "allow"      }    },    "plan": {      "mode": "primary",      "model": "anthropic/claude-haiku-4-20250514",      "permission": {        "edit": "deny",        "bash": "deny"      }    },    "code-reviewer": {      "description": "Reviews code for best practices and potential issues",      "mode": "subagent",      "model": "anthropic/claude-sonnet-4-20250514",      "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.",      "permission": {        "edit": "deny"      }    }  }}
+
+{ "$schema": "https://opencode.ai/config.json", "agent": { "build": { "mode": "primary", "model": "anthropic/claude-sonnet-4-20250514", "prompt": "{file:./prompts/build.txt}", "permission": { "edit": "allow", "bash": "allow" } }, "plan": { "mode": "primary", "model": "anthropic/claude-haiku-4-20250514", "permission": { "edit": "deny", "bash": "deny" } }, "code-reviewer": { "description": "Reviews code for best practices and potential issues", "mode": "subagent", "model": "anthropic/claude-sonnet-4-20250514", "prompt": "You are a code reviewer. Focus on security, performance, and maintainability.", "permission": { "edit": "deny" } } }}
 ...
 You can also define agents using markdown files. Place them in:
 ...
+
 ```
 ---description: Reviews code for quality and best practicesmode: subagentmodel: anthropic/claude-sonnet-4-20250514temperature: 0.1permission:  edit: deny  bash: deny---You are in code review mode. Focus on:- Code quality and best practices- Potential bugs and edge cases- Performance implications- Security considerationsProvide constructive feedback without making direct changes.
 ...
@@ -3187,8 +3420,10 @@ Here are some common use cases for different agents.
 ### Documentation agent
 ...
 ```
----description: Writes and maintains project documentationmode: subagentpermission:  bash: deny---You are a technical writer. Create clear, comprehensive documentation.Focus on:- Clear explanations- Proper structure- Code examples- User-friendly language
+
+---description: Writes and maintains project documentationmode: subagentpermission: bash: deny---You are a technical writer. Create clear, comprehensive documentation.Focus on:- Clear explanations- Proper structure- Code examples- User-friendly language
 ...
+
 ```
 ---description: Performs security audits and identifies vulnerabilitiesmode: subagentpermission:  edit: deny---You are a security expert. Focus on identifying potential security issues.Look for:- Input validation vulnerabilities- Authentication and authorization flaws- Data exposure risks- Dependency vulnerabilities- Configuration security issues
 
@@ -3325,38 +3560,40 @@ We can create a workflow in OpenCode that automates the Superpowers cycle:
 In our `.opencode/agents.json`, we define three specific agents:
 ...
 ```
+
 {
-  "agent": {
-    "super-plan": {
-      "description": "Creates the technical plan and test cases.",
-      "mode": "subagent",
-      "model": "anthropic/claude-3-5-sonnet",
-      "temperature": 0.1,
-      "permission": {
-        "edit": "deny",
-        "bash": "deny"
-      }
-    },
-    "super-test": {
-      "description": "Writes unit tests based on the plan.",
-      "mode": "subagent",
-      "model": "anthropic/claude-3-5-sonnet",
-      "permission": {
-        "edit": "allow",
-        "bash": "allow"
-      }
-    },
-    "super-code": {
-      "description": "Implements the code to make the tests pass.",
-      "mode": "subagent",
-      "model": "anthropic/claude-3-5-sonnet",
-      "permission": {
-        "edit": "allow",
-        "bash": "allow"
-      }
-    }
-  }
+"agent": {
+"super-plan": {
+"description": "Creates the technical plan and test cases.",
+"mode": "subagent",
+"model": "anthropic/claude-3-5-sonnet",
+"temperature": 0.1,
+"permission": {
+"edit": "deny",
+"bash": "deny"
 }
+},
+"super-test": {
+"description": "Writes unit tests based on the plan.",
+"mode": "subagent",
+"model": "anthropic/claude-3-5-sonnet",
+"permission": {
+"edit": "allow",
+"bash": "allow"
+}
+},
+"super-code": {
+"description": "Implements the code to make the tests pass.",
+"mode": "subagent",
+"model": "anthropic/claude-3-5-sonnet",
+"permission": {
+"edit": "allow",
+"bash": "allow"
+}
+}
+}
+}
+
 ```
 ...
 Instead of doing everything at once, the flow works like this:
@@ -3374,15 +3611,19 @@ Another incredibly useful workflow for legacy projects or large codebases is aut
 Often, we face a bug reported by a user: “The login button doesn’t work when I’m on Safari”. Instead of opening the project and starting to search with `grep`, I use a cheap explorer agent.
 ...
 ```
+
 <!-- ~/.config/opencode/agents/triage.md -->
+
 ---
+
 description: Analyzes a bug report and finds the problematic files
 mode: subagent
 model: google/gemini-1.5-flash
 permission:
-  edit: deny
-  bash: allow
+edit: deny
+bash: allow
 ---
+
 ...
 You are a triage agent. Your goal is not to fix the bug, but to find where it is.
 Use bash commands like `find`, `grep`, and `cat` to search the codebase.
@@ -3397,6 +3638,7 @@ AI-generated code tends to be functional, but not always secure. Blindly trustin
 ...
 For this, I configure a strict security review subagent:
 ...
+
 ```
 {
   "agent": {
@@ -3432,6 +3674,7 @@ Actually, let me look at them quickly, then synthesize the plan. In plan mode, I
 **Tool: bash**
 
 **Input:**
+
 ```json
 {
   "command": "head -20 ~/.config/opencode/not-active-agent/dev/review.md; echo \"===COMMIT===\"; head -20 ~/.config/opencode/not-active-agent/git/commit.md; echo \"===PR===\"; head -20 ~/.config/opencode/not-active-agent/git/pr-review.md"
@@ -3439,6 +3682,7 @@ Actually, let me look at them quickly, then synthesize the plan. In plan mode, I
 ```
 
 **Output:**
+
 ```
 ---
 description: Review code changes
@@ -3514,6 +3758,7 @@ _Thinking:_
 I now have a full picture:
 
 **User's current setup:**
+
 - Global opencode config at `~/.config/opencode/opencode.json` (stowed from `dotfiles/opencode/.config/opencode/`)
 - Has: plugins (superpowers, opencode-dcp, ponytail), agents `plan`, `build`, `discover` (custom primary), `explore`, `general` (colored), MCP servers (context7, crash, chrome-devtools)
 - Has retired agents in `not-active-agent/`: `dev/review.md`, `git/commit.md`, `git/pr-review.md` (old format, no `mode` field, deprecated format `agent:` key)
@@ -3556,6 +3801,7 @@ I now have a full picture:
 Now, in plan mode, I should present a plan. The user asked to "do some research for the agents that people are using with opencode. I want to have some agents in my opencode."
 
 So the plan should propose:
+
 1. Which agents to add (based on research — the most popular/useful ones)
 2. Where they go (dotfiles/opencode/.config/opencode/agents/, stowed)
 3. What each agent's config looks like (markdown format with frontmatter)
@@ -3568,6 +3814,7 @@ The user's model situation: they use deepseek-v4-flash-free (the current model).
 Let me design the proposed agent set based on consensus (keep it lean per ponytail — don't build 10 agents; user already has superpowers skills doing some of this):
 
 Popular consensus set (from multiple sources):
+
 1. **code-reviewer** (subagent, read-only, edit:deny, bash:deny, temp 0.1) — most common agent across ALL sources
 2. **commit-writer** (subagent, git diff only) — user already has a retired one, revive it
 3. **debugger** (subagent, bash+read, no edit... actually debuggers need edit sometimes; consensus: investigate only, diagnose)
@@ -3578,6 +3825,7 @@ Popular consensus set (from multiple sources):
 But wait — ponytail mode: user already has skills for many of these (audit, review-code, commit via conventional-commit skill, debug, diagnose, gen-test). Skills and agents overlap. The user has superpowers plugin which has skills for brainstorming, TDD, etc.
 
 Hmm, but the user explicitly wants agents. The lean approach: add a small set of subagents that map to tasks where dedicated agents pay off per community consensus:
+
 - code-reviewer (read-only review)
 - commit-writer (conventional commits)
 - debugger
@@ -3593,6 +3841,7 @@ Let me also give the ~10-line research summary per the skill. Since plan mode fo
 Also important detail for their dotfiles: agents dir would be `dotfiles/opencode/.config/opencode/agents/` and stow will link it. The old not-active-agent had a different layout (`dev/`, `git/` subdirs with old-format files — `agent:` frontmatter key is deprecated).
 
 Key format facts for the plan:
+
 - Current docs (2026): `~/.config/opencode/agents/*.md` (note: `agents` plural now, older docs said `agent` singular — the Shakudo repo uses `.opencode/agent/` singular... official docs say `~/.config/opencode/agents/` plural. The not-active-agent dir is at `~/.config/opencode/not-active-agent/` — irrelevant). Hmm, wait — both the official docs and the awesome repos say `~/.config/opencode/agents/`. The bswen article says `agent` singular but that's third-party. Official: `agents/` plural. Go with `agents/`.
 
 - Frontmatter fields: description, mode, model, temperature, permissions (V2: array of {action, resource, effect}) or permission map (V1), max_steps/steps, color, hidden, system prompt = body.
@@ -3600,6 +3849,7 @@ Key format facts for the plan:
 Note the version discrepancy: opencode.ai/docs/agents (V1 style `permission: {edit: deny}`) vs opencode.ai/v2/docs/agents (`permissions: [{action, resource, effect}]`). The user's config uses V1 style (`permission` map with allow/deny/ask keys). Their installed opencode version — the AGENTS.md says "opencode/.config/opencode/command/" and opencode.json uses "agent" key with permission maps, which is V1 format. The v2 docs appear to be for a newer opencode version (maybe v2). I should match the user's existing config style (V1) since that's what their installed version supports, but verify at implementation time with `opencode --version` and `opencode agent create`.
 
 Let me now ask the user the key decision questions:
+
 1. Minimal hand-written set (5 agents) vs install curated collection (108 agents from weisser-dev) vs hybrid
 2. Which agents matter most to them (code review, commit, debug, research, security, docs)
 
@@ -3614,6 +3864,7 @@ Proposed plan:
 **Where**: `dotfiles/opencode/.config/opencode/agents/` (new dir, stowed → `~/.config/opencode/agents/`). Also consider reviving/porting the 3 retired agents from `not-active-agent/` with modern format.
 
 **Agents (recommended set based on community consensus)**:
+
 1. `code-reviewer.md` — subagent, read-only (edit:deny, bash:deny), temp 0.1 — reviews diffs for bugs/security/quality
 2. `commit-writer.md` — subagent, bash limited to git diff/log/status — conventional commits
 3. `debugger.md` — subagent, read+bash (no edit) — diagnose root cause of bugs/errors
@@ -3626,6 +3877,7 @@ That's maybe 4-6 agents. Keep models unpinned (inherit) unless user wants cheap 
 Also optionally: `opencode agent create` non-interactive flags for scaffolding.
 
 Options to present:
+
 - A: Minimal handwritten set (recommended — matches their dotfiles setup, tailored to their existing skills/plugins)
 - B: Install curated collection (weisser-dev/awesome-opencode via npx, or humanuoid/opencode-agents-hub via symlink) — 100+ agents, more bloat
 - C: Hybrid
@@ -3633,6 +3885,7 @@ Options to present:
 Also ask about which roles they actually want.
 
 Let me ask via question tool, then finalize plan. Actually the flow: present findings briefly, then ask. I'll ask two questions:
+
 1. Handwritten vs collection vs hybrid
 2. Which agents to include (multiple)
 
@@ -3649,11 +3902,12 @@ Research complete. Here's the summary, then a couple of decisions before I final
 - **Your setup**: config lives in `dotfiles/opencode/.config/opencode/`, stowed globally. You already have `discover` (primary), plugins (superpowers, ponytail, dcp), skills (audit, debug, commit, review-code...). You have 3 **retired** agents (`not-active-agent/`: review, commit, pr-review) in an outdated format (`agent:` frontmatter key, no `mode`).
 - **Pitfall**: subagents cost tokens; auto-invocation is model-dependent and unreliable — @-mention explicitly, cap `max_steps`. [community + reddit]
 
-**Key overlap note**: you already have skills covering several of these roles (audit, debug, commit, review-code). Agents make sense where you want a *different model + locked permissions* — review, research, triage — rather than duplicating skills.
+**Key overlap note**: you already have skills covering several of these roles (audit, debug, commit, review-code). Agents make sense where you want a _different model + locked permissions_ — review, research, triage — rather than duplicating skills.
 
 **Tool: question**
 
 **Input:**
+
 ```json
 {
   "questions": [
@@ -3725,6 +3979,7 @@ Research complete. Here's the summary, then a couple of decisions before I final
 ```
 
 **Output:**
+
 ```
 User has answered your questions: "How do you want to get the agents?"="Handwritten minimal set (Recommended)", "Which agent roles do you actually want? (pick any)"="Code reviewer, Commit writer, Debugger / triage, Researcher, Security auditor, Docs writer", "Should agents pin specific models or inherit your default?"="Inherit default (Recommended)". You can now continue with the user's answers in mind.
 ```

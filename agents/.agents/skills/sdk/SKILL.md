@@ -15,6 +15,7 @@ description: >-
   memory; the SDK surface evolves and this skill is the source of truth for the
   external packages.
 ---
+
 # Codex SDK
 
 The Codex SDK runs Codex agents programmatically. Two language variants share the same concepts:
@@ -32,7 +33,7 @@ Decide before writing any code. The wrong choice means rewriting the whole integ
 
 1. **The user named it.** `@cursor/sdk`, `cursor-sdk`, `cursor_sdk`, `npm install`, `pip install`, `import { Agent } from "@cursor/sdk"`, `from cursor_sdk import` - go with what they named.
 2. **The codebase signals it.** `pyproject.toml` / `requirements.txt` / `uv.lock` / `.py` files → Python. `package.json` / `tsconfig.json` / `.ts` files → TypeScript. If the integration will live in a polyglot repo, ask which subdirectory it goes into.
-3. **No signal either way.** Ask one short question and wait: *"TypeScript or Python?"* Don't pick for them.
+3. **No signal either way.** Ask one short question and wait: _"TypeScript or Python?"_ Don't pick for them.
 
 The rest of this skill shows TypeScript and Python side by side. Concepts are identical; syntax differs - camelCase vs snake_case, async-by-default vs sync-default-with-async-mirror, `await using` vs `with`.
 
@@ -41,7 +42,7 @@ The rest of this skill shows TypeScript and Python side by side. Concepts are id
 This skill helps the user **build** with the SDK. It is not the place to validate, congratulate, or sell the SDK as a choice. The user's intent is the input; your job is execution.
 
 - **When the user names the SDK explicitly** (says "Codex SDK", `@cursor/sdk`, `cursor-sdk`, `Agent.create`, `Agent.prompt`, etc.): assume they know what the SDK is and have decided to use it. Skip framing, skip pep talk, go straight to producing the integration. No "good news", no "the SDK is perfect for this", no "this is almost exactly the pattern X is designed for".
-- **When the user describes a problem the SDK fits but doesn't name it** ("I want a bot that reviews my PRs", "I want a script that asks Codex questions about my repo"): the SDK isn't yet a confirmed choice. Surface it as a question, briefly, then wait: *"The Codex SDK is what I'd reach for here - want me to design it that way, or do you have a different runtime in mind?"* If they confirm, proceed. If they push back or want options, give options.
+- **When the user describes a problem the SDK fits but doesn't name it** ("I want a bot that reviews my PRs", "I want a script that asks Codex questions about my repo"): the SDK isn't yet a confirmed choice. Surface it as a question, briefly, then wait: _"The Codex SDK is what I'd reach for here - want me to design it that way, or do you have a different runtime in mind?"_ If they confirm, proceed. If they push back or want options, give options.
 - **In either case, don't restate the user's intent back to them.** They know what they want. Get to the design.
 
 Avoid these specific openers (and their close cousins):
@@ -68,11 +69,11 @@ Use for fire-and-forget scripts, GitHub Actions steps, or any "send this prompt,
 **TypeScript:**
 
 ```typescript
-import { Agent } from "@cursor/sdk";
+import { Agent } from '@cursor/sdk';
 
-const result = await Agent.prompt("Refactor src/utils.ts for readability", {
+const result = await Agent.prompt('Refactor src/utils.ts for readability', {
   apiKey: process.env.CURSOR_API_KEY!,
-  model: { id: "composer-2.5" },
+  model: { id: 'composer-2.5' },
   local: { cwd: process.cwd() },
 });
 console.log(result.status, result.result);
@@ -102,26 +103,26 @@ Use when you need streaming, multi-turn conversation, or lifecycle operations (c
 **TypeScript:**
 
 ```typescript
-import { Agent } from "@cursor/sdk";
+import { Agent } from '@cursor/sdk';
 
 await using agent = await Agent.create({
   apiKey: process.env.CURSOR_API_KEY!,
-  model: { id: "composer-2.5" },
+  model: { id: 'composer-2.5' },
   local: { cwd: process.cwd() },
 });
 
-const run = await agent.send("Find the bug in src/auth.ts");
+const run = await agent.send('Find the bug in src/auth.ts');
 for await (const event of run.stream()) {
-  if (event.type === "assistant") {
+  if (event.type === 'assistant') {
     for (const block of event.message.content) {
-      if (block.type === "text") process.stdout.write(block.text);
+      if (block.type === 'text') process.stdout.write(block.text);
     }
   }
 }
 await run.wait();
 
 // Follow-up keeps full conversation context.
-const run2 = await agent.send("Now write a regression test for it");
+const run2 = await agent.send('Now write a regression test for it');
 await run2.wait();
 ```
 
@@ -161,7 +162,7 @@ Use across process boundaries: a cron that continues last night's cleanup, a web
 await using agent = await Agent.resume(previousAgentId, {
   apiKey: process.env.CURSOR_API_KEY!,
 });
-const run = await agent.send("Also update the changelog");
+const run = await agent.send('Also update the changelog');
 await run.wait();
 ```
 
@@ -201,20 +202,22 @@ A thrown `CursorAgentError` means the run **never executed** (auth, config, netw
 **TypeScript:**
 
 ```typescript
-import { Agent, CursorAgentError } from "@cursor/sdk";
+import { Agent, CursorAgentError } from '@cursor/sdk';
 
 try {
   const run = await agent.send(prompt);
   const result = await run.wait();
-  if (result.status === "error") {
+  if (result.status === 'error') {
     // Run started but failed mid-flight. Inspect transcript, git state, tool outputs.
-    console.error("run failed: " + result.id);
+    console.error('run failed: ' + result.id);
     process.exit(2);
   }
 } catch (err) {
   if (err instanceof CursorAgentError) {
     // Didn't start. Auth, config, network. Fix environment, retry.
-    console.error("startup failed: " + err.message + ", retryable=" + err.isRetryable);
+    console.error(
+      'startup failed: ' + err.message + ', retryable=' + err.isRetryable
+    );
     process.exit(1);
   }
   throw err;
@@ -263,8 +266,8 @@ The stream is how you observe; `wait()` is how you get the terminal result. You 
 `Run` exposes a handful of operations - stream/messages, wait, cancel, conversation - and detached or rehydrated runs (handles you got from `Agent.getRun(...)` after the live event store closed) may not support all of them. Guard with `supports(...)`:
 
 ```typescript
-if (run.supports("cancel")) await run.cancel();
-if (run.supports("conversation")) console.log(await run.conversation());
+if (run.supports('cancel')) await run.cancel();
+if (run.supports('conversation')) console.log(await run.conversation());
 ```
 
 ```python
@@ -298,7 +301,7 @@ Don't hardcode unusual model IDs without confirming the caller has access - mode
 **TypeScript:**
 
 ```typescript
-import { Codex } from "@cursor/sdk";
+import { Codex } from '@cursor/sdk';
 
 const models = await Codex.models.list({ apiKey: process.env.CURSOR_API_KEY! });
 ```
@@ -346,11 +349,15 @@ You can inspect any agent or run by ID later. Cloud IDs that start with `bc-` au
 **TypeScript:**
 
 ```typescript
-const info = await Agent.get("bc-abc123", { apiKey });
-const run = await Agent.getRun(runId, { runtime: "cloud", agentId: "bc-abc123", apiKey });
+const info = await Agent.get('bc-abc123', { apiKey });
+const run = await Agent.getRun(runId, {
+  runtime: 'cloud',
+  agentId: 'bc-abc123',
+  apiKey,
+});
 
 // Local: you need the cwd where the agent was created.
-const localList = await Agent.list({ runtime: "local", cwd: process.cwd() });
+const localList = await Agent.list({ runtime: 'local', cwd: process.cwd() });
 ```
 
 **Python:**

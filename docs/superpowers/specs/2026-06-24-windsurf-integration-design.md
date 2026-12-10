@@ -5,16 +5,18 @@ We are re-integrating the `Exafunction/windsurf.vim` plugin (the Codeium AI-comp
 ## User Review Required
 
 No breaking changes are introduced. However, we are adding new key combinations for insert mode completion:
-* `<C-g>` for accepting Windsurf completions.
-* `<C-;>` for cycling to the next suggestion.
-* `<C-,>` for cycling to the previous suggestion.
-* `<C-x>` for clearing suggestions.
+
+- `<C-g>` for accepting Windsurf completions.
+- `<C-;>` for cycling to the next suggestion.
+- `<C-,>` for cycling to the previous suggestion.
+- `<C-x>` for clearing suggestions.
 
 ## Proposed Changes
 
 ### Neovim AI Configuration
 
 #### [MODIFY] [misc.lua](file:///home/lalitmee/dotfiles/nvim/.config/nvim/lua/plugins/ai/misc.lua)
+
 We will append the `Exafunction/windsurf.vim` plugin block to the list of plugins returned by `misc.lua`.
 
 ```lua
@@ -68,10 +70,11 @@ We will append the `Exafunction/windsurf.vim` plugin block to the list of plugin
 ## Verification Plan
 
 ### Manual Verification
+
 1. Open Neovim and run `:Lazy` to verify that `windsurf.vim` is listed and starts installing.
 2. Open a whitelisted file (e.g. any `.lua` or `.py` file).
 3. Type some code to trigger a ghost-text suggestion.
 4. Verify key combinations:
-   * Press `<C-g>` to accept the suggestion.
-   * Press `<C-x>` to clear the suggestion.
-   * Use `<C-;>` and `<C-,>` to cycle suggestions if multiple are available.
+   - Press `<C-g>` to accept the suggestion.
+   - Press `<C-x>` to clear the suggestion.
+   - Use `<C-;>` and `<C-,>` to cycle suggestions if multiple are available.

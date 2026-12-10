@@ -6,13 +6,13 @@ Run during Phase 2, **before** drafting the PR body. Never skip to a hardcoded b
 
 Check all GitHub-supported paths in the **target repo** (parallel glob/read):
 
-| Path | Notes |
-|------|-------|
-| `.github/pull_request_template.md` | Most common |
-| `.github/PULL_REQUEST_TEMPLATE.md` | Alternate casing |
-| `.github/PULL_REQUEST_TEMPLATE/*.md` | Multiple templates |
-| `pull_request_template.md` (repo root) | Legacy |
-| `docs/pull_request_template.md` | Docs placement |
+| Path                                   | Notes              |
+| -------------------------------------- | ------------------ |
+| `.github/pull_request_template.md`     | Most common        |
+| `.github/PULL_REQUEST_TEMPLATE.md`     | Alternate casing   |
+| `.github/PULL_REQUEST_TEMPLATE/*.md`   | Multiple templates |
+| `pull_request_template.md` (repo root) | Legacy             |
+| `docs/pull_request_template.md`        | Docs placement     |
 
 ### gh API fallback
 
@@ -26,11 +26,11 @@ Try alternate paths if 404.
 
 ## Outcomes
 
-| Result | Action |
-|--------|--------|
-| **One template** | Use as body scaffold; preserve headings, checklists, HTML comments |
-| **Multiple templates** | Grilling — ask which applies; do not mix sections |
-| **None found** | Use [default-pr-template.md](default-pr-template.md) |
+| Result                 | Action                                                             |
+| ---------------------- | ------------------------------------------------------------------ |
+| **One template**       | Use as body scaffold; preserve headings, checklists, HTML comments |
+| **Multiple templates** | Grilling — ask which applies; do not mix sections                  |
+| **None found**         | Use [default-pr-template.md](default-pr-template.md)               |
 
 ## Filling repo templates
 

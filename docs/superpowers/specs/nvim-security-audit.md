@@ -18,20 +18,20 @@ Neovim strictly follows the **XDG Base Directory specification**.
 
 **Contains**
 
-* `init.lua` / `init.vim`
-* `lua/` (plugin configuration, LazyVim‑style setup)
-* `after/`
-* `ftplugin/`
-* `plugin/`
+- `init.lua` / `init.vim`
+- `lua/` (plugin configuration, LazyVim‑style setup)
+- `after/`
+- `ftplugin/`
+- `plugin/`
 
 🔐 **Audit Focus**
 
-* `os.execute`
-* `vim.fn.system`
-* `vim.loop.spawn`
-* `io.popen`
-* Autocommands executing shell commands
-* `require()` of untrusted modules
+- `os.execute`
+- `vim.fn.system`
+- `vim.loop.spawn`
+- `io.popen`
+- Autocommands executing shell commands
+- `require()` of untrusted modules
 
 ---
 
@@ -56,9 +56,9 @@ Neovim strictly follows the **XDG Base Directory specification**.
 
 🔐 **Audit Focus (CRITICAL)**
 
-* `lazy/*` → third‑party GitHub Lua code
-* `mason/bin/*` → downloaded executables
-* `treesitter/*.so` → native shared objects
+- `lazy/*` → third‑party GitHub Lua code
+- `mason/bin/*` → downloaded executables
+- `treesitter/*.so` → native shared objects
 
 ---
 
@@ -70,14 +70,14 @@ Neovim strictly follows the **XDG Base Directory specification**.
 
 **Contains**
 
-* Logs
-* Session files
-* Plugin runtime state
+- Logs
+- Session files
+- Plugin runtime state
 
 🔐 **Audit Focus**
 
-* Session restore commands
-* Logs triggering shell execution
+- Session restore commands
+- Logs triggering shell execution
 
 ---
 
@@ -89,9 +89,9 @@ Neovim strictly follows the **XDG Base Directory specification**.
 
 **Contains**
 
-* Compiled Lua cache
-* LSP cache
-* Telescope cache
+- Compiled Lua cache
+- LSP cache
+- Telescope cache
 
 🔐 Usually safe, but scan for unexpected binaries or scripts.
 
@@ -117,14 +117,14 @@ lazy/
 
 🔐 **Audit Checklist**
 
-* `plugin/*.lua`
-* `lua/**/*.lua`
-* Search for:
+- `plugin/*.lua`
+- `lua/**/*.lua`
+- Search for:
 
-  * `vim.fn.system`
-  * `vim.loop.spawn`
-  * `jobstart`
-  * `curl`, `wget`, `git` usage
+  - `vim.fn.system`
+  - `vim.loop.spawn`
+  - `jobstart`
+  - `curl`, `wget`, `git` usage
 
 ---
 
@@ -219,11 +219,11 @@ env | grep -E 'XDG|NVIM'
 
 Important Variables:
 
-* `XDG_CONFIG_HOME`
-* `XDG_DATA_HOME`
-* `XDG_STATE_HOME`
-* `XDG_CACHE_HOME`
-* `NVIM_APPNAME`
+- `XDG_CONFIG_HOME`
+- `XDG_DATA_HOME`
+- `XDG_STATE_HOME`
+- `XDG_CACHE_HOME`
+- `NVIM_APPNAME`
 
 Example:
 
@@ -262,25 +262,25 @@ rg "system\\(|jobstart|spawn|popen|curl|wget|os.execute" \
 
 ### **Must Audit**
 
-* `~/.config/nvim/**`
-* `~/.local/share/nvim/lazy/**`
-* `~/.local/share/nvim/mason/bin/**`
-* `~/.local/share/nvim/treesitter/*.so`
+- `~/.config/nvim/**`
+- `~/.local/share/nvim/lazy/**`
+- `~/.local/share/nvim/mason/bin/**`
+- `~/.local/share/nvim/treesitter/*.so`
 
 ### **Optional / Low Risk**
 
-* `~/.cache/nvim/**`
-* `~/.local/state/nvim/**`
+- `~/.cache/nvim/**`
+- `~/.local/state/nvim/**`
 
 ---
 
 ## 🔒 10️⃣ Optional Hardening Ideas
 
-* Disable `os.execute` globally
-* Plugin allow‑listing
-* Diff‑audit plugins before updates
-* Run Neovim under `firejail` or `bubblewrap`
-* Lock Mason to checksummed binaries
+- Disable `os.execute` globally
+- Plugin allow‑listing
+- Diff‑audit plugins before updates
+- Run Neovim under `firejail` or `bubblewrap`
+- Lock Mason to checksummed binaries
 
 ---
 

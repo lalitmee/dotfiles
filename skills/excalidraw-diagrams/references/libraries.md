@@ -4,16 +4,16 @@ Use the bundled `assets/components.excalidrawlib` as a small local, project-neut
 
 ## Recipes
 
-| Component | Shape and meaning |
-| --- | --- |
-| Action | Blue rectangle, verb phrase |
-| State | Blue rounded rectangle, state name |
-| Decision | Yellow diamond, predicate with labeled outgoing edges |
-| Success / failure | Green / red outcome with explicit text |
-| Service | Blue rectangle, typed label and responsibility |
-| Queue / store / actor | Gray typed rectangle; avoid relying on icon recognition |
-| Boundary | Subtle gray container with standalone heading |
-| Note | Gray note with non-relationship annotation line if needed |
+| Component             | Shape and meaning                                         |
+| --------------------- | --------------------------------------------------------- |
+| Action                | Blue rectangle, verb phrase                               |
+| State                 | Blue rounded rectangle, state name                        |
+| Decision              | Yellow diamond, predicate with labeled outgoing edges     |
+| Success / failure     | Green / red outcome with explicit text                    |
+| Service               | Blue rectangle, typed label and responsibility            |
+| Queue / store / actor | Gray typed rectangle; avoid relying on icon recognition   |
+| Boundary              | Subtle gray container with standalone heading             |
+| Note                  | Gray note with non-relationship annotation line if needed |
 
 Library assets supply appearance; diagram logic comes from the model. Clone complete components, remapping IDs and every binding reference together. Add relationship arrows after positioning the new instances and bind both ends.
 

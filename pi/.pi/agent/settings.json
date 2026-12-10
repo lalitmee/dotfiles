@@ -2,18 +2,9 @@
   "collapseChangelog": true,
   "quietStartup": true,
   "theme": "omarchy-system",
-  "skills": [
-    "~/.agents/skills"
-  ],
-  "prompts": [
-    "~/.config/opencode/command"
-  ],
-  "defaultTools": [
-    "read",
-    "bash",
-    "edit",
-    "write"
-  ],
+  "skills": ["~/.agents/skills"],
+  "prompts": ["~/.config/opencode/command"],
+  "defaultTools": ["read", "bash", "edit", "write"],
   "enableSkillCommands": true,
   "tuiMode": "fullscreen",
   "autocompleteMaxVisible": 8,
@@ -31,7 +22,5 @@
   "hideThinkingBlock": false,
   "lastChangelogVersion": "1.8.0",
   "deviceId": "c69df251-62ef-4b08-9cb1-063141778bb5",
-  "packages": [
-    "git:github.com/DietrichGebert/ponytail"
-  ]
+  "packages": ["git:github.com/DietrichGebert/ponytail"]
 }

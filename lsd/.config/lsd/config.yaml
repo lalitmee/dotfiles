@@ -61,7 +61,7 @@ icons:
   theme: fancy
   # Separator between icon and the name
   # Default to 1 space
-  separator: " "
+  separator: ' '
 
 # == Ignore Globs ==
 # A list of globs to ignore when listing.

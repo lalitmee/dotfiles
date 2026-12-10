@@ -16,9 +16,9 @@ register_brain() {
 }
 
 register_brain "Personal" "$HOME/Projects/Personal/Github/second-brain"
-register_brain "Work"     "$HOME/Projects/Work/Github/second-brain"
-register_brain "AI"       "$HOME/Projects/Personal/Github/ai-brain"
-register_brain "Cursor"   "$HOME/Projects/Work/Github/cursor-brain"
+register_brain "Work" "$HOME/Projects/Work/Github/second-brain"
+register_brain "AI" "$HOME/Projects/Personal/Github/ai-brain"
+register_brain "Cursor" "$HOME/Projects/Work/Github/cursor-brain"
 
 if [[ ${#BRAIN_NAMES[@]} -eq 0 ]]; then
     echo "No second brain directories found."
@@ -41,31 +41,31 @@ if [[ -n "$BRAIN_FILTER" ]]; then
 fi
 
 if [[ "$MODE" == "file" ]]; then
-# -------------------------------------------------------------------
-# NOTE: Cycle State {{{
-# -------------------------------------------------------------------
-SB_CYCLE_FILE=$(mktemp /tmp/sb-cycle-XXXXXXXXXX)
-SB_CYCLE_HELPER=$(mktemp /tmp/sb-cycle-helper-XXXXXXXXXX)
-trap 'rm -f "$SB_CYCLE_FILE" "$SB_CYCLE_HELPER"' EXIT
-echo "$CURRENT" > "$SB_CYCLE_FILE"
+    # -------------------------------------------------------------------
+    # NOTE: Cycle State {{{
+    # -------------------------------------------------------------------
+    SB_CYCLE_FILE=$(mktemp /tmp/sb-cycle-XXXXXXXXXX)
+    SB_CYCLE_HELPER=$(mktemp /tmp/sb-cycle-helper-XXXXXXXXXX)
+    trap 'rm -f "$SB_CYCLE_FILE" "$SB_CYCLE_HELPER"' EXIT
+    echo "$CURRENT" > "$SB_CYCLE_FILE"
 
-# Build helper with hardcoded paths (no CLI-arg passing for paths)
-{
-    cat << 'EOF'
+    # Build helper with hardcoded paths (no CLI-arg passing for paths)
+    {
+        cat << 'EOF'
 #!/usr/bin/env sh
 cycle_file="$1"
 i=$(cat "$cycle_file")
 EOF
-    echo "next=\$(( (i + 1) % ${#BRAIN_NAMES[@]} ))"
-    echo "echo \"\$next\" > \"\$cycle_file\""
-    echo "case \"\$next\" in"
-    for idx in "${!BRAIN_PATHS[@]}"; do
-        echo "    $idx) path='${BRAIN_PATHS[$idx]}' ;;"
-    done
-    echo "esac"
-    echo 'exec fd --type f --color=never . "$path"'
-} > "$SB_CYCLE_HELPER"
-chmod +x "$SB_CYCLE_HELPER"
+        echo "next=\$(( (i + 1) % ${#BRAIN_NAMES[@]} ))"
+        echo "echo \"\$next\" > \"\$cycle_file\""
+        echo "case \"\$next\" in"
+        for idx in "${!BRAIN_PATHS[@]}"; do
+            echo "    $idx) path='${BRAIN_PATHS[$idx]}' ;;"
+        done
+        echo "esac"
+        echo 'exec fd --type f --color=never . "$path"'
+    } > "$SB_CYCLE_HELPER"
+    chmod +x "$SB_CYCLE_HELPER"
 # }}}
 fi
 
@@ -74,7 +74,7 @@ build_header() {
     local parts=()
     parts+=("[ ${BRAIN_NAMES[$idx]} ]")
     for i in "${!BRAIN_NAMES[@]}"; do
-        parts+=("alt-$((i+1)):${BRAIN_NAMES[$i],,}")
+        parts+=("alt-$((i + 1)):${BRAIN_NAMES[$i],,}")
     done
     parts+=("ctrl-o:cycle")
     local IFS='  '
@@ -87,9 +87,9 @@ build_bindings() {
     for i in "${!BRAIN_NAMES[@]}"; do
         if [[ $i -ne $current_idx ]]; then
             if [[ "$MODE" == "text" ]]; then
-                binds+=("alt-$((i+1)):reload(rg --no-heading --line-number --color=never . \"${BRAIN_PATHS[$i]}\")+execute-silent(echo $i > $SB_CYCLE_FILE)")
+                binds+=("alt-$((i + 1)):reload(rg --no-heading --line-number --color=never . \"${BRAIN_PATHS[$i]}\")+execute-silent(echo $i > $SB_CYCLE_FILE)")
             else
-                binds+=("alt-$((i+1)):reload(fd --type f --color=never . \"${BRAIN_PATHS[$i]}\")+execute-silent(echo $i > $SB_CYCLE_FILE)")
+                binds+=("alt-$((i + 1)):reload(fd --type f --color=never . \"${BRAIN_PATHS[$i]}\")+execute-silent(echo $i > $SB_CYCLE_FILE)")
             fi
         fi
     done
@@ -141,8 +141,8 @@ if [[ "$MODE" == "text" ]]; then
 else
     SOURCE_CMD="fd --type f --color=never . \"${BRAIN_PATHS[$CURRENT]}\""
     PREVIEW_CMD="bat --color=always {1} 2>/dev/null || head -n \$FZF_PREVIEW_LINES {1}"
-    HEADER=$(build_header $CURRENT)
-    BINDS=$(build_bindings $CURRENT)
+    HEADER=$(build_header "$CURRENT")
+    BINDS=$(build_bindings "$CURRENT")
 
     SELECTION=$(eval "$SOURCE_CMD" | fzf \
         --bind="change:first" \

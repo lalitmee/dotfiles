@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(prefix="ai-update-") as directory:
     (fixture / ".zshrc").write_text('exec 2> "$ZDOTDIR/startup-stderr"\n')
     probe = fixture / "probe"
     probe.write_text(
-        '#!/bin/sh\n'
+        "#!/bin/sh\n"
         'printf "launched:%s:%s\\n" "$AI_UPDATE_IN_WINDOW" "$UPDATE_MODE"\n'
         'printf "updater-stderr\\n" >&2\n'
     )
@@ -42,8 +42,12 @@ with tempfile.TemporaryDirectory(prefix="ai-update-") as directory:
         # installer entrypoint so this regression test cannot update packages.
         launch = (fixture / "launch").read_text().replace(str(UPDATER), str(probe))
         result = subprocess.run(
-            ["zsh", "-f", "-c", launch], env=env, capture_output=True,
-            text=True, check=True, timeout=10,
+            ["zsh", "-f", "-c", launch],
+            env=env,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=10,
         )
         assert f"launched:1:{mode}\n" in result.stdout, result
         assert "updater-stderr\n" in result.stdout + result.stderr, (

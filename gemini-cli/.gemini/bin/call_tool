@@ -17,8 +17,8 @@ set -euo pipefail
 
 # Validate argument count: exactly one function name is required
 if [ $# -ne 1 ]; then
-  printf '{"error":"Function name is required as first argument"}\n' >&2
-  exit 1
+    printf '{"error":"Function name is required as first argument"}\n' >&2
+    exit 1
 fi
 
 FUNCTION_NAME="$1"
@@ -31,8 +31,8 @@ TOOLS_ROOT="${SCRIPT_DIR}/tools"
 # Basic validation to avoid path traversal or unexpected characters. Allowed
 # characters mirror common tool names: alphanumerics, dot, underscore, dash.
 if ! [[ "$FUNCTION_NAME" =~ ^[A-Za-z0-9._-]+\$ ]]; then
-  printf '{"error":"Invalid function name: %s"}\n' "$FUNCTION_NAME" >&2
-  exit 1
+    printf '{"error":"Invalid function name: %s"}\n' "$FUNCTION_NAME" >&2
+    exit 1
 fi
 
 TOOL_DIR="${TOOLS_ROOT}/${FUNCTION_NAME}"
@@ -41,8 +41,8 @@ RUN_SCRIPT="${TOOL_DIR}/run.sh"
 # Check if the tool's run script exists and is executable; otherwise provide a
 # clear error that includes the function name attempted.
 if [ ! -x "$RUN_SCRIPT" ]; then
-  printf '{"error":"Unknown or non-executable function: %s"}\n' "$FUNCTION_NAME" >&2
-  exit 1
+    printf '{"error":"Unknown or non-executable function: %s"}\n' "$FUNCTION_NAME" >&2
+    exit 1
 fi
 
 # Execute the tool's run script, passing stdin to it. Using 'exec' replaces the

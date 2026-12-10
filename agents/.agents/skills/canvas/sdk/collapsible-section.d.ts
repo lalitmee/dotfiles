@@ -6,30 +6,30 @@
  *
  * For a bordered surface that collapses, use `<Card collapsible>` instead.
  */
-import { type CSSProperties, type JSX, type ReactNode } from "react";
+import { type CSSProperties, type JSX, type ReactNode } from 'react';
 export type CollapsibleSectionProps = {
-    /** Plain-text title rendered next to the disclosure chevron. */
-    title: string;
-    /**
-     * Optional leading visual (e.g. `<Swatch>`) shown between the chevron and
-     * the title.
-     */
-    leading?: ReactNode;
-    /**
-     * Optional small count rendered after the title (e.g. number of children).
-     */
-    count?: number;
-    /**
-     * Optional trailing node, right-aligned (e.g. token readout, badge, button).
-     * Rendered with `t.text.tertiary` color hint via the wrapper; the slot can
-     * override.
-     */
-    trailing?: ReactNode;
-    /** Body shown when expanded. */
-    children?: ReactNode;
-    /** When true, the section starts expanded (uncontrolled). */
-    defaultOpen?: boolean;
-    style?: CSSProperties;
+  /** Plain-text title rendered next to the disclosure chevron. */
+  title: string;
+  /**
+   * Optional leading visual (e.g. `<Swatch>`) shown between the chevron and
+   * the title.
+   */
+  leading?: ReactNode;
+  /**
+   * Optional small count rendered after the title (e.g. number of children).
+   */
+  count?: number;
+  /**
+   * Optional trailing node, right-aligned (e.g. token readout, badge, button).
+   * Rendered with `t.text.tertiary` color hint via the wrapper; the slot can
+   * override.
+   */
+  trailing?: ReactNode;
+  /** Body shown when expanded. */
+  children?: ReactNode;
+  /** When true, the section starts expanded (uncontrolled). */
+  defaultOpen?: boolean;
+  style?: CSSProperties;
 };
 /**
  * Borderless collapsible row with a structured header. Starts closed unless
@@ -63,5 +63,13 @@ export type CollapsibleSectionProps = {
  * </CollapsibleSection>
  * ```
  */
-export declare function CollapsibleSection({ title, leading, count, trailing, children, defaultOpen, style, }: CollapsibleSectionProps): JSX.Element;
+export declare function CollapsibleSection({
+  title,
+  leading,
+  count,
+  trailing,
+  children,
+  defaultOpen,
+  style,
+}: CollapsibleSectionProps): JSX.Element;
 //# sourceMappingURL=collapsible-section.d.ts.map

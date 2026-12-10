@@ -16,10 +16,13 @@ This research report investigates the configuration modes, custom agents, and pl
 ## Trends & Patterns
 
 ### 1. Multi-Agent Workflows & Orchestration
+
 The community is shifting from single-agent conversations to multi-agent structures where a primary planning/routing agent orchestrates subagents. Boilerplates like **OpenCode Hive** demonstrate this trend by running a read-only orchestrator that designs plans and dispatches execution tasks to specialized subagents.
 
 ### 2. Custom Agent Profiles via Markdown
+
 Instead of massive JSON configurations, developers are using standalone Markdown files with YAML frontmatter in `~/.config/opencode/agents/` to define agents. The frontmatter controls agent metadata:
+
 ```yaml
 description: Specialized code reviewer agent
 mode: subagent
@@ -31,18 +34,23 @@ permission:
 ```
 
 ### 3. Read-Only Planning and Safety Gates
+
 Configuring agents with disabled write capabilities has become a standard safety practice. Developers use `@plan` or custom `reviewer` agents to audit code or create design specifications before execution.
 
 ## Real-World Examples
 
 ### 1. The Git Commit Writer Agent
+
 A highly requested utility agent that automates conventional commits. It is configured as a `subagent` with limited bash permissions (only allowed to run `git diff --cached`) and uses diff content to generate structured commit messages.
 
 ### 2. Code Reviewer & Security Auditor Agents
+
 Designed to run in the background to check code changes. They utilize code review skills and security scanners (like `osv-scanner` or custom security MCP servers) to output structured audit reports without modifying the repository's files.
 
 ### 3. The OpenCode Hive Framework
+
 A community boilerplate that implements:
+
 - Cost-optimized model routing.
 - Parallel worker agents (foragers).
 - VS Code integration (vscode-hive) to track feature implementation status.
@@ -69,11 +77,13 @@ A community boilerplate that implements:
 ## Recommendations for Local Configuration
 
 The local setup in this dotfiles repository is exceptionally well-configured and aligned with modern community trends:
+
 1. **Theme**: Matches the preferred `cobalt2` style via [cobalt2-custom.json](file:///home/lalitmee/dotfiles/opencode/.config/opencode/themes/cobalt2-custom.json).
 2. **Plugins**: Employs top-tier optimization plugins like `superpowers`, `@tarquinen/opencode-dcp` (Dynamic Context Pruning), and `@dietrichgebert/ponytail` (YAGNI enforcement) in [opencode.json](file:///home/lalitmee/dotfiles/opencode/.config/opencode/opencode.json).
 3. **Agent Setups**: Fully adopts the YAML frontmatter Markdown format for agent configs. The custom `discover` agent uses [explore-mode.txt](file:///home/lalitmee/dotfiles/opencode/.config/opencode/prompts/explore-mode.txt) to orchestrate research, intent discovery, and alignment phases.
 
-*Suggestions for further optimization:*
+_Suggestions for further optimization:_
+
 - Consider enabling/migrating the disabled git agents in the `not-active-agent` folder (e.g. `git/commit.md` and `git/pr-review.md`) as they align perfectly with popular community commit-writing workflows.
 - Explore sandbox integrations like Daytona if security during local command execution is a priority.
 

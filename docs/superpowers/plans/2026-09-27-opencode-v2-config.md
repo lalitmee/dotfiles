@@ -32,10 +32,12 @@
 ### Task 1: Identify Herdr's V2 plugin identity
 
 **Files:**
+
 - Inspect: `opencode/.config/opencode/plugins/herdr-agent-state.js`
 - Inspect: V2 plugin discovery output/logs or other authoritative V2 identity information
 
 **Interfaces:**
+
 - Consumes: currently active V2 OpenCode runtime and local plugin discovery.
 - Produces: exact plugin ID accepted by the V2 `plugins` disable rule.
 
@@ -48,10 +50,12 @@ Expected: record the exact ID and evidence tying it to Herdr's local integration
 ### Task 2: Migrate and validate the global OpenCode plugin config
 
 **Files:**
+
 - Modify: `opencode/.config/opencode/opencode.json`
 - Do not modify: `opencode/.config/opencode/plugins/herdr-agent-state.js`
 
 **Interfaces:**
+
 - Consumes: Task 1's verified Herdr plugin ID and the approved V2 config/plugin-control schema.
 - Produces: a valid V2 `plugins` list preserving the configured plugins and containing a rule disabling the verified Herdr identity.
 
@@ -78,10 +82,12 @@ Expected: only the plugin configuration changed and the Herdr file checksum matc
 ### Task 3: Integrate the V2-compatible plugin ports locally
 
 **Files:**
+
 - Modify: `opencode/.config/opencode/opencode.json` to load the V2 Ponytail fork through a supported V2 source mechanism
 - Modify: `opencode/.config/opencode/plugins/workmux-status.ts` only if required to align with the validated Workmux fork implementation
 
 **Interfaces:**
+
 - Consumes: the separately validated Ponytail and Workmux V2 ports and their stable fork paths/APIs.
 - Produces: the active global OpenCode config and local Workmux plugin use the V2-compatible implementations without changing unrelated config or Herdr files.
 

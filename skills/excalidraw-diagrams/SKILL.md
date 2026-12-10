@@ -14,7 +14,7 @@ Preserve meaning before polishing appearance. A relationship arrow is a bound co
    - Repository-specific: `repos/<repo-slug>/<diagram-slug>.excalidraw`
    - Cross-repository feature: `features/<feature-slug>/<diagram-slug>.excalidraw`
    - Coordinated workspace initiative: `workspaces/<workspace-slug>/<diagram-slug>.excalidraw`
-   Use the clearest primary context; for work spanning repositories, prefer `features/` when it has its own lifecycle and `workspaces/` for a broader coordinated initiative. If the context remains unclear and changes the destination, ask before saving. Read [the diagrams index](~/Projects/Work/Github/second-brain/brain/notes/diagrams/README.md) for naming and companion-file conventions.
+     Use the clearest primary context; for work spanning repositories, prefer `features/` when it has its own lifecycle and `workspaces/` for a broader coordinated initiative. If the context remains unclear and changes the destination, ask before saving. Read [the diagrams index](~/Projects/Work/Github/second-brain/brain/notes/diagrams/README.md) for naming and companion-file conventions.
 3. Give the native file a short, lowercase kebab-case name that describes its subject and view, such as `checkout-order-creation-flow.excalidraw`. Save the native scene by default when creating a diagram; an MCP-rendered view is a preview and does not replace the file. Keep useful previews or source inputs beside the scene, using the same basename. Do not save durable diagrams in the current working directory, a temporary folder, or the skill's examples folder.
 4. Load [design system](references/design-system.md) and the relevant section of [diagram logic](references/diagram-logic.md). Produce a compact node/edge model before coordinates. Separate mixed abstraction levels into linked views.
 5. Read the active MCP's tool help/format guide once. Follow [MCP and binding guidance](references/mcp-bindings.md); distinguish shorthand tool input from native scene JSON. Use only capabilities actually exposed.
@@ -26,13 +26,13 @@ Preserve meaning before polishing appearance. A relationship arrow is a bound co
 
 ## Quick reference
 
-| Concern | Required choice |
-| --- | --- |
-| Tokens | White canvas, dark text/strokes, font 5, title32/node20/note16, stroke2/roughness1 |
-| Meaning | Blue ordinary; yellow decision; green success; red failure; gray structural |
-| Logic | Events/guards explicit; decision exits labeled; unknowns marked |
-| Attachment | Two endpoint bindings plus reciprocal native references |
-| Existing diagrams | Separate cosmetic edits from proposed semantic corrections |
+| Concern           | Required choice                                                                    |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Tokens            | White canvas, dark text/strokes, font 5, title32/node20/note16, stroke2/roughness1 |
+| Meaning           | Blue ordinary; yellow decision; green success; red failure; gray structural        |
+| Logic             | Events/guards explicit; decision exits labeled; unknowns marked                    |
+| Attachment        | Two endpoint bindings plus reciprocal native references                            |
+| Existing diagrams | Separate cosmetic edits from proposed semantic corrections                         |
 
 ## Delivery contract
 

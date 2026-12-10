@@ -5,11 +5,8 @@ M.get_filename = function()
     local extension = vim.fn.expand("%:e")
 
     if not lk.is_empty(filename) then
-        local file_icon, file_icon_color = require("nvim-web-devicons").get_icon_color(
-            filename,
-            extension,
-            { default = true }
-        )
+        local file_icon, file_icon_color =
+            require("nvim-web-devicons").get_icon_color(filename, extension, { default = true })
 
         local hl_group = "FileIconColor" .. extension
 

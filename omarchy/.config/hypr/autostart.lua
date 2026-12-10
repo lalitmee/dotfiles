@@ -51,7 +51,11 @@ hl.on("hyprland.start", function()
     end
 
     -- Phase 1: Standalone desktop apps (launch immediately)
-    launch_if_missing("^co%.hyprlab%.Hylki$", o.launch("env APPIMAGE_EXTRACT_AND_RUN=1 " .. home .. "/Applications/Hylki-x86_64.AppImage"), 21)
+    launch_if_missing(
+        "^co%.hyprlab%.Hylki$",
+        o.launch("env APPIMAGE_EXTRACT_AND_RUN=1 " .. home .. "/Applications/Hylki-x86_64.AppImage"),
+        21
+    )
     launch_if_missing("^brave-browser$", o.launch("brave"), 22)
     launch_if_missing("^com%.mitchellh%.ghostty$", o.launch("ghostty"), 11)
     launch_if_missing("^slack$", o.launch("slack"), 1)

@@ -6,12 +6,12 @@
  * Pulls colors from `useHostTheme().category` so a category's swatch and its
  * `UsageBar` segment for the same `color` stay visually coherent.
  */
-import type { CSSProperties, JSX } from "react";
-import type { Color } from "./canvas-tokens.js";
+import type { CSSProperties, JSX } from 'react';
+import type { Color } from './canvas-tokens.js';
 export type SwatchProps = {
-    /** One of the shared category hues. Matches `UsageBar` segment colors. */
-    color: Color;
-    style?: CSSProperties;
+  /** One of the shared category hues. Matches `UsageBar` segment colors. */
+  color: Color;
+  style?: CSSProperties;
 };
 /**
  * Filled, rounded category swatch (24px). Use as the leading visual on

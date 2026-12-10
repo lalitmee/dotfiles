@@ -13,6 +13,7 @@
 ### Task 1: Append Windsurf configuration block to misc.lua
 
 **Files:**
+
 - Modify: [misc.lua](file:///home/lalitmee/dotfiles/nvim/.config/nvim/lua/plugins/ai/misc.lua)
 
 - [ ] **Step 1: Open [misc.lua](file:///home/lalitmee/dotfiles/nvim/.config/nvim/lua/plugins/ai/misc.lua) and append the `Exafunction/windsurf.vim` plugin block to the returned table.**
@@ -93,5 +94,6 @@ Alternatively, run `:Lazy` to check if `windsurf.vim` is listed.
 Open a whitelisted file (e.g. `nvim/.config/nvim/lua/plugins/ai/misc.lua`).
 Go to insert mode and type some code to trigger a recommendation.
 Verify:
+
 1. Press `<C-g>` to accept suggestion.
 2. Press `<C-x>` to clear suggestion.

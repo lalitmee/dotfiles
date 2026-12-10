@@ -4,10 +4,22 @@
   "selection": "#0050a4",
   "cursor": "#ffc600",
   "ansi": [
-    "#102331", "#ff628c", "#3ad900", "#ffc600",
-    "#00aaff", "#ee80e1", "#80fcff", "#cccccc",
-    "#9e9e9e", "#ff628c", "#88ff88", "#f2ed7f",
-    "#8fbfdc", "#ffa5f3", "#bbffdd", "#ffffff"
+    "#102331",
+    "#ff628c",
+    "#3ad900",
+    "#ffc600",
+    "#00aaff",
+    "#ee80e1",
+    "#80fcff",
+    "#cccccc",
+    "#9e9e9e",
+    "#ff628c",
+    "#88ff88",
+    "#f2ed7f",
+    "#8fbfdc",
+    "#ffa5f3",
+    "#bbffdd",
+    "#ffffff"
   ],
   "colors": {
     "surface": "#193549",

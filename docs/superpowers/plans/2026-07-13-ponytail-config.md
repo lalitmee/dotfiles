@@ -18,6 +18,7 @@
 ### Task 1: Create and stow ponytail config
 
 **Files:**
+
 - Create: `ponytail/.config/ponytail/config.json` ✓ already exists
 - Test: n/a — manual verification via file existence + stow
 
@@ -26,6 +27,7 @@
 ```bash
 cat /home/lalitmee/dotfiles/ponytail/.config/ponytail/config.json
 ```
+
 Expected: `{"defaultMode": "full"}`
 
 - [ ] **Step 2: Stow the ponytail directory**
@@ -33,6 +35,7 @@ Expected: `{"defaultMode": "full"}`
 ```bash
 cd /home/lalitmee/dotfiles && stow ponytail
 ```
+
 Expected: no errors, creates `~/.config/ponytail/config.json` → `../dotfiles/ponytail/.config/ponytail/config.json`
 
 - [ ] **Step 3: Verify the stow link**
@@ -40,6 +43,7 @@ Expected: no errors, creates `~/.config/ponytail/config.json` → `../dotfiles/p
 ```bash
 ls -la ~/.config/ponytail/config.json
 ```
+
 Expected: shows a symlink to `.../dotfiles/ponytail/.config/ponytail/config.json`
 
 - [ ] **Step 4: Verify ponytail picks it up**
@@ -47,6 +51,7 @@ Expected: shows a symlink to `.../dotfiles/ponytail/.config/ponytail/config.json
 ```bash
 cat ~/.config/ponytail/config.json
 ```
+
 Expected: `{"defaultMode": "full"}`
 
 - [ ] **Step 5: Commit**

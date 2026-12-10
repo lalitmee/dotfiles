@@ -30,15 +30,15 @@ Load and follow [WORKFLOW.md](WORKFLOW.md).
 
 ## Quick reference
 
-| Phase | Action |
-|-------|--------|
-| 0 | Confirm repo (multi-root) |
-| 1 | Parallel git audit → Preflight summary |
-| 2 | Resolve PR template |
-| 3 | Draft title + body into template |
-| 4 | Grill — [decision-tree.md](references/decision-tree.md) + [ask-question.md](references/ask-question.md) |
-| 5 | Push (if approved) + `gh pr create` |
-| 6 | Return PR URL |
+| Phase | Action                                                                                                  |
+| ----- | ------------------------------------------------------------------------------------------------------- |
+| 0     | Confirm repo (multi-root)                                                                               |
+| 1     | Parallel git audit → Preflight summary                                                                  |
+| 2     | Resolve PR template                                                                                     |
+| 3     | Draft title + body into template                                                                        |
+| 4     | Grill — [decision-tree.md](references/decision-tree.md) + [ask-question.md](references/ask-question.md) |
+| 5     | Push (if approved) + `gh pr create`                                                                     |
+| 6     | Return PR URL                                                                                           |
 
 ## Red flags — STOP
 
@@ -55,19 +55,19 @@ Load and follow [WORKFLOW.md](WORKFLOW.md).
 
 ## Rationalizations
 
-| Excuse | Reality |
-|--------|---------|
-| "User said create PR so just do it" | Grilling mandatory unless `skip grilling` |
-| "I'll ask about test plan in the body" | Test plan is decision tree node |
-| "Only latest commit matters" | Must use `git diff base...HEAD` |
-| "Summary + Test plan is good enough" | Repo template first; fallback only if none |
-| "I'll web search every PR" | Fallback is pre-researched in references |
-| "Pushing is implied for PR" | Requires explicit approval |
-| "AI attribution is harmless branding" | Forbidden — strip before create; company PRs stay product-neutral |
-| "Long title is more descriptive" | Body holds detail; title ≤72 chars single-line conventional header |
-| "72 chars is too short" | GitHub UI wrap is worse; shorten scope/subject per pr-title.md |
-| "User already answered in chat" | question tool unless they picked that option in the same question flow |
-| "Body edits need open conversation" | Other option → prose edit → resume question for next node |
+| Excuse                                 | Reality                                                                |
+| -------------------------------------- | ---------------------------------------------------------------------- |
+| "User said create PR so just do it"    | Grilling mandatory unless `skip grilling`                              |
+| "I'll ask about test plan in the body" | Test plan is decision tree node                                        |
+| "Only latest commit matters"           | Must use `git diff base...HEAD`                                        |
+| "Summary + Test plan is good enough"   | Repo template first; fallback only if none                             |
+| "I'll web search every PR"             | Fallback is pre-researched in references                               |
+| "Pushing is implied for PR"            | Requires explicit approval                                             |
+| "AI attribution is harmless branding"  | Forbidden — strip before create; company PRs stay product-neutral      |
+| "Long title is more descriptive"       | Body holds detail; title ≤72 chars single-line conventional header     |
+| "72 chars is too short"                | GitHub UI wrap is worse; shorten scope/subject per pr-title.md         |
+| "User already answered in chat"        | question tool unless they picked that option in the same question flow |
+| "Body edits need open conversation"    | Other option → prose edit → resume question for next node              |
 
 ## Sub-skills
 

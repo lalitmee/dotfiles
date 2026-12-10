@@ -1,9 +1,11 @@
 # Design Specification: Flutter Installation & Update Script (`install-flutter`)
 
 ## 1. Overview
+
 A standalone, interactive, and scriptable Zsh utility located at `bin/.config/bin/install-flutter` to install, update, and manage Flutter SDK installations on Linux. The script uses `gum` for a rich terminal UI with searchable fuzzy-filtering (`gum filter`) and supports direct CLI flags for automation.
 
 ## 2. Requirements & Goals
+
 - **Location**: `bin/.config/bin/install-flutter` (automatically linked into `PATH` via dotfiles `stow`).
 - **Target Path**: `$HOME/development/flutter` (aligned with `$HOME/development/flutter/bin` in `zsh/.zshenv`).
 - **Installation Method**: Official Git clone (`git clone -b stable https://github.com/flutter/flutter.git`).
@@ -19,7 +21,9 @@ A standalone, interactive, and scriptable Zsh utility located at `bin/.config/bi
 ## 3. Architecture & Components
 
 ### 3.1. Interactive Searchable Menu (`gum filter`)
+
 When executed without CLI arguments, the script presents a searchable list of actions:
+
 1. `📥 Install Flutter` - Check dependencies, clone `stable` channel into `~/development/flutter`, precache binaries, and run `flutter doctor`.
 2. `🔄 Update / Upgrade Flutter` - Run `flutter upgrade` and `flutter precache`.
 3. `🔀 Switch Release Channel` - Fuzzy select `stable`, `beta`, or `master` channel and switch via `flutter channel <name>` + `flutter upgrade`.
@@ -30,6 +34,7 @@ When executed without CLI arguments, the script presents a searchable list of ac
 8. `🧹 Repair / Clean Installation` - Offer `flutter clean` or git reset options for broken states.
 
 ### 3.2. CLI Flags Interface
+
 - `-i, --install`: Run the installation routine directly.
 - `-u, --upgrade`, `--update`: Run the update routine directly.
 - `-c, --channel <channel>`: Switch channel to `stable`, `beta`, or `master`.
@@ -39,6 +44,7 @@ When executed without CLI arguments, the script presents a searchable list of ac
 - `-h, --help`: Show help and usage message.
 
 ### 3.3. Functions & Modular Structure
+
 - `show_help()`: Display help text and examples.
 - `gum_log()`: Helper for styled output with cobalt2 colors (`gum style`).
 - `ensure_path()`: Temporarily exports `$HOME/development/flutter/bin` to `PATH` in the current script process if not already present.
@@ -53,12 +59,14 @@ When executed without CLI arguments, the script presents a searchable list of ac
 - `main_menu()`: Renders the `gum filter` selector and routes to corresponding function.
 
 ## 4. Error Handling & Edge Cases
+
 - **Missing `gum`**: Falls back to simple text input or alerts user to install `gum`.
 - **Existing Directory on Install**: Detects `$HOME/development/flutter` and prevents accidental overwrite, offering update instead.
 - **Missing SDK on Update**: Prompts to run install first if `$HOME/development/flutter` does not exist.
 - **Git Modification Conflicts**: Repair action helps inspect `git status` and reset changes if `flutter upgrade` gets blocked.
 
 ## 5. Verification Plan
+
 1. Validate script syntax: `zsh -n bin/.config/bin/install-flutter`.
 2. Check executable permissions: `[[ -x bin/.config/bin/install-flutter ]]`.
 3. Test `--help` flag output.

@@ -27,7 +27,10 @@ SHAPES = {"rectangle", "ellipse", "diamond"}
 
 def overlaps(a, b, inset=0):
     """Whether two axis-aligned bounding boxes have positive intersection."""
-    return max(a[0], b[0]) < min(a[2], b[2]) - inset and max(a[1], b[1]) < min(a[3], b[3]) - inset
+    return (
+        max(a[0], b[0]) < min(a[2], b[2]) - inset
+        and max(a[1], b[1]) < min(a[3], b[3]) - inset
+    )
 
 
 def bounds(element):
@@ -44,13 +47,13 @@ def segment_hits_box(p, q, box):
     x1, y1, x2, y2 = box
     margin = 1
     if abs(p[0] - q[0]) < 0.01:
-        return x1 + margin < p[0] < x2 - margin and max(min(p[1], q[1]), y1 + margin) < min(
-            max(p[1], q[1]), y2 - margin
-        )
+        return x1 + margin < p[0] < x2 - margin and max(
+            min(p[1], q[1]), y1 + margin
+        ) < min(max(p[1], q[1]), y2 - margin)
     if abs(p[1] - q[1]) < 0.01:
-        return y1 + margin < p[1] < y2 - margin and max(min(p[0], q[0]), x1 + margin) < min(
-            max(p[0], q[0]), x2 - margin
-        )
+        return y1 + margin < p[1] < y2 - margin and max(
+            min(p[0], q[0]), x1 + margin
+        ) < min(max(p[0], q[0]), x2 - margin)
     return False
 
 
@@ -63,7 +66,9 @@ def on_border(point, shape, tolerance=2):
     if shape["type"] == "diamond":
         return abs(dx / (w / 2) + dy / (h / 2) - 1) <= tolerance / min(w / 2, h / 2)
     if shape["type"] == "ellipse":
-        return abs(math.hypot(dx / (w / 2), dy / (h / 2)) - 1) <= tolerance / min(w / 2, h / 2)
+        return abs(math.hypot(dx / (w / 2), dy / (h / 2)) - 1) <= tolerance / min(
+            w / 2, h / 2
+        )
     return (abs(dx - w / 2) <= tolerance and dy <= h / 2 + tolerance) or (
         abs(dy - h / 2) <= tolerance and dx <= w / 2 + tolerance
     )
@@ -79,12 +84,16 @@ def validate(scene):
         errors.append("Missing or duplicate element IDs")
     by_id = {e.get("id"): e for e in elements}
     shapes = [
-        e for e in elements if e.get("type") in SHAPES and not e.get("customData", {}).get("zone")
+        e
+        for e in elements
+        if e.get("type") in SHAPES and not e.get("customData", {}).get("zone")
     ]
     for e in elements:
         name = e.get("id", "?")
         for field in ("x", "y", "width", "height"):
-            if not isinstance(e.get(field), (int, float)) or not math.isfinite(e[field]):
+            if not isinstance(e.get(field), (int, float)) or not math.isfinite(
+                e[field]
+            ):
                 errors.append(f"{name}: invalid {field}")
         for field in ("strokeColor", "backgroundColor"):
             if e.get(field, "transparent").lower() not in PALETTE:
@@ -109,7 +118,9 @@ def validate(scene):
                         and outer[2] >= inner[2]
                         and outer[3] >= inner[3]
                     ):
-                        errors.append(f"{name}: text extends beyond container bounding box")
+                        errors.append(
+                            f"{name}: text extends beyond container bounding box"
+                        )
         if e.get("type") == "arrow":
             targets = set()
             for endpoint in ("startBinding", "endBinding"):
@@ -121,12 +132,17 @@ def validate(scene):
                     errors.append(
                         f"{name}: unsafe zero-gap {endpoint}; use a positive external border gap"
                     )
-                elif not isinstance(binding.get("gap"), (int, float)) or binding["gap"] < 0:
+                elif (
+                    not isinstance(binding.get("gap"), (int, float))
+                    or binding["gap"] < 0
+                ):
                     errors.append(f"{name}: invalid external binding gap on {endpoint}")
                 target = binding["elementId"]
                 targets.add(target)
                 if target not in by_id or by_id[target].get("type") not in SHAPES:
-                    errors.append(f"{name}: {endpoint} target missing or not a shape: {target}")
+                    errors.append(
+                        f"{name}: {endpoint} target missing or not a shape: {target}"
+                    )
                 elif not any(
                     b.get("id") == name and b.get("type") == "arrow"
                     for b in by_id[target].get("boundElements", [])
@@ -141,7 +157,11 @@ def validate(scene):
                     ("endBinding", points[-1]),
                 ):
                     target = by_id.get((e.get(binding_key) or {}).get("elementId"))
-                    if target and target.get("type") in SHAPES and not on_border(endpoint, target):
+                    if (
+                        target
+                        and target.get("type") in SHAPES
+                        and not on_border(endpoint, target)
+                    ):
                         errors.append(
                             f"{name}: {binding_key} endpoint is detached from target border"
                         )
@@ -149,12 +169,16 @@ def validate(scene):
                 if a[0] != b[0] and a[1] != b[1]:
                     errors.append(f"{name}: non-orthogonal route")
                 for shape in shapes:
-                    if shape["id"] not in targets and segment_hits_box(a, b, bounds(shape)):
+                    if shape["id"] not in targets and segment_hits_box(
+                        a, b, bounds(shape)
+                    ):
                         errors.append(f"{name}: crosses unrelated shape {shape['id']}")
         for ref in e.get("boundElements", []):
             other = by_id.get(ref.get("id"))
             if not other:
-                errors.append(f"{name}: dangling boundElements reference {ref.get('id')}")
+                errors.append(
+                    f"{name}: dangling boundElements reference {ref.get('id')}"
+                )
             elif ref.get("type") == "arrow" and not any(
                 (other.get(k) or {}).get("elementId") == name
                 for k in ("startBinding", "endBinding")
@@ -171,7 +195,8 @@ def main():
     if sys.argv[1:] == ["--self-test"]:
         scene = json.loads(
             (
-                Path(__file__).resolve().parents[1] / "examples/payment-state-machine.excalidraw"
+                Path(__file__).resolve().parents[1]
+                / "examples/payment-state-machine.excalidraw"
             ).read_text()
         )
         assert not validate(scene)
@@ -197,7 +222,9 @@ def main():
                 expected = "missing-shape"
             elif fault == "reciprocal":
                 target = next(
-                    e for e in damaged["elements"] if e["id"] == arrow["startBinding"]["elementId"]
+                    e
+                    for e in damaged["elements"]
+                    if e["id"] == arrow["startBinding"]["elementId"]
                 )
                 target["boundElements"] = []
                 expected = "reciprocal"

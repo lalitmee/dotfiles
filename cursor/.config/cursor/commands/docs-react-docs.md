@@ -7,6 +7,7 @@ globs: *.jsx,*.tsx
 # React Docs Helper
 
 ## Guidance
+
 - Component structure, props/drilling vs context
 - Hooks usage (rules of hooks), memoization, effects hygiene
 - State management strategy, co-location, derived state
@@ -14,4 +15,5 @@ globs: *.jsx,*.tsx
 - Performance: re-render hotspots, key usage, virtualization
 
 ## Output
+
 Concise recommendations referencing the target file’s patterns.

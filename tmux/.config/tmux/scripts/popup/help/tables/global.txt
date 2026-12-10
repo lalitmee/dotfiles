@@ -12,8 +12,9 @@ C-a f	Find window
 C-a W	Toggle floating pane
 C-a C-t	Tome (playbook)
 C-a C-s	Tome (scratchpad)
-C-a t	custom_shell (standard)
-C-a T	custom_shell (ephemeral)
-C-a K	Kill custom_shell sessions
-C-b C-g	Git Worktree
-C-a C-h/j/k/l	Send raw C-h/j/k/l keys
+C-a t	Toggle Grimoire
+C-a K	Resize pane up
+C-a C-h	Send raw C-h
+C-a C-j	Send raw C-j
+C-a C-k	Send raw C-k
+C-a C-l	Send raw C-l

@@ -1,3 +1,10 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
 # see https://github.com/CppCXY/EmmyLuaCodeStyle
 [*.lua]
 # [basic code reformat option]
@@ -17,13 +24,14 @@ continuation_indent_size = 4
 [*.sh]
 indent_style = space
 indent_size = 4
-shell_variant = posix # --language-variant
 binary_next_line = true
-switch_case_indent = true  # --case-indent
+switch_case_indent = true
 space_redirects = true
-keep_padding = true
-function_next_line = true  # --func-next-line
 
 # Ignore the entire "third_party" directory.
 [third_party/**]
 ignore = true
+
+[*.zsh]
+indent_style = space
+indent_size = 4

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Shared Cobalt2 input styling. Usage: gum-input input|write [gum flags...]
 set -euo pipefail
+# shellcheck source=bin/.config/bin/gum-theme.sh
 source "$(dirname "${BASH_SOURCE[0]}")/gum-theme.sh"
 
 # {{{ main
@@ -8,13 +9,19 @@ main() {
     local mode="${1:-input}"
     [[ $# -gt 0 ]] && shift
     case "$mode" in
-        input|write) ;;
-        *) printf 'Usage: gum-input input|write [gum flags...]\n' >&2; return 2 ;;
+        input | write) ;;
+        *)
+            printf 'Usage: gum-input input|write [gum flags...]\n' >&2
+            return 2
+            ;;
     esac
 
-    local label="$(gum_theme_ansi "$gum_label" '1;')"
-    local key="$(gum_theme_ansi "$gum_accent" '1;')"
-    local value="$(gum_theme_ansi "$gum_value")"
+    local label
+    label="$(gum_theme_ansi "$gum_label" '1;')"
+    local key
+    key="$(gum_theme_ansi "$gum_accent" '1;')"
+    local value
+    value="$(gum_theme_ansi "$gum_value")"
     local reset=$'\033[0m'
     local header='' hints='' show_help=true
     local decorate_header=true
@@ -33,25 +40,64 @@ main() {
 
     while [[ $# -gt 0 ]]; do
         case "$1" in
-            -h|--help|-v|--version)
-                exec gum "$mode" "$@" ;;
+            -h | --help | -v | --version)
+                exec gum "$mode" "$@"
+                ;;
             --header)
-                [[ $# -ge 2 ]] || { printf 'Missing --header value\n' >&2; return 2; }
-                header="$2"; shift 2 ;;
-            --header=*) header="${1#*=}"; shift ;;
-            --show-help) show_help=true; shift ;;
-            --no-show-help) show_help=false; shift ;;
-            --show-help=*) show_help="${1#*=}"; shift ;;
+                [[ $# -ge 2 ]] || {
+                    printf 'Missing --header value\n' >&2
+                    return 2
+                }
+                header="$2"
+                shift 2
+                ;;
+            --header=*)
+                header="${1#*=}"
+                shift
+                ;;
+            --show-help)
+                show_help=true
+                shift
+                ;;
+            --no-show-help)
+                show_help=false
+                shift
+                ;;
+            --show-help=*)
+                show_help="${1#*=}"
+                shift
+                ;;
             --header.foreground)
-                [[ $# -ge 2 ]] || { printf 'Missing value for %s\n' "$1" >&2; return 2; }
-                decorate_header=false; args+=("$1" "$2"); shift 2 ;;
-            --header.foreground=*) decorate_header=false; args+=("$1"); shift ;;
-            --) args+=("$@"); break ;;
+                [[ $# -ge 2 ]] || {
+                    printf 'Missing value for %s\n' "$1" >&2
+                    return 2
+                }
+                decorate_header=false
+                args+=("$1" "$2")
+                shift 2
+                ;;
+            --header.foreground=*)
+                decorate_header=false
+                args+=("$1")
+                shift
+                ;;
+            --)
+                args+=("$@")
+                break
+                ;;
             # Preserve flag values verbatim, even when they look like options.
-            --placeholder|--prompt|--value|--width|--height|--char-limit|--max-lines|--timeout|--padding|--cursor.mode|--*.foreground|--*.background)
-                [[ $# -ge 2 ]] || { printf 'Missing value for %s\n' "$1" >&2; return 2; }
-                args+=("$1" "$2"); shift 2 ;;
-            *) args+=("$1"); shift ;;
+            --placeholder | --prompt | --value | --width | --height | --char-limit | --max-lines | --timeout | --padding | --cursor.mode | --*.foreground | --*.background)
+                [[ $# -ge 2 ]] || {
+                    printf 'Missing value for %s\n' "$1" >&2
+                    return 2
+                }
+                args+=("$1" "$2")
+                shift 2
+                ;;
+            *)
+                args+=("$1")
+                shift
+                ;;
         esac
     done
 

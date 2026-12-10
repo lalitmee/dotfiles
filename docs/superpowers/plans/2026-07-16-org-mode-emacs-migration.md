@@ -24,9 +24,11 @@
 ### Task 1: Nvim — Streamline TODO Keywords & Faces
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/org-mode/init.lua:142-182`
 
 **Interfaces:**
+
 - Consumes: nothing
 - Produces: streamlined 5-keyword config that Task 2 (agenda commands) depends on
 
@@ -70,9 +72,11 @@ Open any `.org` file and press `C-c C-t` — the TODO state picker should show o
 ### Task 2: Nvim — Streamline Agenda Commands, Tag Faces & Special Faces
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/org-mode/init.lua:87-249`
 
 **Interfaces:**
+
 - Consumes: Task 1's streamlined keywords
 - Produces: cleaned agenda/tag config
 
@@ -169,9 +173,11 @@ Open an `.org` file with tags — verify cobalt2 colors render for the 9 survivi
 ### Task 3: Nvim — Remove Unused Capture Templates & Fix Habit Bug
 
 **Files:**
+
 - Modify: `nvim/.config/nvim/lua/plugins/org-mode/init.lua` (capture templates section — originally lines 251-415, but line numbers will have shifted after Tasks 1-2 modify earlier sections of the same file. Search for `org_capture_templates` to locate.)
 
 **Interfaces:**
+
 - Consumes: Task 1's keywords (habits now use `TODO` not `NEXT`)
 - Produces: cleaned capture config with 5 groups
 
@@ -298,10 +304,12 @@ Press `<leader>oc j w` — verify the target file path shows `~/Projects/Work/Gi
 ### Task 4: Emacs — Add TODO Keywords, Agenda Settings, Tag Faces & Curated Subdirs
 
 **Files:**
+
 - Modify: `doom-emacs/.config/doom/+org-second-brain.el:26-28` (curated subdirs var)
 - Modify: `doom-emacs/.config/doom/+org-second-brain.el:171-192` (the `(after! org ...)` block)
 
 **Interfaces:**
+
 - Consumes: nothing
 - Produces: TODO keywords, agenda settings, tag faces, and updated curated subdirs that Task 5 (capture) and Task 6 (agenda commands) depend on
 
@@ -366,9 +374,11 @@ Expected: completes with `✓ Finished!` (or equivalent success message).
 ### Task 5: Emacs — Replace Capture Templates
 
 **Files:**
+
 - Modify: `doom-emacs/.config/doom/+org-second-brain.el:185-188` (the existing `unless/push` capture block inside `(after! org ...)`)
 
 **Interfaces:**
+
 - Consumes: Task 4's TODO keywords and brain root vars (lines 15-21)
 - Produces: full capture template set (14 sub-templates across 5 groups + quick inbox)
 
@@ -463,9 +473,11 @@ Run `doom sync` — must succeed.
 ### Task 6: Emacs — Add Custom Agenda Commands
 
 **Files:**
+
 - Modify: `doom-emacs/.config/doom/+org-second-brain.el` (inside the `(after! org ...)` block, after the agenda settings added in Task 4)
 
 **Interfaces:**
+
 - Consumes: Task 4's agenda settings, `my/org-second-brain-agenda-files` function (line 77)
 - Produces: 4 custom agenda dispatch commands
 
@@ -502,10 +514,12 @@ Run `doom sync` — must succeed.
 ### Task 7: Emacs — Add org-super-agenda Package & Config
 
 **Files:**
+
 - Modify: `doom-emacs/.config/doom/packages.el` (append to end of file)
 - Modify: `doom-emacs/.config/doom/+org-second-brain.el` (add `use-package!` block after the `(after! org-roam ...)` block)
 
 **Interfaces:**
+
 - Consumes: Task 4's TODO keywords (for grouping by state)
 - Produces: grouped agenda views via org-super-agenda
 
@@ -550,9 +564,11 @@ Expected: `org-super-agenda` is downloaded and compiled. Sync completes without 
 ### Task 8: Full Verification — Both Editors
 
 **Files:**
+
 - Read-only verification of all changes
 
 **Interfaces:**
+
 - Consumes: all previous tasks
 
 - [ ] **Step 1: Verify nvim org-mode loads without errors**
