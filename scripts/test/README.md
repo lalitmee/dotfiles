@@ -69,6 +69,14 @@ creating an unnamed session/tab; use the explicit terminal fallbacks instead.
 |---|---|---|
 | Tmux autostart guard | Skips tmux autostart in Antigravity, ChatGPT, T3 Code, Claude, Codex, OpenCode, Cursor, Windsurf, Herdr, Rex, and Pi via env vars and process ancestry without false positives | `zsh scripts/test/zsh/tmux-autostart.zsh` |
 
+### Neovim
+
+- Snippet keymaps: real LuaSnip forward/backward jumps in Insert and Select modes,
+  both LuaSnip/Supermaven setup orders, Blink preset conflicts, and preserved AI
+  accept/dismiss shortcuts. Requires the locally installed LuaSnip, Blink, and
+  Supermaven plugins; the cloud agent is stubbed and no source is sent:
+  `nvim --headless -u NONE -l scripts/test/nvim/snippet-keymaps.lua`.
+
 ### Omarchy
 
 - App scratchpads: lazy launches, rapid-summon duplicate prevention, browser routing,

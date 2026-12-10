@@ -258,11 +258,7 @@ return {
             "SupermavenClearLog",
         },
         opts = {
-            keymaps = {
-                accept_suggestion = nil, -- Handled via blink.cmp <Tab>
-                clear_suggestion = "<C-x>",
-                accept_word = "<C-j>",
-            },
+            disable_keymaps = true, -- Blink owns Tab; LuaSnip owns Ctrl-J/Ctrl-K.
             ignore_filetypes = {
                 snacks_picker = true,
                 snacks_input = true,
@@ -278,6 +274,9 @@ return {
         },
         config = function(_, opts)
             require("supermaven-nvim").setup(opts)
+            vim.keymap.set("i", "<C-x>", function()
+                require("supermaven-nvim.completion_preview").on_dispose_inlay()
+            end, { desc = "Supermaven: Dismiss suggestion" })
 
             -- Backup accept keymap matching previous workflow
             vim.keymap.set("i", "<C-g>", function()

@@ -12,6 +12,8 @@ return {
         opts = {
             keymap = {
                 preset = "default",
+                ["<C-j>"] = false, -- LuaSnip owns snippet navigation in Insert and Select modes.
+                ["<C-k>"] = false,
                 ["<Tab>"] = {
                     "snippet_forward",
                     function()

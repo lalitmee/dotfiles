@@ -26,6 +26,7 @@
 -- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
 
 -- Personal keybinding overrides.
+o.bind("SUPER + N", "Neovide", { launch = "neovide" })
 o.bind("SUPER + D", "omacast launcher", hl.dsp.global("omacast:toggle"))
 o.bind("SUPER + B", "Browse bookmarks", hl.dsp.global("browse:toggle"))
 o.bind("SUPER + ALT + B", "New bookmark", hl.dsp.global("browse:new-bookmark"))
