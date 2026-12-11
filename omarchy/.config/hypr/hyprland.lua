@@ -38,6 +38,10 @@ require("default.hypr.toggles")
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
 
+-- Git hooks can briefly replace the files behind the Stow symlinks.
+-- Use hyprctl reload after intentional config changes.
+hl.config({ misc = { disable_autoreload = true } })
+
 -- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
 do
     local path = os.getenv("HOME") .. "/.config/hypr/hyprmoncfg-monitors.lua"
