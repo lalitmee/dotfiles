@@ -56,11 +56,14 @@ connect_selection() {
             print -ru2 -- "Not a directory: $dir"
             return 1
         fi
-        name="${dir%/}"
-        name="${name##*/}"
-        [[ -z "$name" ]] && name="root"
-        created="$(rex new "$name" -c "$dir" --json)" || return $?
-        sid="$(print -r -- "$created" | jq -er '.session_id | strings | select(length > 0)')" || return $?
+        sid="$(zsh "$HOME/.config/rex/scripts/sesh/find-session-for-directory.sh" "$dir" | awk -F '\t' 'NR == 1 { print $1; exit }')" || return $?
+        if [[ -z "$sid" ]]; then
+            name="${dir%/}"
+            name="${name##*/}"
+            [[ -z "$name" ]] && name="root"
+            created="$(rex new "$name" -c "$dir" --json)" || return $?
+            sid="$(print -r -- "$created" | jq -er '.session_id | strings | select(length > 0)')" || return $?
+        fi
         # Creation runs once; only displaying the returned session is retried.
         select_session "$client_id" "$sid"
     fi

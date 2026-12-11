@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Cron and LaunchAgents start with a reduced PATH; include installed user tools
+# required by repository hooks (for example, tmux-keybinding-help).
+export PATH="$HOME/.local/bin:$PATH"
+
 GROUP_NAME="$1"
 CONFIG_FILE="$HOME/dotfiles/scripts/backup/config.json"
 BACKUP_SCRIPT="$HOME/dotfiles/scripts/backup/repo.sh"

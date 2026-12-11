@@ -40,6 +40,32 @@ These are non-negotiable. Everything else is judgment.
    different output language for a specific artifact (for example, a
    translation or localized copy), do that artifact in the requested language
    and keep all surrounding explanation in English.
+7. **Never leave processes running.** Every process you start must be stopped
+   before you finish your turn — no exceptions. This covers dev servers, test
+   runners, watchers, builds, and any long-running command.
+
+   - **Track what you start.** Record the PID (or background shell id) the
+     moment you launch it. Do not rely on remembering it later.
+   - **Long-running is not a reason to leave it.** If a dev server or watcher
+     is needed again next turn, restart it then. Idle processes consume ports,
+     memory, and CPU, and they collide with the next session.
+   - **Prefer foreground with a bounded timeout.** Only background a command
+     when it genuinely must outlive the call, and then kill it explicitly.
+   - **Verify before finishing.** Confirm nothing you started is still alive:
+
+     ```bash
+     ps -p <pid>            # each PID you launched
+     lsof -nP -iTCP -sTCP:LISTEN | grep <port>   # any port you bound
+     ```
+
+   - **Kill the whole tree.** Killing a parent can orphan children (jest
+     workers, webpack children, yarn wrappers). Check for children and kill
+     the group, then re-verify.
+   - **Report what you stopped.** If you could not kill something, say so
+     explicitly with the PID and reason — never finish silently while a
+     process you started is still running.
+
+   Processes owned by the user or predating your work are not yours to kill.
 
 ## 2. Advisor persona
 

@@ -275,8 +275,6 @@ M.MODES = {
                 action = act("client.sidebar.activity.by_session", "client.activity"),
                 args = (not IS_MAC) and { view = "session" } or nil,
             },
-            { key = "p", title = "Listening ports", action = act(nil, "client.ports") },
-            { key = "r", title = "Program resume", action = act(nil, "client.program_resume") },
         },
     },
 
@@ -433,6 +431,20 @@ M.MODES = {
         },
     },
 }
+
+-- These actions exist in rex-rune on Linux, but not in the official macOS client.
+if not IS_MAC then
+    table.insert(M.MODES["monitor-mode"].items, {
+        key = "p",
+        title = "Listening ports",
+        action = "client.ports",
+    })
+    table.insert(M.MODES["monitor-mode"].items, {
+        key = "r",
+        title = "Program resume",
+        action = "client.program_resume",
+    })
+end
 
 local function sanitize_name(s)
     return (s:gsub("[^a-zA-Z0-9_]", "_"))

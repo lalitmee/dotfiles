@@ -76,6 +76,18 @@ local function create_session(dir)
     return created.session_id
 end
 
+local function existing_session(dir)
+    local result = rex.exec(
+        { "zsh", HOME .. "/.config/rex/scripts/sesh/find-session-for-directory.sh", dir },
+        { timeout = 10 }
+    )
+    if not result or not result.ok then
+        error("Could not check for an existing session: " .. tostring(result and result.stderr), 0)
+    end
+    local session_id = (result.stdout or ""):match("^([^\t\r\n]+)")
+    return session_id
+end
+
 local function pick_session(title, items, targets, allow_other)
     if #items == 0 and not allow_other then
         rex.log("warn", "No items were found for " .. title)
@@ -112,7 +124,10 @@ local function pick_session(title, items, targets, allow_other)
     if not entry then
         error("The native picker returned an unknown item", 0)
     end
-    local sid = entry.kind == "directory" and create_session(entry.target) or entry.target
+    local sid = entry.target
+    if entry.kind == "directory" then
+        sid = existing_session(entry.target) or create_session(entry.target)
+    end
     rex.client.queue("session.select", { session_id = sid })
 end
 
