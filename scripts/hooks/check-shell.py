@@ -44,10 +44,13 @@ def main(tool, filenames):
     ]
     if not selected:
         return 0
+    write = tool == "shfmt-write"
+    if write:
+        tool = "shfmt"
     options = {
         "shellcheck": ["--norc", "--severity=warning", "--external-sources"],
         "shfmt": [
-            "--diff",
+            "--write" if write else "--diff",
             "--indent",
             "4",
             "--case-indent",

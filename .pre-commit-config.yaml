@@ -72,20 +72,30 @@ repos:
         additional_dependencies: [ruff==0.15.7]
         types: [python]
         stages: [pre-commit]
-      - id: ruff-format
+      - &ruff-format-check
+        id: ruff-format
         name: Check Python formatting
         entry: ruff format --check --isolated
         language: python
         additional_dependencies: [ruff==0.15.7]
         types: [python]
         stages: [pre-commit]
-      - id: stylua
+      - <<: *ruff-format-check
+        id: format-ruff-format
+        entry: ruff format --isolated
+        stages: [manual]
+      - &stylua-check
+        id: stylua
         name: Parse and check Lua formatting
         entry: stylua --check --config-path stylua.toml
         language: node
         additional_dependencies: ['@johnnymorganz/stylua-bin@2.6.0']
         types: [lua]
         stages: [pre-commit]
+      - <<: *stylua-check
+        id: format-stylua
+        entry: stylua --config-path stylua.toml
+        stages: [manual]
       - id: taplo-lint
         name: Lint TOML
         entry: taplo lint --config taplo.toml
@@ -93,14 +103,20 @@ repos:
         additional_dependencies: ['@taplo/cli@0.7.0']
         types: [toml]
         stages: [pre-commit]
-      - id: taplo
+      - &taplo-check
+        id: taplo
         name: Parse and check TOML formatting
         entry: taplo format --check --config taplo.toml
         language: node
         additional_dependencies: ['@taplo/cli@0.7.0']
         types: [toml]
         stages: [pre-commit]
-      - id: prettier
+      - <<: *taplo-check
+        id: format-taplo
+        entry: taplo format --config taplo.toml
+        stages: [manual]
+      - &prettier-check
+        id: prettier
         name: Check web, data, and Markdown formatting
         entry: prettier --check --config prettier/.prettierrc.json
         language: node
@@ -109,6 +125,10 @@ repos:
         # i3 append_layout consumes a stream of JSON objects with comments.
         exclude: ^(bookmarks/vault/open-bookmarks\.json|i3-layout-manager/\.config/i3-layout-manager/layouts/layout-4-RAMBOX\.json)$
         stages: [pre-commit]
+      - <<: *prettier-check
+        id: format-prettier
+        entry: prettier --write --config prettier/.prettierrc.json
+        stages: [manual]
       - id: oxlint
         name: Lint JavaScript and TypeScript
         entry: oxlint
@@ -119,11 +139,16 @@ repos:
   - repo: https://github.com/scop/pre-commit-shfmt
     rev: v3.12.0-2
     hooks:
-      - id: shfmt
+      - &shfmt-check
+        id: shfmt
         entry: python3 scripts/hooks/check-shell.py shfmt
         args: []
         exclude_types: [zsh, csh, tcsh, fish]
         stages: [pre-commit]
+      - <<: *shfmt-check
+        alias: format-shfmt
+        entry: python3 scripts/hooks/check-shell.py shfmt-write
+        stages: [manual]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

@@ -87,6 +87,27 @@ send_notification() {
     fi
 }
 
+prepare_commit() {
+    git add --all || return
+    if [[ "$REPO_NAME" != "dotfiles" ]]; then
+        return 0
+    fi
+
+    local pre_commit
+    pre_commit=$(command -v pre-commit) || pre_commit="$HOME/.local/bin/pre-commit"
+
+    if "$pre_commit" run --hook-stage manual; then
+        return 0
+    fi
+
+    # pre-commit reports a failure when a formatter rewrites a file.
+    # Restage those changes and require the formatters to pass on the result.
+    if git diff --quiet; then
+        return 1
+    fi
+    git add --update && "$pre_commit" run --hook-stage manual
+}
+
 echo "--------------------------------------------------------------------------------"
 echo "🧠 $REPO_NAME backup started at: $(date '+%Y-%m-%d %H:%M:%S')"
 
@@ -131,23 +152,39 @@ if ! git diff --quiet || ! git diff --cached --quiet || [ -n "$(git ls-files --o
     echo "📝 Changes detected, committing..."
     log_message "$SUCCESS_LOG" "Commit started..."
 
-    git add --all
-    COMMIT_OUTPUT=$(git commit -m "auto: $REPO_NAME backup on $(date '+%Y-%m-%d %H:%M:%S')" 2>&1)
-    COMMIT_STATUS=$?
-
-    if [[ $COMMIT_STATUS -ne 0 ]]; then
-        ERROR_MSG="Git commit failed for $REPO_NAME"
+    if ! PREPARE_OUTPUT=$(prepare_commit 2>&1); then
+        ERROR_MSG="Failed to prepare changes for the $REPO_NAME backup commit"
         echo "❌ ERROR: $ERROR_MSG"
         start_log_session "$ERROR_LOG"
-        log_message "$ERROR_LOG" "Commit Failed:"
-        log_message "$ERROR_LOG" "$COMMIT_OUTPUT"
+        log_message "$ERROR_LOG" "$ERROR_MSG"
+        log_message "$ERROR_LOG" "$PREPARE_OUTPUT"
         end_log_session "$ERROR_LOG"
         end_log_session "$SUCCESS_LOG"
-        send_notification "🧠 $REPO_NAME Backup Failed" "$ERROR_MSG\n\nCheck: $ERROR_LOG" "critical"
+        send_notification "🧠 $REPO_NAME Backup Failed" "$ERROR_MSG" "critical"
         exit 1
+    fi
+
+    if git diff --cached --quiet; then
+        echo "✅ No changes to commit after formatting"
+        log_message "$SUCCESS_LOG" "No changes to commit after formatting"
     else
-        echo "✅ Changes committed"
-        log_message "$SUCCESS_LOG" "Commit successful"
+        COMMIT_OUTPUT=$(git commit -m "auto: $REPO_NAME backup on $(date '+%Y-%m-%d %H:%M:%S')" 2>&1)
+        COMMIT_STATUS=$?
+
+        if [[ $COMMIT_STATUS -ne 0 ]]; then
+            ERROR_MSG="Git commit failed for $REPO_NAME"
+            echo "❌ ERROR: $ERROR_MSG"
+            start_log_session "$ERROR_LOG"
+            log_message "$ERROR_LOG" "Commit Failed:"
+            log_message "$ERROR_LOG" "$COMMIT_OUTPUT"
+            end_log_session "$ERROR_LOG"
+            end_log_session "$SUCCESS_LOG"
+            send_notification "🧠 $REPO_NAME Backup Failed" "$ERROR_MSG\n\nCheck: $ERROR_LOG" "critical"
+            exit 1
+        else
+            echo "✅ Changes committed"
+            log_message "$SUCCESS_LOG" "Commit successful"
+        fi
     fi
 else
     echo "✅ No local changes to commit"
