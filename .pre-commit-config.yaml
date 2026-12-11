@@ -83,7 +83,7 @@ repos:
       - <<: *ruff-format-check
         id: format-ruff-format
         entry: ruff format --isolated
-        stages: [manual]
+        stages: [pre-commit, manual]
       - &stylua-check
         id: stylua
         name: Parse and check Lua formatting
@@ -95,7 +95,7 @@ repos:
       - <<: *stylua-check
         id: format-stylua
         entry: stylua --config-path stylua.toml
-        stages: [manual]
+        stages: [pre-commit, manual]
       - id: taplo-lint
         name: Lint TOML
         entry: taplo lint --config taplo.toml
@@ -114,7 +114,7 @@ repos:
       - <<: *taplo-check
         id: format-taplo
         entry: taplo format --config taplo.toml
-        stages: [manual]
+        stages: [pre-commit, manual]
       - &prettier-check
         id: prettier
         name: Check web, data, and Markdown formatting
@@ -128,7 +128,7 @@ repos:
       - <<: *prettier-check
         id: format-prettier
         entry: prettier --write --config prettier/.prettierrc.json
-        stages: [manual]
+        stages: [pre-commit, manual]
       - id: oxlint
         name: Lint JavaScript and TypeScript
         entry: oxlint
@@ -148,7 +148,7 @@ repos:
       - <<: *shfmt-check
         alias: format-shfmt
         entry: python3 scripts/hooks/check-shell.py shfmt-write
-        stages: [manual]
+        stages: [pre-commit, manual]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

@@ -24,7 +24,9 @@ Keep the root for repository-wide documentation, shared tool configuration, and 
 
 ## Linting and formatting
 
-The Git hooks check staged files and report failures without rewriting them.
+The Git hooks automatically format and lint staged files. If a formatter makes
+changes, review and stage those changes, then retry the commit. For partially
+staged files, use `git add -p` to keep unrelated edits out of the commit.
 First-time setup needs network access for pinned tool packages. Python 3, tmux,
 and Zsh must be available on the host.
 
