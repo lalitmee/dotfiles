@@ -25,6 +25,7 @@ This repository is a personal dotfiles tree. Main areas:
 
 - Shell scripts use 4-space indentation, quoted variables, `[[ ... ]]`, and `snake_case` functions
 - Lua files use 4 spaces and double-quoted strings
+- After editing or generating Lua in this repository, run `pre-commit run stylua --files <changed-lua-files>` from the repository root and fix any formatting failures. The hourly dotfiles backup runs the same hook when it commits.
 - Config filenames should be `kebab-case`; scripts should be `snake_case`
 - Prefer absolute paths in runtime scripts and keep sourcing conditional, for example `[[ -f ~/.file ]] && source ~/.file`
 

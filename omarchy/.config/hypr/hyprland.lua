@@ -42,9 +42,9 @@ require("default.hypr.toggles")
 -- Use hyprctl reload after intentional config changes.
 hl.config({ misc = { disable_autoreload = true } })
 
--- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
+-- Load generated monitor rules last so they apply after the defaults and overrides.
 do
-    local path = os.getenv("HOME") .. "/.config/hypr/hyprmoncfg-monitors.lua"
+    local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr/hyprmoncfg-monitors.lua"
     local file = io.open(path, "r")
     if file then
         file:close()
