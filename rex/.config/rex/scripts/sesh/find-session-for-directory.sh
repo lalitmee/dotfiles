@@ -1,4 +1,6 @@
 #!/usr/bin/env zsh
+
+source "${0:A:h}/cli-path.sh" || exit $?
 # Print the first Rex session with a pane currently working in the given directory.
 
 setopt pipefail

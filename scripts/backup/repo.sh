@@ -87,16 +87,45 @@ send_notification() {
     fi
 }
 
+resolve_pre_commit() {
+    local candidate
+
+    if candidate=$(command -v pre-commit); then
+        PRE_COMMIT_CMD=("$candidate")
+        return 0
+    fi
+
+    # pip3 installs into a Python-version-specific directory that cron's PATH omits.
+    for candidate in "$HOME"/Library/Python/*/bin/pre-commit; do
+        if [[ -x "$candidate" ]]; then
+            PRE_COMMIT_CMD=("$candidate")
+            return 0
+        fi
+    done
+
+    # Last resort: any interpreter that can import the module.
+    for candidate in /usr/bin/python3 python3; do
+        if command -v "$candidate" > /dev/null 2>&1 && "$candidate" -c 'import pre_commit' > /dev/null 2>&1; then
+            PRE_COMMIT_CMD=("$candidate" -m pre_commit)
+            return 0
+        fi
+    done
+
+    return 1
+}
+
 prepare_commit() {
     git add --all || return
     if [[ "$REPO_NAME" != "dotfiles" ]]; then
         return 0
     fi
 
-    local pre_commit
-    pre_commit=$(command -v pre-commit) || pre_commit="$HOME/.local/bin/pre-commit"
+    if ! resolve_pre_commit; then
+        echo "pre-commit is not installed or could not be located" >&2
+        return 1
+    fi
 
-    if "$pre_commit" run --hook-stage manual; then
+    if "${PRE_COMMIT_CMD[@]}" run --hook-stage manual; then
         return 0
     fi
 
@@ -105,7 +134,7 @@ prepare_commit() {
     if git diff --quiet; then
         return 1
     fi
-    git add --update && "$pre_commit" run --hook-stage manual
+    git add --update && "${PRE_COMMIT_CMD[@]}" run --hook-stage manual
 }
 
 echo "--------------------------------------------------------------------------------"

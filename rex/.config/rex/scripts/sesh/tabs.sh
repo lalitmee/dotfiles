@@ -1,4 +1,6 @@
 #!/usr/bin/env zsh
+
+source "${0:A:h}/cli-path.sh" || exit $?
 # Fuzzy-searches all tabs (windows) across all Rex sessions and selects the picked one.
 
 style_lib="$HOME/.config/tmux/scripts/lib/popup-style.sh"

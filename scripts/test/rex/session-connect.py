@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -58,7 +59,13 @@ else:
     print('Unexpected Rex call: ' + repr(args), file=sys.stderr)
     sys.exit(99)
 """)
+        rex.write_text(
+            rex.read_text().replace("#!/usr/bin/env python3", "#!" + sys.executable, 1)
+        )
         rex.chmod(0o755)
+        helper = self.root / ".config/rex/scripts/sesh/find-session-for-directory.sh"
+        helper.parent.mkdir(parents=True)
+        helper.write_text("#!/bin/zsh\nexit 0\n")
         sleep = self.root / "sleep"
         sleep.write_text('#!/bin/sh\nprintf \'sleep %s\\n\' "$1" >> "$SLEEPS"\n')
         sleep.chmod(0o755)
@@ -85,6 +92,32 @@ else:
             else []
         )
         return run
+
+    def test_cli_fallback_and_existing_path(self):
+        resolver = CONNECT.parent / "cli-path.sh"
+        result = subprocess.run(
+            ["zsh", str(resolver), "client", "inspect", "--json"],
+            env=self.env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("client:fixed", result.stdout)
+        bundle = (
+            self.root
+            / "Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS"
+        )
+        bundle.mkdir(parents=True)
+        bundled = bundle / "rex"
+        bundled.write_text("#!/bin/sh\nprintf 'bundled:%s' \"$1\"\n")
+        bundled.chmod(0o755)
+        result = subprocess.run(
+            ["/bin/zsh", str(resolver), "probe"],
+            env=self.env | {"PATH": "/usr/bin:/bin"},
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual((result.returncode, result.stdout), (0, "bundled:probe"))
 
     def test_immediate_success_without_sleep(self):
         run = self.run_connect()

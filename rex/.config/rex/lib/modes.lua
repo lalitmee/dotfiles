@@ -7,7 +7,10 @@ local IS_MAC = HOME:match("^/Users/") ~= nil
 local TMUX_SCRIPTS = HOME .. "/.config/tmux/scripts"
 
 local function act(mac, linux)
-    return IS_MAC and mac or linux
+    if IS_MAC then
+        return mac
+    end
+    return linux
 end
 
 -- Declarative registry for all 11 tmux modal sub-tables + sticky resize mode.

@@ -186,7 +186,14 @@ function M.tabs()
         end
         -- Inspect through a short-lived CLI connection: do not attach the
         -- action's own connection to every session just to populate a list.
-        local snapshot = rex.exec({ "rex", "session", "inspect", session.session_id, "--json" }, { timeout = 3 })
+        local snapshot = rex.exec({
+            "zsh",
+            HOME .. "/.config/rex/scripts/sesh/cli-path.sh",
+            "session",
+            "inspect",
+            session.session_id,
+            "--json",
+        }, { timeout = 3 })
         local view, decode_error
         if snapshot and snapshot.ok then
             view, decode_error = rex.json.decode(snapshot.stdout)

@@ -37,7 +37,8 @@ Run focused tests from the repository root. These are standalone scripts; there 
 
 ### Rex
 
-- Session picker connection: immediate switching, bounded typing-refusal retries,
+- Session picker connection: existing CLI precedence, bundled macOS CLI fallback,
+  immediate switching, bounded typing-refusal retries,
   fixed client/target, ANSI and gum selections, single directory-session creation,
   and visible failures without contacting a real Rex server:
   `python3 scripts/test/rex/session-connect.py`.
@@ -45,7 +46,7 @@ Run focused tests from the repository root. These are standalone scripts; there 
   folder-name titles, home-relative subtitles with unchanged absolute targets,
   local selection queues, project discovery (including worktrees), typed directory
   input, cross-session tab IDs, native tab naming, cancellation, failure handling,
-  and shortcut assignments with a mocked Rex API:
+  platform action selection (macOS and Linux), and shortcut assignments with a mocked Rex API:
   `lua scripts/test/rex/native-picker.lua`.
 
 Native Rex shortcuts (server-side paths and tools on both macOS and Linux):

@@ -1,8 +1,15 @@
 #!/bin/bash
 
 # Cron and LaunchAgents start with a reduced PATH; include installed user tools
-# required by repository hooks (for example, tmux-keybinding-help).
+# required by repository hooks (for example, pre-commit and tmux-keybinding-help).
 export PATH="$HOME/.local/bin:$PATH"
+
+# pip3 installs console scripts into a Python-version-specific user bin directory
+# on macOS (for example, ~/Library/Python/3.9/bin), which is why pre-commit is
+# invisible to cron.
+for user_bin in "$HOME"/Library/Python/*/bin; do
+    [[ -d "$user_bin" ]] && export PATH="$user_bin:$PATH"
+done
 
 GROUP_NAME="$1"
 CONFIG_FILE="$HOME/dotfiles/scripts/backup/config.json"

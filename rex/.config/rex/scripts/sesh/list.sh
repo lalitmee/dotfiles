@@ -1,4 +1,6 @@
 #!/usr/bin/env zsh
+
+source "${0:A:h}/cli-path.sh" || exit $?
 # Lists Rex sessions and/or directories for the Rex sesh-style picker.
 # Usage: list.sh [all|sessions|zoxide|find]
 

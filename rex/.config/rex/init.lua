@@ -5,7 +5,10 @@ package.path = home .. "/.config/rex/?.lua;" .. package.path
 -- Official Rex on macOS vs rex-rune on Linux
 local is_mac = home:match("^/Users/") ~= nil
 local function act(mac, linux)
-    return is_mac and mac or linux
+    if is_mac then
+        return mac
+    end
+    return linux
 end
 
 local function bind_if(key, action, args)

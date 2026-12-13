@@ -1,4 +1,6 @@
 #!/usr/bin/env zsh
+
+source "${0:A:h}/cli-path.sh" || exit $?
 # Connects to a selected Rex session or creates a new Rex session for a directory.
 # Usage: connect.sh "<selected_line>"
 

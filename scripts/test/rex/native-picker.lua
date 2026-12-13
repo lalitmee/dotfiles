@@ -9,7 +9,9 @@ local function reset()
     cancel, missing, failure = false, false, nil
     rex = {
         exec = function(argv)
-            if argv[1] == "test" then
+            if argv[1] == "zsh" and argv[2]:match("find%-session%-for%-directory%.sh$") then
+                return { ok = true, stdout = "" }
+            elseif argv[1] == "test" then
                 assert(argv[2] == "-d")
                 return { ok = not missing }
             end
@@ -136,7 +138,9 @@ local function reset_actions()
     }
     rex.exec = function(argv)
         exec_calls[#exec_calls + 1] = argv
-        if argv[1] == "test" then
+        if argv[1] == "zsh" and argv[2]:match("find%-session%-for%-directory%.sh$") then
+            return { ok = true, stdout = "" }
+        elseif argv[1] == "test" then
             return { ok = not directory_missing }
         elseif argv[1] == "fd" then
             if failure == "projects" then
@@ -144,11 +148,11 @@ local function reset_actions()
             end
             return { ok = true, stdout = project_output }
         end
-        assert(argv[1] == "rex" and argv[2] == "session" and argv[3] == "inspect")
-        if skip_view and argv[4] == "session:second" then
+        assert(argv[1] == "zsh" and argv[3] == "session" and argv[4] == "inspect")
+        if skip_view and argv[5] == "session:second" then
             return { ok = false, stderr = "Session closed" }
         end
-        return { ok = true, stdout = argv[4] == "session:first" and "first" or "second" }
+        return { ok = true, stdout = argv[5] == "session:first" and "first" or "second" }
     end
     rex.json = {
         decode = function(text)
@@ -263,3 +267,24 @@ assert(init:find('rex.bind("ctrl+a>alt+tab", "sesh_tabs")', 1, true))
 assert(not init:find("pcall(rex.ui", 1, true))
 assert(not init:find("sesh_native_test", 1, true))
 print("PASS: native primary shortcuts retain terminal fallbacks and direct prompt calls")
+
+-- A nil macOS mapping must not fall through to a Linux-only action.
+for _, entry in ipairs({
+    { "rex/.config/rex/init.lua", "is_mac" },
+    { "rex/.config/rex/lib/modes.lua", "IS_MAC" },
+}) do
+    local file = assert(io.open(entry[1]))
+    local source = file:read("*a")
+    file:close()
+    local helper = assert(source:match("local function act%(mac, linux%)(.-)\nend"))
+    for _, mac in ipairs({ true, false }) do
+        local choose = assert(
+            loadstring(
+                "local " .. entry[2] .. " = " .. tostring(mac) .. "; return function(mac, linux) " .. helper .. " end"
+            )
+        )()
+        assert(choose(nil, "linux-only") == (not mac and "linux-only" or nil))
+        assert(choose("mac-action", "linux-action") == (mac and "mac-action" or "linux-action"))
+    end
+end
+print("PASS: both platform selectors preserve nil on macOS and Linux action mappings")
