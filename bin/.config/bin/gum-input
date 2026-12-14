@@ -114,7 +114,7 @@ main() {
         --placeholder.foreground="$gum_muted" --placeholder.background="$gum_background" \
         --prompt.foreground="$gum_accent" --prompt.background="$gum_background" \
         --cursor.foreground="$gum_accent" --cursor.background="$gum_background" \
-        "${styles[@]}" --no-show-help --header="$header" "${args[@]}"
+        ${styles[@]+"${styles[@]}"} --no-show-help --header="$header" ${args[@]+"${args[@]}"}
 }
 # }}}
 

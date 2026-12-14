@@ -163,6 +163,10 @@ name = "workspace-push"
 
 [[skills.config]]
 enabled = false
+name = "workspace-project"
+
+[[skills.config]]
+enabled = false
 name = "whatsnew"
 
 [[skills.config]]
