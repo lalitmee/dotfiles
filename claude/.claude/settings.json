@@ -57,7 +57,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'",
             "timeout": 5
           }
         ]
@@ -79,6 +79,15 @@
           {
             "type": "command",
             "command": "command -v workmux >/dev/null 2>&1 && workmux set-window-status working || true"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal prompt-submit --agent claude 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }

@@ -335,8 +335,10 @@ return {
     },
 
     { --[[ kulala.nvim ]]
+        -- enabled = false,
         "mistweaverco/kulala.nvim",
         version = "5.3.4", -- Pin to last fully open-source, token-free release
+        submodules = false,
         ft = { "http", "rest" },
         init = function()
             local wk = require("which-key")

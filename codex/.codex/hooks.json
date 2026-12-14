@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/bin/sh -c 'rex __internal session-start --agent codex --feature-session-naming=false 2>/dev/null || true'",
+            "command": "/bin/sh -c 'rex __internal session-start --agent codex 2>/dev/null || true'",
             "timeout": 5,
             "statusMessage": "Loading Rex terminal context"
           }
@@ -95,6 +95,16 @@
           {
             "command": "command -v workmux >/dev/null 2>&1 && workmux set-window-status working || true",
             "type": "command"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal prompt-submit --agent codex 2>/dev/null || true'",
+            "timeout": 5,
+            "statusMessage": "Checking which Rex app is in use"
           }
         ]
       }

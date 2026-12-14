@@ -90,7 +90,7 @@ local preferences = {
 local beast_mode_prompt = [[
 ---
 description: '4.1 Beast Mode (Neovim CodeCompanion)'
-tools: ['read_file', 'create_file', 'insert_edit_into_file', 'grep_search', 'file_search', 'cmd_runner', 'get_changed_files', 'search_web', 'fetch_webpage', 'vectorcode_toolbox', 'mcp']
+tools: ['read_file', 'create_file', 'insert_edit_into_file', 'grep_search', 'file_search', 'cmd_runner', 'get_changed_files', 'search_web', 'fetch_webpage', 'mcp']
 ---
 
 You are an agent - please keep going until the user's query is completely resolved, before ending your turn and yielding back to the user.
@@ -115,7 +115,6 @@ Available tools:
 - get_changed_files: Get list of changed files (useful for git workflows)
 - search_web: Search the web for information
 - fetch_webpage: Fetch content from web pages
-- vectorcode_toolbox: Advanced semantic code search and analysis (includes vectorcode_ls, vectorcode_query, vectorcode_vectorise)
 - mcp: Access tools and resources from MCP servers (use_mcp_tool, access_mcp_resource)
 ]]
 
@@ -204,11 +203,6 @@ return {
         "ravitemer/codecompanion-history.nvim",
         {
             "jinzhongjia/codecompanion-gitcommit.nvim",
-        },
-        {
-            "Davidyz/VectorCode",
-            version = "*",
-            cmd = "VectorCode",
         },
         {
             "hakonharnes/img-clip.nvim",
@@ -380,37 +374,6 @@ return {
                     },
                 },
 
-                -- VectorCode integration for enhanced context
-                vectorcode = {
-                    opts = {
-                        tool_group = {
-                            enabled = true,
-                            extras = {},
-                            collapse = true,
-                        },
-                        tool_opts = {
-                            ["*"] = {},
-                            ls = {},
-                            vectorise = {},
-                            query = {
-                                max_num = { chunk = -1, document = -1 },
-                                default_num = { chunk = 50, document = 10 },
-                                include_stderr = false,
-                                use_lsp = false,
-                                no_duplicate = true,
-                                chunk_mode = true,
-                                summarise = {
-                                    enabled = false,
-                                    adapter = nil,
-                                    query_augmented = true,
-                                },
-                            },
-                            files_ls = {},
-                            files_rm = {},
-                        },
-                    },
-                },
-
                 -- MCPHub integration for additional tools
                 mcphub = {
                     callback = "mcphub.extensions.codecompanion",
@@ -497,17 +460,6 @@ return {
                                 system_prompt = nil,
                                 format_summary = nil,
                             },
-                        },
-
-                        -- Memory system (requires VectorCode CLI)
-                        memory = {
-                            auto_create_memories_on_summary_generation = true,
-                            vectorcode_exe = "vectorcode",
-                            tool_opts = {
-                                default_num = 10,
-                            },
-                            notify = true,
-                            index_on_startup = false,
                         },
                     },
                 },

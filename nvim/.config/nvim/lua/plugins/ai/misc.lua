@@ -230,14 +230,16 @@ return {
         dependencies = {
             "nvim-lua/plenary.nvim",
         },
-        build = "npm install -g mcp-hub@latest",
+        build = "bundled_build.lua",
         cmd = {
             "MCPHub",
         },
         keys = {
             { "<leader>cm", ":MCPHub<CR>", desc = "MCP Hub", silent = true, mode = { "n", "v" } },
         },
-        opts = {},
+        opts = {
+            use_bundled_binary = true,
+        },
     },
 
     -- Supermaven AI inline completion
