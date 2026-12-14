@@ -175,3 +175,7 @@ name = "zoom-out"
 
 [features]
 hooks = true
+
+[mcp_servers.crash]
+args = ["-y", "crash-mcp"]
+command = "npx"
