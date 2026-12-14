@@ -10,6 +10,12 @@ Run focused tests from the repository root. These are standalone scripts; there 
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
 | Antigravity installer | Option parsing, version check, local archive installation, download upgrade, no-op when up-to-date, force re-install, sandbox permissions, and desktop integration | `zsh scripts/test/antigravity/install.zsh` |
 
+### Backup
+
+| Target             | Behavior covered                                                                                                                          | Command                                             |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Backup commit prep | pre-commit resolution from PATH, from the pip user bin directory, skipping Python versions without it, and staging under a cron-like PATH | `bash scripts/test/backup/pre-commit-resolution.sh` |
+
 ### Ghostty
 
 | Target          | Behavior covered                                                                                                 | Command                                |
