@@ -21,11 +21,15 @@
   },
   "blink-ripgrep.nvim": {
     "branch": "main",
-    "commit": "86f4ab72491ccc6ce716ea2789f0c80d2631c7ed"
+    "commit": "c03060e51130df6ec0dfd877fea47cdafe16c882"
   },
   "blink.cmp": {
     "branch": "main",
     "commit": "78336bc89ee5365633bcf754d93df01678b5c08f"
+  },
+  "browse.nvim": {
+    "branch": "main",
+    "commit": "2c925963d32cda77234421bf830dd9ceba04274a"
   },
   "bufdelete.nvim": {
     "branch": "master",
@@ -34,10 +38,6 @@
   "checkmate.nvim": {
     "branch": "main",
     "commit": "e57c8b502ab3e77e478e16460fcc2d2a16082f73"
-  },
-  "cobalt2.nvim": {
-    "branch": "main",
-    "commit": "e48db69f3ea8df649f23a79f1a6b34548cda5301"
   },
   "codecompanion-gitcommit.nvim": {
     "branch": "main",
@@ -101,11 +101,11 @@
   },
   "gitsigns.nvim": {
     "branch": "main",
-    "commit": "f9daf287806a48e29ece8d0c4b8875fcb523dfd2"
+    "commit": "2f3c87732513b4a849e87936b9d077288167f94b"
   },
   "go.nvim": {
     "branch": "master",
-    "commit": "660ae9370831211a813cf1bc6022966281ad61fc"
+    "commit": "850dca8456b6ed3d4e1b87a6fcb0e838ebddedf7"
   },
   "grug-far.nvim": {
     "branch": "main",
@@ -209,7 +209,7 @@
   },
   "nvim-lspconfig": {
     "branch": "master",
-    "commit": "be6090fa2c89e96c41a57daa7831e4061550ed2c"
+    "commit": "e9e80b9682822afeadcc25d4aa44b574bddcf975"
   },
   "nvim-pqf": {
     "branch": "main",
@@ -241,7 +241,7 @@
   },
   "nvim-web-devicons": {
     "branch": "master",
-    "commit": "f7a6f1276208888ccea56ffb0f28cf4262b6b3ba"
+    "commit": "75fe5a7f3097cc31acefe72d8da20edafd6e4ce5"
   },
   "octo.nvim": {
     "branch": "master",
