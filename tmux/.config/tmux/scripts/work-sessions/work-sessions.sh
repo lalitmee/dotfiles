@@ -212,11 +212,18 @@ mux_session_exists() {
 }
 
 mux_create_session() {
-    local name="$1" dir="$2"
+    local name="$1" dir="$2" created sid wid
     if [[ -n "${TMUX:-}" ]]; then
         tmux new-session -ds "$name" -c "$dir" 2>/dev/null
     elif [[ -n "${REX_BLOCK:-}" ]]; then
-        rex new "$name" -c "$dir" --json >/dev/null 2>&1
+        created="$(rex new "$name" -c "$dir" --json 2>/dev/null)" || return 1
+        sid="$(print -r -- "$created" | jq -r '.session_id // empty' 2>/dev/null)"
+        wid="$(print -r -- "$created" | jq -r '.initial_windows[0].window_id // empty' 2>/dev/null)"
+        [[ -n "$sid" ]] || return 1
+        # Creating a session only changes server state; show it in the app.
+        # activate.sh falls back to the session's active window.
+        zsh "$HOME/.config/rex/scripts/sesh/activate.sh" "$sid" "$wid"
+        return 0
     else
         return 1
     fi
@@ -229,7 +236,7 @@ mux_switch_session() {
     elif [[ -n "${REX_BLOCK:-}" ]]; then
         local sid
         sid=$(rex ls --json 2>/dev/null | jq -r --arg n "$name" '.sessions[] | select(.label == $n) | .session_id' | head -n1)
-        [[ -n "$sid" ]] && rex do session.select session_id="$sid" 2>/dev/null || true
+        [[ -n "$sid" ]] && zsh "$HOME/.config/rex/scripts/sesh/activate.sh" "$sid"
     fi
 }
 

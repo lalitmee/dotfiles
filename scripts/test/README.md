@@ -50,10 +50,18 @@ Run focused tests from the repository root. These are standalone scripts; there 
   `python3 scripts/test/rex/session-connect.py`.
 - Native selectors: shared session/zoxide parsing, deduplication and item cap,
   folder-name titles, home-relative subtitles with unchanged absolute targets,
-  local selection queues, project discovery (including worktrees), typed directory
-  input, cross-session tab IDs, native tab naming, cancellation, failure handling,
+  app switching for existing, created and floating windows, retry and fallback
+  behaviour, project discovery (including worktrees), typed directory input,
+  cross-session tab IDs, native tab naming, cancellation, failure handling,
   platform action selection (macOS and Linux), and shortcut assignments with a mocked Rex API:
-  `lua scripts/test/rex/native-picker.lua`.
+  `lua scripts/test/rex/native-picker.lua`
+  (with Neovim's Lua runtime when no `lua` is installed: `nvim -l scripts/test/rex/native-picker.lua`).
+- Window activation bridge: client resolution happening once, both session and
+  window IDs being sent, falling back to the session's active window, retrying a
+  transient refusal but not a permanent error, staying silent when no app is
+  connected, and `new-tab.sh` keeping `--json` in the options rather than the
+  command, all without contacting a real Rex server:
+  `python3 scripts/test/rex/activate.py`.
 
 Native Rex shortcuts (server-side paths and tools on both macOS and Linux):
 

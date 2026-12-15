@@ -84,7 +84,7 @@ if [[ -n ${description//[[:space:]]/} ]]; then
                 tmux new-window -n "$title" -c '#{pane_current_path}' "${(j: :)${(@q)continuation}}"
                 exit $?
             elif [[ -n "${REX_BLOCK:-}" ]]; then
-                rex window new "$title" -c "${REX_TARGET_DIR:-$PWD}" -- "${continuation[@]}"
+                zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$title" -c "${REX_TARGET_DIR:-$PWD}" -- "${continuation[@]}"
                 exit $?
             fi
         fi
@@ -144,6 +144,6 @@ fi
 if [[ -n "${TMUX:-}" ]]; then
     tmux new-window -n "$title" -c '#{pane_current_path}' "$SHELL" -i -c "$command_line"
 elif [[ -n "${REX_BLOCK:-}" ]]; then
-    rex window new "$title" -c "${REX_TARGET_DIR:-$PWD}" -- "$SHELL" -i -c "$command_line"
+    zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$title" -c "${REX_TARGET_DIR:-$PWD}" -- "$SHELL" -i -c "$command_line"
 fi
 notify_msg "AI $TOOL: $naming_status"

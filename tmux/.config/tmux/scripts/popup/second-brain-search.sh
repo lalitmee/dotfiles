@@ -166,7 +166,7 @@ if [[ "$MODE" == "text" ]]; then
     if $IS_TMUX; then
         tmux new-window "nvim +$LINE '$FILE'"
     elif $IS_REX; then
-        rex window new "$(basename "$FILE")" -- nvim "+$LINE" "$FILE"
+        zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$(basename "$FILE")" -- nvim "+$LINE" "$FILE"
     else
         $NEOVIDE_CMD "+$LINE" "$FILE"
     fi
@@ -175,7 +175,7 @@ else
     if $IS_TMUX; then
         tmux new-window "nvim '$FILE'"
     elif $IS_REX; then
-        rex window new "$(basename "$FILE")" -- nvim "$FILE"
+        zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$(basename "$FILE")" -- nvim "$FILE"
     else
         $NEOVIDE_CMD "$FILE"
     fi

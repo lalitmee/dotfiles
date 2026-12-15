@@ -1,4 +1,5 @@
 local M = {}
+local activate = require("lib.activate")
 local HOME = os.getenv("HOME") or ""
 
 -- Reuse the same session/zoxide rows as fzf and gum, without ANSI in the UI.
@@ -73,7 +74,8 @@ local function create_session(dir)
     if not created or not created.session_id then
         error("Could not create the selected session: " .. tostring(err), 0)
     end
-    return created.session_id
+    local first = created.initial_windows and created.initial_windows[1]
+    return created.session_id, first and first.window_id or nil
 end
 
 local function existing_session(dir)
@@ -88,7 +90,7 @@ local function existing_session(dir)
     return session_id
 end
 
-local function pick_session(title, items, targets, allow_other)
+local function pick_session(ctx, title, items, targets, allow_other)
     if #items == 0 and not allow_other then
         rex.log("warn", "No items were found for " .. title)
         return
@@ -124,23 +126,28 @@ local function pick_session(title, items, targets, allow_other)
     if not entry then
         error("The native picker returned an unknown item", 0)
     end
-    local sid = entry.target
+    local sid, window_id = entry.target, nil
     if entry.kind == "directory" then
-        sid = existing_session(entry.target) or create_session(entry.target)
+        sid = existing_session(entry.target)
+        if not sid then
+            sid, window_id = create_session(entry.target)
+        end
     end
-    rex.client.queue("session.select", { session_id = sid })
+    -- Creating a session or picking an existing one only sets server state; the
+    -- app still has to be told which window to show.
+    activate.select(ctx, sid, window_id)
 end
 
-function M.run()
+function M.run(ctx)
     local listing, err = rex.exec({ HOME .. "/.config/rex/scripts/sesh/list.sh", "all" }, { timeout = 5 })
     if not listing or not listing.ok then
         error("Could not load the session/zoxide list: " .. tostring(err or (listing and listing.stderr)), 0)
     end
     local items, targets = M.items(listing.stdout or "")
-    pick_session("Rex sessions and zoxide", items, targets)
+    pick_session(ctx, "Rex sessions and zoxide", items, targets)
 end
 
-function M.projects()
+function M.projects(ctx)
     local directory = rex.exec({ "test", "-d", HOME .. "/Projects" }, { timeout = 2 })
     local rows = {}
     if directory and directory.ok then
@@ -171,10 +178,10 @@ function M.projects()
     end
     local items, targets = M.items(table.concat(rows, "\n"))
     -- A missing/empty Projects folder still allows a directory to be entered.
-    pick_session("Open project session", items, targets, true)
+    pick_session(ctx, "Open project session", items, targets, true)
 end
 
-function M.tabs()
+function M.tabs(ctx)
     local sessions, err = rex.call("session.list", {})
     if not sessions then
         error("Could not list sessions: " .. tostring(err), 0)
@@ -238,7 +245,8 @@ function M.tabs()
     if not targets[picked] then
         error("The native tab picker returned an unknown item", 0)
     end
-    rex.client.queue("session.select", targets[picked])
+    local target = targets[picked]
+    activate.select(ctx, target.session_id, target.window_id)
 end
 
 function M.named_tab(ctx, open_tab)

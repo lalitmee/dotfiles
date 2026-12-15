@@ -321,7 +321,7 @@ main() { # {{{
         if [[ -n "${TMUX:-}" ]]; then
             tmux new-window -c "$target_path" -n "$win_name" "zsh -lic '$SCRIPT_PATH --execute $plan_file'"
         elif [[ -n "${REX_BLOCK:-}" ]]; then
-            rex window new "$win_name" -c "$target_path" -- zsh -lc "${(q)SCRIPT_PATH} --execute ${(q)plan_file}"
+            zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$win_name" -c "$target_path" -- zsh -lc "${(q)SCRIPT_PATH} --execute ${(q)plan_file}"
         else
             set -- --execute "$plan_file"
             # Fall through to Stage 2

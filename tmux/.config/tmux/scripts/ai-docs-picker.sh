@@ -196,5 +196,5 @@ window_name="$window_prefix:$clean_filename"
 if [[ -n "${TMUX:-}" ]]; then
   tmux new-window -n "$window_name" nvim "$absolute_selected"
 elif [[ -n "${REX_BLOCK:-}" ]]; then
-  rex window new "$window_name" -c "$git_root" -- nvim "$absolute_selected"
+  zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$window_name" -c "$git_root" -- nvim "$absolute_selected"
 fi

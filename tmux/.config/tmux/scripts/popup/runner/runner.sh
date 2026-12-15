@@ -184,7 +184,7 @@ run_command_in_new_window() {
     if [[ -n "${TMUX:-}" ]]; then
         tmux new-window -n "$clean_name" -c "$current_pane_path" /bin/zsh -lic "exec /bin/zsh $temp_script_literal"
     elif [[ -n "${REX_BLOCK:-}" ]]; then
-        rex window new "$clean_name" -c "$current_pane_path" -- /bin/zsh "$temp_script"
+        zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$clean_name" -c "$current_pane_path" -- /bin/zsh "$temp_script"
     else
         exec /bin/zsh "$temp_script"
     fi
@@ -219,7 +219,7 @@ if [[ ! -t 0 ]]; then
     if [[ -n "${TMUX:-}" ]]; then
         exec tmux new-window -n runner -c "${2:-$PWD}" -e RUNNER_REUSE_WINDOW=1 "${0:A}" "$1" "${2:-$PWD}"
     elif [[ -n "${REX_BLOCK:-}" ]]; then
-        exec rex window new runner -c "${2:-${REX_TARGET_DIR:-$PWD}}" -- /bin/zsh -c "RUNNER_REUSE_WINDOW=1 exec ${(q)0:A} ${(q)1} ${(q)2:-${REX_TARGET_DIR:-$PWD}}"
+        exec zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" runner -c "${2:-${REX_TARGET_DIR:-$PWD}}" -- /bin/zsh -c "RUNNER_REUSE_WINDOW=1 exec ${(q)0:A} ${(q)1} ${(q)2:-${REX_TARGET_DIR:-$PWD}}"
     fi
 fi
 

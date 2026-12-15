@@ -72,9 +72,9 @@ case "$source" in
             fi
         elif [[ -n "${REX_BLOCK:-}" ]]; then
             if [[ -n "$search_term" ]]; then
-                rex window new "$page_clean" -- zsh -lc "$man_viewer_cmd ${(q)page_clean} | less -R +/${(q)search_term}"
+                zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$page_clean" -- zsh -lc "$man_viewer_cmd ${(q)page_clean} | less -R +/${(q)search_term}"
             else
-                rex window new "$page_clean" -- zsh -lc "$man_viewer_cmd ${(q)page_clean} | less -R"
+                zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$page_clean" -- zsh -lc "$man_viewer_cmd ${(q)page_clean} | less -R"
             fi
         fi
         ;;
@@ -83,7 +83,7 @@ case "$source" in
             # For tldr, pipe to `less` to keep the window open and preserve colors.
             tmux new-window -n "$page_clean" "tldr '$page_clean' | less -R"
         elif [[ -n "${REX_BLOCK:-}" ]]; then
-            rex window new "$page_clean" -- zsh -lc "tldr ${(q)page_clean} | less -R"
+            zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$page_clean" -- zsh -lc "tldr ${(q)page_clean} | less -R"
         fi
         ;;
 esac

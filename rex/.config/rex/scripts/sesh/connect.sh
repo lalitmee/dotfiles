@@ -8,15 +8,19 @@ setopt pipefail
 
 # {{{ select_session
 select_session() {
-    local client_id="$1" session_id="$2"
+    local client_id="$1" session_id="$2" window_id="$3"
     local attempt result message
+    local -a args
     local typing_refusal='Error: The person is typing; try again after a pause; nothing was done.'
+
+    args=(session_id="$session_id")
+    [[ -n "$window_id" ]] && args+=(window_id="$window_id")
 
     # Rex Rune guards navigation for 1.5s after typing, including picker Enter.
     # Try immediately for other clients. Bound sleeps to 3s plus RPC overhead;
     # never retry ambiguous failures (such as a timeout that may have acted).
     for attempt in {1..21}; do
-        message="$(rex -C "$client_id" do session.select session_id="$session_id" 2>&1)"
+        message="$(rex -C "$client_id" do session.select "${args[@]}" 2>&1)"
         result=$?
         (( result == 0 )) && return 0
         if [[ "$message" != "$typing_refusal" ]] || (( attempt == 21 )); then
@@ -30,7 +34,7 @@ select_session() {
 
 # {{{ connect_selection
 connect_selection() {
-    local selected="$1" clean target client_json client_id dir name created sid
+    local selected="$1" clean target client_json client_id dir name created sid window_id
     [[ -z "$selected" ]] && return 0
 
     # fzf preserves the hidden target column; gum returns only the label.
@@ -65,9 +69,11 @@ connect_selection() {
             [[ -z "$name" ]] && name="root"
             created="$(rex new "$name" -c "$dir" --json)" || return $?
             sid="$(print -r -- "$created" | jq -er '.session_id | strings | select(length > 0)')" || return $?
+            # Show the terminal just created, not whichever window the app picks.
+            window_id="$(print -r -- "$created" | jq -r '.initial_windows[0].window_id // empty')"
         fi
         # Creation runs once; only displaying the returned session is retried.
-        select_session "$client_id" "$sid"
+        select_session "$client_id" "$sid" "$window_id"
     fi
 }
 # }}}

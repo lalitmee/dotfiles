@@ -128,7 +128,7 @@ main() { # {{{
             tmux new-window -c "$target_path" -n "$win_name" \
                 "zsh -lic '$SCRIPT_PATH --execute $manager $pkg_name'"
         elif [[ -n "${REX_BLOCK:-}" ]]; then
-            rex window new "$win_name" -c "$target_path" -- \
+            zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$win_name" -c "$target_path" -- \
                 zsh -lc "${(q)SCRIPT_PATH} --execute ${(q)manager} ${(q)pkg_name}"
         else
             clear

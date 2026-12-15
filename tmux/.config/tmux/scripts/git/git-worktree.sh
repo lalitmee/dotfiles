@@ -60,9 +60,9 @@ open_mux_window() {
         fi
     elif [[ -n "${REX_BLOCK:-}" ]]; then
         if [[ -n "$cwd" ]]; then
-            rex window new "$window_name" -c "$cwd" -- zsh -lc "$cmd_string"
+            zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$window_name" -c "$cwd" -- zsh -lc "$cmd_string"
         else
-            rex window new "$window_name" -- zsh -lc "$cmd_string"
+            zsh "$HOME/.config/rex/scripts/sesh/new-tab.sh" "$window_name" -- zsh -lc "$cmd_string"
         fi
     else
         zsh -lc "$cmd_string"

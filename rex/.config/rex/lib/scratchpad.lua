@@ -1,5 +1,7 @@
 local M = {}
 
+local activate = require("lib.activate")
+
 local HOME = os.getenv("HOME") or ""
 local FLOAT_BG = "#0b1926"
 local FLOAT_NVIM_AUTOCMD =
@@ -268,6 +270,10 @@ function M.open_floating(ctx, label, sh_cmd, opts)
     })
     if not res and err and rex.log then
         rex.log("open_floating failed: " .. tostring(err))
+    elseif res then
+        -- new_layer reports the layer, not the window, so select resolves the
+        -- window the layer was added to.
+        activate.select(ctx, sid)
     end
     return res, err
 end
@@ -301,7 +307,7 @@ function M.open_tab(ctx, label, sh_cmd, opts)
         },
     })
     if res and res.window_id then
-        pcall(rex.client.queue, "session.select", { session_id = sid, window_id = res.window_id })
+        activate.select(ctx, sid, res.window_id)
     elseif not res and err and rex.log then
         rex.log("open_tab failed: " .. tostring(err))
     end
@@ -345,6 +351,9 @@ function M.toggle(ctx, name)
                                 state = "normal",
                                 focus = true,
                             })
+                            -- Restoring a layer only changes server state, so the
+                            -- app still needs telling which window to show.
+                            activate.select(ctx, sid, win.window_id)
                         else
                             rex.call("session.set_layer_state", {
                                 session_id = sid,
