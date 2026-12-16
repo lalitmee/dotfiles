@@ -28,7 +28,7 @@ Audit the current session and produce a concise, scannable handoff brief so work
 
 Respond using this exact Markdown structure (omit optional sub-sections when empty rather than writing "None"):
 
-<One-sentence executive of session state. summary the>
+<One-sentence executive summary of session state.>
 
 ### 1. Surfaces & Artifacts
 
