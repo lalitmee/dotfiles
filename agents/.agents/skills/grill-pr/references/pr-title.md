@@ -60,7 +60,7 @@ TITLE='fix(scope): description'
 echo "$TITLE" | npx commitlint
 ```
 
-If commitlint fails or length >72: redraft in grilling — do not create the PR.
+If commitlint fails or length >72: redraft before the Consolidated Gate — do not create the PR.
 
 ## Examples
 

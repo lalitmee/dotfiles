@@ -26,11 +26,11 @@ Try alternate paths if 404.
 
 ## Outcomes
 
-| Result                 | Action                                                             |
-| ---------------------- | ------------------------------------------------------------------ |
-| **One template**       | Use as body scaffold; preserve headings, checklists, HTML comments |
-| **Multiple templates** | Grilling — ask which applies; do not mix sections                  |
-| **None found**         | Use [default-pr-template.md](default-pr-template.md)               |
+| Result                 | Action                                                                                                                                  |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| **One template**       | Use as body scaffold; preserve headings, checklists, HTML comments                                                                      |
+| **Multiple templates** | Ask which template applies via `question` tool (`{first template} (Recommended)` · `{other templates}` · `Custom`); do not mix sections |
+| **None found**         | Use [default-pr-template.md](default-pr-template.md)                                                                                    |
 
 ## Filling repo templates
 
