@@ -1,3 +1,7 @@
+-- Wispr Flow: starts it at login. Added by its installer, removed by its --uninstall.
+hl.on("hyprland.start", function()
+    hl.exec_cmd('"/home/lalitmee/.config/wispr-flow/hyprland-autostart"')
+end)
 -- Learn how to configure Hyprland: https://wiki.hypr.land/Configuring/Start/
 
 -- Omarchy's bootstrap keeps path setup out of this user config.

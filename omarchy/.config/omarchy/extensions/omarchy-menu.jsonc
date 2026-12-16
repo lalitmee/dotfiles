@@ -1,4 +1,20 @@
 {
+  // Wispr Flow: added by its installer, removed by its --uninstall.
+  "setup.default.dictation.wispr-flow": {
+    "icon": "\uec12",
+    "label": "Wispr Flow",
+    "when": "omarchy-cmd-present omarchy-dictation-wispr-flow",
+    "checked": "[[ \"$(omarchy-default-dictation)\" == \"wispr-flow\" ]]",
+    "action": "omarchy-default-dictation wispr-flow",
+  },
+  "remove.dictation": { "icon": "\uec12", "label": "Dictation" },
+  "remove.dictation.wispr-flow": {
+    "icon": "\uec12",
+    "label": "Wispr Flow",
+    "when": "omarchy-cmd-present omarchy-remove-dictation-wispr-flow",
+    "action": "omarchy-launch-floating-terminal-with-presentation omarchy-remove-dictation-wispr-flow",
+  },
+  // Wispr Flow: end
   "scratchpads": { "parent": "", "icon": "", "label": "Scratchpad" },
   "scratchpads.gemini": {
     "icon": "󰫢",
