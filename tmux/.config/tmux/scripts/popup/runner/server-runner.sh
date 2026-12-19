@@ -333,6 +333,22 @@ render_server_menu() {
 }
 # }}}
 
+# {{{ render_server_exit
+render_server_exit() {
+    local script="$1" exit_label="$2" duration="$3"
+    local accent="$(server_hex_fg '#00AAFF')" key="$(server_hex_fg '#FFC600')"
+    local muted="$(server_hex_fg '#9E9E9E')" result="$(server_hex_fg '#3AD900')"
+    local reset=$'\e[0m' bold=$'\e[1m' content
+    [[ "$exit_label" != ok ]] && result="$key"
+
+    content="$(printf '%sServer %s%s%s exited (%s%s%s, %s).\n\n%s[r]%s Restart  •  %s[q]%s Shell  •  %s[any key]%s Palette%s' \
+        "$muted" "$bold$accent" "$script" "$reset$muted" "$result" "$exit_label" "$reset$muted" "$duration" \
+        "$bold$key" "$reset$muted" "$bold$accent" "$reset$muted" "$bold$accent" "$reset$muted" "$reset")"
+    gum style --background '' --border-background '' --foreground '' \
+        --border rounded --border-foreground '#00AAFF' --padding '1 2' "$content"
+}
+# }}}
+
 # {{{ read_server_key
 read_server_key() {
     local key="" saved_stty=""
@@ -465,7 +481,7 @@ run_server() {
                 exit_label="exit $exit_code"
             fi
             print -- ""
-            print -- "Server '$selected_script' exited ($exit_label, $duration_str).  [r] Restart  •  [q] Shell  •  [any key] Palette"
+            render_server_exit "$selected_script" "$exit_label" "$duration_str"
 
             post_key="$(read_server_key)"
             post_status=$?

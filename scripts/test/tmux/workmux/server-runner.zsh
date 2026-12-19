@@ -99,6 +99,20 @@ narrow="$(render_server_menu 'Node.js project' npm | sed -E 's/\x1b\[[0-9;]*m//g
     exit 1
 }
 
+# The post-exit hint uses a colored rounded box without clearing server logs.
+for exit_label in ok 'exit 130'; do
+    exited="$(render_server_exit dev "$exit_label" '12s')"
+    [[ "$exited" == *'╭'* && "$exited" == *'╯'* && "$exited" == *$'\e[38;2;0;170;255m'* && "$exited" == *$'\e[38;2;255;198;0m'* ]] || {
+        print -u2 'FAIL: exit hint border or key colors missing'
+        exit 1
+    }
+    exit_plain="$(print -r -- "$exited" | sed -E 's/\x1b\[[0-9;]*m//g')"
+    [[ "$exit_plain" == *"Server dev exited ($exit_label, 12s)."* && "$exit_plain" == *'[r] Restart'*'[q] Shell'*'[any key] Palette'* && "$exited" != *'\\e['* ]] || {
+        print -u2 'FAIL: exit hint content missing or raw escapes leaked'
+        exit 1
+    }
+done
+
 # Bun lockfile detection
 mkdir -p "$tmp_dir/bun" "$tmp_dir/mock-bin" "$tmp_dir/make"
 touch "$tmp_dir/bun/bun.lock" "$tmp_dir/mock-bin/bun"
