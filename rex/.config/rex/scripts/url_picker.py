@@ -57,23 +57,20 @@ def main():
     if not urls:
         input("No printed HTTP(S) URLs found in this pane. Press Enter to close.")
         return 0
-    # User fzf defaults may change the output protocol or launch preview commands.
-    env = dict(os.environ, FZF_DEFAULT_OPTS="", FZF_DEFAULT_OPTS_FILE="")
     picked = subprocess.run(
         [
             "fzf",
             "--no-multi",
+            "--no-print-query",
+            "--no-expect",
             "--expect=enter,ctrl-y",
-            "--layout=reverse",
-            "--border",
+            "--no-border",
             "--prompt=URL> ",
             "--header=Enter: open | Ctrl-Y: copy | Esc: cancel",
-            "--color=bg:#0b1926,fg:#ffffff,hl:#ffc600,bg+:#193549,fg+:#ffffff,hl+:#ffc600",
         ],
         input="\n".join(urls) + "\n",
         stdout=subprocess.PIPE,
         text=True,
-        env=env,
         check=False,
     )
     if picked.returncode in (1, 130):

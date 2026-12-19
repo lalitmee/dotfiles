@@ -63,9 +63,27 @@ class UrlPickerTests(unittest.TestCase):
         )
         fzf = run.call_args_list[1]
         self.assertIn("--expect=enter,ctrl-y", fzf.args[0])
-        self.assertEqual(fzf.kwargs["env"]["FZF_DEFAULT_OPTS"], "")
-        self.assertEqual(fzf.kwargs["env"]["FZF_DEFAULT_OPTS_FILE"], "")
+        self.assertTrue("env" not in fzf.kwargs, "fzf must inherit the user's defaults")
         self.assertEqual(run.call_args_list[2].args[0], ["rex", "open", URL])
+
+    def test_user_fzf_styling_and_bindings_are_not_overridden(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "FZF_DEFAULT_OPTS": "--color=prompt:#ff628c --bind=ctrl-j:down",
+                "FZF_DEFAULT_OPTS_FILE": "/tmp/user-fzf-options",
+            },
+        ):
+            _, run, _, _ = self.run_picker()
+        fzf = run.call_args_list[1]
+        self.assertTrue(
+            "env" not in fzf.kwargs, "fzf must inherit both defaults variables"
+        )
+        self.assertIn("--no-border", fzf.args[0])
+        self.assertIn("--no-expect", fzf.args[0])
+        self.assertIn("--no-print-query", fzf.args[0])
+        for option in fzf.args[0]:
+            self.assertFalse(option.startswith(("--color=", "--layout=", "--bind=")))
 
     def test_copy_uses_osc52_without_open(self):
         _, run, stdout, _ = self.run_picker(key="ctrl-y")
