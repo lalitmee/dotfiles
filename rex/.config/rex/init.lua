@@ -386,6 +386,20 @@ end
 -- ---------------------------------------------------------------------------
 
 rex.bind("alt+e", "capture_scrollback_float")
+-- Pick URLs from the source pane; the floating helper preserves REX_TARGET_BLOCK.
+rex.action({
+    name = "pick_pane_url",
+    title = "Pick URL from pane (open or copy)",
+    run = function(ctx)
+        scratchpad.open_floating(
+            ctx,
+            "urls",
+            string.format("python3 %q", home .. "/.config/rex/scripts/url_picker.py"),
+            { bounds = { 0.1, 0.15, 0.8, 0.7 } }
+        )
+    end,
+})
+rex.bind("alt+u", "pick_pane_url")
 rex.bind("ctrl+shift+f", act("client.find.open", "client.search"))
 rex.bind("alt+shift+n", act("client.find.next", "client.search.next"))
 rex.bind("f3", act("client.find.next", "client.search.next"))

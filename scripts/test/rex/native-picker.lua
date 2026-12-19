@@ -327,10 +327,11 @@ print("PASS: native tab naming preserves context, cancellation and creation fail
 -- the app which window to show. A floating layer's window is not in its reply.
 package.path = "rex/.config/rex/?.lua;" .. package.path
 local scratchpad = dofile("rex/.config/rex/lib/scratchpad.lua")
-local created_calls, created_performed
+local created_calls, created_performed, created_queued, created_exec, activation_blocked
 
 local function reset_scratchpad()
-    created_calls, created_performed = {}, {}
+    created_calls, created_performed, created_queued, created_exec = {}, {}, {}, {}
+    activation_blocked = false
     rex = {
         call = function(method, args)
             created_calls[#created_calls + 1] = { method = method, args = args }
@@ -352,13 +353,17 @@ local function reset_scratchpad()
         client = {
             perform = function(args)
                 created_performed[#created_performed + 1] = args
+                if activation_blocked then
+                    return nil, "timeout: the app defers client requests until this action returns"
+                end
                 return { performed_by = args.client_id }
             end,
-            queue = function()
-                error("queue must not be needed when perform works")
+            queue = function(action, args)
+                created_queued[#created_queued + 1] = { action = action, args = args }
             end,
         },
-        exec = function()
+        exec = function(argv)
+            created_exec[#created_exec + 1] = argv
             return { ok = true, stdout = "" }
         end,
         log = function() end,
@@ -383,6 +388,48 @@ assert(created_calls[1].method == "session.new_layer")
 assert(#created_performed == 1, "open_floating must ask the app to switch")
 assert(created_performed[1].args.window_id == "window:float", "open_floating must resolve the layer's window")
 print("PASS: open_floating shows the floating pane's window")
+
+-- Rune defers client.perform requests while a key/palette action is running.
+for _, origin in ipairs({ "key", "palette" }) do
+    local interactive_ctx = {
+        client_id = "client:app",
+        session_id = "session:current",
+        block_id = "block:current",
+        origin = origin,
+    }
+    for _, floating in ipairs({ true, false }) do
+        reset_scratchpad()
+        activation_blocked = true
+        local created
+        if floating then
+            created = scratchpad.open_floating(interactive_ctx, "probe", "true")
+        else
+            created = scratchpad.open_tab(interactive_ctx, "probe", "true")
+        end
+        assert(created, "interactive creation should succeed")
+        assert(#created_performed == 0, origin .. " must not wait for its own client")
+        assert(#created_exec == 0, origin .. " must not sleep/retry activation")
+        assert(#created_queued == 1 and created_queued[1].action == "session.select")
+        assert(created_queued[1].args.session_id == "session:current")
+        assert(created_queued[1].args.window_id == (floating and "window:float" or "window:tab"))
+    end
+
+    reset_scratchpad()
+    rex.client.queue = function()
+        error("queue unavailable")
+    end
+    local ok = require("lib.activate").select(interactive_ctx, "session:current", "window:tab")
+    assert(not ok and #created_performed == 0, "queue failure must not fall back to a blocking perform")
+end
+print("PASS: key/palette floating and tab actions queue activation without timeout retries")
+
+for _, origin in ipairs({ "api", "cli", "script", "event" }) do
+    reset_scratchpad()
+    local ok =
+        require("lib.activate").select({ client_id = "client:app", origin = origin }, "session:current", "window:tab")
+    assert(ok and #created_performed == 1 and #created_queued == 0, origin .. " retains acknowledged selection")
+end
+print("PASS: external callers keep acknowledged window selection")
 
 local init = assert(io.open("rex/.config/rex/init.lua")):read("*a")
 assert(init:find('rex.bind("ctrl+a>ctrl+o", "sesh_native")', 1, true))

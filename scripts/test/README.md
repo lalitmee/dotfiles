@@ -43,6 +43,10 @@ Run focused tests from the repository root. These are standalone scripts; there 
 
 ### Rex
 
+- URL picker: extraction, punctuation and balanced brackets, deduplication,
+  source-pane capture with soft-wrap joining, open/copy actions, cancellation,
+  malformed output and command failures without opening a browser or changing
+  the clipboard: `python3 scripts/test/rex/url-picker.py`.
 - Session picker connection: existing CLI precedence, bundled macOS CLI fallback,
   immediate switching, bounded typing-refusal retries,
   fixed client/target, ANSI and gum selections, single directory-session creation,
@@ -50,8 +54,9 @@ Run focused tests from the repository root. These are standalone scripts; there 
   `python3 scripts/test/rex/session-connect.py`.
 - Native selectors: shared session/zoxide parsing, deduplication and item cap,
   folder-name titles, home-relative subtitles with unchanged absolute targets,
-  app switching for existing, created and floating windows, retry and fallback
-  behaviour, project discovery (including worktrees), typed directory input,
+  app switching for existing, created and floating windows, nonblocking key/palette
+  activation (including queue failure), acknowledged external activation, retry and
+  fallback behaviour, project discovery (including worktrees), typed directory input,
   cross-session tab IDs, native tab naming, cancellation, failure handling,
   platform action selection (macOS and Linux), and shortcut assignments with a mocked Rex API:
   `lua scripts/test/rex/native-picker.lua`
@@ -70,6 +75,10 @@ Native Rex shortcuts (server-side paths and tools on both macOS and Linux):
 - `C-a N` / `C-a U`: projects under `~/Projects` (Git markers at most three levels
   deep), or type an absolute directory / `~/path` to create and select a session.
 - `C-b n`: new named tab in the current session.
+- `Alt-u`: fuzzy-pick printed HTTP(S) URLs from the source pane's screen and
+  scrollback; Enter opens, Ctrl-Y copies through OSC 52, Escape cancels.
+  Requires `python3` and `fzf`; hidden OSC 8 targets are not extracted.
+- `Alt-e`: open captured scrollback in Neovim for Flash jumps and visual copying.
 - Terminal fallbacks: `C-a Alt-Shift-o` (fzf sessions), `C-a Alt-o` (gum sessions),
   `C-a Alt-Tab` (fzf tabs, with foreground-command/process metadata).
 

@@ -72,8 +72,7 @@ local function perform(client, session_id, window_id)
     return false, tostring(err or "")
 end
 
--- The fallback for a client without perform. It cannot report whether the app
--- acted, so it is only used when perform is unavailable.
+-- Defer local action selection until run returns; also supports older clients.
 local function queue(session_id, window_id)
     local call = rex.client and rex.client.queue
     if not call then
@@ -96,7 +95,9 @@ function M.select(ctx, session_id, window_id)
     end
 
     local client = ctx and ctx.client_id or nil
-    if client then
+    -- Rune defers client requests during key/palette actions, so awaiting one deadlocks.
+    local interactive = ctx and (ctx.origin == "key" or ctx.origin == "palette")
+    if client and not interactive then
         local fallback, last
         for _, delay in ipairs(M.RETRY_DELAYS_MS) do
             pause(delay)
