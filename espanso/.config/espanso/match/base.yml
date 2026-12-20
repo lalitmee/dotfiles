@@ -443,14 +443,23 @@ matches:
   #-------------------------------------------------------------------------------
   # }}}
   #-------------------------------------------------------------------------------
-
   #-------------------------------------------------------------------------------
   # # NOTE: miscellaneous {{{
   #-------------------------------------------------------------------------------
-
   # Go with your recommendation
   - trigger: ':reco'
     replace: 'Lets go with your recommendation, I think that would be a good approach'
+
+    # Wrap the copied response from anyone into <response> tags
+  - trigger: ':prg'
+    replace: |
+      <response>
+      {{clipboard}}
+      </response>
+
+    vars:
+      - name: clipboard
+        type: clipboard
 
   #-------------------------------------------------------------------------------
   # }}}
