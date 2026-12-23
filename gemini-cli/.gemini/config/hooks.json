@@ -72,5 +72,14 @@
         "type": "command"
       }
     ]
+  },
+  "rex": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c 'rex __internal session-start --agent agy 2>/dev/null || true'",
+        "timeout": 5
+      }
+    ]
   }
 }
