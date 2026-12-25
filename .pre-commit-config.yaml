@@ -1,4 +1,5 @@
-default_install_hook_types: [pre-commit, pre-push, prepare-commit-msg]
+default_install_hook_types:
+  [pre-commit, pre-push, prepare-commit-msg, commit-msg]
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2
