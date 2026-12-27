@@ -20,7 +20,5 @@
   "defaultProvider": "openai",
   "defaultModel": "gpt-6.1-sol",
   "hideThinkingBlock": false,
-  "lastChangelogVersion": "1.9.0",
-  "deviceId": "c69df251-62ef-4b08-9cb1-063141778bb5",
   "packages": ["git:github.com/DietrichGebert/ponytail"]
 }

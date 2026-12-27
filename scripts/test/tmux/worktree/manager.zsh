@@ -168,10 +168,16 @@ EOF
     source "$manager"
     _worktree_popup_gum() { return 1; }
     local calls="$TEST_DIR/config-discovery-calls"
-    discover_worktrees() {
-        printf '%s\0' "$@" > "$calls"
-        printf '%s\0' "$TEST_DIR/repo" Personal repo "$TEST_DIR/repo" main main
-    }
+    local stub_self="$TEST_DIR/stub-worktree-manager.zsh"
+    cat > "$stub_self" <<EOF
+#!/usr/bin/env zsh
+shift
+printf '%s\0' "\$@" > "$calls"
+printf '%s\0' "$TEST_DIR/repo" Personal repo "$TEST_DIR/repo" main main
+EOF
+    chmod +x "$stub_self"
+    local WM_SELF="$stub_self"
+    local WM_CACHE_TTL=0
     fzf() { cat >/dev/null; return 130; }
     tmux() { return 0; }
     local TMUX=''
@@ -179,7 +185,7 @@ EOF
     roots=(); while IFS= read -r -d '' field; do roots+=("$field"); done < "$calls"
     assert_equal "${#roots}" 4 'manager startup passes all configured roots'
     assert_equal "${(j:|:)roots}" "${HOME}/Projects|${HOME}/relative root|$TEST_DIR/xdg/absolute root|$WORKSPACE_DIR" 'manager root argument boundaries'
-    unfunction discover_worktrees fzf tmux
+    unfunction fzf tmux
     print 'PASS: global worktree config'
 }
 

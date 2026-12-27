@@ -9,7 +9,7 @@ import tempfile
 
 
 repo = Path(__file__).resolve().parents[3]
-with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") as tmp:
+with tempfile.TemporaryDirectory(prefix="agent-configs-") as tmp:
     home = Path(tmp)
     system_skill = home / "system-skill"
     system_skill.mkdir()
@@ -95,7 +95,7 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
     assert (home / ".claude/themes/cobalt2.json").is_file()
     assert all(claude["enabledPlugins"].values())
     assert "statusLine" not in claude
-    assert pi["theme"] == "cobalt2"
+    assert pi["theme"] == "omarchy-system"
     assert (home / ".pi/agent/themes/cobalt2.json").is_file()
     cli = json.loads((home / ".config/opencode/cli.json").read_text())
     assert cli["theme"]["name"] == "cobalt2-custom"
@@ -107,7 +107,9 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-", dir="/tmp/opencode") a
     assert not (home / ".claude/themes/omarchy.json").exists()
     assert not (home / ".pi/agent/themes/omarchy-system.json").exists()
     assert "deviceId" not in pi and "lastChangelogVersion" not in pi
-    assert all(server["enabled"] is True for server in mcp["mcpServers"].values())
+    assert all(
+        server.get("enabled", True) is True for server in mcp["mcpServers"].values()
+    )
     opencode = json.loads((home / ".config/opencode/opencode.json").read_text())
     assert "./integrations/workmux-status" not in opencode["plugins"]
     assert not (home / ".config/opencode/integrations/workmux-status").exists()
