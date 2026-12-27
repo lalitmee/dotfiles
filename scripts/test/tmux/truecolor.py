@@ -72,7 +72,10 @@ with tempfile.TemporaryDirectory(dir="/tmp/opencode") as tmp:
             deadline = time.monotonic() + 10
             while time.monotonic() < deadline:
                 if select.select([master], [], [], 0.1)[0]:
-                    output += os.read(master, 65536)
+                    try:
+                        output += os.read(master, 65536)
+                    except OSError:
+                        break
                 if (root / "done").exists():
                     break
             else:
