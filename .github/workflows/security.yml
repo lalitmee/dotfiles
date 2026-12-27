@@ -21,24 +21,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Run Gitleaks
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set up Python & pre-commit
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
       - name: Run Gitleaks pre-commit self-test
-        run: python3 scripts/test/security/gitleaks-precommit.py
+        run: |
+          pip install pre-commit
+          python3 scripts/test/security/gitleaks-precommit.py
 
   actionlint:
     name: Lint GitHub Workflows
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install and run actionlint
         run: |

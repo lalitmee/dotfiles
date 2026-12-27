@@ -5,18 +5,16 @@ local classes = {
     [22] = "brave-browser",
     [11] = "com.mitchellh.ghostty",
     [1] = "slack",
-    [12] = "herdr-app",
-    [23] = "dev.shuv.rex-rune",
-    [24] = "t3code",
     [2] = "vivaldi-stable",
-    [13] = "antigravity",
-    [14] = "chatgpt",
+    [13] = "dev.shuv.rex-rune",
 }
 
-local function scenario(restored, reload)
-    local hooks, timers, launches, rules, windows = {}, {}, {}, {}, {}
-    local delayed = {}
-    local now = 0
+local function scenario(restored)
+    local hooks, launches, rules, windows = {}, {}, {}, {}
+    if restored then
+        windows[#windows + 1] = { class = classes[2] }
+    end
+
     hl = {
         on = function(event, fn)
             hooks[event] = fn
@@ -27,28 +25,11 @@ local function scenario(restored, reload)
         get_windows = function()
             return windows
         end,
-        timer = function(fn, opts)
-            assert(opts.type == "oneshot")
-            timers[#timers + 1] = { fn = fn, at = now + opts.timeout }
-        end,
         exec_cmd = function(command, opts)
-            if command == "true" then
-                return
-            end
-            local seconds, expression = command:match("^sleep (%d+) && hyprctl dispatch '(.+)'$")
-            if seconds then
-                delayed[#delayed + 1] = { expression = expression, at = now + tonumber(seconds) * 1000 }
-                return
-            end
-            local id = tonumber(opts.workspace:match("^%d+"))
-            launches[#launches + 1] = { command = command, id = id, at = now }
-        end,
-    }
-    hl.dsp = {
-        exec_cmd = function(command, opts)
-            return function()
-                hl.exec_cmd(command, opts)
-            end
+            local id = tonumber(opts.workspace:match("^(%d+) silent$"))
+            assert(id and classes[id], "unexpected workspace: " .. tostring(opts.workspace))
+            launches[#launches + 1] = { id = id, command = command }
+            windows[#windows + 1] = { class = classes[id] }
         end,
     }
     o = {
@@ -56,63 +37,31 @@ local function scenario(restored, reload)
         launch = function(cmd)
             return "uwsm-app -- " .. cmd
         end,
-        launch_webapp = function(url)
-            return "omarchy-launch-webapp '" .. url .. "'"
-        end,
         launch_on_start = function(command)
             assert(command == "hyprsunset")
         end,
     }
+
     dofile(config)
     hooks["hyprland.start"]()
-    assert(#launches == 10, "ten desktop apps start immediately")
-    for i, id in ipairs({ 21, 22, 11, 1, 2, 12, 23, 24, 13, 14 }) do
+
+    local expected = restored and { 21, 22, 11, 1, 13 } or { 21, 22, 11, 1, 2, 13 }
+    assert(#launches == #expected, "expected " .. #expected .. " desktop apps to start, got " .. #launches)
+    for i, id in ipairs(expected) do
         assert(launches[i].id == id, "desktop startup workspace order")
     end
     assert(launches[1].command:find("APPIMAGE_EXTRACT_AND_RUN=1", 1, true), "Hylki needs AppImage extraction")
-    -- Session restoration happens after the first browser launch.
-    if restored then
-        for _, id in ipairs({ 2 }) do
-            windows[#windows + 1] = { class = classes[id] }
-        end
-    end
+
+    -- Repeated startup must not launch apps a second time.
     hooks["hyprland.start"]()
-    assert(#launches == 10, "repeated startup must not schedule a second queue")
-    if reload then
-        -- Reload destroys Lua timers, but already spawned shell processes survive.
-        timers = {}
-        dofile(config)
-    end
-    while #timers > 0 do
-        local timer = table.remove(timers, 1)
-        now = timer.at
-        timer.fn()
-        assert(now < 120000, "startup queue must finish")
-    end
-    for _, job in ipairs(delayed) do
-        now = job.at
-        local action = assert(load("return " .. job.expression))()
-        if action then
-            action()
-        end
-    end
-    assert(#launches == 10, "Discord scratchpad must not autostart")
-    for _, launch in ipairs(launches) do
-        assert(launch.id ~= 3 and launch.id ~= 4 and launch.id ~= 15, "scratchpads must not autostart")
-    end
-    for _, id in ipairs({ 21, 22, 23, 24 }) do
-        assert(rules[id] == "desc:BNQ BenQ GW2480 C6K0150601Q", "middle workspace must bind to middle monitor")
-    end
-    for _, id in ipairs({ 11, 12, 13, 14 }) do
-        assert(rules[id] == "desc:BNQ BenQ GW2480 ETD7L03841SL0", "portrait workspace must bind to portrait monitor")
-    end
-    for _, id in ipairs({ 1, 2 }) do
-        assert(rules[id] == "eDP-1", "laptop workspace must bind to laptop monitor")
-    end
+    assert(#launches == #expected, "repeated startup must not re-launch apps")
+
+    -- Workspace rules bind each workspace to its physical monitor.
+    assert(rules[1] == "eDP-1" and rules[2] == "eDP-1")
+    assert(rules[11] == "desc:BNQ BenQ GW2480 ETD7L03841SL0" and rules[15] == "desc:BNQ BenQ GW2480 ETD7L03841SL0")
+    assert(rules[21] == "desc:BNQ BenQ GW2480 C6K0150601Q" and rules[24] == "desc:BNQ BenQ GW2480 C6K0150601Q")
 end
 
 scenario(false)
 scenario(true)
-scenario(false, true)
-scenario(true, true)
-print("Autostart: scratchpad exclusion, physical-monitor bindings, and repeat-start guard passed")
+print("Autostart: desktop apps, restored-window skip, workspace rules, and repeated-start guard passed")

@@ -19,25 +19,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends zsh tmux
+          sudo apt-get install -y --no-install-recommends zsh shellcheck libevent-dev libncurses-dev bison
+
+      - name: Cache tmux 3.8a
+        id: cache-tmux
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/bin/tmux
+          key: tmux-3.8a-${{ runner.os }}
+
+      - name: Build tmux 3.8a
+        if: steps.cache-tmux.outputs.cache-hit != 'true'
+        run: |
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "${tmp_dir}"' EXIT
+          curl -fsSL "https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz" -o "${tmp_dir}/tmux.tar.gz"
+          tar -xzf "${tmp_dir}/tmux.tar.gz" -C "${tmp_dir}"
+          cd "${tmp_dir}/tmux-3.8a"
+          ./configure --prefix="${HOME}/.local"
+          make -j"$(nproc)"
+          make install
+
+      - name: Add ~/.local/bin to PATH
+        run: echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
       - name: Cache pre-commit environments
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
@@ -49,15 +71,22 @@ jobs:
 
       - name: Run pre-commit checks
         env:
-          SKIP: format-ruff-format,format-stylua,format-taplo,format-prettier,format-shfmt
+          SKIP: format-ruff-format,format-stylua,format-taplo,format-prettier,format-shfmt,shellcheck
         run: pre-commit run --all-files --hook-stage pre-commit --show-diff-on-failure
+
+      - name: Run system shellcheck
+        run: |
+          mapfile -t shell_files < <(git ls-files '*.sh' '*.bash')
+          if [[ "${#shell_files[@]}" -gt 0 ]]; then
+            python3 scripts/hooks/check-shell.py shellcheck "${shell_files[@]}"
+          fi
 
   tests-core:
     name: Core, Omarchy, Rex & Herdr Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: |
@@ -65,12 +94,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends zsh lua5.4 stow
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -117,25 +146,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Install tmux, zsh, fzf & gum
+      - name: Install zsh, fzf, gum & tmux build deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends zsh tmux fzf gpg curl
+          sudo apt-get install -y --no-install-recommends zsh fzf gpg curl libevent-dev libncurses-dev bison
           sudo mkdir -p /etc/apt/keyrings
           curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg
           echo "deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *" | sudo tee /etc/apt/sources.list.d/charm.list
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends gum
 
+      - name: Cache tmux 3.8a
+        id: cache-tmux
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/bin/tmux
+          key: tmux-3.8a-${{ runner.os }}
+
+      - name: Build tmux 3.8a
+        if: steps.cache-tmux.outputs.cache-hit != 'true'
+        run: |
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "${tmp_dir}"' EXIT
+          curl -fsSL "https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz" -o "${tmp_dir}/tmux.tar.gz"
+          tar -xzf "${tmp_dir}/tmux.tar.gz" -C "${tmp_dir}"
+          cd "${tmp_dir}/tmux-3.8a"
+          ./configure --prefix="${HOME}/.local"
+          make -j"$(nproc)"
+          make install
+
+      - name: Add ~/.local/bin to PATH
+        run: echo "${HOME}/.local/bin" >> "${GITHUB_PATH}"
+
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Run Tmux tests
         run: |
+          tmux -V
           python3 scripts/test/tmux/keybinding-help.py --self-test
           python3 scripts/test/tmux/keybinding-help.py
           zsh scripts/test/tmux/config.zsh
@@ -158,7 +210,7 @@ jobs:
           python3 scripts/test/tmux/ai/chat-sessions.py
           zsh scripts/test/tmux/ai/rename-chat.zsh
           python3 scripts/test/tmux/ai/update-launch.py
-          TMUX= zsh scripts/test/tmux/ai/update-spinner.zsh
+          TMUX='' zsh scripts/test/tmux/ai/update-spinner.zsh
           zsh scripts/test/tmux/ai/update-dispatch.zsh
 
       - name: Run Gum palette & style tests
@@ -172,7 +224,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Neovim (stable)
         uses: rhysd/action-setup-vim@v1
@@ -181,7 +233,7 @@ jobs:
           version: stable
 
       - name: Cache Neovim lazy.nvim plugins
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.local/share/nvim/lazy
           key: nvim-lazy-${{ runner.os }}-${{ hashFiles('nvim/.config/nvim/lazy-lock.json') }}
@@ -195,6 +247,13 @@ jobs:
 
       - name: Restore plugins from lazy-lock.json
         run: nvim --headless "+Lazy! restore" +qa
+
+      - name: Ensure supermaven-nvim is present for snippet keymap test
+        run: |
+          # supermaven-nvim is gated on HOME == /home/lalitmee in misc.lua
+          if [[ ! -d "${HOME}/.local/share/nvim/lazy/supermaven-nvim" ]]; then
+            git clone --depth 1 https://github.com/supermaven-inc/supermaven-nvim.git "${HOME}/.local/share/nvim/lazy/supermaven-nvim"
+          fi
 
       - name: Headless startup smoke check
         run: |
@@ -213,7 +272,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install GNU Stow
         run: |
