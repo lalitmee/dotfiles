@@ -61,4 +61,49 @@
     "label": "Bitwarden",
     "action": "hyprctl dispatch 'toggle_app_scratchpad(\"bitwarden\")'",
   },
+  "scratchpads.earstride": {
+    "icon": "󰎈",
+    "label": "Earstride",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"earstride\")'",
+  },
+  "scratchpads.expenses": {
+    "icon": "󰄠",
+    "label": "Expenses",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"expenses\")'",
+  },
+  "scratchpads.hackernews": {
+    "icon": "",
+    "label": "Hacker News",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"hackernews\")'",
+  },
+  "scratchpads.x": {
+    "icon": "",
+    "label": "X",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"x\")'",
+  },
+  "scratchpads.youtubevideo": {
+    "icon": "",
+    "label": "YouTube",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"youtubevideo\")'",
+  },
+  "scratchpads.keep": {
+    "icon": "󰎚",
+    "label": "Google Keep",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"keep\")'",
+  },
+  "scratchpads.tasks": {
+    "icon": "󰄬",
+    "label": "Google Tasks",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"tasks\")'",
+  },
+  "scratchpads.notebook": {
+    "icon": "󰠮",
+    "label": "Gemini Notebook",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"notebook\")'",
+  },
+  "scratchpads.photos": {
+    "icon": "",
+    "label": "Google Photos",
+    "action": "hyprctl dispatch 'toggle_app_scratchpad(\"photos\")'",
+  },
 }
