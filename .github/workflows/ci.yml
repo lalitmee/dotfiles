@@ -37,7 +37,7 @@ jobs:
           node-version: '22'
 
       - name: Cache pre-commit environments
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/pre-commit
           key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
@@ -181,7 +181,7 @@ jobs:
           version: stable
 
       - name: Cache Neovim lazy.nvim plugins
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.local/share/nvim/lazy
           key: nvim-lazy-${{ runner.os }}-${{ hashFiles('nvim/.config/nvim/lazy-lock.json') }}
