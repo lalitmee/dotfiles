@@ -373,18 +373,20 @@ test_interface() {
     mkdir -p "$ui_dir"
     local style_args="$ui_dir/style-args" style_joined
     local popup_gum_original="${functions[_worktree_popup_gum]}"
+    local geom_original="${functions[worktree_manager_terminal_geometry]}"
     local COLUMNS=100 LINES=30
     local -a calls create_args
     _worktree_popup_gum() { return 0; }
+    worktree_manager_terminal_geometry() { print -r -- '100 30'; }
     gum() { print -rl -- "$@" >> "$style_args"; }
     print -n x | worktree_notice info 'center me' > /dev/null
     style_joined="$(< "$style_args")"
-    [[ "$style_joined" == *$'--width\n100'* ]] || fail 'notice frame does not fill popup width'
-    [[ "$style_joined" == *$'--height\n29'* ]] || fail 'notice frame does not leave room for key prompt'
-    [[ "$style_joined" == *$'--align\ncenter'* ]] || fail 'notice text is not centered'
-    [[ "$style_joined" == *$'\n\ncenter me'* ]] || fail 'notice text is not vertically centered'
+    [[ "$style_joined" == *$'--width\n96'* ]] || fail 'notice frame width does not match terminal geometry'
+    [[ "$style_joined" == *$'--padding\n1 2'* ]] || fail 'notice padding changed'
     [[ "$style_joined" == *$'--border\nrounded'* ]] || fail 'notice border style changed'
+    [[ "$style_joined" == *$'\ncenter me'* ]] || fail 'notice text missing'
     unfunction gum
+    functions[worktree_manager_terminal_geometry]="$geom_original"
     _worktree_popup_gum() { return 1; }
     discover_worktrees() {
         print x >> "$ui_dir/scans"

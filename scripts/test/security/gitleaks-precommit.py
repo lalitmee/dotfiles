@@ -211,7 +211,7 @@ def main() -> int:
             ),
         ]
         for case_name, filename, render in secret_cases:
-            value = secrets.token_urlsafe(48)
+            value = secrets.token_hex(32)
             run_case(repo, baseline, filename, render(value), True, (value,))
 
         safe_cases = [
