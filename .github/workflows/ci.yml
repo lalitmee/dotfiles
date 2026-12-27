@@ -1,0 +1,237 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-format:
+    name: Lint & Format (pre-commit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh tmux
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cache pre-commit environments
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+          restore-keys: |
+            pre-commit-${{ runner.os }}-
+
+      - name: Install pre-commit
+        run: pip install pre-commit
+
+      - name: Run pre-commit checks
+        env:
+          SKIP: format-ruff-format,format-stylua,format-taplo,format-prettier,format-shfmt
+        run: pre-commit run --all-files --hook-stage pre-commit --show-diff-on-failure
+
+  tests-core:
+    name: Core, Omarchy, Rex & Herdr Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh lua5.4 stow
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Omarchy tests
+        run: |
+          lua5.4 scripts/test/omarchy/scratchpads.lua
+          lua5.4 scripts/test/omarchy/autostart.lua
+          python3 scripts/test/config/omarchy-agents.py
+
+      - name: Run Herdr tests
+        run: |
+          node scripts/test/herdr/shortcuts.mjs
+          node scripts/test/herdr/copy-mode.mjs
+
+      - name: Run Rex tests
+        run: |
+          python3 scripts/test/rex/url-picker.py
+          python3 scripts/test/rex/session-connect.py
+          lua5.4 scripts/test/rex/native-picker.lua
+          python3 scripts/test/rex/activate.py
+
+      - name: Run Zsh, Git, Backup & Updater tests
+        run: |
+          zsh scripts/test/zsh/tmux-autostart.zsh
+          zsh scripts/test/bin/git/commit-message.zsh
+          zsh scripts/test/bin/git/email-guard.zsh
+          bash scripts/test/backup/pre-commit-resolution.sh
+          zsh scripts/test/antigravity/install.zsh
+          zsh scripts/test/ghostty/install.zsh
+
+      - name: Run User Command & Config Validators
+        run: |
+          zsh scripts/test/bin/workmux-agent-palette/palette.zsh
+          zsh scripts/test/bin/bluetooth/audio-selection.zsh
+          zsh scripts/test/bin/process/kill-flow.zsh
+          bash scripts/test/config/settings.sh
+          bash scripts/test/config/linear-mcp.sh
+          python3 scripts/test/config/theme-fallbacks.py
+          python3 scripts/test/config/tuicr-theme.py
+          python3 skills/excalidraw-diagrams/scripts/validate_scene.py --self-test
+
+  tests-tmux:
+    name: Tmux, fzf & Gum Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install tmux, zsh, fzf & gum
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh tmux fzf gpg curl
+          sudo mkdir -p /etc/apt/keyrings
+          curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg
+          echo "deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *" | sudo tee /etc/apt/sources.list.d/charm.list
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gum
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Tmux tests
+        run: |
+          python3 scripts/test/tmux/keybinding-help.py --self-test
+          python3 scripts/test/tmux/keybinding-help.py
+          zsh scripts/test/tmux/config.zsh
+          zsh scripts/test/tmux/worktree/manager.zsh all
+          zsh scripts/test/tmux/worktree/dependencies.zsh
+          zsh scripts/test/tmux/worktree/flows.zsh
+          zsh scripts/test/tmux/worktree/setup-runner.zsh
+          zsh scripts/test/tmux/workmux/palette.zsh
+          zsh scripts/test/tmux/workmux/server-runner.zsh
+          zsh scripts/test/tmux/file-picker.zsh
+          zsh scripts/test/tmux/sesh/startup.zsh
+          zsh scripts/test/tmux/install.zsh
+          zsh scripts/test/tmux/update-check.zsh
+          python3 scripts/test/tmux/truecolor.py
+          python3 scripts/test/tmux/message-bar.py
+          zsh scripts/test/tmux/move-window-index.sh
+          python3 scripts/test/tmux/window-switcher.py
+          python3 scripts/test/tmux/search-keybindings.py
+          zsh scripts/test/tmux/ai/launcher.zsh
+          python3 scripts/test/tmux/ai/chat-sessions.py
+          zsh scripts/test/tmux/ai/rename-chat.zsh
+          python3 scripts/test/tmux/ai/update-launch.py
+          TMUX= zsh scripts/test/tmux/ai/update-spinner.zsh
+          zsh scripts/test/tmux/ai/update-dispatch.zsh
+
+      - name: Run Gum palette & style tests
+        run: |
+          python3 scripts/test/bin/gum/input.py
+          python3 scripts/test/bin/gum/style.py
+          python3 scripts/test/bin/gum/palettes.py
+
+  nvim-smoke:
+    name: Neovim Headless & Snippet Keymaps
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Neovim (stable)
+        uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+
+      - name: Cache Neovim lazy.nvim plugins
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/nvim/lazy
+          key: nvim-lazy-${{ runner.os }}-${{ hashFiles('nvim/.config/nvim/lazy-lock.json') }}
+          restore-keys: |
+            nvim-lazy-${{ runner.os }}-
+
+      - name: Link Neovim config
+        run: |
+          mkdir -p "${HOME}/.config"
+          ln -sfn "${GITHUB_WORKSPACE}/nvim/.config/nvim" "${HOME}/.config/nvim"
+
+      - name: Restore plugins from lazy-lock.json
+        run: nvim --headless "+Lazy! restore" +qa
+
+      - name: Headless startup smoke check
+        run: |
+          stderr_log="$(mktemp)"
+          nvim --headless +qa 2>"${stderr_log}"
+          if [[ -s "${stderr_log}" ]]; then
+            cat "${stderr_log}"
+            exit 1
+          fi
+
+      - name: Run snippet keymaps test
+        run: nvim --headless -u NONE -l scripts/test/nvim/snippet-keymaps.lua
+
+  stow-check:
+    name: Stow Dry-Run Conflict Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GNU Stow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends stow
+
+      - name: Dry-run stow core packages into isolated HOME
+        run: |
+          tmp_home="$(mktemp -d)"
+          trap 'rm -rf "${tmp_home}"' EXIT
+          packages=(
+            atuin bat bin fzf ghostty git kitty lazygit lsd nvim
+            omarchy rex ripgrep rofi s sesh starship stylua tmux
+            tmuxinator vimium workmux zed zsh
+          )
+          for pkg in "${packages[@]}"; do
+            if [[ -d "${pkg}" ]]; then
+              echo "Checking stow package: ${pkg}"
+              stow -n -v -t "${tmp_home}" "${pkg}"
+            fi
+          done
