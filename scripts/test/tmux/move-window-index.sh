@@ -21,7 +21,8 @@ trap cleanup EXIT
 unset TMUX
 export TMUX_TMPDIR="$tmp_dir"
 
-tmux new-session -d -s doors -x 80 -y 24 -n one
+printf 'set -g base-index 1\n' > "$tmp_dir/tmux.conf"
+tmux -f "$tmp_dir/tmux.conf" new-session -d -s doors -x 80 -y 24 -n one
 tmux new-window -t doors -n two
 tmux new-window -t doors -n three
 tmux new-window -t doors -n four
