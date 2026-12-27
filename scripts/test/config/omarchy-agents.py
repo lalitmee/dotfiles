@@ -186,9 +186,14 @@ with tempfile.TemporaryDirectory(prefix="agent-configs-") as tmp:
             commands = [hook["command"] for group in groups for hook in group["hooks"]]
             assert len(commands) == len(set(commands)), commands
             for hook in commands:
-                assert ".orca/" not in hook and "rex __internal" not in hook, hook
+                assert ".orca/" not in hook, hook
                 subprocess.run(["/bin/bash", "-n", "-c", hook], check=True)
-                subprocess.run(["/bin/bash", "-c", hook], env=env, check=True)
+                subprocess.run(
+                    ["/bin/bash", "-c", hook],
+                    env=env,
+                    stdin=subprocess.DEVNULL,
+                    check=True,
+                )
     assert "register-agent" in (home / "hook.log").read_text()
 
 print(

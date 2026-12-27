@@ -191,7 +191,7 @@ jobs:
           python3 scripts/test/tmux/keybinding-help.py --self-test
           python3 scripts/test/tmux/keybinding-help.py
           zsh scripts/test/tmux/config.zsh
-          zsh scripts/test/tmux/worktree/manager.zsh all
+          script -qefc "zsh scripts/test/tmux/worktree/manager.zsh all" /dev/null
           zsh scripts/test/tmux/worktree/dependencies.zsh
           zsh scripts/test/tmux/worktree/flows.zsh
           zsh scripts/test/tmux/worktree/setup-runner.zsh
