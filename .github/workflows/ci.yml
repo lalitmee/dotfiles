@@ -173,7 +173,7 @@ jobs:
       - name: Run Tmux tests
         run: |
           mkdir -p /tmp/opencode
-          infocmp -x xterm-256color | sed 's/^xterm-256color|/xterm-ghostty|/' | sudo tic -x -
+          { infocmp -x xterm-256color | sed 's/^xterm-256color|/xterm-ghostty|/'; printf '\tTc,\n'; } | sudo tic -x -
           tmux -V
           python3 scripts/test/tmux/keybinding-help.py --self-test
           python3 scripts/test/tmux/keybinding-help.py
