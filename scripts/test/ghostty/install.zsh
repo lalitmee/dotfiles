@@ -28,6 +28,11 @@ cat > "$tmp/bin/gum_style" <<'SH'
 printf '%s\n' "$1" >> "$TEST_DIR/styled.log"
 SH
 chmod +x "$tmp/bin/gum_style"
+cat > "$tmp/bin/gum" <<'SH'
+#!/bin/sh
+exit 0
+SH
+chmod +x "$tmp/bin/gum"
 cat > "$tmp/bin/tmux" <<'SH'
 #!/bin/sh
 printf '%s\n' "$@" > "$TEST_DIR/tmux-args"

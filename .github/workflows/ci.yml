@@ -100,6 +100,7 @@ jobs:
 
       - name: Run Omarchy tests
         run: |
+          mkdir -p /tmp/opencode
           lua5.4 scripts/test/omarchy/scratchpads.lua
           lua5.4 scripts/test/omarchy/autostart.lua
           python3 scripts/test/config/omarchy-agents.py
@@ -135,7 +136,7 @@ jobs:
       - name: Install zsh, fzf, gum & tmux build deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends zsh fzf gpg curl libevent-dev libncurses-dev bison
+          sudo apt-get install -y --no-install-recommends zsh fzf fd-find gpg curl libevent-dev libncurses-dev bison
           sudo mkdir -p /etc/apt/keyrings
           curl -fsSL https://repo.charm.sh/apt/gpg.key | sudo gpg --dearmor -o /etc/apt/keyrings/charm.gpg
           echo "deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *" | sudo tee /etc/apt/sources.list.d/charm.list
@@ -171,6 +172,7 @@ jobs:
 
       - name: Run Tmux tests
         run: |
+          mkdir -p /tmp/opencode
           tmux -V
           python3 scripts/test/tmux/keybinding-help.py --self-test
           python3 scripts/test/tmux/keybinding-help.py
