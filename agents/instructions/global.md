@@ -141,18 +141,20 @@ order:
 
 1. **Local tools:** file readers, LSP, indexers, search. For anything about
    the user's code.
-2. **Context7:** current docs for any library, framework, SDK, API, CLI, or
-   cloud service (see the Context7 section at the end).
-3. **Browser (`chrome-devtools-mcp`):** only for dynamic pages, DOM inspection,
-   JavaScript-rendered content, or when steps 1-2 fail or return too little.
-   Attach to the already-open browser via `--autoConnect`. Never launch a new
-   instance. Run `list_pages` before opening anything:
-   - If connection fails, stop and tell the user to enable debugging at
-     `chrome://inspect/#remote-debugging`.
-   - If `list_pages` returns only internal or blank tabs (`about:blank`,
-     `chrome://*`) and no relevant user tabs exist, verify target context with
-     the user before navigating.
-   - Always follow the tab rules in section 1.
+2. **Research:** use the `research` skill for research tasks, including current
+   information and documentation. Use available search tools directly for
+   focused lookups that do not need the skill's full workflow.
+3. **Browser tools:** use the browser tool native to the active agent
+   environment:
+   - In ChatGPT or Codex, use ChatGPT browser use for browser tasks, including
+     browser debugging.
+   - In OpenCode, use OpenCode's own browser tool for browser tasks, including
+     browser debugging.
+   - In other agent environments, such as Antigravity and Pi, use
+     `chrome-devtools-mcp` as the primary browser tool.
+     Follow section 1's browser tab ownership rules whenever they apply. If the
+     environment's browser tool is unavailable, say so and use the next-best
+     available tool.
 4. **Deep reasoning (`crash-mcp`):** an option for complex multi-step
    deductions or high-uncertainty problems. Not needed for routine work.
 
