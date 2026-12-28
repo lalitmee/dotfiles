@@ -65,15 +65,17 @@ return {
 
             require("nvim-treesitter").setup()
 
-            local installed = require("nvim-treesitter").get_installed("parsers")
-            local to_install = {}
-            for _, p in ipairs(parsers) do
-                if p ~= "tmux" and not vim.list_contains(installed, p) then
-                    table.insert(to_install, p)
+            if #vim.api.nvim_list_uis() > 0 then
+                local installed = require("nvim-treesitter").get_installed("parsers")
+                local to_install = {}
+                for _, p in ipairs(parsers) do
+                    if p ~= "tmux" and not vim.list_contains(installed, p) then
+                        table.insert(to_install, p)
+                    end
                 end
-            end
-            if #to_install > 0 then
-                require("nvim-treesitter").install(to_install)
+                if #to_install > 0 then
+                    require("nvim-treesitter").install(to_install)
+                end
             end
 
             vim.treesitter.language.register("markdown", "octo")
