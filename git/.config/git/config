@@ -390,10 +390,11 @@
     fsckObjects = true
 
 #
-# Your personal Git identity.
+# Default Git identity. Work is the default because most repositories are
+# work repositories; personal trees override it via includeIf below.
 #
 [user]
-    email = lalitkumar.meena.lk@gmail.com
+    email = lalit.kumar1@nykaa.com
     name = Lalit Kumar
 
 #
@@ -407,10 +408,24 @@
 [url "git@github.com-personal:lalitmee/"]
     insteadOf = "lkp:"
 
-# Keep this after [user] so personal repositories retain the personal email
-# even if the global default changes.
-[includeIf "gitdir:~/Projects/Personal/Github/"]
+# Commit identity guard. The command reads identityguard.expectedEmail at
+# runtime, so a single definition serves every tree; each includeIf below sets
+# the expectation for its own tree.
+[hook "identity-guard"]
+    event = prepare-commit-msg
+    command = ~/dotfiles/scripts/hooks/prepare-commit-msg
+
+# Keep these after [user] so each tree retains its own identity even if the
+# global default changes. Order matters: the last match wins, so the Work
+# mapping must come after the broader Personal mapping.
+[includeIf "gitdir:~/Projects/Personal/"]
     path = ~/dotfiles/scripts/hooks/personal-github.config
+
+[includeIf "gitdir:~/dotfiles/"]
+    path = ~/dotfiles/scripts/hooks/personal-github.config
+
+[includeIf "gitdir:~/Projects/Work/"]
+    path = ~/dotfiles/scripts/hooks/work-github.config
 
 # Optional palette override; absent on non-Omarchy hosts.
 [include]

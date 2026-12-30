@@ -9,6 +9,7 @@ trap 'rm -rf "$TEST_DIR"' EXIT
 git init -q -b main "$TEST_DIR"
 git -C "$TEST_DIR" config user.name 'Identity Test'
 git -C "$TEST_DIR" config user.email 'lalitkumar.meena.lk@gmail.com'
+git -C "$TEST_DIR" config identityguard.expectedEmail 'lalitkumar.meena.lk@gmail.com'
 git -C "$TEST_DIR" config core.hooksPath "$ROOT/scripts/hooks"
 
 expect_blocked() {

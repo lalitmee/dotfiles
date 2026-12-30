@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 
-# Reject commits with an unexpected author or committer email.
-EXPECTED_EMAIL="lalitkumar.meena.lk@gmail.com"
+# Reject commits with an unexpected author or committer email. The expected
+# address comes from identityguard.expectedEmail, which each includeIf tree
+# sets for itself, so one script serves both work and personal repositories.
+EXPECTED_EMAIL="$(git config identityguard.expectedEmail 2> /dev/null)"
+
+# Repositories outside the mapped work and personal trees declare no
+# expectation; they inherit the global default and are left unchecked.
+if [[ -z "$EXPECTED_EMAIL" ]]; then
+    exit 0
+fi
 
 for role in AUTHOR COMMITTER; do
     if ! identity="$(git var "GIT_${role}_IDENT" 2> /dev/null)"; then
