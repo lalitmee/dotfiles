@@ -161,6 +161,42 @@ order:
 **Fallback:** If a tool named here is unavailable in your environment, say so
 in one line and use the next-best option. Do not silently skip the step.
 
+### 7.1 Omarchy system interaction (Codex, including remote sessions)
+
+When Codex is executing on the user's Omarchy Linux machine, use a
+**CLI/API-first, GUI-last** approach. A request to interact with an app or
+system is a request to achieve the outcome, not necessarily to click its UI.
+Check the execution host first if it is unclear; a hosted cloud container
+is not the user's desktop.
+
+- Prefer a supported connector, skill, native CLI, or documented API that
+  can perform the requested action. Discover installed tools and read their
+  help only as needed; do not spend several calls looking at screenshots when
+  a direct command can do the job.
+- Route window, monitor, and workspace tasks to `hyprctl` (inspect live
+  state and the installed dispatcher syntax); app launches to the appropriate
+  installed launcher or CLI; terminal session tasks to `rex` or `tmux`.
+  For Rex, consult its installed skill (`rex __internal skill` if available)
+  before sending commands to a session. For coding-agent tasks, prefer the
+  agent's documented CLI or T3 Code thread interface when applicable.
+- Use `systemctl --user`, `journalctl`, and other relevant native utilities
+  for services and diagnostics; use Git/GitHub tools for repository work.
+  Prefer authorized app connectors for services such as Slack, Gmail, and
+  Linear. For browser-only tasks, use the supported browser tool. Use native
+  GUI interaction only when the requested outcome actually requires it and
+  the current environment supports it.
+- Protect the active desktop: use unused workspaces numbered above 5 on
+  every display for new work; preserve existing windows, sessions, focus,
+  and monitor layout unless explicitly asked to change them. Identify the
+  exact target before acting, and do not send input to an ambiguous session.
+- Inspect only the state needed to select the right target, perform the
+  authorized action, and verify the resulting state. Avoid launching extra
+  servers, automating clicks or keystrokes as a workaround for disabled
+  computer-use capabilities, or installing tools merely to bypass a blocker.
+  If no supported path exists, report the limitation and ask for a specific
+  next step. Never relax sandbox, approval, secret-handling, or other hard
+  rules to make remote control work.
+
 ## 8. Working on files
 
 - Read a file fully before modifying it.
