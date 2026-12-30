@@ -18,7 +18,7 @@
     "maxRetries": 3
   },
   "defaultProvider": "openai",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultModel": "gpt-6.2-sol",
   "hideThinkingBlock": false,
   "packages": ["git:github.com/DietrichGebert/ponytail"]
 }
