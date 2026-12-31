@@ -1,0 +1,45 @@
+{
+  "mcpServers": {
+    "browse": {
+      "args": ["mcp"],
+      "command": "/home/lalitmee/.local/bin/browse"
+    },
+    "chrome-devtools": {
+      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"],
+      "command": "npx"
+    },
+    "context7": {
+      "args": ["-y", "@upstash/context7-mcp"],
+      "command": "npx",
+      "env": {
+        "DEFAULT_MINIMUM_TOKENS": "6000"
+      }
+    },
+    "crash": {
+      "args": ["-y", "crash-mcp"],
+      "command": "npx"
+    },
+    "excalidraw": {
+      "disabled": false,
+      "serverUrl": "https://mcp.excalidraw.com/mcp"
+    },
+    "fetch": {
+      "args": ["mcp-server-fetch"],
+      "command": "uvx"
+    },
+    "linear": {
+      "serverUrl": "https://mcp.linear.app/mcp"
+    },
+    "next-devtools": {
+      "args": ["-y", "next-devtools-mcp@latest"],
+      "command": "npx"
+    },
+    "playwright": {
+      "args": ["@playwright/mcp@latest", "--extension"],
+      "command": "npx",
+      "env": {
+        "PLAYWRIGHT_MCP_EXTENSION_TOKEN": "$PLAYWRIGHT_MCP_EXTENSION_TOKEN"
+      }
+    }
+  }
+}

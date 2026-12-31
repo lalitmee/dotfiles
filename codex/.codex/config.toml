@@ -177,5 +177,5 @@ name = "zoom-out"
 hooks = true
 
 [mcp_servers.crash]
-args = ["-y", "crash-mcp"]
-command = "npx"
+args = []
+command = "/Users/lalit.kumar1/.config/bin/crash-mcp"

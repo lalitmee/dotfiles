@@ -35,7 +35,7 @@ typeset -g _fzf_fallback_colors='
 --color=marker:#FF628C,spinner:#ffc600,header:#ff628c'
 
 _fzf_refresh_theme() {
-    local theme_file="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/current/theme/fzf-colors"
+    local theme_file="$XDG_STATE_HOME/omarchy/current/theme/fzf-colors"
     local colors="$_fzf_fallback_colors"
     if [[ -r "$theme_file" ]]; then
         colors="$(<"$theme_file")"

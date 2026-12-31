@@ -1,5 +1,10 @@
 #!/bin/bash
 
+if [[ "$(uname -s)" == Darwin ]]; then
+    script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    exec /usr/bin/python3 "$script_dir/macos.py" "$@"
+fi
+
 # Cron and LaunchAgents start with a reduced PATH; include installed user tools
 # required by repository hooks (for example, pre-commit and tmux-keybinding-help).
 export PATH="$HOME/.local/bin:$PATH"

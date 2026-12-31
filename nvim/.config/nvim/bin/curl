@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Match only the archive-download invocation used by nvim-treesitter.
+if [[ "$#" != 9 || "$1" != --silent || "$2" != --fail || "$3" != --show-error ||
+    "$4" != --retry || ! "$5" =~ ^[0-9]+$ || "$6" != -L || "$8" != --output ||
+    ! "$7" =~ ^https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/archive/[A-Za-z0-9_./-]+\.tar\.gz$ ]]; then
+    exec /usr/bin/curl "$@"
+fi
+
+url="$7"
+output="$9"
+archive_tmp="$(mktemp "${output}.XXXXXXXX")" || exit 1
+error_tmp="$(mktemp "${archive_tmp}.stderr.XXXXXXXX")" || {
+    rm -f "$archive_tmp"
+    exit 1
+}
+trap 'rm -f "$archive_tmp" "$error_tmp"' EXIT
+
+result=0
+http_status="$(/usr/bin/curl "${@:1:8}" "$archive_tmp" --write-out '%{http_code}' 2> "$error_tmp")" || result=$?
+if [[ "$result" == 22 && "$http_status" == 403 ]]; then
+    docker_bin="$(command -v docker)" || docker_bin="$HOME/.docker/bin/docker"
+    if [[ ! -x "$docker_bin" ]]; then
+        cat "$error_tmp" >&2
+        printf '%s\n' 'Neovim parser download fallback requires Docker.' >&2
+        exit "$result"
+    fi
+    printf '%s\n' 'Neovim parser download returned HTTP 403; retrying via Docker.' >&2
+    "$docker_bin" run --rm curlimages/curl -fsSL --proto '=https' --proto-redir '=https' \
+        --max-time 90 "$url" > "$archive_tmp" || exit $?
+elif [[ "$result" != 0 ]]; then
+    cat "$error_tmp" >&2
+    exit "$result"
+fi
+
+mv -f "$archive_tmp" "$output"

@@ -22,3 +22,7 @@ end
 
 prepend_path(home .. "/.local/share/nvim/mason/bin")
 prepend_path(home .. "/.local/bin")
+
+-- Keep the parser compiler and the narrowly scoped archive fallback on Neovim's PATH.
+prepend_path(home .. "/.config/bin")
+prepend_path(vim.fn.stdpath("config") .. "/bin")

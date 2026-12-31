@@ -19,3 +19,10 @@ fi
 # The original version is saved in .zprofile.pysave
 PATH="/Library/Frameworks/Python.framework/Versions/3.12/bin:${PATH}"
 export PATH
+
+# Docker Desktop CLI
+export PATH="$PATH:$HOME/.docker/bin"
+
+# Prefer user-installed commands after login PATH setup.
+typeset -U path
+path=("$HOME/.config/bin" "${path[@]}")

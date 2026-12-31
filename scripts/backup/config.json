@@ -8,12 +8,22 @@
     {
       "name": "work-second-brain",
       "path": "$HOME/Projects/Work/Github/second-brain",
-      "group": "work-brain"
+      "group": "work-brain",
+      "macos": {
+        "path": "$HOME/Projects/Work/Github-Legacy/second-brain",
+        "remote": "git@github.com:lalitmeek/second-brain.git",
+        "scan_secrets": false
+      }
     },
     {
       "name": "dotfiles",
       "path": "$HOME/dotfiles",
-      "group": "dotfiles"
+      "group": "dotfiles",
+      "macos": {
+        "path": "$HOME/Projects/Personal/Github/dotfiles",
+        "remote": "git@github.com:lalitmee/dotfiles.git",
+        "scan_secrets": true
+      }
     },
     {
       "name": "browse.nvim",

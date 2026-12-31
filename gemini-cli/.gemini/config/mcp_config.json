@@ -5,8 +5,8 @@
       "command": "/home/lalitmee/.local/bin/browse"
     },
     "chrome-devtools": {
-      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"],
-      "command": "npx"
+      "args": ["--autoConnect"],
+      "command": "/Users/lalit.kumar1/.config/bin/chrome-devtools-mcp"
     },
     "context7": {
       "args": ["-y", "@upstash/context7-mcp"],
@@ -16,8 +16,8 @@
       }
     },
     "crash": {
-      "args": ["-y", "crash-mcp"],
-      "command": "npx"
+      "args": [],
+      "command": "/Users/lalit.kumar1/.config/bin/crash-mcp"
     },
     "excalidraw": {
       "disabled": false,

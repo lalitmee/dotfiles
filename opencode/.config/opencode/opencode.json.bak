@@ -1,0 +1,119 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "update": "disable",
+  "plugins": [
+    "@dietrichgebert/ponytail@5.3.3",
+    "@slkiser/opencode-quota@6.2.2"
+  ],
+  "agents": {
+    "discover": {
+      "description": "Discover mode — research GitHub repos, topics, or URLs and align on intent",
+      "mode": "primary",
+      "system": "{file:./prompts/explore-mode.txt}",
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" }
+      ]
+    },
+    "ask": {
+      "description": "Ask Mode — read-only workspace interrogation; answers with findings, decisions, logic, and reasons",
+      "mode": "primary",
+      "system": "{file:./prompts/ask-mode.txt}",
+      "permissions": [
+        { "action": "read", "resource": "*", "effect": "allow" },
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "allow" },
+        { "action": "grep", "resource": "*", "effect": "allow" },
+        { "action": "glob", "resource": "*", "effect": "allow" },
+        { "action": "webfetch", "resource": "*", "effect": "allow" },
+        { "action": "websearch", "resource": "*", "effect": "allow" },
+        { "action": "skill", "resource": "*", "effect": "allow" }
+      ]
+    }
+  },
+  "providers": {
+    "google": {
+      "settings": {
+        "apiKey": "{env:GEMINI_API_KEY}"
+      }
+    }
+  },
+  "experimental": {
+    "todo": true
+  },
+  "lsp": {
+    "typescript": {
+      "command": ["typescript-language-server", "--stdio"],
+      "extensions": [
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".mts",
+        ".cts",
+        ".mjs",
+        ".cjs"
+      ]
+    },
+    "python": {
+      "command": ["pyright-langserver", "--stdio"],
+      "extensions": [".py"]
+    },
+    "gopls": {
+      "command": ["gopls"],
+      "extensions": [".go"]
+    },
+    "rust-analyzer": {
+      "command": ["rust-analyzer"],
+      "extensions": [".rs"]
+    },
+    "lua-language-server": {
+      "command": ["lua-language-server"],
+      "extensions": [".lua"]
+    }
+  },
+  "mcp": {
+    "servers": {
+      "vercel": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.vercel.com"
+      },
+      "linear": {
+        "disabled": false,
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp"
+      },
+      "context7": {
+        "disabled": false,
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@upstash/context7-mcp",
+          "--api-key",
+          "ctx7sk-5921c34c-2a7a-4532-abd0-47a8ae5e6119"
+        ]
+      },
+      "crash": {
+        "disabled": false,
+        "type": "local",
+        "command": ["npx", "-y", "crash-mcp"]
+      },
+      "chrome-devtools": {
+        "disabled": false,
+        "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--autoConnect"],
+        "type": "local"
+      }
+    }
+  },
+  "provider": {
+    "openai": {}
+  }
+}

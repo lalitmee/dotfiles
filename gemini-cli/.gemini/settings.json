@@ -170,8 +170,8 @@
   },
   "mcpServers": {
     "chrome-devtools": {
-      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"],
-      "command": "npx",
+      "args": ["--autoConnect"],
+      "command": "/Users/lalit.kumar1/.config/bin/chrome-devtools-mcp",
       "trust": true
     },
     "context7": {
@@ -183,8 +183,8 @@
       "trust": true
     },
     "crash": {
-      "args": ["-y", "crash-mcp"],
-      "command": "npx",
+      "args": [],
+      "command": "/Users/lalit.kumar1/.config/bin/crash-mcp",
       "trust": true
     },
     "fetch": {

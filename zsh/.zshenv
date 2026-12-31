@@ -26,24 +26,17 @@ append_to_path() {
 # # NOTE: XDG configuration home {{{
 #-------------------------------------------------------------------------------
 
-# Restore host cache directory if running under AppImage runtimes (e.g. Ghostty)
-if [[ -n $HOST_XDG_CACHE_HOME ]]; then
-    export XDG_CACHE_HOME="$HOST_XDG_CACHE_HOME"
-elif [[ -z $XDG_CACHE_HOME ]]; then
-    export XDG_CACHE_HOME="$HOME/.cache"
+if [[ $OSTYPE == darwin* ]]; then
+    export XDG_DATA_HOME="$HOME/.local-user/share"
+    export XDG_STATE_HOME="$HOME/.local-user/state"
+    export XDG_CACHE_HOME="$HOME/.local-user/cache"
+else
+    export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+    export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+    # Restore host cache when launched by an AppImage runtime.
+    export XDG_CACHE_HOME="${HOST_XDG_CACHE_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}}"
 fi
-
-if [[ -z $XDG_CONFIG_HOME ]]; then
-    export XDG_CONFIG_HOME="$HOME/.config"
-fi
-
-if [[ -z $XDG_DATA_HOME ]]; then
-    export XDG_DATA_HOME="$HOME/.local/share"
-fi
-
-if [[ -z $XDG_STATE_HOME ]]; then
-    export XDG_STATE_HOME="$HOME/.local/state"
-fi
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 #-------------------------------------------------------------------------------
 # }}}
@@ -98,7 +91,7 @@ append_to_path "$HOME/.config/rofi/scripts"
 append_to_path "$HOME/.config/emacs/bin"
 
 # local scripts
-append_to_path "$HOME/.local/bin"
+[[ $OSTYPE != darwin* ]] && append_to_path "$HOME/.local/bin"
 
 # .config scripts
 append_to_path "$HOME/.config/bin"
@@ -138,8 +131,8 @@ fi
 append_to_path "$HOME/.atuin/bin"
 [[ -f "$HOME/.atuin/bin/env" ]] && source "$HOME/.atuin/bin/env"
 
-# fnm (stable node/npm/npx; ~/.local/share/fnm itself has no bin dir)
-append_to_path "$HOME/.local/share/fnm/aliases/default/bin"
+# fnm (stable node/npm/npx symlinks)
+append_to_path "$XDG_DATA_HOME/fnm/aliases/default/bin"
 
 # Homebrew
 append_to_path "/home/linuxbrew/.linuxbrew/bin"
@@ -214,13 +207,13 @@ else
     export ANDROID_HOME="$HOME/Android/Sdk"
     export ANDROID_SDK_ROOT="$ANDROID_HOME"
 
-    if [[ -d "$HOME/.local/share/android-studio/jbr" ]]; then
-        export JAVA_HOME="$HOME/.local/share/android-studio/jbr"
+    if [[ -d "$XDG_DATA_HOME/android-studio/jbr" ]]; then
+        export JAVA_HOME="$XDG_DATA_HOME/android-studio/jbr"
         append_to_path "$JAVA_HOME/bin"
     fi
 
     # for running android studio from anywhere
-    append_to_path "$HOME/.local/share/android-studio/bin"
+    append_to_path "$XDG_DATA_HOME/android-studio/bin"
     append_to_path "$HOME/android-studio/bin"
 fi
 
@@ -260,8 +253,8 @@ append_to_path "$HOME/.opencode/bin"
 # # NOTE: neovim version manager {{{
 #-------------------------------------------------------------------------------
 
-append_to_path "$HOME/.local/share/bob/bin"
-[[ -f "$HOME/.local/share/bob/env/env.sh" ]] && . "$HOME/.local/share/bob/env/env.sh"
+append_to_path "$XDG_DATA_HOME/bob/bin"
+[[ -f "$XDG_DATA_HOME/bob/env/env.sh" ]] && . "$XDG_DATA_HOME/bob/env/env.sh"
 
 #-------------------------------------------------------------------------------
 # }}}
@@ -282,7 +275,7 @@ export DEFAULT_MINIMUM_TOKENS=6000
 #-------------------------------------------------------------------------------
 
 append_to_path "$HOME/.antigravity/antigravity/bin"
-append_to_path "$HOME/.local/share/antigravity-ide/bin"
+append_to_path "$XDG_DATA_HOME/antigravity-ide/bin"
 
 #-------------------------------------------------------------------------------
 # }}}

@@ -21,13 +21,13 @@
     },
     "crash": {
       "enabled": true,
-      "command": "npx",
-      "args": ["-y", "crash-mcp"]
+      "command": "/Users/lalit.kumar1/.config/bin/crash-mcp",
+      "args": []
     },
     "chrome-devtools": {
       "enabled": true,
-      "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+      "command": "/Users/lalit.kumar1/.config/bin/chrome-devtools-mcp",
+      "args": ["--autoConnect"]
     },
     "radius": {
       "enabled": true,

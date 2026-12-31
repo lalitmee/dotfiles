@@ -81,6 +81,10 @@ run_case 0 "TERM_PROGRAM=t3code skips" 100 "$normal_proc" TERM_PROGRAM=t3code
 run_case 0 "VSCODE_INJECTION skips" 100 "$normal_proc" VSCODE_INJECTION=1
 run_case 0 "CLAUDECODE skips" 100 "$normal_proc" CLAUDECODE=1
 run_case 0 "CODEX_THREAD_ID skips" 100 "$normal_proc" CODEX_THREAD_ID=thread-1
+run_case 1 "standalone Ghostty allows an inherited Codex thread ID" 100 "$normal_proc" \
+    TERM_PROGRAM=ghostty GHOSTTY_RESOURCES_DIR=/ghostty CODEX_THREAD_ID=thread-1
+run_case 0 "Codex sandbox still skips in Ghostty" 100 "$normal_proc" \
+    TERM_PROGRAM=ghostty GHOSTTY_RESOURCES_DIR=/ghostty CODEX_THREAD_ID=thread-1 CODEX_SANDBOX=seatbelt
 run_case 0 "OPENCODE skips" 100 "$normal_proc" OPENCODE=1
 
 # Positive process-ancestry cases (no env vars set)

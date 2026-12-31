@@ -1,0 +1,181 @@
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
+sandbox_mode = "workspace-write"
+tui.screen_reader_detection_done = true
+tui.theme = "cobalt2"
+
+[desktop]
+ambient-suggestions-enabled = true
+appearanceTheme = "dark"
+conversationDetailMode = "STEPS_PROSE"
+external-agent-import-sync-enabled = true
+external-agent-import-sync-item-types = "all"
+followUpQueueMode = "steer"
+usePointerCursors = true
+
+[desktop.open-in-target-preferences]
+global = "zed"
+
+[desktop.appearanceDarkChromeTheme]
+accent = "#ffc600"
+accentSource = "custom"
+contrast = 60
+ink = "#ffffff"
+opaqueWindows = true
+surface = "#193549"
+
+[desktop.appearanceDarkChromeTheme.fonts]
+code = '"MonoLisa Nerd Font"'
+
+[desktop.appearanceDarkChromeTheme.semanticColors]
+diffAdded = "#3ad900"
+diffRemoved = "#ff628c"
+skill = "#9e86c8"
+
+[plugins."context7@claude-plugins-official"]
+enabled = false
+
+# Claude-specific async hook output is incompatible with this Codex setup.
+[plugins."security-guidance@claude-plugins-official"]
+enabled = false
+
+[[skills.config]]
+enabled = false
+name = "audit"
+
+[[skills.config]]
+enabled = false
+name = "caveman"
+
+[[skills.config]]
+enabled = false
+name = "cleanup"
+
+[[skills.config]]
+enabled = false
+name = "commit"
+
+[[skills.config]]
+enabled = false
+name = "debug"
+
+[[skills.config]]
+enabled = false
+name = "deps-audit"
+
+[[skills.config]]
+enabled = false
+name = "diagnose"
+
+[[skills.config]]
+enabled = false
+name = "draft"
+
+[[skills.config]]
+enabled = false
+name = "explain"
+
+[[skills.config]]
+enabled = false
+name = "explore"
+
+[[skills.config]]
+enabled = false
+name = "find-docs"
+
+[[skills.config]]
+enabled = false
+name = "gen-docs"
+
+[[skills.config]]
+enabled = false
+name = "gen-gemini"
+
+[[skills.config]]
+enabled = false
+name = "gen-test"
+
+[[skills.config]]
+enabled = false
+name = "grill-me"
+
+[[skills.config]]
+enabled = false
+name = "grill-with-docs"
+
+[[skills.config]]
+enabled = false
+name = "improve-codebase-architecture"
+
+[[skills.config]]
+enabled = false
+name = "organize"
+
+[[skills.config]]
+enabled = false
+name = "prioritize"
+
+[[skills.config]]
+enabled = false
+name = "prototype"
+
+[[skills.config]]
+enabled = false
+name = "rename"
+
+[[skills.config]]
+enabled = false
+name = "data-report"
+
+[[skills.config]]
+enabled = false
+name = "review-code"
+
+[[skills.config]]
+enabled = false
+name = "review-pr"
+
+[[skills.config]]
+enabled = false
+name = "setup-matt-pocock-skills"
+
+[[skills.config]]
+enabled = false
+name = "summarize"
+
+[[skills.config]]
+enabled = false
+name = "to-issues"
+
+[[skills.config]]
+enabled = false
+name = "to-prd"
+
+[[skills.config]]
+enabled = false
+name = "triage"
+
+[[skills.config]]
+enabled = false
+name = "workspace-push"
+
+[[skills.config]]
+enabled = false
+name = "workspace-project"
+
+[[skills.config]]
+enabled = false
+name = "whatsnew"
+
+[[skills.config]]
+enabled = false
+name = "zoom-out"
+
+[features]
+hooks = true
+
+[mcp_servers.crash]
+args = ["-y", "crash-mcp"]
+command = "npx"

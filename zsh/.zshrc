@@ -2,8 +2,8 @@
 
 unsetopt INC_APPEND_HISTORY
 unsetopt SHARE_HISTORY
-HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
-mkdir -p "${HISTFILE:h}"
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+mkdir -p "$XDG_DATA_HOME" "$XDG_CACHE_HOME" "${HISTFILE:h}" "$XDG_STATE_HOME/znap"
 HISTSIZE=10000
 SAVEHIST=10000
 setopt APPEND_HISTORY HIST_IGNORE_DUPS
@@ -63,10 +63,32 @@ autoload -Uz compinit && compinit -i
 
 # Plugins (standalone repos; znap clones + caches them)
 znap source zsh-users/zsh-autosuggestions
-znap source Aloxaf/fzf-tab
+if [[ -t 0 && -t 1 ]] && command -v fzf >/dev/null 2>&1; then
+    znap source Aloxaf/fzf-tab
+fi
 znap source jeffreytse/zsh-vi-mode
-znap source zdharma-continuum/fast-syntax-highlighting
-FAST_HIGHLIGHT_STYLES[path-to-dir]='fg=#00aaff,underline'
+# Seed the plugin's theme cache from the checkout before it can fetch the theme.
+FAST_WORK_DIR=${FAST_WORK_DIR:-$XDG_CACHE_HOME/fsh}
+FAST_WORK_DIR=${~FAST_WORK_DIR}
+fsh_theme_cache="$FAST_WORK_DIR/secondary_theme.zsh"
+fsh_bundled_theme="$HOME/.znap/zdharma-continuum/fast-syntax-highlighting/share/free_theme.zsh"
+if mkdir -p -- "$FAST_WORK_DIR"; then
+    if [[ ! -s "$fsh_theme_cache" ]]; then
+        if [[ -f "$fsh_bundled_theme" ]]; then
+            cp -- "$fsh_bundled_theme" "$fsh_theme_cache"
+        elif [[ ! -e "$fsh_theme_cache" ]]; then
+            # Keep startup offline even when the checkout lacks the bundled theme.
+            touch -- "$fsh_theme_cache"
+        fi
+    fi
+    if [[ -f "$fsh_theme_cache" ]]; then
+        znap source zdharma-continuum/fast-syntax-highlighting
+        if [[ ${(t)FAST_HIGHLIGHT_STYLES} == association* ]]; then
+            FAST_HIGHLIGHT_STYLES[path-to-dir]='fg=#00aaff,underline'
+        fi
+    fi
+fi
+unset fsh_theme_cache fsh_bundled_theme
 
 # Prompt: load p10k via znap source (NOT `znap prompt` — that conflicts
 # with p10k's instant-prompt block at the top of this file).
@@ -131,8 +153,12 @@ FAST_HIGHLIGHT_STYLES[path-to-dir]='fg=#00aaff,underline'
 # # -------------------------------------------------------------------
 # # NOTE: starship prompt {{{
 # # -------------------------------------------------------------------
-znap eval starship "starship init zsh --print-full-init"
-znap prompt
+if command -v starship >/dev/null 2>&1; then
+    znap eval starship "starship init zsh --print-full-init"
+    if [[ -t 0 && -t 1 ]]; then
+        znap prompt
+    fi
+fi
 # # }}}
 # # -------------------------------------------------------------------
 
@@ -142,7 +168,9 @@ znap prompt
 # znap eval zoxide "zoxide init zsh --cmd cd"
 # NOTE: direct eval required — znap eval breaks `compdef __zoxide_z_complete z`
 # (compdef for shell functions doesn't register via znap's compile path).
-eval "$(zoxide init zsh)"
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
 # }}}
 # -------------------------------------------------------------------
 
@@ -150,17 +178,7 @@ eval "$(zoxide init zsh)"
 # # NOTE: pyenv {{{
 # -------------------------------------------------------------------
 if command -v pyenv &>/dev/null && ! [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]]; then
-eval "$(pyenv init --path)"
-
-# Lazy-load pyenv to prevent shell startup latency.
-_load_pyenv() {
-    znap eval pyenv 'pyenv init - && pyenv virtualenv-init -'
-    # Disable pyenv-virtualenv auto-activation hook to prevent prompt latency.
-    # Manual activation using 'pyenv activate <venv-name>' will still work.
-    autoload -U add-zsh-hook
-    add-zsh-hook -d precmd _pyenv_virtualenv_hook
-}
-znap function pyenv _load_pyenv
+    eval "$(pyenv init - zsh)"
 fi
 # }}}
 # -------------------------------------------------------------------
@@ -182,7 +200,7 @@ fi
 # fnm creates a new per-shell symlink on every shell start but never
 # removes them, causing thousands of stale entries that slow startup.
 _fnm_cleanup_multishells() {
-    local multishells_dir="${HOME}/.local/state/fnm_multishells"
+    local multishells_dir="$XDG_STATE_HOME/fnm_multishells"
     [[ -d "$multishells_dir" ]] || return
     local entry pid
     for entry in "$multishells_dir"/*(N); do

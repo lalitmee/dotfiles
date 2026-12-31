@@ -104,11 +104,14 @@
       "crash": {
         "disabled": false,
         "type": "local",
-        "command": ["npx", "-y", "crash-mcp"]
+        "command": ["/Users/lalit.kumar1/.config/bin/crash-mcp"]
       },
       "chrome-devtools": {
         "disabled": false,
-        "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--autoConnect"],
+        "command": [
+          "/Users/lalit.kumar1/.config/bin/chrome-devtools-mcp",
+          "--autoConnect"
+        ],
         "type": "local"
       }
     }

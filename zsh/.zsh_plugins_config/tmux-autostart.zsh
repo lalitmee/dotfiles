@@ -25,6 +25,11 @@ _inside_agentic_app_env() {
             ;;
     esac
 
+    # Ghostty can inherit a Codex thread ID when it is opened from Codex.
+    if [[ -n "${CODEX_THREAD_ID:-}" && ( "$term_program" != ghostty || -z "${GHOSTTY_RESOURCES_DIR:-}" ) ]]; then
+        return 0
+    fi
+
     [[ -n "${ANTIGRAVITY_AGENT:-}" || \
        -n "${ANTIGRAVITY_CLI_ALIAS:-}" || \
        -n "${ANTIGRAVITY_CONVERSATION_ID:-}" || \
@@ -35,7 +40,6 @@ _inside_agentic_app_env() {
        -n "${CURSOR_TRACE_ID:-}" || \
        -n "${CLAUDECODE:-}" || \
        -n "${CLAUDE_CODE_ENTRYPOINT:-}" || \
-       -n "${CODEX_THREAD_ID:-}" || \
        -n "${CODEX_SANDBOX:-}" || \
        -n "${OPENCODE:-}" || \
        -n "${OPENCODE_CLIENT:-}" ]]
