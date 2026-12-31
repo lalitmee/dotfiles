@@ -26,11 +26,11 @@ if ! command -v jq &> /dev/null; then
 fi
 
 if [[ -z "$GROUP_NAME" ]]; then
-    REPO_NAMES=$(jq -r '.repositories[].name' "$CONFIG_FILE")
+    REPO_NAMES=$(jq -r '.repositories[] | select(.macos_only != true) | .name' "$CONFIG_FILE")
     echo "================================================================================"
     echo "Starting all backups"
 else
-    REPO_NAMES=$(jq -r --arg group "$GROUP_NAME" '.repositories[] | select(.group == $group) | .name' "$CONFIG_FILE")
+    REPO_NAMES=$(jq -r --arg group "$GROUP_NAME" '.repositories[] | select(.macos_only != true and .group == $group) | .name' "$CONFIG_FILE")
     echo "================================================================================"
     echo "Starting backup for group: $GROUP_NAME"
 fi

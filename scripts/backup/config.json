@@ -34,6 +34,26 @@
       "name": "cobalt2.nvim",
       "path": "$HOME/Projects/Personal/Github/cobalt2.nvim",
       "group": "cobalt2-nvim"
+    },
+    {
+      "name": "work-cursor-brain",
+      "group": "work-brain",
+      "macos_only": true,
+      "macos": {
+        "path": "$HOME/Projects/Work/Github-Legacy/cursor-brain",
+        "remote": "git@github.com:lalitmeek/cursor-brain.git",
+        "scan_secrets": false
+      }
+    },
+    {
+      "name": "work-dev-env-manager",
+      "group": "work-brain",
+      "macos_only": true,
+      "macos": {
+        "path": "$HOME/Projects/Work/Github-Legacy/dev-env-manager",
+        "remote": "git@github.com:lalitmeek/dev-env-manager.git",
+        "scan_secrets": false
+      }
     }
   ]
 }
