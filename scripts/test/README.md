@@ -43,6 +43,10 @@ Run focused tests from the repository root. These are standalone scripts; there 
 
 ### Rex
 
+- Native tab movement: final position, same-position no-op, stable session IDs,
+  cancellation, stale tabs and failure without navigation:
+  `lua scripts/test/rex/tab-movement.lua`.
+
 - URL picker: extraction, punctuation and balanced brackets, deduplication,
   source-pane capture with soft-wrap joining, open/copy actions, cancellation,
   malformed output and command failures without opening a browser or changing

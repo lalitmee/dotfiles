@@ -267,4 +267,122 @@ function M.named_tab(ctx, open_tab)
     end
 end
 
+-- Match the invoking tab by ID, never by label or a later focused tab.
+local function tab_snapshot(ctx)
+    if not ctx or not ctx.session_id or not ctx.window_id then
+        error("No Rex tab is available to move", 0)
+    end
+    local view, err = rex.call("session.view", { session_id = ctx.session_id })
+    if not view then
+        error("Could not inspect the source session: " .. tostring(err), 0)
+    end
+    local windows = view.windows or {}
+    for index, window in ipairs(windows) do
+        if window.window_id == ctx.window_id then
+            return windows, index
+        end
+    end
+    error("The source tab no longer exists in this session", 0)
+end
+
+function M.move_tab(ctx)
+    local windows, current = tab_snapshot(ctx)
+    if #windows < 2 then
+        return
+    end
+    local others, items, positions = {}, {}, {}
+    for _, window in ipairs(windows) do
+        if window.window_id ~= ctx.window_id then
+            others[#others + 1] = window
+        end
+    end
+    for index = 1, #windows do
+        local id = "position:" .. index
+        local anchor = others[index]
+        positions[id] = index
+        items[#items + 1] = {
+            id = id,
+            title = "Position " .. index,
+            subtitle = index == current and "Current position"
+                or (anchor and ("Before " .. (anchor.label or "Unnamed tab")) or "At end"),
+            icon = "terminal",
+        }
+    end
+    local picked, why, detail = rex.ui.pick({ title = "Move tab to position", items = items })
+    if not picked then
+        no_answer(why, detail)
+        return
+    end
+    local position = positions[picked]
+    if not position then
+        error("Unknown tab position", 0)
+    end
+    if position == current then
+        return
+    end
+    -- If tabs were reordered while the picker was open, don't guess a position.
+    local fresh = tab_snapshot(ctx)
+    if #fresh ~= #windows then
+        error("Tab order changed; reopen the picker", 0)
+    end
+    for index, window in ipairs(fresh) do
+        if window.window_id ~= windows[index].window_id then
+            error("Tab order changed; reopen the picker", 0)
+        end
+    end
+    local anchor = others[position]
+    local result, err = rex.call("session.move_window", {
+        session_id = ctx.session_id,
+        window_id = ctx.window_id,
+        before_window_id = anchor and anchor.window_id or nil,
+    })
+    if not result then
+        error("Could not move the tab: " .. tostring(err), 0)
+    end
+end
+
+function M.transfer_tab(ctx)
+    tab_snapshot(ctx)
+    local listing, err = rex.call("session.list", {})
+    if not listing then
+        error("Could not list sessions: " .. tostring(err), 0)
+    end
+    local items, targets = {}, {}
+    for _, session in ipairs(listing.sessions or {}) do
+        if session.session_id and session.session_id ~= ctx.session_id then
+            targets[session.session_id] = true
+            items[#items + 1] = {
+                id = session.session_id,
+                title = session.label or session.session_id,
+                subtitle = "Move tab to end of session",
+                icon = "terminal",
+            }
+        end
+    end
+    if #items == 0 then
+        rex.log("warn", "No other Rex sessions are available")
+        return
+    end
+    local picked, why, detail = rex.ui.pick({ title = "Move tab to session", items = items })
+    if not picked then
+        no_answer(why, detail)
+        return
+    end
+    if not targets[picked] then
+        error("Unknown destination session", 0)
+    end
+    tab_snapshot(ctx)
+    -- The server checks destination existence, capacity, and source ownership atomically.
+    local result, transfer_err = rex.call("session.transfer_window", {
+        session_id = ctx.session_id,
+        window_id = ctx.window_id,
+        to_session_id = picked,
+        focus = true,
+    })
+    if not result then
+        error("Could not transfer the tab: " .. tostring(transfer_err), 0)
+    end
+    activate.select(ctx, picked, ctx.window_id)
+end
+
 return M

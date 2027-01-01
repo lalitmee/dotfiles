@@ -315,6 +315,10 @@ rex.bind("ctrl+a>p", "client.tab.previous")
 rex.bind("ctrl+a>n", "client.tab.next")
 rex.bind("ctrl+a>ctrl+shift+h", "client.tab.move.backward")
 rex.bind("ctrl+a>ctrl+shift+l", "client.tab.move.forward")
+rex.action({ name = "move_tab_to_position", title = "Move tab to position", run = session_picker.move_tab })
+rex.action({ name = "move_tab_to_session", title = "Move tab to session", run = session_picker.transfer_tab })
+rex.bind("ctrl+a>.", "move_tab_to_position")
+rex.bind("ctrl+a>shift+.", "move_tab_to_session")
 
 -- 2-key: Sequential Pane cycling
 rex.bind("alt+[", "pane.focus_previous")
